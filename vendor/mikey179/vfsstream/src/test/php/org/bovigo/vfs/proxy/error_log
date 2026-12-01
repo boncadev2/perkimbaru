@@ -1,0 +1,12 @@
+[03-Oct-2025 09:46:35 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "org\bovigo\vfs\vfsStreamWrapper" not found in /home/sipz1328/public_html/vendor/mikey179/vfsstream/src/test/php/org/bovigo/vfs/proxy/vfsStreamWrapperRecordingProxy.php:16
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/mikey179/vfsstream/src/test/php/org/bovigo/vfs/proxy/vfsStreamWrapperRecordingProxy.php on line 16
+[08-Oct-2025 16:42:14 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "org\bovigo\vfs\vfsStreamWrapper" not found in /home/sipz1328/public_html/vendor/mikey179/vfsstream/src/test/php/org/bovigo/vfs/proxy/vfsStreamWrapperRecordingProxy.php:16
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/mikey179/vfsstream/src/test/php/org/bovigo/vfs/proxy/vfsStreamWrapperRecordingProxy.php on line 16
+[13-Oct-2025 11:34:04 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "org\bovigo\vfs\vfsStreamWrapper" not found in /home/sipz1328/public_html/vendor/mikey179/vfsstream/src/test/php/org/bovigo/vfs/proxy/vfsStreamWrapperRecordingProxy.php:16
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/mikey179/vfsstream/src/test/php/org/bovigo/vfs/proxy/vfsStreamWrapperRecordingProxy.php on line 16

@@ -1,0 +1,12 @@
+[03-Oct-2025 09:53:09 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Interface "SebastianBergmann\Type\Exception" not found in /home/sipz1328/public_html/vendor/sebastian/type/src/exception/RuntimeException.php:12
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/sebastian/type/src/exception/RuntimeException.php on line 12
+[13-Oct-2025 13:08:40 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Interface "SebastianBergmann\Type\Exception" not found in /home/sipz1328/public_html/vendor/sebastian/type/src/exception/RuntimeException.php:12
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/sebastian/type/src/exception/RuntimeException.php on line 12
+[16-Nov-2025 12:03:20 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Interface "SebastianBergmann\Type\Exception" not found in /home/sipz1328/public_html/vendor/sebastian/type/src/exception/RuntimeException.php:12
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/sebastian/type/src/exception/RuntimeException.php on line 12

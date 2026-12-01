@@ -1,0 +1,64 @@
+[01-Jul-2025 12:02:09 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Interface "PHPUnit\Framework\MockObject\Builder\InvocationStubber" not found in /home/sipz1328/public_html/vendor/phpunit/phpunit/src/Framework/MockObject/Builder/InvocationMocker.php:44
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/phpunit/phpunit/src/Framework/MockObject/Builder/InvocationMocker.php on line 44
+[01-Jul-2025 12:02:11 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Interface "PHPUnit\Framework\MockObject\Builder\ParametersMatch" not found in /home/sipz1328/public_html/vendor/phpunit/phpunit/src/Framework/MockObject/Builder/MethodNameMatch.php:17
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/phpunit/phpunit/src/Framework/MockObject/Builder/MethodNameMatch.php on line 17
+[01-Jul-2025 12:02:15 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Interface "PHPUnit\Framework\MockObject\Builder\Stub" not found in /home/sipz1328/public_html/vendor/phpunit/phpunit/src/Framework/MockObject/Builder/ParametersMatch.php:15
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/phpunit/phpunit/src/Framework/MockObject/Builder/ParametersMatch.php on line 15
+[01-Jul-2025 12:02:16 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Interface "PHPUnit\Framework\MockObject\Builder\Identity" not found in /home/sipz1328/public_html/vendor/phpunit/phpunit/src/Framework/MockObject/Builder/Stub.php:17
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/phpunit/phpunit/src/Framework/MockObject/Builder/Stub.php on line 17
+[03-Oct-2025 09:52:04 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Interface "PHPUnit\Framework\MockObject\Builder\InvocationStubber" not found in /home/sipz1328/public_html/vendor/phpunit/phpunit/src/Framework/MockObject/Builder/InvocationMocker.php:44
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/phpunit/phpunit/src/Framework/MockObject/Builder/InvocationMocker.php on line 44
+[03-Oct-2025 09:52:04 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Interface "PHPUnit\Framework\MockObject\Builder\ParametersMatch" not found in /home/sipz1328/public_html/vendor/phpunit/phpunit/src/Framework/MockObject/Builder/MethodNameMatch.php:17
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/phpunit/phpunit/src/Framework/MockObject/Builder/MethodNameMatch.php on line 17
+[03-Oct-2025 09:52:05 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Interface "PHPUnit\Framework\MockObject\Builder\Stub" not found in /home/sipz1328/public_html/vendor/phpunit/phpunit/src/Framework/MockObject/Builder/ParametersMatch.php:15
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/phpunit/phpunit/src/Framework/MockObject/Builder/ParametersMatch.php on line 15
+[03-Oct-2025 09:52:05 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Interface "PHPUnit\Framework\MockObject\Builder\Identity" not found in /home/sipz1328/public_html/vendor/phpunit/phpunit/src/Framework/MockObject/Builder/Stub.php:17
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/phpunit/phpunit/src/Framework/MockObject/Builder/Stub.php on line 17
+[13-Oct-2025 12:54:16 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Interface "PHPUnit\Framework\MockObject\Builder\InvocationStubber" not found in /home/sipz1328/public_html/vendor/phpunit/phpunit/src/Framework/MockObject/Builder/InvocationMocker.php:44
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/phpunit/phpunit/src/Framework/MockObject/Builder/InvocationMocker.php on line 44
+[13-Oct-2025 12:54:22 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Interface "PHPUnit\Framework\MockObject\Builder\ParametersMatch" not found in /home/sipz1328/public_html/vendor/phpunit/phpunit/src/Framework/MockObject/Builder/MethodNameMatch.php:17
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/phpunit/phpunit/src/Framework/MockObject/Builder/MethodNameMatch.php on line 17
+[13-Oct-2025 12:54:25 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Interface "PHPUnit\Framework\MockObject\Builder\Stub" not found in /home/sipz1328/public_html/vendor/phpunit/phpunit/src/Framework/MockObject/Builder/ParametersMatch.php:15
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/phpunit/phpunit/src/Framework/MockObject/Builder/ParametersMatch.php on line 15
+[13-Oct-2025 12:54:27 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Interface "PHPUnit\Framework\MockObject\Builder\Identity" not found in /home/sipz1328/public_html/vendor/phpunit/phpunit/src/Framework/MockObject/Builder/Stub.php:17
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/phpunit/phpunit/src/Framework/MockObject/Builder/Stub.php on line 17
+[16-Nov-2025 12:01:32 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Interface "PHPUnit\Framework\MockObject\Builder\InvocationStubber" not found in /home/sipz1328/public_html/vendor/phpunit/phpunit/src/Framework/MockObject/Builder/InvocationMocker.php:44
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/phpunit/phpunit/src/Framework/MockObject/Builder/InvocationMocker.php on line 44
+[16-Nov-2025 12:01:33 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Interface "PHPUnit\Framework\MockObject\Builder\ParametersMatch" not found in /home/sipz1328/public_html/vendor/phpunit/phpunit/src/Framework/MockObject/Builder/MethodNameMatch.php:17
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/phpunit/phpunit/src/Framework/MockObject/Builder/MethodNameMatch.php on line 17
+[16-Nov-2025 12:01:33 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Interface "PHPUnit\Framework\MockObject\Builder\Stub" not found in /home/sipz1328/public_html/vendor/phpunit/phpunit/src/Framework/MockObject/Builder/ParametersMatch.php:15
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/phpunit/phpunit/src/Framework/MockObject/Builder/ParametersMatch.php on line 15
+[16-Nov-2025 12:01:33 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Interface "PHPUnit\Framework\MockObject\Builder\Identity" not found in /home/sipz1328/public_html/vendor/phpunit/phpunit/src/Framework/MockObject/Builder/Stub.php:17
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/phpunit/phpunit/src/Framework/MockObject/Builder/Stub.php on line 17

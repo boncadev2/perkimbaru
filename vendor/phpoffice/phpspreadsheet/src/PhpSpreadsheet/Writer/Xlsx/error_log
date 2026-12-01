@@ -1,0 +1,248 @@
+[03-Oct-2025 09:51:40 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PhpOffice\PhpSpreadsheet\Writer\Xlsx\WriterPart" not found in /home/sipz1328/public_html/vendor/phpoffice/phpspreadsheet/src/PhpSpreadsheet/Writer/Xlsx/AutoFilter.php:11
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/phpoffice/phpspreadsheet/src/PhpSpreadsheet/Writer/Xlsx/AutoFilter.php on line 11
+[03-Oct-2025 09:51:40 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PhpOffice\PhpSpreadsheet\Writer\Xlsx\WriterPart" not found in /home/sipz1328/public_html/vendor/phpoffice/phpspreadsheet/src/PhpSpreadsheet/Writer/Xlsx/Chart.php:20
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/phpoffice/phpspreadsheet/src/PhpSpreadsheet/Writer/Xlsx/Chart.php on line 20
+[03-Oct-2025 09:51:40 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PhpOffice\PhpSpreadsheet\Writer\Xlsx\WriterPart" not found in /home/sipz1328/public_html/vendor/phpoffice/phpspreadsheet/src/PhpSpreadsheet/Writer/Xlsx/Comments.php:11
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/phpoffice/phpspreadsheet/src/PhpSpreadsheet/Writer/Xlsx/Comments.php on line 11
+[03-Oct-2025 09:51:40 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PhpOffice\PhpSpreadsheet\Writer\Xlsx\WriterPart" not found in /home/sipz1328/public_html/vendor/phpoffice/phpspreadsheet/src/PhpSpreadsheet/Writer/Xlsx/ContentTypes.php:12
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/phpoffice/phpspreadsheet/src/PhpSpreadsheet/Writer/Xlsx/ContentTypes.php on line 12
+[03-Oct-2025 09:51:41 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PhpOffice\PhpSpreadsheet\Writer\Xlsx\WriterPart" not found in /home/sipz1328/public_html/vendor/phpoffice/phpspreadsheet/src/PhpSpreadsheet/Writer/Xlsx/DocProps.php:11
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/phpoffice/phpspreadsheet/src/PhpSpreadsheet/Writer/Xlsx/DocProps.php on line 11
+[03-Oct-2025 09:51:41 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PhpOffice\PhpSpreadsheet\Writer\Xlsx\WriterPart" not found in /home/sipz1328/public_html/vendor/phpoffice/phpspreadsheet/src/PhpSpreadsheet/Writer/Xlsx/Drawing.php:14
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/phpoffice/phpspreadsheet/src/PhpSpreadsheet/Writer/Xlsx/Drawing.php on line 14
+[03-Oct-2025 09:51:41 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PhpOffice\PhpSpreadsheet\Writer\Xlsx\WriterPart" not found in /home/sipz1328/public_html/vendor/phpoffice/phpspreadsheet/src/PhpSpreadsheet/Writer/Xlsx/Rels.php:12
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/phpoffice/phpspreadsheet/src/PhpSpreadsheet/Writer/Xlsx/Rels.php on line 12
+[03-Oct-2025 09:51:41 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PhpOffice\PhpSpreadsheet\Writer\Xlsx\WriterPart" not found in /home/sipz1328/public_html/vendor/phpoffice/phpspreadsheet/src/PhpSpreadsheet/Writer/Xlsx/RelsRibbon.php:9
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/phpoffice/phpspreadsheet/src/PhpSpreadsheet/Writer/Xlsx/RelsRibbon.php on line 9
+[03-Oct-2025 09:51:41 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PhpOffice\PhpSpreadsheet\Writer\Xlsx\WriterPart" not found in /home/sipz1328/public_html/vendor/phpoffice/phpspreadsheet/src/PhpSpreadsheet/Writer/Xlsx/RelsVBA.php:8
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/phpoffice/phpspreadsheet/src/PhpSpreadsheet/Writer/Xlsx/RelsVBA.php on line 8
+[03-Oct-2025 09:51:41 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PhpOffice\PhpSpreadsheet\Writer\Xlsx\WriterPart" not found in /home/sipz1328/public_html/vendor/phpoffice/phpspreadsheet/src/PhpSpreadsheet/Writer/Xlsx/StringTable.php:15
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/phpoffice/phpspreadsheet/src/PhpSpreadsheet/Writer/Xlsx/StringTable.php on line 15
+[03-Oct-2025 09:51:41 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PhpOffice\PhpSpreadsheet\Writer\Xlsx\WriterPart" not found in /home/sipz1328/public_html/vendor/phpoffice/phpspreadsheet/src/PhpSpreadsheet/Writer/Xlsx/Style.php:18
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/phpoffice/phpspreadsheet/src/PhpSpreadsheet/Writer/Xlsx/Style.php on line 18
+[03-Oct-2025 09:51:42 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PhpOffice\PhpSpreadsheet\Writer\Xlsx\WriterPart" not found in /home/sipz1328/public_html/vendor/phpoffice/phpspreadsheet/src/PhpSpreadsheet/Writer/Xlsx/Table.php:10
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/phpoffice/phpspreadsheet/src/PhpSpreadsheet/Writer/Xlsx/Table.php on line 10
+[03-Oct-2025 09:51:42 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PhpOffice\PhpSpreadsheet\Writer\Xlsx\WriterPart" not found in /home/sipz1328/public_html/vendor/phpoffice/phpspreadsheet/src/PhpSpreadsheet/Writer/Xlsx/Theme.php:10
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/phpoffice/phpspreadsheet/src/PhpSpreadsheet/Writer/Xlsx/Theme.php on line 10
+[03-Oct-2025 09:51:42 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PhpOffice\PhpSpreadsheet\Writer\Xlsx\WriterPart" not found in /home/sipz1328/public_html/vendor/phpoffice/phpspreadsheet/src/PhpSpreadsheet/Writer/Xlsx/Workbook.php:12
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/phpoffice/phpspreadsheet/src/PhpSpreadsheet/Writer/Xlsx/Workbook.php on line 12
+[03-Oct-2025 09:51:42 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PhpOffice\PhpSpreadsheet\Writer\Xlsx\WriterPart" not found in /home/sipz1328/public_html/vendor/phpoffice/phpspreadsheet/src/PhpSpreadsheet/Writer/Xlsx/Worksheet.php:21
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/phpoffice/phpspreadsheet/src/PhpSpreadsheet/Writer/Xlsx/Worksheet.php on line 21
+[08-Oct-2025 16:53:31 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PhpOffice\PhpSpreadsheet\Writer\Xlsx\WriterPart" not found in /home/sipz1328/public_html/vendor/phpoffice/phpspreadsheet/src/PhpSpreadsheet/Writer/Xlsx/AutoFilter.php:11
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/phpoffice/phpspreadsheet/src/PhpSpreadsheet/Writer/Xlsx/AutoFilter.php on line 11
+[08-Oct-2025 16:53:31 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PhpOffice\PhpSpreadsheet\Writer\Xlsx\WriterPart" not found in /home/sipz1328/public_html/vendor/phpoffice/phpspreadsheet/src/PhpSpreadsheet/Writer/Xlsx/Chart.php:20
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/phpoffice/phpspreadsheet/src/PhpSpreadsheet/Writer/Xlsx/Chart.php on line 20
+[08-Oct-2025 16:53:31 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PhpOffice\PhpSpreadsheet\Writer\Xlsx\WriterPart" not found in /home/sipz1328/public_html/vendor/phpoffice/phpspreadsheet/src/PhpSpreadsheet/Writer/Xlsx/Comments.php:11
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/phpoffice/phpspreadsheet/src/PhpSpreadsheet/Writer/Xlsx/Comments.php on line 11
+[08-Oct-2025 16:53:32 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PhpOffice\PhpSpreadsheet\Writer\Xlsx\WriterPart" not found in /home/sipz1328/public_html/vendor/phpoffice/phpspreadsheet/src/PhpSpreadsheet/Writer/Xlsx/ContentTypes.php:12
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/phpoffice/phpspreadsheet/src/PhpSpreadsheet/Writer/Xlsx/ContentTypes.php on line 12
+[08-Oct-2025 16:53:33 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PhpOffice\PhpSpreadsheet\Writer\Xlsx\WriterPart" not found in /home/sipz1328/public_html/vendor/phpoffice/phpspreadsheet/src/PhpSpreadsheet/Writer/Xlsx/DocProps.php:11
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/phpoffice/phpspreadsheet/src/PhpSpreadsheet/Writer/Xlsx/DocProps.php on line 11
+[08-Oct-2025 16:53:33 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PhpOffice\PhpSpreadsheet\Writer\Xlsx\WriterPart" not found in /home/sipz1328/public_html/vendor/phpoffice/phpspreadsheet/src/PhpSpreadsheet/Writer/Xlsx/Drawing.php:14
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/phpoffice/phpspreadsheet/src/PhpSpreadsheet/Writer/Xlsx/Drawing.php on line 14
+[08-Oct-2025 16:53:33 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PhpOffice\PhpSpreadsheet\Writer\Xlsx\WriterPart" not found in /home/sipz1328/public_html/vendor/phpoffice/phpspreadsheet/src/PhpSpreadsheet/Writer/Xlsx/Rels.php:12
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/phpoffice/phpspreadsheet/src/PhpSpreadsheet/Writer/Xlsx/Rels.php on line 12
+[08-Oct-2025 16:53:34 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PhpOffice\PhpSpreadsheet\Writer\Xlsx\WriterPart" not found in /home/sipz1328/public_html/vendor/phpoffice/phpspreadsheet/src/PhpSpreadsheet/Writer/Xlsx/RelsRibbon.php:9
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/phpoffice/phpspreadsheet/src/PhpSpreadsheet/Writer/Xlsx/RelsRibbon.php on line 9
+[08-Oct-2025 16:53:34 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PhpOffice\PhpSpreadsheet\Writer\Xlsx\WriterPart" not found in /home/sipz1328/public_html/vendor/phpoffice/phpspreadsheet/src/PhpSpreadsheet/Writer/Xlsx/RelsVBA.php:8
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/phpoffice/phpspreadsheet/src/PhpSpreadsheet/Writer/Xlsx/RelsVBA.php on line 8
+[08-Oct-2025 16:53:34 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PhpOffice\PhpSpreadsheet\Writer\Xlsx\WriterPart" not found in /home/sipz1328/public_html/vendor/phpoffice/phpspreadsheet/src/PhpSpreadsheet/Writer/Xlsx/StringTable.php:15
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/phpoffice/phpspreadsheet/src/PhpSpreadsheet/Writer/Xlsx/StringTable.php on line 15
+[08-Oct-2025 16:53:34 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PhpOffice\PhpSpreadsheet\Writer\Xlsx\WriterPart" not found in /home/sipz1328/public_html/vendor/phpoffice/phpspreadsheet/src/PhpSpreadsheet/Writer/Xlsx/Style.php:18
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/phpoffice/phpspreadsheet/src/PhpSpreadsheet/Writer/Xlsx/Style.php on line 18
+[08-Oct-2025 16:53:34 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PhpOffice\PhpSpreadsheet\Writer\Xlsx\WriterPart" not found in /home/sipz1328/public_html/vendor/phpoffice/phpspreadsheet/src/PhpSpreadsheet/Writer/Xlsx/Table.php:10
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/phpoffice/phpspreadsheet/src/PhpSpreadsheet/Writer/Xlsx/Table.php on line 10
+[08-Oct-2025 16:53:35 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PhpOffice\PhpSpreadsheet\Writer\Xlsx\WriterPart" not found in /home/sipz1328/public_html/vendor/phpoffice/phpspreadsheet/src/PhpSpreadsheet/Writer/Xlsx/Theme.php:10
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/phpoffice/phpspreadsheet/src/PhpSpreadsheet/Writer/Xlsx/Theme.php on line 10
+[08-Oct-2025 16:53:35 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PhpOffice\PhpSpreadsheet\Writer\Xlsx\WriterPart" not found in /home/sipz1328/public_html/vendor/phpoffice/phpspreadsheet/src/PhpSpreadsheet/Writer/Xlsx/Table.php:10
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/phpoffice/phpspreadsheet/src/PhpSpreadsheet/Writer/Xlsx/Table.php on line 10
+[08-Oct-2025 16:53:35 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PhpOffice\PhpSpreadsheet\Writer\Xlsx\WriterPart" not found in /home/sipz1328/public_html/vendor/phpoffice/phpspreadsheet/src/PhpSpreadsheet/Writer/Xlsx/Workbook.php:12
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/phpoffice/phpspreadsheet/src/PhpSpreadsheet/Writer/Xlsx/Workbook.php on line 12
+[08-Oct-2025 16:53:35 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PhpOffice\PhpSpreadsheet\Writer\Xlsx\WriterPart" not found in /home/sipz1328/public_html/vendor/phpoffice/phpspreadsheet/src/PhpSpreadsheet/Writer/Xlsx/Worksheet.php:21
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/phpoffice/phpspreadsheet/src/PhpSpreadsheet/Writer/Xlsx/Worksheet.php on line 21
+[08-Oct-2025 16:54:18 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PhpOffice\PhpSpreadsheet\Writer\Xlsx\WriterPart" not found in /home/sipz1328/public_html/vendor/phpoffice/phpspreadsheet/src/PhpSpreadsheet/Writer/Xlsx/Rels.php:12
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/phpoffice/phpspreadsheet/src/PhpSpreadsheet/Writer/Xlsx/Rels.php on line 12
+[13-Oct-2025 12:43:47 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PhpOffice\PhpSpreadsheet\Writer\Xlsx\WriterPart" not found in /home/sipz1328/public_html/vendor/phpoffice/phpspreadsheet/src/PhpSpreadsheet/Writer/Xlsx/AutoFilter.php:11
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/phpoffice/phpspreadsheet/src/PhpSpreadsheet/Writer/Xlsx/AutoFilter.php on line 11
+[13-Oct-2025 12:43:49 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PhpOffice\PhpSpreadsheet\Writer\Xlsx\WriterPart" not found in /home/sipz1328/public_html/vendor/phpoffice/phpspreadsheet/src/PhpSpreadsheet/Writer/Xlsx/Chart.php:20
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/phpoffice/phpspreadsheet/src/PhpSpreadsheet/Writer/Xlsx/Chart.php on line 20
+[13-Oct-2025 12:43:51 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PhpOffice\PhpSpreadsheet\Writer\Xlsx\WriterPart" not found in /home/sipz1328/public_html/vendor/phpoffice/phpspreadsheet/src/PhpSpreadsheet/Writer/Xlsx/Comments.php:11
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/phpoffice/phpspreadsheet/src/PhpSpreadsheet/Writer/Xlsx/Comments.php on line 11
+[13-Oct-2025 12:43:52 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PhpOffice\PhpSpreadsheet\Writer\Xlsx\WriterPart" not found in /home/sipz1328/public_html/vendor/phpoffice/phpspreadsheet/src/PhpSpreadsheet/Writer/Xlsx/ContentTypes.php:12
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/phpoffice/phpspreadsheet/src/PhpSpreadsheet/Writer/Xlsx/ContentTypes.php on line 12
+[13-Oct-2025 12:43:55 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PhpOffice\PhpSpreadsheet\Writer\Xlsx\WriterPart" not found in /home/sipz1328/public_html/vendor/phpoffice/phpspreadsheet/src/PhpSpreadsheet/Writer/Xlsx/DocProps.php:11
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/phpoffice/phpspreadsheet/src/PhpSpreadsheet/Writer/Xlsx/DocProps.php on line 11
+[13-Oct-2025 12:43:56 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PhpOffice\PhpSpreadsheet\Writer\Xlsx\WriterPart" not found in /home/sipz1328/public_html/vendor/phpoffice/phpspreadsheet/src/PhpSpreadsheet/Writer/Xlsx/Drawing.php:14
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/phpoffice/phpspreadsheet/src/PhpSpreadsheet/Writer/Xlsx/Drawing.php on line 14
+[13-Oct-2025 12:44:00 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PhpOffice\PhpSpreadsheet\Writer\Xlsx\WriterPart" not found in /home/sipz1328/public_html/vendor/phpoffice/phpspreadsheet/src/PhpSpreadsheet/Writer/Xlsx/Rels.php:12
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/phpoffice/phpspreadsheet/src/PhpSpreadsheet/Writer/Xlsx/Rels.php on line 12
+[13-Oct-2025 12:44:01 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PhpOffice\PhpSpreadsheet\Writer\Xlsx\WriterPart" not found in /home/sipz1328/public_html/vendor/phpoffice/phpspreadsheet/src/PhpSpreadsheet/Writer/Xlsx/RelsRibbon.php:9
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/phpoffice/phpspreadsheet/src/PhpSpreadsheet/Writer/Xlsx/RelsRibbon.php on line 9
+[13-Oct-2025 12:44:03 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PhpOffice\PhpSpreadsheet\Writer\Xlsx\WriterPart" not found in /home/sipz1328/public_html/vendor/phpoffice/phpspreadsheet/src/PhpSpreadsheet/Writer/Xlsx/RelsVBA.php:8
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/phpoffice/phpspreadsheet/src/PhpSpreadsheet/Writer/Xlsx/RelsVBA.php on line 8
+[13-Oct-2025 12:44:05 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PhpOffice\PhpSpreadsheet\Writer\Xlsx\WriterPart" not found in /home/sipz1328/public_html/vendor/phpoffice/phpspreadsheet/src/PhpSpreadsheet/Writer/Xlsx/StringTable.php:15
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/phpoffice/phpspreadsheet/src/PhpSpreadsheet/Writer/Xlsx/StringTable.php on line 15
+[13-Oct-2025 12:44:06 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PhpOffice\PhpSpreadsheet\Writer\Xlsx\WriterPart" not found in /home/sipz1328/public_html/vendor/phpoffice/phpspreadsheet/src/PhpSpreadsheet/Writer/Xlsx/Style.php:18
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/phpoffice/phpspreadsheet/src/PhpSpreadsheet/Writer/Xlsx/Style.php on line 18
+[13-Oct-2025 12:44:08 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PhpOffice\PhpSpreadsheet\Writer\Xlsx\WriterPart" not found in /home/sipz1328/public_html/vendor/phpoffice/phpspreadsheet/src/PhpSpreadsheet/Writer/Xlsx/Table.php:10
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/phpoffice/phpspreadsheet/src/PhpSpreadsheet/Writer/Xlsx/Table.php on line 10
+[13-Oct-2025 12:44:09 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PhpOffice\PhpSpreadsheet\Writer\Xlsx\WriterPart" not found in /home/sipz1328/public_html/vendor/phpoffice/phpspreadsheet/src/PhpSpreadsheet/Writer/Xlsx/Theme.php:10
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/phpoffice/phpspreadsheet/src/PhpSpreadsheet/Writer/Xlsx/Theme.php on line 10
+[13-Oct-2025 12:44:11 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PhpOffice\PhpSpreadsheet\Writer\Xlsx\WriterPart" not found in /home/sipz1328/public_html/vendor/phpoffice/phpspreadsheet/src/PhpSpreadsheet/Writer/Xlsx/Workbook.php:12
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/phpoffice/phpspreadsheet/src/PhpSpreadsheet/Writer/Xlsx/Workbook.php on line 12
+[13-Oct-2025 12:44:12 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PhpOffice\PhpSpreadsheet\Writer\Xlsx\WriterPart" not found in /home/sipz1328/public_html/vendor/phpoffice/phpspreadsheet/src/PhpSpreadsheet/Writer/Xlsx/Worksheet.php:21
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/phpoffice/phpspreadsheet/src/PhpSpreadsheet/Writer/Xlsx/Worksheet.php on line 21
+[16-Nov-2025 11:59:36 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PhpOffice\PhpSpreadsheet\Writer\Xlsx\WriterPart" not found in /home/sipz1328/public_html/vendor/phpoffice/phpspreadsheet/src/PhpSpreadsheet/Writer/Xlsx/AutoFilter.php:11
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/phpoffice/phpspreadsheet/src/PhpSpreadsheet/Writer/Xlsx/AutoFilter.php on line 11
+[16-Nov-2025 11:59:36 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PhpOffice\PhpSpreadsheet\Writer\Xlsx\WriterPart" not found in /home/sipz1328/public_html/vendor/phpoffice/phpspreadsheet/src/PhpSpreadsheet/Writer/Xlsx/Chart.php:20
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/phpoffice/phpspreadsheet/src/PhpSpreadsheet/Writer/Xlsx/Chart.php on line 20
+[16-Nov-2025 11:59:37 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PhpOffice\PhpSpreadsheet\Writer\Xlsx\WriterPart" not found in /home/sipz1328/public_html/vendor/phpoffice/phpspreadsheet/src/PhpSpreadsheet/Writer/Xlsx/Comments.php:11
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/phpoffice/phpspreadsheet/src/PhpSpreadsheet/Writer/Xlsx/Comments.php on line 11
+[16-Nov-2025 11:59:37 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PhpOffice\PhpSpreadsheet\Writer\Xlsx\WriterPart" not found in /home/sipz1328/public_html/vendor/phpoffice/phpspreadsheet/src/PhpSpreadsheet/Writer/Xlsx/ContentTypes.php:12
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/phpoffice/phpspreadsheet/src/PhpSpreadsheet/Writer/Xlsx/ContentTypes.php on line 12
+[16-Nov-2025 11:59:38 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PhpOffice\PhpSpreadsheet\Writer\Xlsx\WriterPart" not found in /home/sipz1328/public_html/vendor/phpoffice/phpspreadsheet/src/PhpSpreadsheet/Writer/Xlsx/DocProps.php:11
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/phpoffice/phpspreadsheet/src/PhpSpreadsheet/Writer/Xlsx/DocProps.php on line 11
+[16-Nov-2025 11:59:38 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PhpOffice\PhpSpreadsheet\Writer\Xlsx\WriterPart" not found in /home/sipz1328/public_html/vendor/phpoffice/phpspreadsheet/src/PhpSpreadsheet/Writer/Xlsx/Drawing.php:14
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/phpoffice/phpspreadsheet/src/PhpSpreadsheet/Writer/Xlsx/Drawing.php on line 14
+[16-Nov-2025 11:59:39 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PhpOffice\PhpSpreadsheet\Writer\Xlsx\WriterPart" not found in /home/sipz1328/public_html/vendor/phpoffice/phpspreadsheet/src/PhpSpreadsheet/Writer/Xlsx/Rels.php:12
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/phpoffice/phpspreadsheet/src/PhpSpreadsheet/Writer/Xlsx/Rels.php on line 12
+[16-Nov-2025 11:59:39 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PhpOffice\PhpSpreadsheet\Writer\Xlsx\WriterPart" not found in /home/sipz1328/public_html/vendor/phpoffice/phpspreadsheet/src/PhpSpreadsheet/Writer/Xlsx/RelsRibbon.php:9
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/phpoffice/phpspreadsheet/src/PhpSpreadsheet/Writer/Xlsx/RelsRibbon.php on line 9
+[16-Nov-2025 11:59:40 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PhpOffice\PhpSpreadsheet\Writer\Xlsx\WriterPart" not found in /home/sipz1328/public_html/vendor/phpoffice/phpspreadsheet/src/PhpSpreadsheet/Writer/Xlsx/RelsVBA.php:8
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/phpoffice/phpspreadsheet/src/PhpSpreadsheet/Writer/Xlsx/RelsVBA.php on line 8
+[16-Nov-2025 11:59:40 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PhpOffice\PhpSpreadsheet\Writer\Xlsx\WriterPart" not found in /home/sipz1328/public_html/vendor/phpoffice/phpspreadsheet/src/PhpSpreadsheet/Writer/Xlsx/StringTable.php:15
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/phpoffice/phpspreadsheet/src/PhpSpreadsheet/Writer/Xlsx/StringTable.php on line 15
+[16-Nov-2025 11:59:41 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PhpOffice\PhpSpreadsheet\Writer\Xlsx\WriterPart" not found in /home/sipz1328/public_html/vendor/phpoffice/phpspreadsheet/src/PhpSpreadsheet/Writer/Xlsx/Style.php:18
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/phpoffice/phpspreadsheet/src/PhpSpreadsheet/Writer/Xlsx/Style.php on line 18
+[16-Nov-2025 11:59:41 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PhpOffice\PhpSpreadsheet\Writer\Xlsx\WriterPart" not found in /home/sipz1328/public_html/vendor/phpoffice/phpspreadsheet/src/PhpSpreadsheet/Writer/Xlsx/Table.php:10
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/phpoffice/phpspreadsheet/src/PhpSpreadsheet/Writer/Xlsx/Table.php on line 10
+[16-Nov-2025 11:59:42 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PhpOffice\PhpSpreadsheet\Writer\Xlsx\WriterPart" not found in /home/sipz1328/public_html/vendor/phpoffice/phpspreadsheet/src/PhpSpreadsheet/Writer/Xlsx/Theme.php:10
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/phpoffice/phpspreadsheet/src/PhpSpreadsheet/Writer/Xlsx/Theme.php on line 10
+[16-Nov-2025 11:59:42 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PhpOffice\PhpSpreadsheet\Writer\Xlsx\WriterPart" not found in /home/sipz1328/public_html/vendor/phpoffice/phpspreadsheet/src/PhpSpreadsheet/Writer/Xlsx/Workbook.php:12
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/phpoffice/phpspreadsheet/src/PhpSpreadsheet/Writer/Xlsx/Workbook.php on line 12
+[16-Nov-2025 11:59:42 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PhpOffice\PhpSpreadsheet\Writer\Xlsx\WriterPart" not found in /home/sipz1328/public_html/vendor/phpoffice/phpspreadsheet/src/PhpSpreadsheet/Writer/Xlsx/Worksheet.php:21
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/phpoffice/phpspreadsheet/src/PhpSpreadsheet/Writer/Xlsx/Worksheet.php on line 21

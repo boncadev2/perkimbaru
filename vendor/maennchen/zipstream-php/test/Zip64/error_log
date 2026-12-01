@@ -1,0 +1,68 @@
+[01-Jul-2025 11:59:34 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PHPUnit\Framework\TestCase" not found in /home/sipz1328/public_html/vendor/maennchen/zipstream-php/test/Zip64/ExtendedInformationExtraFieldTest.php:10
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/maennchen/zipstream-php/test/Zip64/ExtendedInformationExtraFieldTest.php on line 10
+[01-Jul-2025 11:59:34 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PHPUnit\Framework\TestCase" not found in /home/sipz1328/public_html/vendor/maennchen/zipstream-php/test/Zip64/EndOfCentralDirectoryLocatorTest.php:10
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/maennchen/zipstream-php/test/Zip64/EndOfCentralDirectoryLocatorTest.php on line 10
+[01-Jul-2025 11:59:34 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PHPUnit\Framework\TestCase" not found in /home/sipz1328/public_html/vendor/maennchen/zipstream-php/test/Zip64/DataDescriptorTest.php:10
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/maennchen/zipstream-php/test/Zip64/DataDescriptorTest.php on line 10
+[01-Jul-2025 11:59:35 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PHPUnit\Framework\TestCase" not found in /home/sipz1328/public_html/vendor/maennchen/zipstream-php/test/Zip64/EndOfCentralDirectoryTest.php:10
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/maennchen/zipstream-php/test/Zip64/EndOfCentralDirectoryTest.php on line 10
+[03-Oct-2025 09:45:48 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PHPUnit\Framework\TestCase" not found in /home/sipz1328/public_html/vendor/maennchen/zipstream-php/test/Zip64/DataDescriptorTest.php:10
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/maennchen/zipstream-php/test/Zip64/DataDescriptorTest.php on line 10
+[03-Oct-2025 09:45:48 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PHPUnit\Framework\TestCase" not found in /home/sipz1328/public_html/vendor/maennchen/zipstream-php/test/Zip64/EndOfCentralDirectoryLocatorTest.php:10
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/maennchen/zipstream-php/test/Zip64/EndOfCentralDirectoryLocatorTest.php on line 10
+[03-Oct-2025 09:45:49 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PHPUnit\Framework\TestCase" not found in /home/sipz1328/public_html/vendor/maennchen/zipstream-php/test/Zip64/EndOfCentralDirectoryTest.php:10
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/maennchen/zipstream-php/test/Zip64/EndOfCentralDirectoryTest.php on line 10
+[03-Oct-2025 09:45:49 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PHPUnit\Framework\TestCase" not found in /home/sipz1328/public_html/vendor/maennchen/zipstream-php/test/Zip64/ExtendedInformationExtraFieldTest.php:10
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/maennchen/zipstream-php/test/Zip64/ExtendedInformationExtraFieldTest.php on line 10
+[08-Oct-2025 16:41:25 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PHPUnit\Framework\TestCase" not found in /home/sipz1328/public_html/vendor/maennchen/zipstream-php/test/Zip64/DataDescriptorTest.php:10
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/maennchen/zipstream-php/test/Zip64/DataDescriptorTest.php on line 10
+[08-Oct-2025 16:41:26 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PHPUnit\Framework\TestCase" not found in /home/sipz1328/public_html/vendor/maennchen/zipstream-php/test/Zip64/EndOfCentralDirectoryLocatorTest.php:10
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/maennchen/zipstream-php/test/Zip64/EndOfCentralDirectoryLocatorTest.php on line 10
+[08-Oct-2025 16:41:26 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PHPUnit\Framework\TestCase" not found in /home/sipz1328/public_html/vendor/maennchen/zipstream-php/test/Zip64/EndOfCentralDirectoryTest.php:10
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/maennchen/zipstream-php/test/Zip64/EndOfCentralDirectoryTest.php on line 10
+[08-Oct-2025 16:41:26 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PHPUnit\Framework\TestCase" not found in /home/sipz1328/public_html/vendor/maennchen/zipstream-php/test/Zip64/ExtendedInformationExtraFieldTest.php:10
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/maennchen/zipstream-php/test/Zip64/ExtendedInformationExtraFieldTest.php on line 10
+[08-Oct-2025 16:41:26 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PHPUnit\Framework\TestCase" not found in /home/sipz1328/public_html/vendor/maennchen/zipstream-php/test/Zip64/EndOfCentralDirectoryLocatorTest.php:10
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/maennchen/zipstream-php/test/Zip64/EndOfCentralDirectoryLocatorTest.php on line 10
+[13-Oct-2025 11:25:41 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PHPUnit\Framework\TestCase" not found in /home/sipz1328/public_html/vendor/maennchen/zipstream-php/test/Zip64/DataDescriptorTest.php:10
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/maennchen/zipstream-php/test/Zip64/DataDescriptorTest.php on line 10
+[13-Oct-2025 11:25:45 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PHPUnit\Framework\TestCase" not found in /home/sipz1328/public_html/vendor/maennchen/zipstream-php/test/Zip64/EndOfCentralDirectoryLocatorTest.php:10
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/maennchen/zipstream-php/test/Zip64/EndOfCentralDirectoryLocatorTest.php on line 10
+[13-Oct-2025 11:25:52 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PHPUnit\Framework\TestCase" not found in /home/sipz1328/public_html/vendor/maennchen/zipstream-php/test/Zip64/EndOfCentralDirectoryTest.php:10
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/maennchen/zipstream-php/test/Zip64/EndOfCentralDirectoryTest.php on line 10
+[13-Oct-2025 11:25:57 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PHPUnit\Framework\TestCase" not found in /home/sipz1328/public_html/vendor/maennchen/zipstream-php/test/Zip64/ExtendedInformationExtraFieldTest.php:10
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/maennchen/zipstream-php/test/Zip64/ExtendedInformationExtraFieldTest.php on line 10

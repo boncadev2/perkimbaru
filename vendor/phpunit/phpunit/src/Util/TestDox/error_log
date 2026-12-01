@@ -1,0 +1,96 @@
+[01-Jul-2025 12:06:39 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PHPUnit\TextUI\DefaultResultPrinter" not found in /home/sipz1328/public_html/vendor/phpunit/phpunit/src/Util/TestDox/TestDoxPrinter.php:38
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/phpunit/phpunit/src/Util/TestDox/TestDoxPrinter.php on line 38
+[01-Jul-2025 12:06:40 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PHPUnit\Util\Printer" not found in /home/sipz1328/public_html/vendor/phpunit/phpunit/src/Util/TestDox/XmlResultPrinter.php:36
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/phpunit/phpunit/src/Util/TestDox/XmlResultPrinter.php on line 36
+[01-Jul-2025 12:06:41 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PHPUnit\Util\TestDox\TestDoxPrinter" not found in /home/sipz1328/public_html/vendor/phpunit/phpunit/src/Util/TestDox/CliTestDoxPrinter.php:41
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/phpunit/phpunit/src/Util/TestDox/CliTestDoxPrinter.php on line 41
+[01-Jul-2025 12:06:42 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PHPUnit\Util\TestDox\ResultPrinter" not found in /home/sipz1328/public_html/vendor/phpunit/phpunit/src/Util/TestDox/HtmlResultPrinter.php:18
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/phpunit/phpunit/src/Util/TestDox/HtmlResultPrinter.php on line 18
+[01-Jul-2025 12:06:44 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PHPUnit\Util\TestDox\ResultPrinter" not found in /home/sipz1328/public_html/vendor/phpunit/phpunit/src/Util/TestDox/TextResultPrinter.php:17
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/phpunit/phpunit/src/Util/TestDox/TextResultPrinter.php on line 17
+[01-Jul-2025 12:06:45 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PHPUnit\Util\Printer" not found in /home/sipz1328/public_html/vendor/phpunit/phpunit/src/Util/TestDox/ResultPrinter.php:31
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/phpunit/phpunit/src/Util/TestDox/ResultPrinter.php on line 31
+[03-Oct-2025 09:52:39 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PHPUnit\Util\TestDox\TestDoxPrinter" not found in /home/sipz1328/public_html/vendor/phpunit/phpunit/src/Util/TestDox/CliTestDoxPrinter.php:41
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/phpunit/phpunit/src/Util/TestDox/CliTestDoxPrinter.php on line 41
+[03-Oct-2025 09:52:39 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PHPUnit\Util\TestDox\ResultPrinter" not found in /home/sipz1328/public_html/vendor/phpunit/phpunit/src/Util/TestDox/HtmlResultPrinter.php:18
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/phpunit/phpunit/src/Util/TestDox/HtmlResultPrinter.php on line 18
+[03-Oct-2025 09:52:40 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PHPUnit\Util\Printer" not found in /home/sipz1328/public_html/vendor/phpunit/phpunit/src/Util/TestDox/ResultPrinter.php:31
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/phpunit/phpunit/src/Util/TestDox/ResultPrinter.php on line 31
+[03-Oct-2025 09:52:40 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PHPUnit\TextUI\DefaultResultPrinter" not found in /home/sipz1328/public_html/vendor/phpunit/phpunit/src/Util/TestDox/TestDoxPrinter.php:38
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/phpunit/phpunit/src/Util/TestDox/TestDoxPrinter.php on line 38
+[03-Oct-2025 09:52:40 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PHPUnit\Util\TestDox\ResultPrinter" not found in /home/sipz1328/public_html/vendor/phpunit/phpunit/src/Util/TestDox/TextResultPrinter.php:17
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/phpunit/phpunit/src/Util/TestDox/TextResultPrinter.php on line 17
+[03-Oct-2025 09:52:40 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PHPUnit\Util\Printer" not found in /home/sipz1328/public_html/vendor/phpunit/phpunit/src/Util/TestDox/XmlResultPrinter.php:36
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/phpunit/phpunit/src/Util/TestDox/XmlResultPrinter.php on line 36
+[13-Oct-2025 13:02:34 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PHPUnit\Util\TestDox\TestDoxPrinter" not found in /home/sipz1328/public_html/vendor/phpunit/phpunit/src/Util/TestDox/CliTestDoxPrinter.php:41
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/phpunit/phpunit/src/Util/TestDox/CliTestDoxPrinter.php on line 41
+[13-Oct-2025 13:02:35 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PHPUnit\Util\TestDox\ResultPrinter" not found in /home/sipz1328/public_html/vendor/phpunit/phpunit/src/Util/TestDox/HtmlResultPrinter.php:18
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/phpunit/phpunit/src/Util/TestDox/HtmlResultPrinter.php on line 18
+[13-Oct-2025 13:02:37 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PHPUnit\Util\Printer" not found in /home/sipz1328/public_html/vendor/phpunit/phpunit/src/Util/TestDox/ResultPrinter.php:31
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/phpunit/phpunit/src/Util/TestDox/ResultPrinter.php on line 31
+[13-Oct-2025 13:02:38 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PHPUnit\TextUI\DefaultResultPrinter" not found in /home/sipz1328/public_html/vendor/phpunit/phpunit/src/Util/TestDox/TestDoxPrinter.php:38
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/phpunit/phpunit/src/Util/TestDox/TestDoxPrinter.php on line 38
+[13-Oct-2025 13:02:39 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PHPUnit\Util\TestDox\ResultPrinter" not found in /home/sipz1328/public_html/vendor/phpunit/phpunit/src/Util/TestDox/TextResultPrinter.php:17
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/phpunit/phpunit/src/Util/TestDox/TextResultPrinter.php on line 17
+[13-Oct-2025 13:02:40 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PHPUnit\Util\Printer" not found in /home/sipz1328/public_html/vendor/phpunit/phpunit/src/Util/TestDox/XmlResultPrinter.php:36
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/phpunit/phpunit/src/Util/TestDox/XmlResultPrinter.php on line 36
+[16-Nov-2025 12:02:35 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PHPUnit\Util\TestDox\TestDoxPrinter" not found in /home/sipz1328/public_html/vendor/phpunit/phpunit/src/Util/TestDox/CliTestDoxPrinter.php:41
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/phpunit/phpunit/src/Util/TestDox/CliTestDoxPrinter.php on line 41
+[16-Nov-2025 12:02:36 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PHPUnit\Util\TestDox\ResultPrinter" not found in /home/sipz1328/public_html/vendor/phpunit/phpunit/src/Util/TestDox/HtmlResultPrinter.php:18
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/phpunit/phpunit/src/Util/TestDox/HtmlResultPrinter.php on line 18
+[16-Nov-2025 12:02:36 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PHPUnit\Util\Printer" not found in /home/sipz1328/public_html/vendor/phpunit/phpunit/src/Util/TestDox/ResultPrinter.php:31
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/phpunit/phpunit/src/Util/TestDox/ResultPrinter.php on line 31
+[16-Nov-2025 12:02:36 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PHPUnit\TextUI\DefaultResultPrinter" not found in /home/sipz1328/public_html/vendor/phpunit/phpunit/src/Util/TestDox/TestDoxPrinter.php:38
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/phpunit/phpunit/src/Util/TestDox/TestDoxPrinter.php on line 38
+[16-Nov-2025 12:02:37 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PHPUnit\Util\TestDox\ResultPrinter" not found in /home/sipz1328/public_html/vendor/phpunit/phpunit/src/Util/TestDox/TextResultPrinter.php:17
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/phpunit/phpunit/src/Util/TestDox/TextResultPrinter.php on line 17
+[16-Nov-2025 12:02:37 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PHPUnit\Util\Printer" not found in /home/sipz1328/public_html/vendor/phpunit/phpunit/src/Util/TestDox/XmlResultPrinter.php:36
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/phpunit/phpunit/src/Util/TestDox/XmlResultPrinter.php on line 36

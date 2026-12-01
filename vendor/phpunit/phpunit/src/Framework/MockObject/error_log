@@ -1,0 +1,80 @@
+[01-Jul-2025 12:01:38 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Interface "PHPUnit\Framework\MockObject\MockType" not found in /home/sipz1328/public_html/vendor/phpunit/phpunit/src/Framework/MockObject/MockTrait.php:17
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/phpunit/phpunit/src/Framework/MockObject/MockTrait.php on line 17
+[01-Jul-2025 12:01:38 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Interface "PHPUnit\Framework\MockObject\Stub" not found in /home/sipz1328/public_html/vendor/phpunit/phpunit/src/Framework/MockObject/MockObject.php:20
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/phpunit/phpunit/src/Framework/MockObject/MockObject.php on line 20
+[01-Jul-2025 12:01:39 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Interface "PHPUnit\Framework\SelfDescribing" not found in /home/sipz1328/public_html/vendor/phpunit/phpunit/src/Framework/MockObject/Invocation.php:33
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/phpunit/phpunit/src/Framework/MockObject/Invocation.php on line 33
+[01-Jul-2025 12:01:40 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Interface "PHPUnit\Framework\MockObject\MockType" not found in /home/sipz1328/public_html/vendor/phpunit/phpunit/src/Framework/MockObject/MockClass.php:18
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/phpunit/phpunit/src/Framework/MockObject/MockClass.php on line 18
+[01-Jul-2025 12:01:42 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PHPUnit\Framework\Constraint\Constraint" not found in /home/sipz1328/public_html/vendor/phpunit/phpunit/src/Framework/MockObject/MethodNameConstraint.php:20
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/phpunit/phpunit/src/Framework/MockObject/MethodNameConstraint.php on line 20
+[03-Oct-2025 09:52:10 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Interface "PHPUnit\Framework\SelfDescribing" not found in /home/sipz1328/public_html/vendor/phpunit/phpunit/src/Framework/MockObject/Invocation.php:33
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/phpunit/phpunit/src/Framework/MockObject/Invocation.php on line 33
+[03-Oct-2025 09:52:10 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PHPUnit\Framework\Constraint\Constraint" not found in /home/sipz1328/public_html/vendor/phpunit/phpunit/src/Framework/MockObject/MethodNameConstraint.php:20
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/phpunit/phpunit/src/Framework/MockObject/MethodNameConstraint.php on line 20
+[03-Oct-2025 09:52:10 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Interface "PHPUnit\Framework\MockObject\MockType" not found in /home/sipz1328/public_html/vendor/phpunit/phpunit/src/Framework/MockObject/MockClass.php:18
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/phpunit/phpunit/src/Framework/MockObject/MockClass.php on line 18
+[03-Oct-2025 09:52:11 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Interface "PHPUnit\Framework\MockObject\Stub" not found in /home/sipz1328/public_html/vendor/phpunit/phpunit/src/Framework/MockObject/MockObject.php:20
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/phpunit/phpunit/src/Framework/MockObject/MockObject.php on line 20
+[03-Oct-2025 09:52:11 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Interface "PHPUnit\Framework\MockObject\MockType" not found in /home/sipz1328/public_html/vendor/phpunit/phpunit/src/Framework/MockObject/MockTrait.php:17
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/phpunit/phpunit/src/Framework/MockObject/MockTrait.php on line 17
+[13-Oct-2025 12:55:40 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Interface "PHPUnit\Framework\SelfDescribing" not found in /home/sipz1328/public_html/vendor/phpunit/phpunit/src/Framework/MockObject/Invocation.php:33
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/phpunit/phpunit/src/Framework/MockObject/Invocation.php on line 33
+[13-Oct-2025 12:55:46 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PHPUnit\Framework\Constraint\Constraint" not found in /home/sipz1328/public_html/vendor/phpunit/phpunit/src/Framework/MockObject/MethodNameConstraint.php:20
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/phpunit/phpunit/src/Framework/MockObject/MethodNameConstraint.php on line 20
+[13-Oct-2025 12:55:50 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Interface "PHPUnit\Framework\MockObject\MockType" not found in /home/sipz1328/public_html/vendor/phpunit/phpunit/src/Framework/MockObject/MockClass.php:18
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/phpunit/phpunit/src/Framework/MockObject/MockClass.php on line 18
+[13-Oct-2025 12:55:57 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Interface "PHPUnit\Framework\MockObject\Stub" not found in /home/sipz1328/public_html/vendor/phpunit/phpunit/src/Framework/MockObject/MockObject.php:20
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/phpunit/phpunit/src/Framework/MockObject/MockObject.php on line 20
+[13-Oct-2025 12:55:59 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Interface "PHPUnit\Framework\MockObject\MockType" not found in /home/sipz1328/public_html/vendor/phpunit/phpunit/src/Framework/MockObject/MockTrait.php:17
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/phpunit/phpunit/src/Framework/MockObject/MockTrait.php on line 17
+[16-Nov-2025 12:01:41 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Interface "PHPUnit\Framework\SelfDescribing" not found in /home/sipz1328/public_html/vendor/phpunit/phpunit/src/Framework/MockObject/Invocation.php:33
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/phpunit/phpunit/src/Framework/MockObject/Invocation.php on line 33
+[16-Nov-2025 12:01:41 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PHPUnit\Framework\Constraint\Constraint" not found in /home/sipz1328/public_html/vendor/phpunit/phpunit/src/Framework/MockObject/MethodNameConstraint.php:20
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/phpunit/phpunit/src/Framework/MockObject/MethodNameConstraint.php on line 20
+[16-Nov-2025 12:01:42 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Interface "PHPUnit\Framework\MockObject\MockType" not found in /home/sipz1328/public_html/vendor/phpunit/phpunit/src/Framework/MockObject/MockClass.php:18
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/phpunit/phpunit/src/Framework/MockObject/MockClass.php on line 18
+[16-Nov-2025 12:01:42 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Interface "PHPUnit\Framework\MockObject\Stub" not found in /home/sipz1328/public_html/vendor/phpunit/phpunit/src/Framework/MockObject/MockObject.php:20
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/phpunit/phpunit/src/Framework/MockObject/MockObject.php on line 20
+[16-Nov-2025 12:01:42 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Interface "PHPUnit\Framework\MockObject\MockType" not found in /home/sipz1328/public_html/vendor/phpunit/phpunit/src/Framework/MockObject/MockTrait.php:17
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/phpunit/phpunit/src/Framework/MockObject/MockTrait.php on line 17

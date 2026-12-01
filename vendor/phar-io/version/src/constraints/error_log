@@ -1,0 +1,160 @@
+[01-Jul-2025 11:59:46 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PharIo\Version\AbstractVersionConstraint" not found in /home/sipz1328/public_html/vendor/phar-io/version/src/constraints/AndVersionConstraintGroup.php:12
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/phar-io/version/src/constraints/AndVersionConstraintGroup.php on line 12
+[01-Jul-2025 11:59:46 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PharIo\Version\AbstractVersionConstraint" not found in /home/sipz1328/public_html/vendor/phar-io/version/src/constraints/SpecificMajorVersionConstraint.php:12
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/phar-io/version/src/constraints/SpecificMajorVersionConstraint.php on line 12
+[01-Jul-2025 11:59:46 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PharIo\Version\AbstractVersionConstraint" not found in /home/sipz1328/public_html/vendor/phar-io/version/src/constraints/SpecificMajorAndMinorVersionConstraint.php:12
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/phar-io/version/src/constraints/SpecificMajorAndMinorVersionConstraint.php on line 12
+[01-Jul-2025 11:59:47 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PharIo\Version\AbstractVersionConstraint" not found in /home/sipz1328/public_html/vendor/phar-io/version/src/constraints/ExactVersionConstraint.php:12
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/phar-io/version/src/constraints/ExactVersionConstraint.php on line 12
+[01-Jul-2025 11:59:47 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PharIo\Version\AbstractVersionConstraint" not found in /home/sipz1328/public_html/vendor/phar-io/version/src/constraints/GreaterThanOrEqualToVersionConstraint.php:12
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/phar-io/version/src/constraints/GreaterThanOrEqualToVersionConstraint.php on line 12
+[01-Jul-2025 11:59:47 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PharIo\Version\AbstractVersionConstraint" not found in /home/sipz1328/public_html/vendor/phar-io/version/src/constraints/OrVersionConstraintGroup.php:12
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/phar-io/version/src/constraints/OrVersionConstraintGroup.php on line 12
+[01-Jul-2025 11:59:47 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Interface "PharIo\Version\VersionConstraint" not found in /home/sipz1328/public_html/vendor/phar-io/version/src/constraints/AbstractVersionConstraint.php:12
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/phar-io/version/src/constraints/AbstractVersionConstraint.php on line 12
+[01-Jul-2025 11:59:48 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Interface "PharIo\Version\VersionConstraint" not found in /home/sipz1328/public_html/vendor/phar-io/version/src/constraints/AnyVersionConstraint.php:12
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/phar-io/version/src/constraints/AnyVersionConstraint.php on line 12
+[03-Oct-2025 09:50:03 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Interface "PharIo\Version\VersionConstraint" not found in /home/sipz1328/public_html/vendor/phar-io/version/src/constraints/AbstractVersionConstraint.php:12
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/phar-io/version/src/constraints/AbstractVersionConstraint.php on line 12
+[03-Oct-2025 09:50:03 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PharIo\Version\AbstractVersionConstraint" not found in /home/sipz1328/public_html/vendor/phar-io/version/src/constraints/AndVersionConstraintGroup.php:12
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/phar-io/version/src/constraints/AndVersionConstraintGroup.php on line 12
+[03-Oct-2025 09:50:03 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Interface "PharIo\Version\VersionConstraint" not found in /home/sipz1328/public_html/vendor/phar-io/version/src/constraints/AnyVersionConstraint.php:12
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/phar-io/version/src/constraints/AnyVersionConstraint.php on line 12
+[03-Oct-2025 09:50:04 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PharIo\Version\AbstractVersionConstraint" not found in /home/sipz1328/public_html/vendor/phar-io/version/src/constraints/ExactVersionConstraint.php:12
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/phar-io/version/src/constraints/ExactVersionConstraint.php on line 12
+[03-Oct-2025 09:50:04 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PharIo\Version\AbstractVersionConstraint" not found in /home/sipz1328/public_html/vendor/phar-io/version/src/constraints/GreaterThanOrEqualToVersionConstraint.php:12
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/phar-io/version/src/constraints/GreaterThanOrEqualToVersionConstraint.php on line 12
+[03-Oct-2025 09:50:05 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PharIo\Version\AbstractVersionConstraint" not found in /home/sipz1328/public_html/vendor/phar-io/version/src/constraints/OrVersionConstraintGroup.php:12
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/phar-io/version/src/constraints/OrVersionConstraintGroup.php on line 12
+[03-Oct-2025 09:50:05 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PharIo\Version\AbstractVersionConstraint" not found in /home/sipz1328/public_html/vendor/phar-io/version/src/constraints/SpecificMajorAndMinorVersionConstraint.php:12
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/phar-io/version/src/constraints/SpecificMajorAndMinorVersionConstraint.php on line 12
+[03-Oct-2025 09:50:05 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PharIo\Version\AbstractVersionConstraint" not found in /home/sipz1328/public_html/vendor/phar-io/version/src/constraints/SpecificMajorVersionConstraint.php:12
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/phar-io/version/src/constraints/SpecificMajorVersionConstraint.php on line 12
+[08-Oct-2025 16:48:44 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Interface "PharIo\Version\VersionConstraint" not found in /home/sipz1328/public_html/vendor/phar-io/version/src/constraints/AbstractVersionConstraint.php:12
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/phar-io/version/src/constraints/AbstractVersionConstraint.php on line 12
+[08-Oct-2025 16:48:44 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PharIo\Version\AbstractVersionConstraint" not found in /home/sipz1328/public_html/vendor/phar-io/version/src/constraints/AndVersionConstraintGroup.php:12
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/phar-io/version/src/constraints/AndVersionConstraintGroup.php on line 12
+[08-Oct-2025 16:48:45 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Interface "PharIo\Version\VersionConstraint" not found in /home/sipz1328/public_html/vendor/phar-io/version/src/constraints/AnyVersionConstraint.php:12
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/phar-io/version/src/constraints/AnyVersionConstraint.php on line 12
+[08-Oct-2025 16:48:45 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PharIo\Version\AbstractVersionConstraint" not found in /home/sipz1328/public_html/vendor/phar-io/version/src/constraints/ExactVersionConstraint.php:12
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/phar-io/version/src/constraints/ExactVersionConstraint.php on line 12
+[08-Oct-2025 16:48:45 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PharIo\Version\AbstractVersionConstraint" not found in /home/sipz1328/public_html/vendor/phar-io/version/src/constraints/GreaterThanOrEqualToVersionConstraint.php:12
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/phar-io/version/src/constraints/GreaterThanOrEqualToVersionConstraint.php on line 12
+[08-Oct-2025 16:48:45 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PharIo\Version\AbstractVersionConstraint" not found in /home/sipz1328/public_html/vendor/phar-io/version/src/constraints/OrVersionConstraintGroup.php:12
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/phar-io/version/src/constraints/OrVersionConstraintGroup.php on line 12
+[08-Oct-2025 16:48:45 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PharIo\Version\AbstractVersionConstraint" not found in /home/sipz1328/public_html/vendor/phar-io/version/src/constraints/SpecificMajorAndMinorVersionConstraint.php:12
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/phar-io/version/src/constraints/SpecificMajorAndMinorVersionConstraint.php on line 12
+[08-Oct-2025 16:48:46 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PharIo\Version\AbstractVersionConstraint" not found in /home/sipz1328/public_html/vendor/phar-io/version/src/constraints/SpecificMajorVersionConstraint.php:12
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/phar-io/version/src/constraints/SpecificMajorVersionConstraint.php on line 12
+[13-Oct-2025 12:16:35 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Interface "PharIo\Version\VersionConstraint" not found in /home/sipz1328/public_html/vendor/phar-io/version/src/constraints/AbstractVersionConstraint.php:12
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/phar-io/version/src/constraints/AbstractVersionConstraint.php on line 12
+[13-Oct-2025 12:16:38 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PharIo\Version\AbstractVersionConstraint" not found in /home/sipz1328/public_html/vendor/phar-io/version/src/constraints/AndVersionConstraintGroup.php:12
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/phar-io/version/src/constraints/AndVersionConstraintGroup.php on line 12
+[13-Oct-2025 12:16:41 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Interface "PharIo\Version\VersionConstraint" not found in /home/sipz1328/public_html/vendor/phar-io/version/src/constraints/AnyVersionConstraint.php:12
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/phar-io/version/src/constraints/AnyVersionConstraint.php on line 12
+[13-Oct-2025 12:16:45 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PharIo\Version\AbstractVersionConstraint" not found in /home/sipz1328/public_html/vendor/phar-io/version/src/constraints/ExactVersionConstraint.php:12
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/phar-io/version/src/constraints/ExactVersionConstraint.php on line 12
+[13-Oct-2025 12:16:47 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PharIo\Version\AbstractVersionConstraint" not found in /home/sipz1328/public_html/vendor/phar-io/version/src/constraints/GreaterThanOrEqualToVersionConstraint.php:12
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/phar-io/version/src/constraints/GreaterThanOrEqualToVersionConstraint.php on line 12
+[13-Oct-2025 12:16:50 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PharIo\Version\AbstractVersionConstraint" not found in /home/sipz1328/public_html/vendor/phar-io/version/src/constraints/OrVersionConstraintGroup.php:12
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/phar-io/version/src/constraints/OrVersionConstraintGroup.php on line 12
+[13-Oct-2025 12:16:53 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PharIo\Version\AbstractVersionConstraint" not found in /home/sipz1328/public_html/vendor/phar-io/version/src/constraints/SpecificMajorAndMinorVersionConstraint.php:12
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/phar-io/version/src/constraints/SpecificMajorAndMinorVersionConstraint.php on line 12
+[13-Oct-2025 12:16:56 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PharIo\Version\AbstractVersionConstraint" not found in /home/sipz1328/public_html/vendor/phar-io/version/src/constraints/SpecificMajorVersionConstraint.php:12
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/phar-io/version/src/constraints/SpecificMajorVersionConstraint.php on line 12
+[16-Nov-2025 11:55:48 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Interface "PharIo\Version\VersionConstraint" not found in /home/sipz1328/public_html/vendor/phar-io/version/src/constraints/AbstractVersionConstraint.php:12
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/phar-io/version/src/constraints/AbstractVersionConstraint.php on line 12
+[16-Nov-2025 11:55:49 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PharIo\Version\AbstractVersionConstraint" not found in /home/sipz1328/public_html/vendor/phar-io/version/src/constraints/AndVersionConstraintGroup.php:12
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/phar-io/version/src/constraints/AndVersionConstraintGroup.php on line 12
+[16-Nov-2025 11:55:50 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Interface "PharIo\Version\VersionConstraint" not found in /home/sipz1328/public_html/vendor/phar-io/version/src/constraints/AnyVersionConstraint.php:12
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/phar-io/version/src/constraints/AnyVersionConstraint.php on line 12
+[16-Nov-2025 11:55:50 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PharIo\Version\AbstractVersionConstraint" not found in /home/sipz1328/public_html/vendor/phar-io/version/src/constraints/ExactVersionConstraint.php:12
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/phar-io/version/src/constraints/ExactVersionConstraint.php on line 12
+[16-Nov-2025 11:55:50 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PharIo\Version\AbstractVersionConstraint" not found in /home/sipz1328/public_html/vendor/phar-io/version/src/constraints/GreaterThanOrEqualToVersionConstraint.php:12
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/phar-io/version/src/constraints/GreaterThanOrEqualToVersionConstraint.php on line 12
+[16-Nov-2025 11:55:51 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PharIo\Version\AbstractVersionConstraint" not found in /home/sipz1328/public_html/vendor/phar-io/version/src/constraints/OrVersionConstraintGroup.php:12
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/phar-io/version/src/constraints/OrVersionConstraintGroup.php on line 12
+[16-Nov-2025 11:55:51 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PharIo\Version\AbstractVersionConstraint" not found in /home/sipz1328/public_html/vendor/phar-io/version/src/constraints/SpecificMajorAndMinorVersionConstraint.php:12
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/phar-io/version/src/constraints/SpecificMajorAndMinorVersionConstraint.php on line 12
+[16-Nov-2025 11:55:51 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PharIo\Version\AbstractVersionConstraint" not found in /home/sipz1328/public_html/vendor/phar-io/version/src/constraints/SpecificMajorVersionConstraint.php:12
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/phar-io/version/src/constraints/SpecificMajorVersionConstraint.php on line 12

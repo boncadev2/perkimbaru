@@ -1,0 +1,12 @@
+[03-Oct-2025 09:52:25 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Interface "PHPUnit\Exception" not found in /home/sipz1328/public_html/vendor/phpunit/phpunit/src/TextUI/XmlConfiguration/Exception.php:17
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/phpunit/phpunit/src/TextUI/XmlConfiguration/Exception.php on line 17
+[13-Oct-2025 12:59:32 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Interface "PHPUnit\Exception" not found in /home/sipz1328/public_html/vendor/phpunit/phpunit/src/TextUI/XmlConfiguration/Exception.php:17
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/phpunit/phpunit/src/TextUI/XmlConfiguration/Exception.php on line 17
+[16-Nov-2025 12:02:14 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Interface "PHPUnit\Exception" not found in /home/sipz1328/public_html/vendor/phpunit/phpunit/src/TextUI/XmlConfiguration/Exception.php:17
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/phpunit/phpunit/src/TextUI/XmlConfiguration/Exception.php on line 17

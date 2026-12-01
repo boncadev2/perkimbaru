@@ -1,0 +1,84 @@
+[01-Jul-2025 12:00:39 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "Matrix\Operators\Operator" not found in /home/sipz1328/public_html/vendor/markbaker/matrix/classes/src/Operators/Addition.php:8
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/markbaker/matrix/classes/src/Operators/Addition.php on line 8
+[01-Jul-2025 12:00:40 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "Matrix\Operators\Operator" not found in /home/sipz1328/public_html/vendor/markbaker/matrix/classes/src/Operators/DirectSum.php:8
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/markbaker/matrix/classes/src/Operators/DirectSum.php on line 8
+[01-Jul-2025 12:00:40 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "Matrix\Operators\Operator" not found in /home/sipz1328/public_html/vendor/markbaker/matrix/classes/src/Operators/Subtraction.php:8
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/markbaker/matrix/classes/src/Operators/Subtraction.php on line 8
+[01-Jul-2025 12:00:41 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "Matrix\Operators\Multiplication" not found in /home/sipz1328/public_html/vendor/markbaker/matrix/classes/src/Operators/Division.php:10
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/markbaker/matrix/classes/src/Operators/Division.php on line 10
+[01-Jul-2025 12:00:41 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "Matrix\Operators\Operator" not found in /home/sipz1328/public_html/vendor/markbaker/matrix/classes/src/Operators/Multiplication.php:10
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/markbaker/matrix/classes/src/Operators/Multiplication.php on line 10
+[03-Oct-2025 09:46:04 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "Matrix\Operators\Operator" not found in /home/sipz1328/public_html/vendor/markbaker/matrix/classes/src/Operators/Addition.php:8
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/markbaker/matrix/classes/src/Operators/Addition.php on line 8
+[03-Oct-2025 09:46:05 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "Matrix\Operators\Operator" not found in /home/sipz1328/public_html/vendor/markbaker/matrix/classes/src/Operators/DirectSum.php:8
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/markbaker/matrix/classes/src/Operators/DirectSum.php on line 8
+[03-Oct-2025 09:46:05 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "Matrix\Operators\Multiplication" not found in /home/sipz1328/public_html/vendor/markbaker/matrix/classes/src/Operators/Division.php:10
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/markbaker/matrix/classes/src/Operators/Division.php on line 10
+[03-Oct-2025 09:46:06 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "Matrix\Operators\Operator" not found in /home/sipz1328/public_html/vendor/markbaker/matrix/classes/src/Operators/Multiplication.php:10
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/markbaker/matrix/classes/src/Operators/Multiplication.php on line 10
+[03-Oct-2025 09:46:06 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "Matrix\Operators\Operator" not found in /home/sipz1328/public_html/vendor/markbaker/matrix/classes/src/Operators/Subtraction.php:8
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/markbaker/matrix/classes/src/Operators/Subtraction.php on line 8
+[08-Oct-2025 16:41:44 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "Matrix\Operators\Operator" not found in /home/sipz1328/public_html/vendor/markbaker/matrix/classes/src/Operators/Addition.php:8
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/markbaker/matrix/classes/src/Operators/Addition.php on line 8
+[08-Oct-2025 16:41:44 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "Matrix\Operators\Operator" not found in /home/sipz1328/public_html/vendor/markbaker/matrix/classes/src/Operators/DirectSum.php:8
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/markbaker/matrix/classes/src/Operators/DirectSum.php on line 8
+[08-Oct-2025 16:41:45 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "Matrix\Operators\Multiplication" not found in /home/sipz1328/public_html/vendor/markbaker/matrix/classes/src/Operators/Division.php:10
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/markbaker/matrix/classes/src/Operators/Division.php on line 10
+[08-Oct-2025 16:41:45 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "Matrix\Operators\Operator" not found in /home/sipz1328/public_html/vendor/markbaker/matrix/classes/src/Operators/DirectSum.php:8
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/markbaker/matrix/classes/src/Operators/DirectSum.php on line 8
+[08-Oct-2025 16:41:45 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "Matrix\Operators\Operator" not found in /home/sipz1328/public_html/vendor/markbaker/matrix/classes/src/Operators/Multiplication.php:10
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/markbaker/matrix/classes/src/Operators/Multiplication.php on line 10
+[08-Oct-2025 16:41:46 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "Matrix\Operators\Operator" not found in /home/sipz1328/public_html/vendor/markbaker/matrix/classes/src/Operators/Subtraction.php:8
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/markbaker/matrix/classes/src/Operators/Subtraction.php on line 8
+[13-Oct-2025 11:28:44 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "Matrix\Operators\Operator" not found in /home/sipz1328/public_html/vendor/markbaker/matrix/classes/src/Operators/Addition.php:8
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/markbaker/matrix/classes/src/Operators/Addition.php on line 8
+[13-Oct-2025 11:28:47 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "Matrix\Operators\Operator" not found in /home/sipz1328/public_html/vendor/markbaker/matrix/classes/src/Operators/DirectSum.php:8
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/markbaker/matrix/classes/src/Operators/DirectSum.php on line 8
+[13-Oct-2025 11:28:50 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "Matrix\Operators\Multiplication" not found in /home/sipz1328/public_html/vendor/markbaker/matrix/classes/src/Operators/Division.php:10
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/markbaker/matrix/classes/src/Operators/Division.php on line 10
+[13-Oct-2025 11:28:55 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "Matrix\Operators\Operator" not found in /home/sipz1328/public_html/vendor/markbaker/matrix/classes/src/Operators/Multiplication.php:10
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/markbaker/matrix/classes/src/Operators/Multiplication.php on line 10
+[13-Oct-2025 11:29:05 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "Matrix\Operators\Operator" not found in /home/sipz1328/public_html/vendor/markbaker/matrix/classes/src/Operators/Subtraction.php:8
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/markbaker/matrix/classes/src/Operators/Subtraction.php on line 8

@@ -1,0 +1,204 @@
+[03-Oct-2025 09:50:10 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PhpOffice\PhpSpreadsheet\Calculation\Database\DatabaseAbstract" not found in /home/sipz1328/public_html/vendor/phpoffice/phpspreadsheet/src/PhpSpreadsheet/Calculation/Database/DAverage.php:8
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/phpoffice/phpspreadsheet/src/PhpSpreadsheet/Calculation/Database/DAverage.php on line 8
+[03-Oct-2025 09:50:10 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PhpOffice\PhpSpreadsheet\Calculation\Database\DatabaseAbstract" not found in /home/sipz1328/public_html/vendor/phpoffice/phpspreadsheet/src/PhpSpreadsheet/Calculation/Database/DCount.php:8
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/phpoffice/phpspreadsheet/src/PhpSpreadsheet/Calculation/Database/DCount.php on line 8
+[03-Oct-2025 09:50:10 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PhpOffice\PhpSpreadsheet\Calculation\Database\DatabaseAbstract" not found in /home/sipz1328/public_html/vendor/phpoffice/phpspreadsheet/src/PhpSpreadsheet/Calculation/Database/DCountA.php:8
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/phpoffice/phpspreadsheet/src/PhpSpreadsheet/Calculation/Database/DCountA.php on line 8
+[03-Oct-2025 09:50:11 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PhpOffice\PhpSpreadsheet\Calculation\Database\DatabaseAbstract" not found in /home/sipz1328/public_html/vendor/phpoffice/phpspreadsheet/src/PhpSpreadsheet/Calculation/Database/DGet.php:7
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/phpoffice/phpspreadsheet/src/PhpSpreadsheet/Calculation/Database/DGet.php on line 7
+[03-Oct-2025 09:50:11 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PhpOffice\PhpSpreadsheet\Calculation\Database\DatabaseAbstract" not found in /home/sipz1328/public_html/vendor/phpoffice/phpspreadsheet/src/PhpSpreadsheet/Calculation/Database/DMax.php:8
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/phpoffice/phpspreadsheet/src/PhpSpreadsheet/Calculation/Database/DMax.php on line 8
+[03-Oct-2025 09:50:11 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PhpOffice\PhpSpreadsheet\Calculation\Database\DatabaseAbstract" not found in /home/sipz1328/public_html/vendor/phpoffice/phpspreadsheet/src/PhpSpreadsheet/Calculation/Database/DMin.php:8
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/phpoffice/phpspreadsheet/src/PhpSpreadsheet/Calculation/Database/DMin.php on line 8
+[03-Oct-2025 09:50:11 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PhpOffice\PhpSpreadsheet\Calculation\Database\DatabaseAbstract" not found in /home/sipz1328/public_html/vendor/phpoffice/phpspreadsheet/src/PhpSpreadsheet/Calculation/Database/DProduct.php:8
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/phpoffice/phpspreadsheet/src/PhpSpreadsheet/Calculation/Database/DProduct.php on line 8
+[03-Oct-2025 09:50:11 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PhpOffice\PhpSpreadsheet\Calculation\Database\DatabaseAbstract" not found in /home/sipz1328/public_html/vendor/phpoffice/phpspreadsheet/src/PhpSpreadsheet/Calculation/Database/DStDev.php:8
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/phpoffice/phpspreadsheet/src/PhpSpreadsheet/Calculation/Database/DStDev.php on line 8
+[03-Oct-2025 09:50:11 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PhpOffice\PhpSpreadsheet\Calculation\Database\DatabaseAbstract" not found in /home/sipz1328/public_html/vendor/phpoffice/phpspreadsheet/src/PhpSpreadsheet/Calculation/Database/DStDevP.php:8
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/phpoffice/phpspreadsheet/src/PhpSpreadsheet/Calculation/Database/DStDevP.php on line 8
+[03-Oct-2025 09:50:11 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PhpOffice\PhpSpreadsheet\Calculation\Database\DatabaseAbstract" not found in /home/sipz1328/public_html/vendor/phpoffice/phpspreadsheet/src/PhpSpreadsheet/Calculation/Database/DSum.php:8
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/phpoffice/phpspreadsheet/src/PhpSpreadsheet/Calculation/Database/DSum.php on line 8
+[03-Oct-2025 09:50:12 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PhpOffice\PhpSpreadsheet\Calculation\Database\DatabaseAbstract" not found in /home/sipz1328/public_html/vendor/phpoffice/phpspreadsheet/src/PhpSpreadsheet/Calculation/Database/DVar.php:8
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/phpoffice/phpspreadsheet/src/PhpSpreadsheet/Calculation/Database/DVar.php on line 8
+[03-Oct-2025 09:50:12 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PhpOffice\PhpSpreadsheet\Calculation\Database\DatabaseAbstract" not found in /home/sipz1328/public_html/vendor/phpoffice/phpspreadsheet/src/PhpSpreadsheet/Calculation/Database/DVarP.php:8
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/phpoffice/phpspreadsheet/src/PhpSpreadsheet/Calculation/Database/DVarP.php on line 8
+[08-Oct-2025 16:48:52 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PhpOffice\PhpSpreadsheet\Calculation\Database\DatabaseAbstract" not found in /home/sipz1328/public_html/vendor/phpoffice/phpspreadsheet/src/PhpSpreadsheet/Calculation/Database/DAverage.php:8
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/phpoffice/phpspreadsheet/src/PhpSpreadsheet/Calculation/Database/DAverage.php on line 8
+[08-Oct-2025 16:48:53 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PhpOffice\PhpSpreadsheet\Calculation\Database\DatabaseAbstract" not found in /home/sipz1328/public_html/vendor/phpoffice/phpspreadsheet/src/PhpSpreadsheet/Calculation/Database/DCount.php:8
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/phpoffice/phpspreadsheet/src/PhpSpreadsheet/Calculation/Database/DCount.php on line 8
+[08-Oct-2025 16:48:53 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PhpOffice\PhpSpreadsheet\Calculation\Database\DatabaseAbstract" not found in /home/sipz1328/public_html/vendor/phpoffice/phpspreadsheet/src/PhpSpreadsheet/Calculation/Database/DCountA.php:8
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/phpoffice/phpspreadsheet/src/PhpSpreadsheet/Calculation/Database/DCountA.php on line 8
+[08-Oct-2025 16:48:53 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PhpOffice\PhpSpreadsheet\Calculation\Database\DatabaseAbstract" not found in /home/sipz1328/public_html/vendor/phpoffice/phpspreadsheet/src/PhpSpreadsheet/Calculation/Database/DGet.php:7
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/phpoffice/phpspreadsheet/src/PhpSpreadsheet/Calculation/Database/DGet.php on line 7
+[08-Oct-2025 16:48:53 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PhpOffice\PhpSpreadsheet\Calculation\Database\DatabaseAbstract" not found in /home/sipz1328/public_html/vendor/phpoffice/phpspreadsheet/src/PhpSpreadsheet/Calculation/Database/DMax.php:8
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/phpoffice/phpspreadsheet/src/PhpSpreadsheet/Calculation/Database/DMax.php on line 8
+[08-Oct-2025 16:48:54 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PhpOffice\PhpSpreadsheet\Calculation\Database\DatabaseAbstract" not found in /home/sipz1328/public_html/vendor/phpoffice/phpspreadsheet/src/PhpSpreadsheet/Calculation/Database/DMin.php:8
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/phpoffice/phpspreadsheet/src/PhpSpreadsheet/Calculation/Database/DMin.php on line 8
+[08-Oct-2025 16:48:54 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PhpOffice\PhpSpreadsheet\Calculation\Database\DatabaseAbstract" not found in /home/sipz1328/public_html/vendor/phpoffice/phpspreadsheet/src/PhpSpreadsheet/Calculation/Database/DProduct.php:8
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/phpoffice/phpspreadsheet/src/PhpSpreadsheet/Calculation/Database/DProduct.php on line 8
+[08-Oct-2025 16:48:54 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PhpOffice\PhpSpreadsheet\Calculation\Database\DatabaseAbstract" not found in /home/sipz1328/public_html/vendor/phpoffice/phpspreadsheet/src/PhpSpreadsheet/Calculation/Database/DMax.php:8
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/phpoffice/phpspreadsheet/src/PhpSpreadsheet/Calculation/Database/DMax.php on line 8
+[08-Oct-2025 16:48:54 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PhpOffice\PhpSpreadsheet\Calculation\Database\DatabaseAbstract" not found in /home/sipz1328/public_html/vendor/phpoffice/phpspreadsheet/src/PhpSpreadsheet/Calculation/Database/DStDev.php:8
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/phpoffice/phpspreadsheet/src/PhpSpreadsheet/Calculation/Database/DStDev.php on line 8
+[08-Oct-2025 16:48:55 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PhpOffice\PhpSpreadsheet\Calculation\Database\DatabaseAbstract" not found in /home/sipz1328/public_html/vendor/phpoffice/phpspreadsheet/src/PhpSpreadsheet/Calculation/Database/DStDevP.php:8
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/phpoffice/phpspreadsheet/src/PhpSpreadsheet/Calculation/Database/DStDevP.php on line 8
+[08-Oct-2025 16:48:55 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PhpOffice\PhpSpreadsheet\Calculation\Database\DatabaseAbstract" not found in /home/sipz1328/public_html/vendor/phpoffice/phpspreadsheet/src/PhpSpreadsheet/Calculation/Database/DSum.php:8
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/phpoffice/phpspreadsheet/src/PhpSpreadsheet/Calculation/Database/DSum.php on line 8
+[08-Oct-2025 16:48:55 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PhpOffice\PhpSpreadsheet\Calculation\Database\DatabaseAbstract" not found in /home/sipz1328/public_html/vendor/phpoffice/phpspreadsheet/src/PhpSpreadsheet/Calculation/Database/DVar.php:8
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/phpoffice/phpspreadsheet/src/PhpSpreadsheet/Calculation/Database/DVar.php on line 8
+[08-Oct-2025 16:48:55 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PhpOffice\PhpSpreadsheet\Calculation\Database\DatabaseAbstract" not found in /home/sipz1328/public_html/vendor/phpoffice/phpspreadsheet/src/PhpSpreadsheet/Calculation/Database/DVarP.php:8
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/phpoffice/phpspreadsheet/src/PhpSpreadsheet/Calculation/Database/DVarP.php on line 8
+[08-Oct-2025 16:48:56 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PhpOffice\PhpSpreadsheet\Calculation\Database\DatabaseAbstract" not found in /home/sipz1328/public_html/vendor/phpoffice/phpspreadsheet/src/PhpSpreadsheet/Calculation/Database/DVar.php:8
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/phpoffice/phpspreadsheet/src/PhpSpreadsheet/Calculation/Database/DVar.php on line 8
+[08-Oct-2025 16:48:56 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PhpOffice\PhpSpreadsheet\Calculation\Database\DatabaseAbstract" not found in /home/sipz1328/public_html/vendor/phpoffice/phpspreadsheet/src/PhpSpreadsheet/Calculation/Database/DVarP.php:8
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/phpoffice/phpspreadsheet/src/PhpSpreadsheet/Calculation/Database/DVarP.php on line 8
+[13-Oct-2025 12:18:08 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PhpOffice\PhpSpreadsheet\Calculation\Database\DatabaseAbstract" not found in /home/sipz1328/public_html/vendor/phpoffice/phpspreadsheet/src/PhpSpreadsheet/Calculation/Database/DAverage.php:8
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/phpoffice/phpspreadsheet/src/PhpSpreadsheet/Calculation/Database/DAverage.php on line 8
+[13-Oct-2025 12:18:11 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PhpOffice\PhpSpreadsheet\Calculation\Database\DatabaseAbstract" not found in /home/sipz1328/public_html/vendor/phpoffice/phpspreadsheet/src/PhpSpreadsheet/Calculation/Database/DCount.php:8
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/phpoffice/phpspreadsheet/src/PhpSpreadsheet/Calculation/Database/DCount.php on line 8
+[13-Oct-2025 12:18:14 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PhpOffice\PhpSpreadsheet\Calculation\Database\DatabaseAbstract" not found in /home/sipz1328/public_html/vendor/phpoffice/phpspreadsheet/src/PhpSpreadsheet/Calculation/Database/DCountA.php:8
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/phpoffice/phpspreadsheet/src/PhpSpreadsheet/Calculation/Database/DCountA.php on line 8
+[13-Oct-2025 12:18:17 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PhpOffice\PhpSpreadsheet\Calculation\Database\DatabaseAbstract" not found in /home/sipz1328/public_html/vendor/phpoffice/phpspreadsheet/src/PhpSpreadsheet/Calculation/Database/DGet.php:7
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/phpoffice/phpspreadsheet/src/PhpSpreadsheet/Calculation/Database/DGet.php on line 7
+[13-Oct-2025 12:18:20 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PhpOffice\PhpSpreadsheet\Calculation\Database\DatabaseAbstract" not found in /home/sipz1328/public_html/vendor/phpoffice/phpspreadsheet/src/PhpSpreadsheet/Calculation/Database/DMax.php:8
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/phpoffice/phpspreadsheet/src/PhpSpreadsheet/Calculation/Database/DMax.php on line 8
+[13-Oct-2025 12:18:22 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PhpOffice\PhpSpreadsheet\Calculation\Database\DatabaseAbstract" not found in /home/sipz1328/public_html/vendor/phpoffice/phpspreadsheet/src/PhpSpreadsheet/Calculation/Database/DMin.php:8
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/phpoffice/phpspreadsheet/src/PhpSpreadsheet/Calculation/Database/DMin.php on line 8
+[13-Oct-2025 12:18:25 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PhpOffice\PhpSpreadsheet\Calculation\Database\DatabaseAbstract" not found in /home/sipz1328/public_html/vendor/phpoffice/phpspreadsheet/src/PhpSpreadsheet/Calculation/Database/DProduct.php:8
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/phpoffice/phpspreadsheet/src/PhpSpreadsheet/Calculation/Database/DProduct.php on line 8
+[13-Oct-2025 12:18:29 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PhpOffice\PhpSpreadsheet\Calculation\Database\DatabaseAbstract" not found in /home/sipz1328/public_html/vendor/phpoffice/phpspreadsheet/src/PhpSpreadsheet/Calculation/Database/DStDev.php:8
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/phpoffice/phpspreadsheet/src/PhpSpreadsheet/Calculation/Database/DStDev.php on line 8
+[13-Oct-2025 12:18:31 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PhpOffice\PhpSpreadsheet\Calculation\Database\DatabaseAbstract" not found in /home/sipz1328/public_html/vendor/phpoffice/phpspreadsheet/src/PhpSpreadsheet/Calculation/Database/DStDevP.php:8
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/phpoffice/phpspreadsheet/src/PhpSpreadsheet/Calculation/Database/DStDevP.php on line 8
+[13-Oct-2025 12:18:35 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PhpOffice\PhpSpreadsheet\Calculation\Database\DatabaseAbstract" not found in /home/sipz1328/public_html/vendor/phpoffice/phpspreadsheet/src/PhpSpreadsheet/Calculation/Database/DSum.php:8
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/phpoffice/phpspreadsheet/src/PhpSpreadsheet/Calculation/Database/DSum.php on line 8
+[13-Oct-2025 12:18:38 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PhpOffice\PhpSpreadsheet\Calculation\Database\DatabaseAbstract" not found in /home/sipz1328/public_html/vendor/phpoffice/phpspreadsheet/src/PhpSpreadsheet/Calculation/Database/DVar.php:8
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/phpoffice/phpspreadsheet/src/PhpSpreadsheet/Calculation/Database/DVar.php on line 8
+[13-Oct-2025 12:18:42 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PhpOffice\PhpSpreadsheet\Calculation\Database\DatabaseAbstract" not found in /home/sipz1328/public_html/vendor/phpoffice/phpspreadsheet/src/PhpSpreadsheet/Calculation/Database/DVarP.php:8
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/phpoffice/phpspreadsheet/src/PhpSpreadsheet/Calculation/Database/DVarP.php on line 8
+[16-Nov-2025 11:56:01 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PhpOffice\PhpSpreadsheet\Calculation\Database\DatabaseAbstract" not found in /home/sipz1328/public_html/vendor/phpoffice/phpspreadsheet/src/PhpSpreadsheet/Calculation/Database/DAverage.php:8
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/phpoffice/phpspreadsheet/src/PhpSpreadsheet/Calculation/Database/DAverage.php on line 8
+[16-Nov-2025 11:56:01 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PhpOffice\PhpSpreadsheet\Calculation\Database\DatabaseAbstract" not found in /home/sipz1328/public_html/vendor/phpoffice/phpspreadsheet/src/PhpSpreadsheet/Calculation/Database/DCount.php:8
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/phpoffice/phpspreadsheet/src/PhpSpreadsheet/Calculation/Database/DCount.php on line 8
+[16-Nov-2025 11:56:01 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PhpOffice\PhpSpreadsheet\Calculation\Database\DatabaseAbstract" not found in /home/sipz1328/public_html/vendor/phpoffice/phpspreadsheet/src/PhpSpreadsheet/Calculation/Database/DCountA.php:8
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/phpoffice/phpspreadsheet/src/PhpSpreadsheet/Calculation/Database/DCountA.php on line 8
+[16-Nov-2025 11:56:01 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PhpOffice\PhpSpreadsheet\Calculation\Database\DatabaseAbstract" not found in /home/sipz1328/public_html/vendor/phpoffice/phpspreadsheet/src/PhpSpreadsheet/Calculation/Database/DGet.php:7
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/phpoffice/phpspreadsheet/src/PhpSpreadsheet/Calculation/Database/DGet.php on line 7
+[16-Nov-2025 11:56:02 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PhpOffice\PhpSpreadsheet\Calculation\Database\DatabaseAbstract" not found in /home/sipz1328/public_html/vendor/phpoffice/phpspreadsheet/src/PhpSpreadsheet/Calculation/Database/DMax.php:8
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/phpoffice/phpspreadsheet/src/PhpSpreadsheet/Calculation/Database/DMax.php on line 8
+[16-Nov-2025 11:56:02 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PhpOffice\PhpSpreadsheet\Calculation\Database\DatabaseAbstract" not found in /home/sipz1328/public_html/vendor/phpoffice/phpspreadsheet/src/PhpSpreadsheet/Calculation/Database/DMin.php:8
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/phpoffice/phpspreadsheet/src/PhpSpreadsheet/Calculation/Database/DMin.php on line 8
+[16-Nov-2025 11:56:02 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PhpOffice\PhpSpreadsheet\Calculation\Database\DatabaseAbstract" not found in /home/sipz1328/public_html/vendor/phpoffice/phpspreadsheet/src/PhpSpreadsheet/Calculation/Database/DProduct.php:8
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/phpoffice/phpspreadsheet/src/PhpSpreadsheet/Calculation/Database/DProduct.php on line 8
+[16-Nov-2025 11:56:02 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PhpOffice\PhpSpreadsheet\Calculation\Database\DatabaseAbstract" not found in /home/sipz1328/public_html/vendor/phpoffice/phpspreadsheet/src/PhpSpreadsheet/Calculation/Database/DStDev.php:8
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/phpoffice/phpspreadsheet/src/PhpSpreadsheet/Calculation/Database/DStDev.php on line 8
+[16-Nov-2025 11:56:03 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PhpOffice\PhpSpreadsheet\Calculation\Database\DatabaseAbstract" not found in /home/sipz1328/public_html/vendor/phpoffice/phpspreadsheet/src/PhpSpreadsheet/Calculation/Database/DStDevP.php:8
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/phpoffice/phpspreadsheet/src/PhpSpreadsheet/Calculation/Database/DStDevP.php on line 8
+[16-Nov-2025 11:56:03 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PhpOffice\PhpSpreadsheet\Calculation\Database\DatabaseAbstract" not found in /home/sipz1328/public_html/vendor/phpoffice/phpspreadsheet/src/PhpSpreadsheet/Calculation/Database/DSum.php:8
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/phpoffice/phpspreadsheet/src/PhpSpreadsheet/Calculation/Database/DSum.php on line 8
+[16-Nov-2025 11:56:03 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PhpOffice\PhpSpreadsheet\Calculation\Database\DatabaseAbstract" not found in /home/sipz1328/public_html/vendor/phpoffice/phpspreadsheet/src/PhpSpreadsheet/Calculation/Database/DVar.php:8
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/phpoffice/phpspreadsheet/src/PhpSpreadsheet/Calculation/Database/DVar.php on line 8
+[16-Nov-2025 11:56:03 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PhpOffice\PhpSpreadsheet\Calculation\Database\DatabaseAbstract" not found in /home/sipz1328/public_html/vendor/phpoffice/phpspreadsheet/src/PhpSpreadsheet/Calculation/Database/DVarP.php:8
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/phpoffice/phpspreadsheet/src/PhpSpreadsheet/Calculation/Database/DVarP.php on line 8

@@ -1,0 +1,112 @@
+[03-Oct-2025 09:49:44 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PhpParser\NodeVisitorAbstract" not found in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/NodeVisitor/CloningVisitor.php:13
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/NodeVisitor/CloningVisitor.php on line 13
+[03-Oct-2025 09:49:44 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PhpParser\NodeVisitorAbstract" not found in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/NodeVisitor/CommentAnnotatingVisitor.php:10
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/NodeVisitor/CommentAnnotatingVisitor.php on line 10
+[03-Oct-2025 09:49:44 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PhpParser\NodeVisitorAbstract" not found in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/NodeVisitor/FindingVisitor.php:12
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/NodeVisitor/FindingVisitor.php on line 12
+[03-Oct-2025 09:49:44 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PhpParser\NodeVisitorAbstract" not found in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/NodeVisitor/FirstFindingVisitor.php:13
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/NodeVisitor/FirstFindingVisitor.php on line 13
+[03-Oct-2025 09:49:44 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PhpParser\NodeVisitorAbstract" not found in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/NodeVisitor/NameResolver.php:14
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/NodeVisitor/NameResolver.php on line 14
+[03-Oct-2025 09:49:45 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PhpParser\NodeVisitorAbstract" not found in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/NodeVisitor/NodeConnectingVisitor.php:17
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/NodeVisitor/NodeConnectingVisitor.php on line 17
+[03-Oct-2025 09:49:45 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PhpParser\NodeVisitorAbstract" not found in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/NodeVisitor/ParentConnectingVisitor.php:17
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/NodeVisitor/ParentConnectingVisitor.php on line 17
+[08-Oct-2025 16:47:58 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PhpParser\NodeVisitorAbstract" not found in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/NodeVisitor/CloningVisitor.php:13
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/NodeVisitor/CloningVisitor.php on line 13
+[08-Oct-2025 16:47:58 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PhpParser\NodeVisitorAbstract" not found in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/NodeVisitor/CommentAnnotatingVisitor.php:10
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/NodeVisitor/CommentAnnotatingVisitor.php on line 10
+[08-Oct-2025 16:47:59 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PhpParser\NodeVisitorAbstract" not found in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/NodeVisitor/FindingVisitor.php:12
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/NodeVisitor/FindingVisitor.php on line 12
+[08-Oct-2025 16:47:59 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PhpParser\NodeVisitorAbstract" not found in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/NodeVisitor/FirstFindingVisitor.php:13
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/NodeVisitor/FirstFindingVisitor.php on line 13
+[08-Oct-2025 16:48:00 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PhpParser\NodeVisitorAbstract" not found in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/NodeVisitor/NameResolver.php:14
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/NodeVisitor/NameResolver.php on line 14
+[08-Oct-2025 16:48:01 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PhpParser\NodeVisitorAbstract" not found in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/NodeVisitor/NodeConnectingVisitor.php:17
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/NodeVisitor/NodeConnectingVisitor.php on line 17
+[08-Oct-2025 16:48:01 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PhpParser\NodeVisitorAbstract" not found in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/NodeVisitor/ParentConnectingVisitor.php:17
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/NodeVisitor/ParentConnectingVisitor.php on line 17
+[13-Oct-2025 12:12:08 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PhpParser\NodeVisitorAbstract" not found in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/NodeVisitor/CloningVisitor.php:13
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/NodeVisitor/CloningVisitor.php on line 13
+[13-Oct-2025 12:12:10 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PhpParser\NodeVisitorAbstract" not found in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/NodeVisitor/CommentAnnotatingVisitor.php:10
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/NodeVisitor/CommentAnnotatingVisitor.php on line 10
+[13-Oct-2025 12:12:12 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PhpParser\NodeVisitorAbstract" not found in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/NodeVisitor/FindingVisitor.php:12
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/NodeVisitor/FindingVisitor.php on line 12
+[13-Oct-2025 12:12:14 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PhpParser\NodeVisitorAbstract" not found in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/NodeVisitor/FirstFindingVisitor.php:13
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/NodeVisitor/FirstFindingVisitor.php on line 13
+[13-Oct-2025 12:12:17 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PhpParser\NodeVisitorAbstract" not found in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/NodeVisitor/NameResolver.php:14
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/NodeVisitor/NameResolver.php on line 14
+[13-Oct-2025 12:12:19 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PhpParser\NodeVisitorAbstract" not found in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/NodeVisitor/NodeConnectingVisitor.php:17
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/NodeVisitor/NodeConnectingVisitor.php on line 17
+[13-Oct-2025 12:12:21 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PhpParser\NodeVisitorAbstract" not found in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/NodeVisitor/ParentConnectingVisitor.php:17
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/NodeVisitor/ParentConnectingVisitor.php on line 17
+[16-Nov-2025 11:55:14 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PhpParser\NodeVisitorAbstract" not found in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/NodeVisitor/CloningVisitor.php:13
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/NodeVisitor/CloningVisitor.php on line 13
+[16-Nov-2025 11:55:14 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PhpParser\NodeVisitorAbstract" not found in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/NodeVisitor/CommentAnnotatingVisitor.php:10
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/NodeVisitor/CommentAnnotatingVisitor.php on line 10
+[16-Nov-2025 11:55:14 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PhpParser\NodeVisitorAbstract" not found in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/NodeVisitor/FindingVisitor.php:12
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/NodeVisitor/FindingVisitor.php on line 12
+[16-Nov-2025 11:55:15 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PhpParser\NodeVisitorAbstract" not found in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/NodeVisitor/FirstFindingVisitor.php:13
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/NodeVisitor/FirstFindingVisitor.php on line 13
+[16-Nov-2025 11:55:15 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PhpParser\NodeVisitorAbstract" not found in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/NodeVisitor/NameResolver.php:14
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/NodeVisitor/NameResolver.php on line 14
+[16-Nov-2025 11:55:15 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PhpParser\NodeVisitorAbstract" not found in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/NodeVisitor/NodeConnectingVisitor.php:17
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/NodeVisitor/NodeConnectingVisitor.php on line 17
+[16-Nov-2025 11:55:16 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PhpParser\NodeVisitorAbstract" not found in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/NodeVisitor/ParentConnectingVisitor.php:17
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/NodeVisitor/ParentConnectingVisitor.php on line 17

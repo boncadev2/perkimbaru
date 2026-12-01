@@ -1,0 +1,777 @@
+[03-Oct-2025 09:49:34 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PhpParser\Node\Stmt" not found in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/Node/Stmt/Block.php:7
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/Node/Stmt/Block.php on line 7
+[03-Oct-2025 09:49:34 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PhpParser\Node\Stmt" not found in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/Node/Stmt/Break_.php:7
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/Node/Stmt/Break_.php on line 7
+[03-Oct-2025 09:49:35 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PhpParser\Node\Stmt" not found in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/Node/Stmt/Case_.php:7
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/Node/Stmt/Case_.php on line 7
+[03-Oct-2025 09:49:35 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PhpParser\Node\Stmt" not found in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/Node/Stmt/Catch_.php:8
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/Node/Stmt/Catch_.php on line 8
+[03-Oct-2025 09:49:35 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PhpParser\Node\Stmt" not found in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/Node/Stmt/ClassConst.php:8
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/Node/Stmt/ClassConst.php on line 8
+[03-Oct-2025 09:49:35 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PhpParser\Node\Stmt" not found in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/Node/Stmt/ClassLike.php:8
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/Node/Stmt/ClassLike.php on line 8
+[03-Oct-2025 09:49:35 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PhpParser\Node\Stmt" not found in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/Node/Stmt/ClassMethod.php:9
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/Node/Stmt/ClassMethod.php on line 9
+[03-Oct-2025 09:49:35 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PhpParser\Node\Stmt\ClassLike" not found in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/Node/Stmt/Class_.php:8
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/Node/Stmt/Class_.php on line 8
+[03-Oct-2025 09:49:35 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PhpParser\Node\Stmt" not found in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/Node/Stmt/Const_.php:7
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/Node/Stmt/Const_.php on line 7
+[03-Oct-2025 09:49:36 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PhpParser\Node\Stmt" not found in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/Node/Stmt/Continue_.php:7
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/Node/Stmt/Continue_.php on line 7
+[03-Oct-2025 09:49:36 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PhpParser\NodeAbstract" not found in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/Node/DeclareItem.php:8
+Stack trace:
+#0 /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/Node/Stmt/DeclareDeclare.php(3): require()
+#1 {main}
+  thrown in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/Node/DeclareItem.php on line 8
+[03-Oct-2025 09:49:36 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PhpParser\Node\Stmt" not found in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/Node/Stmt/Declare_.php:8
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/Node/Stmt/Declare_.php on line 8
+[03-Oct-2025 09:49:36 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PhpParser\Node\Stmt" not found in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/Node/Stmt/Do_.php:7
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/Node/Stmt/Do_.php on line 7
+[03-Oct-2025 09:49:36 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PhpParser\Node\Stmt" not found in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/Node/Stmt/Echo_.php:7
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/Node/Stmt/Echo_.php on line 7
+[03-Oct-2025 09:49:36 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PhpParser\Node\Stmt" not found in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/Node/Stmt/ElseIf_.php:7
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/Node/Stmt/ElseIf_.php on line 7
+[03-Oct-2025 09:49:37 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PhpParser\Node\Stmt" not found in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/Node/Stmt/Else_.php:7
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/Node/Stmt/Else_.php on line 7
+[03-Oct-2025 09:49:37 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PhpParser\Node\Stmt" not found in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/Node/Stmt/EnumCase.php:8
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/Node/Stmt/EnumCase.php on line 8
+[03-Oct-2025 09:49:37 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PhpParser\Node\Stmt\ClassLike" not found in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/Node/Stmt/Enum_.php:7
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/Node/Stmt/Enum_.php on line 7
+[03-Oct-2025 09:49:37 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PhpParser\Node\Stmt" not found in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/Node/Stmt/Expression.php:10
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/Node/Stmt/Expression.php on line 10
+[03-Oct-2025 09:49:37 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PhpParser\Node\Stmt" not found in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/Node/Stmt/Finally_.php:7
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/Node/Stmt/Finally_.php on line 7
+[03-Oct-2025 09:49:37 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PhpParser\Node\Stmt" not found in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/Node/Stmt/For_.php:7
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/Node/Stmt/For_.php on line 7
+[03-Oct-2025 09:49:37 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PhpParser\Node\Stmt" not found in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/Node/Stmt/Foreach_.php:7
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/Node/Stmt/Foreach_.php on line 7
+[03-Oct-2025 09:49:38 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PhpParser\Node\Stmt" not found in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/Node/Stmt/Function_.php:8
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/Node/Stmt/Function_.php on line 8
+[03-Oct-2025 09:49:38 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PhpParser\Node\Stmt" not found in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/Node/Stmt/Global_.php:7
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/Node/Stmt/Global_.php on line 7
+[03-Oct-2025 09:49:38 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PhpParser\Node\Stmt" not found in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/Node/Stmt/Goto_.php:8
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/Node/Stmt/Goto_.php on line 8
+[03-Oct-2025 09:49:38 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PhpParser\Node\Stmt" not found in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/Node/Stmt/GroupUse.php:9
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/Node/Stmt/GroupUse.php on line 9
+[03-Oct-2025 09:49:38 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PhpParser\Node\Stmt" not found in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/Node/Stmt/HaltCompiler.php:7
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/Node/Stmt/HaltCompiler.php on line 7
+[03-Oct-2025 09:49:38 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PhpParser\Node\Stmt" not found in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/Node/Stmt/If_.php:7
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/Node/Stmt/If_.php on line 7
+[03-Oct-2025 09:49:39 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PhpParser\Node\Stmt" not found in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/Node/Stmt/InlineHTML.php:7
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/Node/Stmt/InlineHTML.php on line 7
+[03-Oct-2025 09:49:39 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PhpParser\Node\Stmt\ClassLike" not found in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/Node/Stmt/Interface_.php:7
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/Node/Stmt/Interface_.php on line 7
+[03-Oct-2025 09:49:39 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PhpParser\Node\Stmt" not found in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/Node/Stmt/Label.php:8
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/Node/Stmt/Label.php on line 8
+[03-Oct-2025 09:49:39 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PhpParser\Node\Stmt" not found in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/Node/Stmt/Namespace_.php:7
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/Node/Stmt/Namespace_.php on line 7
+[03-Oct-2025 09:49:39 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PhpParser\Node\Stmt" not found in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/Node/Stmt/Nop.php:8
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/Node/Stmt/Nop.php on line 8
+[03-Oct-2025 09:49:39 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PhpParser\Node\Stmt" not found in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/Node/Stmt/Property.php:12
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/Node/Stmt/Property.php on line 12
+[03-Oct-2025 09:49:39 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PhpParser\NodeAbstract" not found in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/Node/PropertyItem.php:8
+Stack trace:
+#0 /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/Node/Stmt/PropertyProperty.php(3): require()
+#1 {main}
+  thrown in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/Node/PropertyItem.php on line 8
+[03-Oct-2025 09:49:40 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PhpParser\Node\Stmt" not found in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/Node/Stmt/Return_.php:7
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/Node/Stmt/Return_.php on line 7
+[03-Oct-2025 09:49:40 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PhpParser\NodeAbstract" not found in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/Node/StaticVar.php:8
+Stack trace:
+#0 /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/Node/Stmt/StaticVar.php(3): require()
+#1 {main}
+  thrown in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/Node/StaticVar.php on line 8
+[03-Oct-2025 09:49:40 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PhpParser\Node\Stmt" not found in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/Node/Stmt/Static_.php:8
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/Node/Stmt/Static_.php on line 8
+[03-Oct-2025 09:49:40 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PhpParser\Node\Stmt" not found in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/Node/Stmt/Switch_.php:7
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/Node/Stmt/Switch_.php on line 7
+[03-Oct-2025 09:49:40 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PhpParser\Node\Stmt" not found in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/Node/Stmt/TraitUseAdaptation.php:7
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/Node/Stmt/TraitUseAdaptation.php on line 7
+[03-Oct-2025 09:49:41 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PhpParser\Node\Stmt\ClassLike" not found in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/Node/Stmt/Trait_.php:7
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/Node/Stmt/Trait_.php on line 7
+[03-Oct-2025 09:49:41 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PhpParser\Node\Stmt" not found in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/Node/Stmt/TryCatch.php:7
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/Node/Stmt/TryCatch.php on line 7
+[03-Oct-2025 09:49:41 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PhpParser\Node\Stmt" not found in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/Node/Stmt/Unset_.php:7
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/Node/Stmt/Unset_.php on line 7
+[03-Oct-2025 09:49:42 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PhpParser\NodeAbstract" not found in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/Node/UseItem.php:9
+Stack trace:
+#0 /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/Node/Stmt/UseUse.php(3): require()
+#1 {main}
+  thrown in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/Node/UseItem.php on line 9
+[03-Oct-2025 09:49:42 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PhpParser\Node\Stmt" not found in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/Node/Stmt/Use_.php:8
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/Node/Stmt/Use_.php on line 8
+[03-Oct-2025 09:49:42 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PhpParser\Node\Stmt" not found in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/Node/Stmt/While_.php:7
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/Node/Stmt/While_.php on line 7
+[08-Oct-2025 16:47:36 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PhpParser\Node\Stmt" not found in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/Node/Stmt/Block.php:7
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/Node/Stmt/Block.php on line 7
+[08-Oct-2025 16:47:36 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PhpParser\Node\Stmt" not found in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/Node/Stmt/Break_.php:7
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/Node/Stmt/Break_.php on line 7
+[08-Oct-2025 16:47:37 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PhpParser\Node\Stmt" not found in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/Node/Stmt/Case_.php:7
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/Node/Stmt/Case_.php on line 7
+[08-Oct-2025 16:47:37 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PhpParser\Node\Stmt" not found in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/Node/Stmt/Catch_.php:8
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/Node/Stmt/Catch_.php on line 8
+[08-Oct-2025 16:47:37 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PhpParser\Node\Stmt" not found in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/Node/Stmt/ClassConst.php:8
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/Node/Stmt/ClassConst.php on line 8
+[08-Oct-2025 16:47:38 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PhpParser\Node\Stmt" not found in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/Node/Stmt/ClassLike.php:8
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/Node/Stmt/ClassLike.php on line 8
+[08-Oct-2025 16:47:38 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PhpParser\Node\Stmt" not found in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/Node/Stmt/ClassMethod.php:9
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/Node/Stmt/ClassMethod.php on line 9
+[08-Oct-2025 16:47:38 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PhpParser\Node\Stmt\ClassLike" not found in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/Node/Stmt/Class_.php:8
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/Node/Stmt/Class_.php on line 8
+[08-Oct-2025 16:47:38 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PhpParser\Node\Stmt" not found in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/Node/Stmt/Const_.php:7
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/Node/Stmt/Const_.php on line 7
+[08-Oct-2025 16:47:39 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PhpParser\Node\Stmt" not found in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/Node/Stmt/Continue_.php:7
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/Node/Stmt/Continue_.php on line 7
+[08-Oct-2025 16:47:39 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PhpParser\NodeAbstract" not found in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/Node/DeclareItem.php:8
+Stack trace:
+#0 /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/Node/Stmt/DeclareDeclare.php(3): require()
+#1 {main}
+  thrown in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/Node/DeclareItem.php on line 8
+[08-Oct-2025 16:47:40 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PhpParser\Node\Stmt" not found in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/Node/Stmt/Declare_.php:8
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/Node/Stmt/Declare_.php on line 8
+[08-Oct-2025 16:47:40 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PhpParser\Node\Stmt" not found in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/Node/Stmt/Do_.php:7
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/Node/Stmt/Do_.php on line 7
+[08-Oct-2025 16:47:40 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PhpParser\NodeAbstract" not found in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/Node/DeclareItem.php:8
+Stack trace:
+#0 /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/Node/Stmt/DeclareDeclare.php(3): require()
+#1 {main}
+  thrown in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/Node/DeclareItem.php on line 8
+[08-Oct-2025 16:47:41 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PhpParser\Node\Stmt" not found in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/Node/Stmt/Echo_.php:7
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/Node/Stmt/Echo_.php on line 7
+[08-Oct-2025 16:47:41 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PhpParser\Node\Stmt" not found in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/Node/Stmt/ElseIf_.php:7
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/Node/Stmt/ElseIf_.php on line 7
+[08-Oct-2025 16:47:41 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PhpParser\Node\Stmt" not found in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/Node/Stmt/Else_.php:7
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/Node/Stmt/Else_.php on line 7
+[08-Oct-2025 16:47:42 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PhpParser\Node\Stmt" not found in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/Node/Stmt/EnumCase.php:8
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/Node/Stmt/EnumCase.php on line 8
+[08-Oct-2025 16:47:42 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PhpParser\Node\Stmt\ClassLike" not found in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/Node/Stmt/Enum_.php:7
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/Node/Stmt/Enum_.php on line 7
+[08-Oct-2025 16:47:43 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PhpParser\Node\Stmt" not found in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/Node/Stmt/Expression.php:10
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/Node/Stmt/Expression.php on line 10
+[08-Oct-2025 16:47:43 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PhpParser\Node\Stmt" not found in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/Node/Stmt/Finally_.php:7
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/Node/Stmt/Finally_.php on line 7
+[08-Oct-2025 16:47:43 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PhpParser\Node\Stmt\ClassLike" not found in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/Node/Stmt/Enum_.php:7
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/Node/Stmt/Enum_.php on line 7
+[08-Oct-2025 16:47:43 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PhpParser\Node\Stmt" not found in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/Node/Stmt/For_.php:7
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/Node/Stmt/For_.php on line 7
+[08-Oct-2025 16:47:44 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PhpParser\Node\Stmt" not found in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/Node/Stmt/Foreach_.php:7
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/Node/Stmt/Foreach_.php on line 7
+[08-Oct-2025 16:47:44 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PhpParser\Node\Stmt" not found in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/Node/Stmt/Function_.php:8
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/Node/Stmt/Function_.php on line 8
+[08-Oct-2025 16:47:45 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PhpParser\Node\Stmt" not found in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/Node/Stmt/Global_.php:7
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/Node/Stmt/Global_.php on line 7
+[08-Oct-2025 16:47:45 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PhpParser\Node\Stmt" not found in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/Node/Stmt/Goto_.php:8
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/Node/Stmt/Goto_.php on line 8
+[08-Oct-2025 16:47:45 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PhpParser\Node\Stmt" not found in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/Node/Stmt/HaltCompiler.php:7
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/Node/Stmt/HaltCompiler.php on line 7
+[08-Oct-2025 16:47:46 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PhpParser\Node\Stmt" not found in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/Node/Stmt/If_.php:7
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/Node/Stmt/If_.php on line 7
+[08-Oct-2025 16:47:46 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PhpParser\Node\Stmt" not found in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/Node/Stmt/InlineHTML.php:7
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/Node/Stmt/InlineHTML.php on line 7
+[08-Oct-2025 16:47:46 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PhpParser\Node\Stmt" not found in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/Node/Stmt/HaltCompiler.php:7
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/Node/Stmt/HaltCompiler.php on line 7
+[08-Oct-2025 16:47:46 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PhpParser\Node\Stmt\ClassLike" not found in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/Node/Stmt/Interface_.php:7
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/Node/Stmt/Interface_.php on line 7
+[08-Oct-2025 16:47:47 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PhpParser\Node\Stmt" not found in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/Node/Stmt/Label.php:8
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/Node/Stmt/Label.php on line 8
+[08-Oct-2025 16:47:47 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PhpParser\Node\Stmt" not found in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/Node/Stmt/Namespace_.php:7
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/Node/Stmt/Namespace_.php on line 7
+[08-Oct-2025 16:47:47 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PhpParser\Node\Stmt" not found in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/Node/Stmt/Nop.php:8
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/Node/Stmt/Nop.php on line 8
+[08-Oct-2025 16:47:47 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PhpParser\Node\Stmt" not found in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/Node/Stmt/Property.php:12
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/Node/Stmt/Property.php on line 12
+[08-Oct-2025 16:47:48 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PhpParser\NodeAbstract" not found in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/Node/PropertyItem.php:8
+Stack trace:
+#0 /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/Node/Stmt/PropertyProperty.php(3): require()
+#1 {main}
+  thrown in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/Node/PropertyItem.php on line 8
+[08-Oct-2025 16:47:48 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PhpParser\Node\Stmt" not found in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/Node/Stmt/Return_.php:7
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/Node/Stmt/Return_.php on line 7
+[08-Oct-2025 16:47:48 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PhpParser\Node\Stmt" not found in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/Node/Stmt/Property.php:12
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/Node/Stmt/Property.php on line 12
+[08-Oct-2025 16:47:48 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PhpParser\NodeAbstract" not found in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/Node/StaticVar.php:8
+Stack trace:
+#0 /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/Node/Stmt/StaticVar.php(3): require()
+#1 {main}
+  thrown in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/Node/StaticVar.php on line 8
+[08-Oct-2025 16:47:48 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PhpParser\Node\Stmt" not found in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/Node/Stmt/Static_.php:8
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/Node/Stmt/Static_.php on line 8
+[08-Oct-2025 16:47:49 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PhpParser\Node\Stmt" not found in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/Node/Stmt/Switch_.php:7
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/Node/Stmt/Switch_.php on line 7
+[08-Oct-2025 16:47:49 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PhpParser\Node\Stmt" not found in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/Node/Stmt/TraitUse.php:7
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/Node/Stmt/TraitUse.php on line 7
+[08-Oct-2025 16:47:49 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PhpParser\Node\Stmt" not found in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/Node/Stmt/TraitUseAdaptation.php:7
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/Node/Stmt/TraitUseAdaptation.php on line 7
+[08-Oct-2025 16:47:51 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PhpParser\Node\Stmt\ClassLike" not found in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/Node/Stmt/Trait_.php:7
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/Node/Stmt/Trait_.php on line 7
+[08-Oct-2025 16:47:51 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PhpParser\Node\Stmt" not found in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/Node/Stmt/TryCatch.php:7
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/Node/Stmt/TryCatch.php on line 7
+[08-Oct-2025 16:47:51 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PhpParser\Node\Stmt" not found in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/Node/Stmt/Unset_.php:7
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/Node/Stmt/Unset_.php on line 7
+[08-Oct-2025 16:47:52 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PhpParser\NodeAbstract" not found in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/Node/UseItem.php:9
+Stack trace:
+#0 /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/Node/Stmt/UseUse.php(3): require()
+#1 {main}
+  thrown in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/Node/UseItem.php on line 9
+[08-Oct-2025 16:47:52 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PhpParser\Node\Stmt" not found in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/Node/Stmt/Use_.php:8
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/Node/Stmt/Use_.php on line 8
+[08-Oct-2025 16:47:53 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PhpParser\Node\Stmt" not found in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/Node/Stmt/While_.php:7
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/Node/Stmt/While_.php on line 7
+[13-Oct-2025 12:09:54 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PhpParser\Node\Stmt" not found in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/Node/Stmt/Block.php:7
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/Node/Stmt/Block.php on line 7
+[13-Oct-2025 12:09:56 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PhpParser\Node\Stmt" not found in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/Node/Stmt/Break_.php:7
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/Node/Stmt/Break_.php on line 7
+[13-Oct-2025 12:09:58 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PhpParser\Node\Stmt" not found in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/Node/Stmt/Case_.php:7
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/Node/Stmt/Case_.php on line 7
+[13-Oct-2025 12:10:00 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PhpParser\Node\Stmt" not found in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/Node/Stmt/Catch_.php:8
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/Node/Stmt/Catch_.php on line 8
+[13-Oct-2025 12:10:04 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PhpParser\Node\Stmt" not found in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/Node/Stmt/ClassConst.php:8
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/Node/Stmt/ClassConst.php on line 8
+[13-Oct-2025 12:10:07 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PhpParser\Node\Stmt" not found in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/Node/Stmt/ClassLike.php:8
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/Node/Stmt/ClassLike.php on line 8
+[13-Oct-2025 12:10:09 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PhpParser\Node\Stmt" not found in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/Node/Stmt/ClassMethod.php:9
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/Node/Stmt/ClassMethod.php on line 9
+[13-Oct-2025 12:10:12 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PhpParser\Node\Stmt\ClassLike" not found in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/Node/Stmt/Class_.php:8
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/Node/Stmt/Class_.php on line 8
+[13-Oct-2025 12:10:14 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PhpParser\Node\Stmt" not found in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/Node/Stmt/Const_.php:7
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/Node/Stmt/Const_.php on line 7
+[13-Oct-2025 12:10:16 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PhpParser\Node\Stmt" not found in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/Node/Stmt/Continue_.php:7
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/Node/Stmt/Continue_.php on line 7
+[13-Oct-2025 12:10:18 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PhpParser\NodeAbstract" not found in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/Node/DeclareItem.php:8
+Stack trace:
+#0 /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/Node/Stmt/DeclareDeclare.php(3): require()
+#1 {main}
+  thrown in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/Node/DeclareItem.php on line 8
+[13-Oct-2025 12:10:21 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PhpParser\Node\Stmt" not found in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/Node/Stmt/Declare_.php:8
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/Node/Stmt/Declare_.php on line 8
+[13-Oct-2025 12:10:23 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PhpParser\Node\Stmt" not found in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/Node/Stmt/Do_.php:7
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/Node/Stmt/Do_.php on line 7
+[13-Oct-2025 12:10:25 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PhpParser\Node\Stmt" not found in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/Node/Stmt/Echo_.php:7
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/Node/Stmt/Echo_.php on line 7
+[13-Oct-2025 12:10:28 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PhpParser\Node\Stmt" not found in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/Node/Stmt/ElseIf_.php:7
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/Node/Stmt/ElseIf_.php on line 7
+[13-Oct-2025 12:10:30 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PhpParser\Node\Stmt" not found in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/Node/Stmt/Else_.php:7
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/Node/Stmt/Else_.php on line 7
+[13-Oct-2025 12:10:32 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PhpParser\Node\Stmt" not found in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/Node/Stmt/EnumCase.php:8
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/Node/Stmt/EnumCase.php on line 8
+[13-Oct-2025 12:10:34 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PhpParser\Node\Stmt\ClassLike" not found in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/Node/Stmt/Enum_.php:7
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/Node/Stmt/Enum_.php on line 7
+[13-Oct-2025 12:10:36 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PhpParser\Node\Stmt" not found in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/Node/Stmt/Expression.php:10
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/Node/Stmt/Expression.php on line 10
+[13-Oct-2025 12:10:39 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PhpParser\Node\Stmt" not found in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/Node/Stmt/Finally_.php:7
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/Node/Stmt/Finally_.php on line 7
+[13-Oct-2025 12:10:41 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PhpParser\Node\Stmt" not found in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/Node/Stmt/For_.php:7
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/Node/Stmt/For_.php on line 7
+[13-Oct-2025 12:10:43 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PhpParser\Node\Stmt" not found in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/Node/Stmt/Foreach_.php:7
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/Node/Stmt/Foreach_.php on line 7
+[13-Oct-2025 12:10:46 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PhpParser\Node\Stmt" not found in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/Node/Stmt/Function_.php:8
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/Node/Stmt/Function_.php on line 8
+[13-Oct-2025 12:10:48 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PhpParser\Node\Stmt" not found in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/Node/Stmt/Global_.php:7
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/Node/Stmt/Global_.php on line 7
+[13-Oct-2025 12:10:50 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PhpParser\Node\Stmt" not found in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/Node/Stmt/Goto_.php:8
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/Node/Stmt/Goto_.php on line 8
+[13-Oct-2025 12:10:52 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PhpParser\Node\Stmt" not found in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/Node/Stmt/GroupUse.php:9
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/Node/Stmt/GroupUse.php on line 9
+[13-Oct-2025 12:10:55 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PhpParser\Node\Stmt" not found in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/Node/Stmt/HaltCompiler.php:7
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/Node/Stmt/HaltCompiler.php on line 7
+[13-Oct-2025 12:10:58 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PhpParser\Node\Stmt" not found in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/Node/Stmt/If_.php:7
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/Node/Stmt/If_.php on line 7
+[13-Oct-2025 12:10:59 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PhpParser\Node\Stmt" not found in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/Node/Stmt/InlineHTML.php:7
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/Node/Stmt/InlineHTML.php on line 7
+[13-Oct-2025 12:11:01 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PhpParser\Node\Stmt\ClassLike" not found in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/Node/Stmt/Interface_.php:7
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/Node/Stmt/Interface_.php on line 7
+[13-Oct-2025 12:11:03 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PhpParser\Node\Stmt" not found in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/Node/Stmt/Label.php:8
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/Node/Stmt/Label.php on line 8
+[13-Oct-2025 12:11:05 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PhpParser\Node\Stmt" not found in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/Node/Stmt/Namespace_.php:7
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/Node/Stmt/Namespace_.php on line 7
+[13-Oct-2025 12:11:07 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PhpParser\Node\Stmt" not found in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/Node/Stmt/Nop.php:8
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/Node/Stmt/Nop.php on line 8
+[13-Oct-2025 12:11:09 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PhpParser\Node\Stmt" not found in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/Node/Stmt/Property.php:12
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/Node/Stmt/Property.php on line 12
+[13-Oct-2025 12:11:10 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PhpParser\NodeAbstract" not found in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/Node/PropertyItem.php:8
+Stack trace:
+#0 /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/Node/Stmt/PropertyProperty.php(3): require()
+#1 {main}
+  thrown in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/Node/PropertyItem.php on line 8
+[13-Oct-2025 12:11:13 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PhpParser\Node\Stmt" not found in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/Node/Stmt/Return_.php:7
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/Node/Stmt/Return_.php on line 7
+[13-Oct-2025 12:11:15 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PhpParser\NodeAbstract" not found in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/Node/StaticVar.php:8
+Stack trace:
+#0 /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/Node/Stmt/StaticVar.php(3): require()
+#1 {main}
+  thrown in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/Node/StaticVar.php on line 8
+[13-Oct-2025 12:11:17 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PhpParser\Node\Stmt" not found in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/Node/Stmt/Static_.php:8
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/Node/Stmt/Static_.php on line 8
+[13-Oct-2025 12:11:18 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PhpParser\Node\Stmt" not found in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/Node/Stmt/Switch_.php:7
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/Node/Stmt/Switch_.php on line 7
+[13-Oct-2025 12:11:20 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PhpParser\Node\Stmt" not found in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/Node/Stmt/TraitUse.php:7
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/Node/Stmt/TraitUse.php on line 7
+[13-Oct-2025 12:11:21 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PhpParser\Node\Stmt" not found in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/Node/Stmt/TraitUseAdaptation.php:7
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/Node/Stmt/TraitUseAdaptation.php on line 7
+[13-Oct-2025 12:11:32 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PhpParser\Node\Stmt\ClassLike" not found in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/Node/Stmt/Trait_.php:7
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/Node/Stmt/Trait_.php on line 7
+[13-Oct-2025 12:11:34 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PhpParser\Node\Stmt" not found in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/Node/Stmt/TryCatch.php:7
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/Node/Stmt/TryCatch.php on line 7
+[13-Oct-2025 12:11:36 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PhpParser\Node\Stmt" not found in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/Node/Stmt/Unset_.php:7
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/Node/Stmt/Unset_.php on line 7
+[13-Oct-2025 12:11:37 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PhpParser\NodeAbstract" not found in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/Node/UseItem.php:9
+Stack trace:
+#0 /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/Node/Stmt/UseUse.php(3): require()
+#1 {main}
+  thrown in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/Node/UseItem.php on line 9
+[13-Oct-2025 12:11:39 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PhpParser\Node\Stmt" not found in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/Node/Stmt/Use_.php:8
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/Node/Stmt/Use_.php on line 8
+[13-Oct-2025 12:11:41 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PhpParser\Node\Stmt" not found in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/Node/Stmt/While_.php:7
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/Node/Stmt/While_.php on line 7
+[16-Nov-2025 11:54:53 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PhpParser\Node\Stmt" not found in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/Node/Stmt/Block.php:7
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/Node/Stmt/Block.php on line 7
+[16-Nov-2025 11:54:53 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PhpParser\Node\Stmt" not found in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/Node/Stmt/Break_.php:7
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/Node/Stmt/Break_.php on line 7
+[16-Nov-2025 11:54:54 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PhpParser\Node\Stmt" not found in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/Node/Stmt/Case_.php:7
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/Node/Stmt/Case_.php on line 7
+[16-Nov-2025 11:54:54 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PhpParser\Node\Stmt" not found in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/Node/Stmt/Catch_.php:8
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/Node/Stmt/Catch_.php on line 8
+[16-Nov-2025 11:54:54 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PhpParser\Node\Stmt" not found in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/Node/Stmt/ClassConst.php:8
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/Node/Stmt/ClassConst.php on line 8
+[16-Nov-2025 11:54:55 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PhpParser\Node\Stmt" not found in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/Node/Stmt/ClassLike.php:8
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/Node/Stmt/ClassLike.php on line 8
+[16-Nov-2025 11:54:56 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PhpParser\Node\Stmt" not found in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/Node/Stmt/ClassMethod.php:9
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/Node/Stmt/ClassMethod.php on line 9
+[16-Nov-2025 11:54:56 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PhpParser\Node\Stmt\ClassLike" not found in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/Node/Stmt/Class_.php:8
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/Node/Stmt/Class_.php on line 8
+[16-Nov-2025 11:54:57 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PhpParser\Node\Stmt" not found in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/Node/Stmt/Const_.php:7
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/Node/Stmt/Const_.php on line 7
+[16-Nov-2025 11:54:57 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PhpParser\Node\Stmt" not found in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/Node/Stmt/Continue_.php:7
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/Node/Stmt/Continue_.php on line 7
+[16-Nov-2025 11:54:57 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PhpParser\NodeAbstract" not found in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/Node/DeclareItem.php:8
+Stack trace:
+#0 /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/Node/Stmt/DeclareDeclare.php(3): require()
+#1 {main}
+  thrown in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/Node/DeclareItem.php on line 8
+[16-Nov-2025 11:54:57 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PhpParser\Node\Stmt" not found in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/Node/Stmt/Declare_.php:8
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/Node/Stmt/Declare_.php on line 8
+[16-Nov-2025 11:54:58 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PhpParser\Node\Stmt" not found in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/Node/Stmt/Do_.php:7
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/Node/Stmt/Do_.php on line 7
+[16-Nov-2025 11:54:58 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PhpParser\Node\Stmt" not found in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/Node/Stmt/Echo_.php:7
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/Node/Stmt/Echo_.php on line 7
+[16-Nov-2025 11:54:58 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PhpParser\Node\Stmt" not found in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/Node/Stmt/ElseIf_.php:7
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/Node/Stmt/ElseIf_.php on line 7
+[16-Nov-2025 11:54:59 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PhpParser\Node\Stmt" not found in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/Node/Stmt/Else_.php:7
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/Node/Stmt/Else_.php on line 7
+[16-Nov-2025 11:54:59 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PhpParser\Node\Stmt" not found in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/Node/Stmt/EnumCase.php:8
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/Node/Stmt/EnumCase.php on line 8
+[16-Nov-2025 11:54:59 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PhpParser\Node\Stmt\ClassLike" not found in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/Node/Stmt/Enum_.php:7
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/Node/Stmt/Enum_.php on line 7
+[16-Nov-2025 11:55:00 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PhpParser\Node\Stmt" not found in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/Node/Stmt/Expression.php:10
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/Node/Stmt/Expression.php on line 10
+[16-Nov-2025 11:55:00 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PhpParser\Node\Stmt" not found in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/Node/Stmt/Finally_.php:7
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/Node/Stmt/Finally_.php on line 7
+[16-Nov-2025 11:55:00 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PhpParser\Node\Stmt" not found in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/Node/Stmt/For_.php:7
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/Node/Stmt/For_.php on line 7
+[16-Nov-2025 11:55:01 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PhpParser\Node\Stmt" not found in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/Node/Stmt/Foreach_.php:7
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/Node/Stmt/Foreach_.php on line 7
+[16-Nov-2025 11:55:01 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PhpParser\Node\Stmt" not found in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/Node/Stmt/Function_.php:8
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/Node/Stmt/Function_.php on line 8
+[16-Nov-2025 11:55:02 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PhpParser\Node\Stmt" not found in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/Node/Stmt/Global_.php:7
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/Node/Stmt/Global_.php on line 7
+[16-Nov-2025 11:55:02 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PhpParser\Node\Stmt" not found in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/Node/Stmt/Goto_.php:8
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/Node/Stmt/Goto_.php on line 8
+[16-Nov-2025 11:55:03 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PhpParser\Node\Stmt" not found in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/Node/Stmt/GroupUse.php:9
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/Node/Stmt/GroupUse.php on line 9
+[16-Nov-2025 11:55:03 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PhpParser\Node\Stmt" not found in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/Node/Stmt/HaltCompiler.php:7
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/Node/Stmt/HaltCompiler.php on line 7
+[16-Nov-2025 11:55:03 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PhpParser\Node\Stmt" not found in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/Node/Stmt/If_.php:7
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/Node/Stmt/If_.php on line 7
+[16-Nov-2025 11:55:04 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PhpParser\Node\Stmt" not found in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/Node/Stmt/InlineHTML.php:7
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/Node/Stmt/InlineHTML.php on line 7
+[16-Nov-2025 11:55:04 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PhpParser\Node\Stmt\ClassLike" not found in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/Node/Stmt/Interface_.php:7
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/Node/Stmt/Interface_.php on line 7
+[16-Nov-2025 11:55:04 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PhpParser\Node\Stmt" not found in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/Node/Stmt/Label.php:8
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/Node/Stmt/Label.php on line 8
+[16-Nov-2025 11:55:05 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PhpParser\Node\Stmt" not found in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/Node/Stmt/Namespace_.php:7
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/Node/Stmt/Namespace_.php on line 7
+[16-Nov-2025 11:55:05 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PhpParser\Node\Stmt" not found in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/Node/Stmt/Nop.php:8
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/Node/Stmt/Nop.php on line 8
+[16-Nov-2025 11:55:05 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PhpParser\Node\Stmt" not found in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/Node/Stmt/Property.php:12
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/Node/Stmt/Property.php on line 12
+[16-Nov-2025 11:55:06 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PhpParser\NodeAbstract" not found in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/Node/PropertyItem.php:8
+Stack trace:
+#0 /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/Node/Stmt/PropertyProperty.php(3): require()
+#1 {main}
+  thrown in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/Node/PropertyItem.php on line 8
+[16-Nov-2025 11:55:06 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PhpParser\Node\Stmt" not found in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/Node/Stmt/Return_.php:7
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/Node/Stmt/Return_.php on line 7
+[16-Nov-2025 11:55:06 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PhpParser\NodeAbstract" not found in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/Node/StaticVar.php:8
+Stack trace:
+#0 /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/Node/Stmt/StaticVar.php(3): require()
+#1 {main}
+  thrown in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/Node/StaticVar.php on line 8
+[16-Nov-2025 11:55:06 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PhpParser\Node\Stmt" not found in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/Node/Stmt/Static_.php:8
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/Node/Stmt/Static_.php on line 8
+[16-Nov-2025 11:55:07 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PhpParser\Node\Stmt" not found in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/Node/Stmt/Switch_.php:7
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/Node/Stmt/Switch_.php on line 7
+[16-Nov-2025 11:55:07 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PhpParser\Node\Stmt" not found in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/Node/Stmt/TraitUse.php:7
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/Node/Stmt/TraitUse.php on line 7
+[16-Nov-2025 11:55:07 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PhpParser\Node\Stmt" not found in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/Node/Stmt/TraitUseAdaptation.php:7
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/Node/Stmt/TraitUseAdaptation.php on line 7
+[16-Nov-2025 11:55:09 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PhpParser\Node\Stmt\ClassLike" not found in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/Node/Stmt/Trait_.php:7
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/Node/Stmt/Trait_.php on line 7
+[16-Nov-2025 11:55:09 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PhpParser\Node\Stmt" not found in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/Node/Stmt/TryCatch.php:7
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/Node/Stmt/TryCatch.php on line 7
+[16-Nov-2025 11:55:09 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PhpParser\Node\Stmt" not found in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/Node/Stmt/Unset_.php:7
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/Node/Stmt/Unset_.php on line 7
+[16-Nov-2025 11:55:09 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PhpParser\NodeAbstract" not found in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/Node/UseItem.php:9
+Stack trace:
+#0 /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/Node/Stmt/UseUse.php(3): require()
+#1 {main}
+  thrown in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/Node/UseItem.php on line 9
+[16-Nov-2025 11:55:10 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PhpParser\Node\Stmt" not found in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/Node/Stmt/Use_.php:8
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/Node/Stmt/Use_.php on line 8
+[16-Nov-2025 11:55:10 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PhpParser\Node\Stmt" not found in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/Node/Stmt/While_.php:7
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/Node/Stmt/While_.php on line 7

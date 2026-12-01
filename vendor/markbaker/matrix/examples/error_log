@@ -1,0 +1,24 @@
+[01-Jul-2025 12:00:32 Asia/Jakarta] PHP Warning:  include(/home/sipz1328/public_html/vendor/markbaker/matrix/examples/../vendor/autoload.php): Failed to open stream: No such file or directory in /home/sipz1328/public_html/vendor/markbaker/matrix/examples/test.php on line 6
+[01-Jul-2025 12:00:32 Asia/Jakarta] PHP Warning:  include(): Failed opening '/home/sipz1328/public_html/vendor/markbaker/matrix/examples/../vendor/autoload.php' for inclusion (include_path='.:/opt/alt/php82/usr/share/pear:/opt/alt/php82/usr/share/php:/usr/share/pear:/usr/share/php') in /home/sipz1328/public_html/vendor/markbaker/matrix/examples/test.php on line 6
+[01-Jul-2025 12:00:32 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "Matrix\Matrix" not found in /home/sipz1328/public_html/vendor/markbaker/matrix/examples/test.php:18
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/markbaker/matrix/examples/test.php on line 18
+[03-Oct-2025 09:46:07 Asia/Jakarta] PHP Warning:  include(/home/sipz1328/public_html/vendor/markbaker/matrix/examples/../vendor/autoload.php): Failed to open stream: No such file or directory in /home/sipz1328/public_html/vendor/markbaker/matrix/examples/test.php on line 6
+[03-Oct-2025 09:46:07 Asia/Jakarta] PHP Warning:  include(): Failed opening '/home/sipz1328/public_html/vendor/markbaker/matrix/examples/../vendor/autoload.php' for inclusion (include_path='.:/opt/alt/php82/usr/share/pear:/opt/alt/php82/usr/share/php:/usr/share/pear:/usr/share/php') in /home/sipz1328/public_html/vendor/markbaker/matrix/examples/test.php on line 6
+[03-Oct-2025 09:46:07 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "Matrix\Matrix" not found in /home/sipz1328/public_html/vendor/markbaker/matrix/examples/test.php:18
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/markbaker/matrix/examples/test.php on line 18
+[08-Oct-2025 16:41:47 Asia/Jakarta] PHP Warning:  include(/home/sipz1328/public_html/vendor/markbaker/matrix/examples/../vendor/autoload.php): Failed to open stream: No such file or directory in /home/sipz1328/public_html/vendor/markbaker/matrix/examples/test.php on line 6
+[08-Oct-2025 16:41:47 Asia/Jakarta] PHP Warning:  include(): Failed opening '/home/sipz1328/public_html/vendor/markbaker/matrix/examples/../vendor/autoload.php' for inclusion (include_path='.:/opt/alt/php82/usr/share/pear:/opt/alt/php82/usr/share/php:/usr/share/pear:/usr/share/php') in /home/sipz1328/public_html/vendor/markbaker/matrix/examples/test.php on line 6
+[08-Oct-2025 16:41:47 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "Matrix\Matrix" not found in /home/sipz1328/public_html/vendor/markbaker/matrix/examples/test.php:18
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/markbaker/matrix/examples/test.php on line 18
+[13-Oct-2025 11:29:18 Asia/Jakarta] PHP Warning:  include(/home/sipz1328/public_html/vendor/markbaker/matrix/examples/../vendor/autoload.php): Failed to open stream: No such file or directory in /home/sipz1328/public_html/vendor/markbaker/matrix/examples/test.php on line 6
+[13-Oct-2025 11:29:18 Asia/Jakarta] PHP Warning:  include(): Failed opening '/home/sipz1328/public_html/vendor/markbaker/matrix/examples/../vendor/autoload.php' for inclusion (include_path='.:/opt/alt/php82/usr/share/pear:/opt/alt/php82/usr/share/php:/usr/share/pear:/usr/share/php') in /home/sipz1328/public_html/vendor/markbaker/matrix/examples/test.php on line 6
+[13-Oct-2025 11:29:18 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "Matrix\Matrix" not found in /home/sipz1328/public_html/vendor/markbaker/matrix/examples/test.php:18
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/markbaker/matrix/examples/test.php on line 18

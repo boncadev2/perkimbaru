@@ -1,0 +1,152 @@
+[01-Jul-2025 11:59:25 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "ZipStream\Exception" not found in /home/sipz1328/public_html/vendor/maennchen/zipstream-php/src/Exception/FileSizeIncorrectException.php:12
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/maennchen/zipstream-php/src/Exception/FileSizeIncorrectException.php on line 12
+[01-Jul-2025 11:59:25 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "ZipStream\Exception" not found in /home/sipz1328/public_html/vendor/maennchen/zipstream-php/src/Exception/ResourceActionException.php:12
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/maennchen/zipstream-php/src/Exception/ResourceActionException.php on line 12
+[01-Jul-2025 11:59:25 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "ZipStream\Exception" not found in /home/sipz1328/public_html/vendor/maennchen/zipstream-php/src/Exception/FileNotReadableException.php:12
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/maennchen/zipstream-php/src/Exception/FileNotReadableException.php on line 12
+[01-Jul-2025 11:59:25 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "ZipStream\Exception" not found in /home/sipz1328/public_html/vendor/maennchen/zipstream-php/src/Exception/OverflowException.php:12
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/maennchen/zipstream-php/src/Exception/OverflowException.php on line 12
+[01-Jul-2025 11:59:25 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "ZipStream\Exception" not found in /home/sipz1328/public_html/vendor/maennchen/zipstream-php/src/Exception/StreamNotReadableException.php:12
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/maennchen/zipstream-php/src/Exception/StreamNotReadableException.php on line 12
+[01-Jul-2025 11:59:26 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "ZipStream\Exception" not found in /home/sipz1328/public_html/vendor/maennchen/zipstream-php/src/Exception/SimulationFileUnknownException.php:13
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/maennchen/zipstream-php/src/Exception/SimulationFileUnknownException.php on line 13
+[01-Jul-2025 11:59:26 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "ZipStream\Exception" not found in /home/sipz1328/public_html/vendor/maennchen/zipstream-php/src/Exception/StreamNotSeekableException.php:13
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/maennchen/zipstream-php/src/Exception/StreamNotSeekableException.php on line 13
+[01-Jul-2025 11:59:26 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "ZipStream\Exception" not found in /home/sipz1328/public_html/vendor/maennchen/zipstream-php/src/Exception/FileNotFoundException.php:12
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/maennchen/zipstream-php/src/Exception/FileNotFoundException.php on line 12
+[01-Jul-2025 11:59:26 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "ZipStream\Exception" not found in /home/sipz1328/public_html/vendor/maennchen/zipstream-php/src/Exception/DosTimeOverflowException.php:13
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/maennchen/zipstream-php/src/Exception/DosTimeOverflowException.php on line 13
+[03-Oct-2025 09:45:33 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "ZipStream\Exception" not found in /home/sipz1328/public_html/vendor/maennchen/zipstream-php/src/Exception/DosTimeOverflowException.php:13
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/maennchen/zipstream-php/src/Exception/DosTimeOverflowException.php on line 13
+[03-Oct-2025 09:45:34 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "ZipStream\Exception" not found in /home/sipz1328/public_html/vendor/maennchen/zipstream-php/src/Exception/FileNotFoundException.php:12
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/maennchen/zipstream-php/src/Exception/FileNotFoundException.php on line 12
+[03-Oct-2025 09:45:34 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "ZipStream\Exception" not found in /home/sipz1328/public_html/vendor/maennchen/zipstream-php/src/Exception/FileNotReadableException.php:12
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/maennchen/zipstream-php/src/Exception/FileNotReadableException.php on line 12
+[03-Oct-2025 09:45:34 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "ZipStream\Exception" not found in /home/sipz1328/public_html/vendor/maennchen/zipstream-php/src/Exception/FileSizeIncorrectException.php:12
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/maennchen/zipstream-php/src/Exception/FileSizeIncorrectException.php on line 12
+[03-Oct-2025 09:45:35 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "ZipStream\Exception" not found in /home/sipz1328/public_html/vendor/maennchen/zipstream-php/src/Exception/OverflowException.php:12
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/maennchen/zipstream-php/src/Exception/OverflowException.php on line 12
+[03-Oct-2025 09:45:35 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "ZipStream\Exception" not found in /home/sipz1328/public_html/vendor/maennchen/zipstream-php/src/Exception/ResourceActionException.php:12
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/maennchen/zipstream-php/src/Exception/ResourceActionException.php on line 12
+[03-Oct-2025 09:45:36 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "ZipStream\Exception" not found in /home/sipz1328/public_html/vendor/maennchen/zipstream-php/src/Exception/SimulationFileUnknownException.php:13
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/maennchen/zipstream-php/src/Exception/SimulationFileUnknownException.php on line 13
+[03-Oct-2025 09:45:36 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "ZipStream\Exception" not found in /home/sipz1328/public_html/vendor/maennchen/zipstream-php/src/Exception/StreamNotReadableException.php:12
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/maennchen/zipstream-php/src/Exception/StreamNotReadableException.php on line 12
+[03-Oct-2025 09:45:36 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "ZipStream\Exception" not found in /home/sipz1328/public_html/vendor/maennchen/zipstream-php/src/Exception/StreamNotSeekableException.php:13
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/maennchen/zipstream-php/src/Exception/StreamNotSeekableException.php on line 13
+[08-Oct-2025 16:41:09 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "ZipStream\Exception" not found in /home/sipz1328/public_html/vendor/maennchen/zipstream-php/src/Exception/DosTimeOverflowException.php:13
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/maennchen/zipstream-php/src/Exception/DosTimeOverflowException.php on line 13
+[08-Oct-2025 16:41:09 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "ZipStream\Exception" not found in /home/sipz1328/public_html/vendor/maennchen/zipstream-php/src/Exception/FileNotFoundException.php:12
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/maennchen/zipstream-php/src/Exception/FileNotFoundException.php on line 12
+[08-Oct-2025 16:41:10 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "ZipStream\Exception" not found in /home/sipz1328/public_html/vendor/maennchen/zipstream-php/src/Exception/FileNotReadableException.php:12
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/maennchen/zipstream-php/src/Exception/FileNotReadableException.php on line 12
+[08-Oct-2025 16:41:10 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "ZipStream\Exception" not found in /home/sipz1328/public_html/vendor/maennchen/zipstream-php/src/Exception/FileNotFoundException.php:12
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/maennchen/zipstream-php/src/Exception/FileNotFoundException.php on line 12
+[08-Oct-2025 16:41:10 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "ZipStream\Exception" not found in /home/sipz1328/public_html/vendor/maennchen/zipstream-php/src/Exception/FileSizeIncorrectException.php:12
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/maennchen/zipstream-php/src/Exception/FileSizeIncorrectException.php on line 12
+[08-Oct-2025 16:41:11 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "ZipStream\Exception" not found in /home/sipz1328/public_html/vendor/maennchen/zipstream-php/src/Exception/OverflowException.php:12
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/maennchen/zipstream-php/src/Exception/OverflowException.php on line 12
+[08-Oct-2025 16:41:11 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "ZipStream\Exception" not found in /home/sipz1328/public_html/vendor/maennchen/zipstream-php/src/Exception/ResourceActionException.php:12
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/maennchen/zipstream-php/src/Exception/ResourceActionException.php on line 12
+[08-Oct-2025 16:41:12 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "ZipStream\Exception" not found in /home/sipz1328/public_html/vendor/maennchen/zipstream-php/src/Exception/SimulationFileUnknownException.php:13
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/maennchen/zipstream-php/src/Exception/SimulationFileUnknownException.php on line 13
+[08-Oct-2025 16:41:12 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "ZipStream\Exception" not found in /home/sipz1328/public_html/vendor/maennchen/zipstream-php/src/Exception/StreamNotReadableException.php:12
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/maennchen/zipstream-php/src/Exception/StreamNotReadableException.php on line 12
+[08-Oct-2025 16:41:12 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "ZipStream\Exception" not found in /home/sipz1328/public_html/vendor/maennchen/zipstream-php/src/Exception/StreamNotSeekableException.php:13
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/maennchen/zipstream-php/src/Exception/StreamNotSeekableException.php on line 13
+[08-Oct-2025 16:41:13 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "ZipStream\Exception" not found in /home/sipz1328/public_html/vendor/maennchen/zipstream-php/src/Exception/StreamNotReadableException.php:12
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/maennchen/zipstream-php/src/Exception/StreamNotReadableException.php on line 12
+[13-Oct-2025 11:21:59 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "ZipStream\Exception" not found in /home/sipz1328/public_html/vendor/maennchen/zipstream-php/src/Exception/DosTimeOverflowException.php:13
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/maennchen/zipstream-php/src/Exception/DosTimeOverflowException.php on line 13
+[13-Oct-2025 11:22:06 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "ZipStream\Exception" not found in /home/sipz1328/public_html/vendor/maennchen/zipstream-php/src/Exception/FileNotFoundException.php:12
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/maennchen/zipstream-php/src/Exception/FileNotFoundException.php on line 12
+[13-Oct-2025 11:22:14 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "ZipStream\Exception" not found in /home/sipz1328/public_html/vendor/maennchen/zipstream-php/src/Exception/FileNotReadableException.php:12
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/maennchen/zipstream-php/src/Exception/FileNotReadableException.php on line 12
+[13-Oct-2025 11:22:21 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "ZipStream\Exception" not found in /home/sipz1328/public_html/vendor/maennchen/zipstream-php/src/Exception/FileSizeIncorrectException.php:12
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/maennchen/zipstream-php/src/Exception/FileSizeIncorrectException.php on line 12
+[13-Oct-2025 11:22:30 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "ZipStream\Exception" not found in /home/sipz1328/public_html/vendor/maennchen/zipstream-php/src/Exception/OverflowException.php:12
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/maennchen/zipstream-php/src/Exception/OverflowException.php on line 12
+[13-Oct-2025 11:22:38 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "ZipStream\Exception" not found in /home/sipz1328/public_html/vendor/maennchen/zipstream-php/src/Exception/ResourceActionException.php:12
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/maennchen/zipstream-php/src/Exception/ResourceActionException.php on line 12
+[13-Oct-2025 11:22:46 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "ZipStream\Exception" not found in /home/sipz1328/public_html/vendor/maennchen/zipstream-php/src/Exception/SimulationFileUnknownException.php:13
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/maennchen/zipstream-php/src/Exception/SimulationFileUnknownException.php on line 13
+[13-Oct-2025 11:22:53 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "ZipStream\Exception" not found in /home/sipz1328/public_html/vendor/maennchen/zipstream-php/src/Exception/StreamNotReadableException.php:12
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/maennchen/zipstream-php/src/Exception/StreamNotReadableException.php on line 12
+[13-Oct-2025 11:23:01 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "ZipStream\Exception" not found in /home/sipz1328/public_html/vendor/maennchen/zipstream-php/src/Exception/StreamNotSeekableException.php:13
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/maennchen/zipstream-php/src/Exception/StreamNotSeekableException.php on line 13

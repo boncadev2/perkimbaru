@@ -1,0 +1,12 @@
+[03-Oct-2025 09:53:05 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PhpParser\NodeVisitorAbstract" not found in /home/sipz1328/public_html/vendor/sebastian/lines-of-code/src/LineCountingVisitor.php:20
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/sebastian/lines-of-code/src/LineCountingVisitor.php on line 20
+[13-Oct-2025 13:07:35 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PhpParser\NodeVisitorAbstract" not found in /home/sipz1328/public_html/vendor/sebastian/lines-of-code/src/LineCountingVisitor.php:20
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/sebastian/lines-of-code/src/LineCountingVisitor.php on line 20
+[16-Nov-2025 12:03:11 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PhpParser\NodeVisitorAbstract" not found in /home/sipz1328/public_html/vendor/sebastian/lines-of-code/src/LineCountingVisitor.php:20
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/sebastian/lines-of-code/src/LineCountingVisitor.php on line 20

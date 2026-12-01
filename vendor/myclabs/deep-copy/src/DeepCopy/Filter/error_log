@@ -1,0 +1,80 @@
+[01-Jul-2025 12:18:39 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Interface "DeepCopy\Filter\Filter" not found in /home/sipz1328/public_html/vendor/myclabs/deep-copy/src/DeepCopy/Filter/ChainableFilter.php:8
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/myclabs/deep-copy/src/DeepCopy/Filter/ChainableFilter.php on line 8
+[01-Jul-2025 12:18:48 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Interface "DeepCopy\Filter\Filter" not found in /home/sipz1328/public_html/vendor/myclabs/deep-copy/src/DeepCopy/Filter/SetNullFilter.php:10
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/myclabs/deep-copy/src/DeepCopy/Filter/SetNullFilter.php on line 10
+[01-Jul-2025 12:18:52 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Interface "DeepCopy\Filter\Filter" not found in /home/sipz1328/public_html/vendor/myclabs/deep-copy/src/DeepCopy/Filter/ReplaceFilter.php:10
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/myclabs/deep-copy/src/DeepCopy/Filter/ReplaceFilter.php on line 10
+[01-Jul-2025 12:19:00 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Interface "DeepCopy\Filter\Filter" not found in /home/sipz1328/public_html/vendor/myclabs/deep-copy/src/DeepCopy/Filter/KeepFilter.php:5
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/myclabs/deep-copy/src/DeepCopy/Filter/KeepFilter.php on line 5
+[03-Oct-2025 09:48:48 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Interface "DeepCopy\Filter\Filter" not found in /home/sipz1328/public_html/vendor/myclabs/deep-copy/src/DeepCopy/Filter/ChainableFilter.php:8
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/myclabs/deep-copy/src/DeepCopy/Filter/ChainableFilter.php on line 8
+[03-Oct-2025 09:48:50 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Interface "DeepCopy\Filter\Filter" not found in /home/sipz1328/public_html/vendor/myclabs/deep-copy/src/DeepCopy/Filter/KeepFilter.php:5
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/myclabs/deep-copy/src/DeepCopy/Filter/KeepFilter.php on line 5
+[03-Oct-2025 09:48:50 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Interface "DeepCopy\Filter\Filter" not found in /home/sipz1328/public_html/vendor/myclabs/deep-copy/src/DeepCopy/Filter/ReplaceFilter.php:10
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/myclabs/deep-copy/src/DeepCopy/Filter/ReplaceFilter.php on line 10
+[03-Oct-2025 09:48:50 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Interface "DeepCopy\Filter\Filter" not found in /home/sipz1328/public_html/vendor/myclabs/deep-copy/src/DeepCopy/Filter/SetNullFilter.php:10
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/myclabs/deep-copy/src/DeepCopy/Filter/SetNullFilter.php on line 10
+[08-Oct-2025 16:46:07 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Interface "DeepCopy\Filter\Filter" not found in /home/sipz1328/public_html/vendor/myclabs/deep-copy/src/DeepCopy/Filter/ChainableFilter.php:8
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/myclabs/deep-copy/src/DeepCopy/Filter/ChainableFilter.php on line 8
+[08-Oct-2025 16:46:11 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Interface "DeepCopy\Filter\Filter" not found in /home/sipz1328/public_html/vendor/myclabs/deep-copy/src/DeepCopy/Filter/KeepFilter.php:5
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/myclabs/deep-copy/src/DeepCopy/Filter/KeepFilter.php on line 5
+[08-Oct-2025 16:46:11 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Interface "DeepCopy\Filter\Filter" not found in /home/sipz1328/public_html/vendor/myclabs/deep-copy/src/DeepCopy/Filter/ReplaceFilter.php:10
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/myclabs/deep-copy/src/DeepCopy/Filter/ReplaceFilter.php on line 10
+[08-Oct-2025 16:46:12 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Interface "DeepCopy\Filter\Filter" not found in /home/sipz1328/public_html/vendor/myclabs/deep-copy/src/DeepCopy/Filter/SetNullFilter.php:10
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/myclabs/deep-copy/src/DeepCopy/Filter/SetNullFilter.php on line 10
+[13-Oct-2025 11:59:00 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Interface "DeepCopy\Filter\Filter" not found in /home/sipz1328/public_html/vendor/myclabs/deep-copy/src/DeepCopy/Filter/ChainableFilter.php:8
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/myclabs/deep-copy/src/DeepCopy/Filter/ChainableFilter.php on line 8
+[13-Oct-2025 11:59:15 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Interface "DeepCopy\Filter\Filter" not found in /home/sipz1328/public_html/vendor/myclabs/deep-copy/src/DeepCopy/Filter/KeepFilter.php:5
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/myclabs/deep-copy/src/DeepCopy/Filter/KeepFilter.php on line 5
+[13-Oct-2025 11:59:16 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Interface "DeepCopy\Filter\Filter" not found in /home/sipz1328/public_html/vendor/myclabs/deep-copy/src/DeepCopy/Filter/ReplaceFilter.php:10
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/myclabs/deep-copy/src/DeepCopy/Filter/ReplaceFilter.php on line 10
+[13-Oct-2025 11:59:18 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Interface "DeepCopy\Filter\Filter" not found in /home/sipz1328/public_html/vendor/myclabs/deep-copy/src/DeepCopy/Filter/SetNullFilter.php:10
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/myclabs/deep-copy/src/DeepCopy/Filter/SetNullFilter.php on line 10
+[16-Nov-2025 11:45:35 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Interface "DeepCopy\Filter\Filter" not found in /home/sipz1328/public_html/vendor/myclabs/deep-copy/src/DeepCopy/Filter/ChainableFilter.php:8
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/myclabs/deep-copy/src/DeepCopy/Filter/ChainableFilter.php on line 8
+[16-Nov-2025 11:47:20 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Interface "DeepCopy\Filter\Filter" not found in /home/sipz1328/public_html/vendor/myclabs/deep-copy/src/DeepCopy/Filter/KeepFilter.php:5
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/myclabs/deep-copy/src/DeepCopy/Filter/KeepFilter.php on line 5
+[16-Nov-2025 11:47:35 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Interface "DeepCopy\Filter\Filter" not found in /home/sipz1328/public_html/vendor/myclabs/deep-copy/src/DeepCopy/Filter/ReplaceFilter.php:10
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/myclabs/deep-copy/src/DeepCopy/Filter/ReplaceFilter.php on line 10
+[16-Nov-2025 11:47:49 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Interface "DeepCopy\Filter\Filter" not found in /home/sipz1328/public_html/vendor/myclabs/deep-copy/src/DeepCopy/Filter/SetNullFilter.php:10
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/myclabs/deep-copy/src/DeepCopy/Filter/SetNullFilter.php on line 10

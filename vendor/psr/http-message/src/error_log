@@ -1,0 +1,48 @@
+[01-Jul-2025 11:59:16 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Interface "Psr\Http\Message\MessageInterface" not found in /home/sipz1328/public_html/vendor/psr/http-message/src/RequestInterface.php:24
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/psr/http-message/src/RequestInterface.php on line 24
+[01-Jul-2025 11:59:16 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Interface "Psr\Http\Message\MessageInterface" not found in /home/sipz1328/public_html/vendor/psr/http-message/src/ResponseInterface.php:20
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/psr/http-message/src/ResponseInterface.php on line 20
+[01-Jul-2025 11:59:16 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Interface "Psr\Http\Message\RequestInterface" not found in /home/sipz1328/public_html/vendor/psr/http-message/src/ServerRequestInterface.php:43
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/psr/http-message/src/ServerRequestInterface.php on line 43
+[03-Oct-2025 09:52:44 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Interface "Psr\Http\Message\MessageInterface" not found in /home/sipz1328/public_html/vendor/psr/http-message/src/RequestInterface.php:24
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/psr/http-message/src/RequestInterface.php on line 24
+[03-Oct-2025 09:52:44 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Interface "Psr\Http\Message\MessageInterface" not found in /home/sipz1328/public_html/vendor/psr/http-message/src/ResponseInterface.php:20
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/psr/http-message/src/ResponseInterface.php on line 20
+[03-Oct-2025 09:52:44 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Interface "Psr\Http\Message\RequestInterface" not found in /home/sipz1328/public_html/vendor/psr/http-message/src/ServerRequestInterface.php:43
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/psr/http-message/src/ServerRequestInterface.php on line 43
+[13-Oct-2025 13:03:38 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Interface "Psr\Http\Message\MessageInterface" not found in /home/sipz1328/public_html/vendor/psr/http-message/src/RequestInterface.php:24
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/psr/http-message/src/RequestInterface.php on line 24
+[13-Oct-2025 13:03:40 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Interface "Psr\Http\Message\MessageInterface" not found in /home/sipz1328/public_html/vendor/psr/http-message/src/ResponseInterface.php:20
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/psr/http-message/src/ResponseInterface.php on line 20
+[13-Oct-2025 13:03:41 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Interface "Psr\Http\Message\RequestInterface" not found in /home/sipz1328/public_html/vendor/psr/http-message/src/ServerRequestInterface.php:43
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/psr/http-message/src/ServerRequestInterface.php on line 43
+[16-Nov-2025 12:02:45 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Interface "Psr\Http\Message\MessageInterface" not found in /home/sipz1328/public_html/vendor/psr/http-message/src/RequestInterface.php:24
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/psr/http-message/src/RequestInterface.php on line 24
+[16-Nov-2025 12:02:46 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Interface "Psr\Http\Message\MessageInterface" not found in /home/sipz1328/public_html/vendor/psr/http-message/src/ResponseInterface.php:20
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/psr/http-message/src/ResponseInterface.php on line 20
+[16-Nov-2025 12:02:46 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Interface "Psr\Http\Message\RequestInterface" not found in /home/sipz1328/public_html/vendor/psr/http-message/src/ServerRequestInterface.php:43
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/psr/http-message/src/ServerRequestInterface.php on line 43

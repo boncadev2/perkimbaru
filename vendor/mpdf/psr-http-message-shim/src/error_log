@@ -1,0 +1,52 @@
+[03-Oct-2025 09:48:44 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Interface "Psr\Http\Message\RequestInterface" not found in /home/sipz1328/public_html/vendor/mpdf/psr-http-message-shim/src/Request.php:15
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/mpdf/psr-http-message-shim/src/Request.php on line 15
+[03-Oct-2025 09:48:44 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Interface "Psr\Http\Message\ResponseInterface" not found in /home/sipz1328/public_html/vendor/mpdf/psr-http-message-shim/src/Response.php:14
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/mpdf/psr-http-message-shim/src/Response.php on line 14
+[03-Oct-2025 09:48:44 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Interface "Psr\Http\Message\StreamInterface" not found in /home/sipz1328/public_html/vendor/mpdf/psr-http-message-shim/src/Stream.php:8
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/mpdf/psr-http-message-shim/src/Stream.php on line 8
+[03-Oct-2025 09:48:44 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Interface "Psr\Http\Message\UriInterface" not found in /home/sipz1328/public_html/vendor/mpdf/psr-http-message-shim/src/Uri.php:12
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/mpdf/psr-http-message-shim/src/Uri.php on line 12
+[08-Oct-2025 16:45:57 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Interface "Psr\Http\Message\RequestInterface" not found in /home/sipz1328/public_html/vendor/mpdf/psr-http-message-shim/src/Request.php:15
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/mpdf/psr-http-message-shim/src/Request.php on line 15
+[08-Oct-2025 16:45:57 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Interface "Psr\Http\Message\ResponseInterface" not found in /home/sipz1328/public_html/vendor/mpdf/psr-http-message-shim/src/Response.php:14
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/mpdf/psr-http-message-shim/src/Response.php on line 14
+[08-Oct-2025 16:45:57 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Interface "Psr\Http\Message\StreamInterface" not found in /home/sipz1328/public_html/vendor/mpdf/psr-http-message-shim/src/Stream.php:8
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/mpdf/psr-http-message-shim/src/Stream.php on line 8
+[08-Oct-2025 16:45:58 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Interface "Psr\Http\Message\UriInterface" not found in /home/sipz1328/public_html/vendor/mpdf/psr-http-message-shim/src/Uri.php:12
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/mpdf/psr-http-message-shim/src/Uri.php on line 12
+[08-Oct-2025 16:45:59 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Interface "Psr\Http\Message\UriInterface" not found in /home/sipz1328/public_html/vendor/mpdf/psr-http-message-shim/src/Uri.php:12
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/mpdf/psr-http-message-shim/src/Uri.php on line 12
+[13-Oct-2025 11:58:04 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Interface "Psr\Http\Message\RequestInterface" not found in /home/sipz1328/public_html/vendor/mpdf/psr-http-message-shim/src/Request.php:15
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/mpdf/psr-http-message-shim/src/Request.php on line 15
+[13-Oct-2025 11:58:07 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Interface "Psr\Http\Message\ResponseInterface" not found in /home/sipz1328/public_html/vendor/mpdf/psr-http-message-shim/src/Response.php:14
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/mpdf/psr-http-message-shim/src/Response.php on line 14
+[13-Oct-2025 11:58:10 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Interface "Psr\Http\Message\StreamInterface" not found in /home/sipz1328/public_html/vendor/mpdf/psr-http-message-shim/src/Stream.php:8
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/mpdf/psr-http-message-shim/src/Stream.php on line 8
+[13-Oct-2025 11:58:11 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Interface "Psr\Http\Message\UriInterface" not found in /home/sipz1328/public_html/vendor/mpdf/psr-http-message-shim/src/Uri.php:12
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/mpdf/psr-http-message-shim/src/Uri.php on line 12

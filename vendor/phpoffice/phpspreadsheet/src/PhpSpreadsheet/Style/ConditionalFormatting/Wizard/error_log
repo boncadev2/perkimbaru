@@ -1,0 +1,112 @@
+[03-Oct-2025 09:51:25 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PhpOffice\PhpSpreadsheet\Style\ConditionalFormatting\Wizard\WizardAbstract" not found in /home/sipz1328/public_html/vendor/phpoffice/phpspreadsheet/src/PhpSpreadsheet/Style/ConditionalFormatting/Wizard/Blanks.php:15
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/phpoffice/phpspreadsheet/src/PhpSpreadsheet/Style/ConditionalFormatting/Wizard/Blanks.php on line 15
+[03-Oct-2025 09:51:25 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PhpOffice\PhpSpreadsheet\Style\ConditionalFormatting\Wizard\WizardAbstract" not found in /home/sipz1328/public_html/vendor/phpoffice/phpspreadsheet/src/PhpSpreadsheet/Style/ConditionalFormatting/Wizard/CellValue.php:22
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/phpoffice/phpspreadsheet/src/PhpSpreadsheet/Style/ConditionalFormatting/Wizard/CellValue.php on line 22
+[03-Oct-2025 09:51:25 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PhpOffice\PhpSpreadsheet\Style\ConditionalFormatting\Wizard\WizardAbstract" not found in /home/sipz1328/public_html/vendor/phpoffice/phpspreadsheet/src/PhpSpreadsheet/Style/ConditionalFormatting/Wizard/DateValue.php:20
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/phpoffice/phpspreadsheet/src/PhpSpreadsheet/Style/ConditionalFormatting/Wizard/DateValue.php on line 20
+[03-Oct-2025 09:51:26 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PhpOffice\PhpSpreadsheet\Style\ConditionalFormatting\Wizard\WizardAbstract" not found in /home/sipz1328/public_html/vendor/phpoffice/phpspreadsheet/src/PhpSpreadsheet/Style/ConditionalFormatting/Wizard/Errors.php:13
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/phpoffice/phpspreadsheet/src/PhpSpreadsheet/Style/ConditionalFormatting/Wizard/Errors.php on line 13
+[03-Oct-2025 09:51:26 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PhpOffice\PhpSpreadsheet\Style\ConditionalFormatting\Wizard\WizardAbstract" not found in /home/sipz1328/public_html/vendor/phpoffice/phpspreadsheet/src/PhpSpreadsheet/Style/ConditionalFormatting/Wizard/Expression.php:12
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/phpoffice/phpspreadsheet/src/PhpSpreadsheet/Style/ConditionalFormatting/Wizard/Expression.php on line 12
+[03-Oct-2025 09:51:26 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PhpOffice\PhpSpreadsheet\Style\ConditionalFormatting\Wizard\WizardAbstract" not found in /home/sipz1328/public_html/vendor/phpoffice/phpspreadsheet/src/PhpSpreadsheet/Style/ConditionalFormatting/Wizard/TextValue.php:18
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/phpoffice/phpspreadsheet/src/PhpSpreadsheet/Style/ConditionalFormatting/Wizard/TextValue.php on line 18
+[08-Oct-2025 16:52:21 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PhpOffice\PhpSpreadsheet\Style\ConditionalFormatting\Wizard\WizardAbstract" not found in /home/sipz1328/public_html/vendor/phpoffice/phpspreadsheet/src/PhpSpreadsheet/Style/ConditionalFormatting/Wizard/Blanks.php:15
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/phpoffice/phpspreadsheet/src/PhpSpreadsheet/Style/ConditionalFormatting/Wizard/Blanks.php on line 15
+[08-Oct-2025 16:52:21 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PhpOffice\PhpSpreadsheet\Style\ConditionalFormatting\Wizard\WizardAbstract" not found in /home/sipz1328/public_html/vendor/phpoffice/phpspreadsheet/src/PhpSpreadsheet/Style/ConditionalFormatting/Wizard/CellValue.php:22
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/phpoffice/phpspreadsheet/src/PhpSpreadsheet/Style/ConditionalFormatting/Wizard/CellValue.php on line 22
+[08-Oct-2025 16:52:22 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PhpOffice\PhpSpreadsheet\Style\ConditionalFormatting\Wizard\WizardAbstract" not found in /home/sipz1328/public_html/vendor/phpoffice/phpspreadsheet/src/PhpSpreadsheet/Style/ConditionalFormatting/Wizard/DateValue.php:20
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/phpoffice/phpspreadsheet/src/PhpSpreadsheet/Style/ConditionalFormatting/Wizard/DateValue.php on line 20
+[08-Oct-2025 16:52:22 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PhpOffice\PhpSpreadsheet\Style\ConditionalFormatting\Wizard\WizardAbstract" not found in /home/sipz1328/public_html/vendor/phpoffice/phpspreadsheet/src/PhpSpreadsheet/Style/ConditionalFormatting/Wizard/Duplicates.php:12
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/phpoffice/phpspreadsheet/src/PhpSpreadsheet/Style/ConditionalFormatting/Wizard/Duplicates.php on line 12
+[08-Oct-2025 16:52:23 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PhpOffice\PhpSpreadsheet\Style\ConditionalFormatting\Wizard\WizardAbstract" not found in /home/sipz1328/public_html/vendor/phpoffice/phpspreadsheet/src/PhpSpreadsheet/Style/ConditionalFormatting/Wizard/Errors.php:13
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/phpoffice/phpspreadsheet/src/PhpSpreadsheet/Style/ConditionalFormatting/Wizard/Errors.php on line 13
+[08-Oct-2025 16:52:23 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PhpOffice\PhpSpreadsheet\Style\ConditionalFormatting\Wizard\WizardAbstract" not found in /home/sipz1328/public_html/vendor/phpoffice/phpspreadsheet/src/PhpSpreadsheet/Style/ConditionalFormatting/Wizard/Expression.php:12
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/phpoffice/phpspreadsheet/src/PhpSpreadsheet/Style/ConditionalFormatting/Wizard/Expression.php on line 12
+[08-Oct-2025 16:52:23 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PhpOffice\PhpSpreadsheet\Style\ConditionalFormatting\Wizard\WizardAbstract" not found in /home/sipz1328/public_html/vendor/phpoffice/phpspreadsheet/src/PhpSpreadsheet/Style/ConditionalFormatting/Wizard/TextValue.php:18
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/phpoffice/phpspreadsheet/src/PhpSpreadsheet/Style/ConditionalFormatting/Wizard/TextValue.php on line 18
+[08-Oct-2025 16:52:26 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PhpOffice\PhpSpreadsheet\Style\ConditionalFormatting\Wizard\WizardAbstract" not found in /home/sipz1328/public_html/vendor/phpoffice/phpspreadsheet/src/PhpSpreadsheet/Style/ConditionalFormatting/Wizard/TextValue.php:18
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/phpoffice/phpspreadsheet/src/PhpSpreadsheet/Style/ConditionalFormatting/Wizard/TextValue.php on line 18
+[13-Oct-2025 12:39:30 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PhpOffice\PhpSpreadsheet\Style\ConditionalFormatting\Wizard\WizardAbstract" not found in /home/sipz1328/public_html/vendor/phpoffice/phpspreadsheet/src/PhpSpreadsheet/Style/ConditionalFormatting/Wizard/Blanks.php:15
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/phpoffice/phpspreadsheet/src/PhpSpreadsheet/Style/ConditionalFormatting/Wizard/Blanks.php on line 15
+[13-Oct-2025 12:39:32 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PhpOffice\PhpSpreadsheet\Style\ConditionalFormatting\Wizard\WizardAbstract" not found in /home/sipz1328/public_html/vendor/phpoffice/phpspreadsheet/src/PhpSpreadsheet/Style/ConditionalFormatting/Wizard/CellValue.php:22
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/phpoffice/phpspreadsheet/src/PhpSpreadsheet/Style/ConditionalFormatting/Wizard/CellValue.php on line 22
+[13-Oct-2025 12:39:34 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PhpOffice\PhpSpreadsheet\Style\ConditionalFormatting\Wizard\WizardAbstract" not found in /home/sipz1328/public_html/vendor/phpoffice/phpspreadsheet/src/PhpSpreadsheet/Style/ConditionalFormatting/Wizard/DateValue.php:20
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/phpoffice/phpspreadsheet/src/PhpSpreadsheet/Style/ConditionalFormatting/Wizard/DateValue.php on line 20
+[13-Oct-2025 12:39:36 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PhpOffice\PhpSpreadsheet\Style\ConditionalFormatting\Wizard\WizardAbstract" not found in /home/sipz1328/public_html/vendor/phpoffice/phpspreadsheet/src/PhpSpreadsheet/Style/ConditionalFormatting/Wizard/Duplicates.php:12
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/phpoffice/phpspreadsheet/src/PhpSpreadsheet/Style/ConditionalFormatting/Wizard/Duplicates.php on line 12
+[13-Oct-2025 12:39:38 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PhpOffice\PhpSpreadsheet\Style\ConditionalFormatting\Wizard\WizardAbstract" not found in /home/sipz1328/public_html/vendor/phpoffice/phpspreadsheet/src/PhpSpreadsheet/Style/ConditionalFormatting/Wizard/Errors.php:13
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/phpoffice/phpspreadsheet/src/PhpSpreadsheet/Style/ConditionalFormatting/Wizard/Errors.php on line 13
+[13-Oct-2025 12:39:40 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PhpOffice\PhpSpreadsheet\Style\ConditionalFormatting\Wizard\WizardAbstract" not found in /home/sipz1328/public_html/vendor/phpoffice/phpspreadsheet/src/PhpSpreadsheet/Style/ConditionalFormatting/Wizard/Expression.php:12
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/phpoffice/phpspreadsheet/src/PhpSpreadsheet/Style/ConditionalFormatting/Wizard/Expression.php on line 12
+[13-Oct-2025 12:39:43 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PhpOffice\PhpSpreadsheet\Style\ConditionalFormatting\Wizard\WizardAbstract" not found in /home/sipz1328/public_html/vendor/phpoffice/phpspreadsheet/src/PhpSpreadsheet/Style/ConditionalFormatting/Wizard/TextValue.php:18
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/phpoffice/phpspreadsheet/src/PhpSpreadsheet/Style/ConditionalFormatting/Wizard/TextValue.php on line 18
+[16-Nov-2025 11:58:51 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PhpOffice\PhpSpreadsheet\Style\ConditionalFormatting\Wizard\WizardAbstract" not found in /home/sipz1328/public_html/vendor/phpoffice/phpspreadsheet/src/PhpSpreadsheet/Style/ConditionalFormatting/Wizard/Blanks.php:15
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/phpoffice/phpspreadsheet/src/PhpSpreadsheet/Style/ConditionalFormatting/Wizard/Blanks.php on line 15
+[16-Nov-2025 11:58:51 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PhpOffice\PhpSpreadsheet\Style\ConditionalFormatting\Wizard\WizardAbstract" not found in /home/sipz1328/public_html/vendor/phpoffice/phpspreadsheet/src/PhpSpreadsheet/Style/ConditionalFormatting/Wizard/CellValue.php:22
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/phpoffice/phpspreadsheet/src/PhpSpreadsheet/Style/ConditionalFormatting/Wizard/CellValue.php on line 22
+[16-Nov-2025 11:58:51 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PhpOffice\PhpSpreadsheet\Style\ConditionalFormatting\Wizard\WizardAbstract" not found in /home/sipz1328/public_html/vendor/phpoffice/phpspreadsheet/src/PhpSpreadsheet/Style/ConditionalFormatting/Wizard/DateValue.php:20
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/phpoffice/phpspreadsheet/src/PhpSpreadsheet/Style/ConditionalFormatting/Wizard/DateValue.php on line 20
+[16-Nov-2025 11:58:53 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PhpOffice\PhpSpreadsheet\Style\ConditionalFormatting\Wizard\WizardAbstract" not found in /home/sipz1328/public_html/vendor/phpoffice/phpspreadsheet/src/PhpSpreadsheet/Style/ConditionalFormatting/Wizard/Duplicates.php:12
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/phpoffice/phpspreadsheet/src/PhpSpreadsheet/Style/ConditionalFormatting/Wizard/Duplicates.php on line 12
+[16-Nov-2025 11:58:53 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PhpOffice\PhpSpreadsheet\Style\ConditionalFormatting\Wizard\WizardAbstract" not found in /home/sipz1328/public_html/vendor/phpoffice/phpspreadsheet/src/PhpSpreadsheet/Style/ConditionalFormatting/Wizard/Errors.php:13
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/phpoffice/phpspreadsheet/src/PhpSpreadsheet/Style/ConditionalFormatting/Wizard/Errors.php on line 13
+[16-Nov-2025 11:58:53 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PhpOffice\PhpSpreadsheet\Style\ConditionalFormatting\Wizard\WizardAbstract" not found in /home/sipz1328/public_html/vendor/phpoffice/phpspreadsheet/src/PhpSpreadsheet/Style/ConditionalFormatting/Wizard/Expression.php:12
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/phpoffice/phpspreadsheet/src/PhpSpreadsheet/Style/ConditionalFormatting/Wizard/Expression.php on line 12
+[16-Nov-2025 11:58:53 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PhpOffice\PhpSpreadsheet\Style\ConditionalFormatting\Wizard\WizardAbstract" not found in /home/sipz1328/public_html/vendor/phpoffice/phpspreadsheet/src/PhpSpreadsheet/Style/ConditionalFormatting/Wizard/TextValue.php:18
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/phpoffice/phpspreadsheet/src/PhpSpreadsheet/Style/ConditionalFormatting/Wizard/TextValue.php on line 18

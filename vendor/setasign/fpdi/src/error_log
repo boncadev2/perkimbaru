@@ -1,0 +1,36 @@
+[01-Jul-2025 12:11:03 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "setasign\Fpdi\FpdfTpl" not found in /home/sipz1328/public_html/vendor/setasign/fpdi/src/Fpdi.php:23
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/setasign/fpdi/src/Fpdi.php on line 23
+[01-Jul-2025 12:11:04 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "setasign\Fpdi\Tcpdf\Fpdi" not found in /home/sipz1328/public_html/vendor/setasign/fpdi/src/TcpdfFpdi.php:20
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/setasign/fpdi/src/TcpdfFpdi.php on line 20
+[01-Jul-2025 12:11:11 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "FPDF" not found in /home/sipz1328/public_html/vendor/setasign/fpdi/src/FpdfTpl.php:18
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/setasign/fpdi/src/FpdfTpl.php on line 18
+[13-Oct-2025 13:09:34 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "FPDF" not found in /home/sipz1328/public_html/vendor/setasign/fpdi/src/FpdfTpl.php:18
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/setasign/fpdi/src/FpdfTpl.php on line 18
+[13-Oct-2025 13:09:38 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "setasign\Fpdi\FpdfTpl" not found in /home/sipz1328/public_html/vendor/setasign/fpdi/src/Fpdi.php:23
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/setasign/fpdi/src/Fpdi.php on line 23
+[13-Oct-2025 13:11:15 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "setasign\Fpdi\Tcpdf\Fpdi" not found in /home/sipz1328/public_html/vendor/setasign/fpdi/src/TcpdfFpdi.php:20
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/setasign/fpdi/src/TcpdfFpdi.php on line 20
+[16-Nov-2025 12:03:28 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "FPDF" not found in /home/sipz1328/public_html/vendor/setasign/fpdi/src/FpdfTpl.php:18
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/setasign/fpdi/src/FpdfTpl.php on line 18
+[16-Nov-2025 12:03:29 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "setasign\Fpdi\FpdfTpl" not found in /home/sipz1328/public_html/vendor/setasign/fpdi/src/Fpdi.php:23
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/setasign/fpdi/src/Fpdi.php on line 23
+[16-Nov-2025 12:03:35 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "setasign\Fpdi\Tcpdf\Fpdi" not found in /home/sipz1328/public_html/vendor/setasign/fpdi/src/TcpdfFpdi.php:20
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/setasign/fpdi/src/TcpdfFpdi.php on line 20

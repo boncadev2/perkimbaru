@@ -1,0 +1,72 @@
+[01-Jul-2025 12:00:26 Asia/Jakarta] PHP Warning:  include(/home/sipz1328/public_html/vendor/markbaker/complex/examples/../vendor/autoload.php): Failed to open stream: No such file or directory in /home/sipz1328/public_html/vendor/markbaker/complex/examples/testFunctions.php on line 5
+[01-Jul-2025 12:00:26 Asia/Jakarta] PHP Warning:  include(): Failed opening '/home/sipz1328/public_html/vendor/markbaker/complex/examples/../vendor/autoload.php' for inclusion (include_path='.:/opt/alt/php82/usr/share/pear:/opt/alt/php82/usr/share/php:/usr/share/pear:/usr/share/php') in /home/sipz1328/public_html/vendor/markbaker/complex/examples/testFunctions.php on line 5
+[01-Jul-2025 12:00:26 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "Complex\Complex" not found in /home/sipz1328/public_html/vendor/markbaker/complex/examples/testFunctions.php:43
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/markbaker/complex/examples/testFunctions.php on line 43
+[01-Jul-2025 12:00:27 Asia/Jakarta] PHP Warning:  include(/home/sipz1328/public_html/vendor/markbaker/complex/examples/../vendor/autoload.php): Failed to open stream: No such file or directory in /home/sipz1328/public_html/vendor/markbaker/complex/examples/testOperations.php on line 6
+[01-Jul-2025 12:00:27 Asia/Jakarta] PHP Warning:  include(): Failed opening '/home/sipz1328/public_html/vendor/markbaker/complex/examples/../vendor/autoload.php' for inclusion (include_path='.:/opt/alt/php82/usr/share/pear:/opt/alt/php82/usr/share/php:/usr/share/pear:/usr/share/php') in /home/sipz1328/public_html/vendor/markbaker/complex/examples/testOperations.php on line 6
+[01-Jul-2025 12:00:27 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "Complex\Complex" not found in /home/sipz1328/public_html/vendor/markbaker/complex/examples/testOperations.php:9
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/markbaker/complex/examples/testOperations.php on line 9
+[01-Jul-2025 12:00:27 Asia/Jakarta] PHP Warning:  include(/home/sipz1328/public_html/vendor/markbaker/complex/examples/../vendor/autoload.php): Failed to open stream: No such file or directory in /home/sipz1328/public_html/vendor/markbaker/complex/examples/complexTest.php on line 5
+[01-Jul-2025 12:00:27 Asia/Jakarta] PHP Warning:  include(): Failed opening '/home/sipz1328/public_html/vendor/markbaker/complex/examples/../vendor/autoload.php' for inclusion (include_path='.:/opt/alt/php82/usr/share/pear:/opt/alt/php82/usr/share/php:/usr/share/pear:/usr/share/php') in /home/sipz1328/public_html/vendor/markbaker/complex/examples/complexTest.php on line 5
+[01-Jul-2025 12:00:27 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "Complex\Complex" not found in /home/sipz1328/public_html/vendor/markbaker/complex/examples/complexTest.php:9
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/markbaker/complex/examples/complexTest.php on line 9
+[03-Oct-2025 09:45:56 Asia/Jakarta] PHP Warning:  include(/home/sipz1328/public_html/vendor/markbaker/complex/examples/../vendor/autoload.php): Failed to open stream: No such file or directory in /home/sipz1328/public_html/vendor/markbaker/complex/examples/complexTest.php on line 5
+[03-Oct-2025 09:45:56 Asia/Jakarta] PHP Warning:  include(): Failed opening '/home/sipz1328/public_html/vendor/markbaker/complex/examples/../vendor/autoload.php' for inclusion (include_path='.:/opt/alt/php82/usr/share/pear:/opt/alt/php82/usr/share/php:/usr/share/pear:/usr/share/php') in /home/sipz1328/public_html/vendor/markbaker/complex/examples/complexTest.php on line 5
+[03-Oct-2025 09:45:56 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "Complex\Complex" not found in /home/sipz1328/public_html/vendor/markbaker/complex/examples/complexTest.php:9
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/markbaker/complex/examples/complexTest.php on line 9
+[03-Oct-2025 09:45:57 Asia/Jakarta] PHP Warning:  include(/home/sipz1328/public_html/vendor/markbaker/complex/examples/../vendor/autoload.php): Failed to open stream: No such file or directory in /home/sipz1328/public_html/vendor/markbaker/complex/examples/testFunctions.php on line 5
+[03-Oct-2025 09:45:57 Asia/Jakarta] PHP Warning:  include(): Failed opening '/home/sipz1328/public_html/vendor/markbaker/complex/examples/../vendor/autoload.php' for inclusion (include_path='.:/opt/alt/php82/usr/share/pear:/opt/alt/php82/usr/share/php:/usr/share/pear:/usr/share/php') in /home/sipz1328/public_html/vendor/markbaker/complex/examples/testFunctions.php on line 5
+[03-Oct-2025 09:45:57 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "Complex\Complex" not found in /home/sipz1328/public_html/vendor/markbaker/complex/examples/testFunctions.php:43
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/markbaker/complex/examples/testFunctions.php on line 43
+[03-Oct-2025 09:45:57 Asia/Jakarta] PHP Warning:  include(/home/sipz1328/public_html/vendor/markbaker/complex/examples/../vendor/autoload.php): Failed to open stream: No such file or directory in /home/sipz1328/public_html/vendor/markbaker/complex/examples/testOperations.php on line 6
+[03-Oct-2025 09:45:57 Asia/Jakarta] PHP Warning:  include(): Failed opening '/home/sipz1328/public_html/vendor/markbaker/complex/examples/../vendor/autoload.php' for inclusion (include_path='.:/opt/alt/php82/usr/share/pear:/opt/alt/php82/usr/share/php:/usr/share/pear:/usr/share/php') in /home/sipz1328/public_html/vendor/markbaker/complex/examples/testOperations.php on line 6
+[03-Oct-2025 09:45:57 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "Complex\Complex" not found in /home/sipz1328/public_html/vendor/markbaker/complex/examples/testOperations.php:9
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/markbaker/complex/examples/testOperations.php on line 9
+[08-Oct-2025 16:41:35 Asia/Jakarta] PHP Warning:  include(/home/sipz1328/public_html/vendor/markbaker/complex/examples/../vendor/autoload.php): Failed to open stream: No such file or directory in /home/sipz1328/public_html/vendor/markbaker/complex/examples/complexTest.php on line 5
+[08-Oct-2025 16:41:35 Asia/Jakarta] PHP Warning:  include(): Failed opening '/home/sipz1328/public_html/vendor/markbaker/complex/examples/../vendor/autoload.php' for inclusion (include_path='.:/opt/alt/php82/usr/share/pear:/opt/alt/php82/usr/share/php:/usr/share/pear:/usr/share/php') in /home/sipz1328/public_html/vendor/markbaker/complex/examples/complexTest.php on line 5
+[08-Oct-2025 16:41:35 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "Complex\Complex" not found in /home/sipz1328/public_html/vendor/markbaker/complex/examples/complexTest.php:9
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/markbaker/complex/examples/complexTest.php on line 9
+[08-Oct-2025 16:41:36 Asia/Jakarta] PHP Warning:  include(/home/sipz1328/public_html/vendor/markbaker/complex/examples/../vendor/autoload.php): Failed to open stream: No such file or directory in /home/sipz1328/public_html/vendor/markbaker/complex/examples/testFunctions.php on line 5
+[08-Oct-2025 16:41:36 Asia/Jakarta] PHP Warning:  include(): Failed opening '/home/sipz1328/public_html/vendor/markbaker/complex/examples/../vendor/autoload.php' for inclusion (include_path='.:/opt/alt/php82/usr/share/pear:/opt/alt/php82/usr/share/php:/usr/share/pear:/usr/share/php') in /home/sipz1328/public_html/vendor/markbaker/complex/examples/testFunctions.php on line 5
+[08-Oct-2025 16:41:36 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "Complex\Complex" not found in /home/sipz1328/public_html/vendor/markbaker/complex/examples/testFunctions.php:43
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/markbaker/complex/examples/testFunctions.php on line 43
+[08-Oct-2025 16:41:36 Asia/Jakarta] PHP Warning:  include(/home/sipz1328/public_html/vendor/markbaker/complex/examples/../vendor/autoload.php): Failed to open stream: No such file or directory in /home/sipz1328/public_html/vendor/markbaker/complex/examples/testOperations.php on line 6
+[08-Oct-2025 16:41:36 Asia/Jakarta] PHP Warning:  include(): Failed opening '/home/sipz1328/public_html/vendor/markbaker/complex/examples/../vendor/autoload.php' for inclusion (include_path='.:/opt/alt/php82/usr/share/pear:/opt/alt/php82/usr/share/php:/usr/share/pear:/usr/share/php') in /home/sipz1328/public_html/vendor/markbaker/complex/examples/testOperations.php on line 6
+[08-Oct-2025 16:41:36 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "Complex\Complex" not found in /home/sipz1328/public_html/vendor/markbaker/complex/examples/testOperations.php:9
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/markbaker/complex/examples/testOperations.php on line 9
+[13-Oct-2025 11:27:18 Asia/Jakarta] PHP Warning:  include(/home/sipz1328/public_html/vendor/markbaker/complex/examples/../vendor/autoload.php): Failed to open stream: No such file or directory in /home/sipz1328/public_html/vendor/markbaker/complex/examples/complexTest.php on line 5
+[13-Oct-2025 11:27:18 Asia/Jakarta] PHP Warning:  include(): Failed opening '/home/sipz1328/public_html/vendor/markbaker/complex/examples/../vendor/autoload.php' for inclusion (include_path='.:/opt/alt/php82/usr/share/pear:/opt/alt/php82/usr/share/php:/usr/share/pear:/usr/share/php') in /home/sipz1328/public_html/vendor/markbaker/complex/examples/complexTest.php on line 5
+[13-Oct-2025 11:27:18 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "Complex\Complex" not found in /home/sipz1328/public_html/vendor/markbaker/complex/examples/complexTest.php:9
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/markbaker/complex/examples/complexTest.php on line 9
+[13-Oct-2025 11:27:22 Asia/Jakarta] PHP Warning:  include(/home/sipz1328/public_html/vendor/markbaker/complex/examples/../vendor/autoload.php): Failed to open stream: No such file or directory in /home/sipz1328/public_html/vendor/markbaker/complex/examples/testFunctions.php on line 5
+[13-Oct-2025 11:27:22 Asia/Jakarta] PHP Warning:  include(): Failed opening '/home/sipz1328/public_html/vendor/markbaker/complex/examples/../vendor/autoload.php' for inclusion (include_path='.:/opt/alt/php82/usr/share/pear:/opt/alt/php82/usr/share/php:/usr/share/pear:/usr/share/php') in /home/sipz1328/public_html/vendor/markbaker/complex/examples/testFunctions.php on line 5
+[13-Oct-2025 11:27:22 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "Complex\Complex" not found in /home/sipz1328/public_html/vendor/markbaker/complex/examples/testFunctions.php:43
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/markbaker/complex/examples/testFunctions.php on line 43
+[13-Oct-2025 11:27:27 Asia/Jakarta] PHP Warning:  include(/home/sipz1328/public_html/vendor/markbaker/complex/examples/../vendor/autoload.php): Failed to open stream: No such file or directory in /home/sipz1328/public_html/vendor/markbaker/complex/examples/testOperations.php on line 6
+[13-Oct-2025 11:27:27 Asia/Jakarta] PHP Warning:  include(): Failed opening '/home/sipz1328/public_html/vendor/markbaker/complex/examples/../vendor/autoload.php' for inclusion (include_path='.:/opt/alt/php82/usr/share/pear:/opt/alt/php82/usr/share/php:/usr/share/pear:/usr/share/php') in /home/sipz1328/public_html/vendor/markbaker/complex/examples/testOperations.php on line 6
+[13-Oct-2025 11:27:27 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "Complex\Complex" not found in /home/sipz1328/public_html/vendor/markbaker/complex/examples/testOperations.php:9
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/markbaker/complex/examples/testOperations.php on line 9

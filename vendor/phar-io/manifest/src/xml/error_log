@@ -1,0 +1,264 @@
+[01-Jul-2025 11:59:55 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PharIo\Manifest\ManifestElement" not found in /home/sipz1328/public_html/vendor/phar-io/manifest/src/xml/ComponentElement.php:13
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/phar-io/manifest/src/xml/ComponentElement.php on line 13
+[01-Jul-2025 11:59:56 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PharIo\Manifest\ManifestElement" not found in /home/sipz1328/public_html/vendor/phar-io/manifest/src/xml/PhpElement.php:13
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/phar-io/manifest/src/xml/PhpElement.php on line 13
+[01-Jul-2025 11:59:56 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PharIo\Manifest\ElementCollection" not found in /home/sipz1328/public_html/vendor/phar-io/manifest/src/xml/AuthorElementCollection.php:13
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/phar-io/manifest/src/xml/AuthorElementCollection.php on line 13
+[01-Jul-2025 11:59:56 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PharIo\Manifest\ManifestElement" not found in /home/sipz1328/public_html/vendor/phar-io/manifest/src/xml/CopyrightElement.php:13
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/phar-io/manifest/src/xml/CopyrightElement.php on line 13
+[01-Jul-2025 11:59:56 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PharIo\Manifest\ManifestElement" not found in /home/sipz1328/public_html/vendor/phar-io/manifest/src/xml/ContainsElement.php:13
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/phar-io/manifest/src/xml/ContainsElement.php on line 13
+[01-Jul-2025 11:59:57 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PharIo\Manifest\ElementCollection" not found in /home/sipz1328/public_html/vendor/phar-io/manifest/src/xml/ComponentElementCollection.php:13
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/phar-io/manifest/src/xml/ComponentElementCollection.php on line 13
+[01-Jul-2025 11:59:57 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PharIo\Manifest\ManifestElement" not found in /home/sipz1328/public_html/vendor/phar-io/manifest/src/xml/ExtElement.php:13
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/phar-io/manifest/src/xml/ExtElement.php on line 13
+[01-Jul-2025 11:59:59 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PharIo\Manifest\ManifestElement" not found in /home/sipz1328/public_html/vendor/phar-io/manifest/src/xml/RequiresElement.php:13
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/phar-io/manifest/src/xml/RequiresElement.php on line 13
+[01-Jul-2025 11:59:59 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PharIo\Manifest\ManifestElement" not found in /home/sipz1328/public_html/vendor/phar-io/manifest/src/xml/ExtensionElement.php:13
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/phar-io/manifest/src/xml/ExtensionElement.php on line 13
+[01-Jul-2025 12:00:00 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PharIo\Manifest\ElementCollection" not found in /home/sipz1328/public_html/vendor/phar-io/manifest/src/xml/ExtElementCollection.php:13
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/phar-io/manifest/src/xml/ExtElementCollection.php on line 13
+[01-Jul-2025 12:00:00 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PharIo\Manifest\ManifestElement" not found in /home/sipz1328/public_html/vendor/phar-io/manifest/src/xml/AuthorElement.php:13
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/phar-io/manifest/src/xml/AuthorElement.php on line 13
+[01-Jul-2025 12:00:00 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PharIo\Manifest\ManifestElement" not found in /home/sipz1328/public_html/vendor/phar-io/manifest/src/xml/LicenseElement.php:13
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/phar-io/manifest/src/xml/LicenseElement.php on line 13
+[01-Jul-2025 12:00:00 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PharIo\Manifest\ManifestElement" not found in /home/sipz1328/public_html/vendor/phar-io/manifest/src/xml/BundlesElement.php:13
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/phar-io/manifest/src/xml/BundlesElement.php on line 13
+[03-Oct-2025 09:49:58 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PharIo\Manifest\ManifestElement" not found in /home/sipz1328/public_html/vendor/phar-io/manifest/src/xml/AuthorElement.php:13
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/phar-io/manifest/src/xml/AuthorElement.php on line 13
+[03-Oct-2025 09:49:58 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PharIo\Manifest\ElementCollection" not found in /home/sipz1328/public_html/vendor/phar-io/manifest/src/xml/AuthorElementCollection.php:13
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/phar-io/manifest/src/xml/AuthorElementCollection.php on line 13
+[03-Oct-2025 09:49:58 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PharIo\Manifest\ManifestElement" not found in /home/sipz1328/public_html/vendor/phar-io/manifest/src/xml/BundlesElement.php:13
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/phar-io/manifest/src/xml/BundlesElement.php on line 13
+[03-Oct-2025 09:49:58 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PharIo\Manifest\ManifestElement" not found in /home/sipz1328/public_html/vendor/phar-io/manifest/src/xml/ComponentElement.php:13
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/phar-io/manifest/src/xml/ComponentElement.php on line 13
+[03-Oct-2025 09:49:58 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PharIo\Manifest\ElementCollection" not found in /home/sipz1328/public_html/vendor/phar-io/manifest/src/xml/ComponentElementCollection.php:13
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/phar-io/manifest/src/xml/ComponentElementCollection.php on line 13
+[03-Oct-2025 09:49:58 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PharIo\Manifest\ManifestElement" not found in /home/sipz1328/public_html/vendor/phar-io/manifest/src/xml/ContainsElement.php:13
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/phar-io/manifest/src/xml/ContainsElement.php on line 13
+[03-Oct-2025 09:49:59 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PharIo\Manifest\ManifestElement" not found in /home/sipz1328/public_html/vendor/phar-io/manifest/src/xml/CopyrightElement.php:13
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/phar-io/manifest/src/xml/CopyrightElement.php on line 13
+[03-Oct-2025 09:49:59 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PharIo\Manifest\ManifestElement" not found in /home/sipz1328/public_html/vendor/phar-io/manifest/src/xml/ExtElement.php:13
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/phar-io/manifest/src/xml/ExtElement.php on line 13
+[03-Oct-2025 09:49:59 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PharIo\Manifest\ElementCollection" not found in /home/sipz1328/public_html/vendor/phar-io/manifest/src/xml/ExtElementCollection.php:13
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/phar-io/manifest/src/xml/ExtElementCollection.php on line 13
+[03-Oct-2025 09:49:59 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PharIo\Manifest\ManifestElement" not found in /home/sipz1328/public_html/vendor/phar-io/manifest/src/xml/ExtensionElement.php:13
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/phar-io/manifest/src/xml/ExtensionElement.php on line 13
+[03-Oct-2025 09:49:59 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PharIo\Manifest\ManifestElement" not found in /home/sipz1328/public_html/vendor/phar-io/manifest/src/xml/LicenseElement.php:13
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/phar-io/manifest/src/xml/LicenseElement.php on line 13
+[03-Oct-2025 09:50:00 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PharIo\Manifest\ManifestElement" not found in /home/sipz1328/public_html/vendor/phar-io/manifest/src/xml/PhpElement.php:13
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/phar-io/manifest/src/xml/PhpElement.php on line 13
+[03-Oct-2025 09:50:00 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PharIo\Manifest\ManifestElement" not found in /home/sipz1328/public_html/vendor/phar-io/manifest/src/xml/RequiresElement.php:13
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/phar-io/manifest/src/xml/RequiresElement.php on line 13
+[08-Oct-2025 16:48:33 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PharIo\Manifest\ManifestElement" not found in /home/sipz1328/public_html/vendor/phar-io/manifest/src/xml/AuthorElement.php:13
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/phar-io/manifest/src/xml/AuthorElement.php on line 13
+[08-Oct-2025 16:48:34 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PharIo\Manifest\ElementCollection" not found in /home/sipz1328/public_html/vendor/phar-io/manifest/src/xml/AuthorElementCollection.php:13
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/phar-io/manifest/src/xml/AuthorElementCollection.php on line 13
+[08-Oct-2025 16:48:34 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PharIo\Manifest\ManifestElement" not found in /home/sipz1328/public_html/vendor/phar-io/manifest/src/xml/BundlesElement.php:13
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/phar-io/manifest/src/xml/BundlesElement.php on line 13
+[08-Oct-2025 16:48:34 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PharIo\Manifest\ManifestElement" not found in /home/sipz1328/public_html/vendor/phar-io/manifest/src/xml/ComponentElement.php:13
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/phar-io/manifest/src/xml/ComponentElement.php on line 13
+[08-Oct-2025 16:48:34 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PharIo\Manifest\ElementCollection" not found in /home/sipz1328/public_html/vendor/phar-io/manifest/src/xml/ComponentElementCollection.php:13
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/phar-io/manifest/src/xml/ComponentElementCollection.php on line 13
+[08-Oct-2025 16:48:35 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PharIo\Manifest\ManifestElement" not found in /home/sipz1328/public_html/vendor/phar-io/manifest/src/xml/ContainsElement.php:13
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/phar-io/manifest/src/xml/ContainsElement.php on line 13
+[08-Oct-2025 16:48:35 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PharIo\Manifest\ElementCollection" not found in /home/sipz1328/public_html/vendor/phar-io/manifest/src/xml/ComponentElementCollection.php:13
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/phar-io/manifest/src/xml/ComponentElementCollection.php on line 13
+[08-Oct-2025 16:48:35 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PharIo\Manifest\ManifestElement" not found in /home/sipz1328/public_html/vendor/phar-io/manifest/src/xml/CopyrightElement.php:13
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/phar-io/manifest/src/xml/CopyrightElement.php on line 13
+[08-Oct-2025 16:48:36 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PharIo\Manifest\ManifestElement" not found in /home/sipz1328/public_html/vendor/phar-io/manifest/src/xml/ExtElement.php:13
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/phar-io/manifest/src/xml/ExtElement.php on line 13
+[08-Oct-2025 16:48:37 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PharIo\Manifest\ElementCollection" not found in /home/sipz1328/public_html/vendor/phar-io/manifest/src/xml/ExtElementCollection.php:13
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/phar-io/manifest/src/xml/ExtElementCollection.php on line 13
+[08-Oct-2025 16:48:37 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PharIo\Manifest\ManifestElement" not found in /home/sipz1328/public_html/vendor/phar-io/manifest/src/xml/ExtensionElement.php:13
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/phar-io/manifest/src/xml/ExtensionElement.php on line 13
+[08-Oct-2025 16:48:37 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PharIo\Manifest\ManifestElement" not found in /home/sipz1328/public_html/vendor/phar-io/manifest/src/xml/LicenseElement.php:13
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/phar-io/manifest/src/xml/LicenseElement.php on line 13
+[08-Oct-2025 16:48:39 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PharIo\Manifest\ManifestElement" not found in /home/sipz1328/public_html/vendor/phar-io/manifest/src/xml/PhpElement.php:13
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/phar-io/manifest/src/xml/PhpElement.php on line 13
+[08-Oct-2025 16:48:39 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PharIo\Manifest\ManifestElement" not found in /home/sipz1328/public_html/vendor/phar-io/manifest/src/xml/RequiresElement.php:13
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/phar-io/manifest/src/xml/RequiresElement.php on line 13
+[13-Oct-2025 12:15:13 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PharIo\Manifest\ManifestElement" not found in /home/sipz1328/public_html/vendor/phar-io/manifest/src/xml/AuthorElement.php:13
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/phar-io/manifest/src/xml/AuthorElement.php on line 13
+[13-Oct-2025 12:15:15 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PharIo\Manifest\ElementCollection" not found in /home/sipz1328/public_html/vendor/phar-io/manifest/src/xml/AuthorElementCollection.php:13
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/phar-io/manifest/src/xml/AuthorElementCollection.php on line 13
+[13-Oct-2025 12:15:18 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PharIo\Manifest\ManifestElement" not found in /home/sipz1328/public_html/vendor/phar-io/manifest/src/xml/BundlesElement.php:13
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/phar-io/manifest/src/xml/BundlesElement.php on line 13
+[13-Oct-2025 12:15:20 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PharIo\Manifest\ManifestElement" not found in /home/sipz1328/public_html/vendor/phar-io/manifest/src/xml/ComponentElement.php:13
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/phar-io/manifest/src/xml/ComponentElement.php on line 13
+[13-Oct-2025 12:15:22 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PharIo\Manifest\ElementCollection" not found in /home/sipz1328/public_html/vendor/phar-io/manifest/src/xml/ComponentElementCollection.php:13
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/phar-io/manifest/src/xml/ComponentElementCollection.php on line 13
+[13-Oct-2025 12:15:24 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PharIo\Manifest\ManifestElement" not found in /home/sipz1328/public_html/vendor/phar-io/manifest/src/xml/ContainsElement.php:13
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/phar-io/manifest/src/xml/ContainsElement.php on line 13
+[13-Oct-2025 12:15:26 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PharIo\Manifest\ManifestElement" not found in /home/sipz1328/public_html/vendor/phar-io/manifest/src/xml/CopyrightElement.php:13
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/phar-io/manifest/src/xml/CopyrightElement.php on line 13
+[13-Oct-2025 12:15:31 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PharIo\Manifest\ManifestElement" not found in /home/sipz1328/public_html/vendor/phar-io/manifest/src/xml/ExtElement.php:13
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/phar-io/manifest/src/xml/ExtElement.php on line 13
+[13-Oct-2025 12:15:33 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PharIo\Manifest\ElementCollection" not found in /home/sipz1328/public_html/vendor/phar-io/manifest/src/xml/ExtElementCollection.php:13
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/phar-io/manifest/src/xml/ExtElementCollection.php on line 13
+[13-Oct-2025 12:15:35 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PharIo\Manifest\ManifestElement" not found in /home/sipz1328/public_html/vendor/phar-io/manifest/src/xml/ExtensionElement.php:13
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/phar-io/manifest/src/xml/ExtensionElement.php on line 13
+[13-Oct-2025 12:15:37 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PharIo\Manifest\ManifestElement" not found in /home/sipz1328/public_html/vendor/phar-io/manifest/src/xml/LicenseElement.php:13
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/phar-io/manifest/src/xml/LicenseElement.php on line 13
+[13-Oct-2025 12:15:45 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PharIo\Manifest\ManifestElement" not found in /home/sipz1328/public_html/vendor/phar-io/manifest/src/xml/PhpElement.php:13
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/phar-io/manifest/src/xml/PhpElement.php on line 13
+[13-Oct-2025 12:15:48 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PharIo\Manifest\ManifestElement" not found in /home/sipz1328/public_html/vendor/phar-io/manifest/src/xml/RequiresElement.php:13
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/phar-io/manifest/src/xml/RequiresElement.php on line 13
+[16-Nov-2025 11:55:40 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PharIo\Manifest\ManifestElement" not found in /home/sipz1328/public_html/vendor/phar-io/manifest/src/xml/AuthorElement.php:13
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/phar-io/manifest/src/xml/AuthorElement.php on line 13
+[16-Nov-2025 11:55:40 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PharIo\Manifest\ElementCollection" not found in /home/sipz1328/public_html/vendor/phar-io/manifest/src/xml/AuthorElementCollection.php:13
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/phar-io/manifest/src/xml/AuthorElementCollection.php on line 13
+[16-Nov-2025 11:55:41 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PharIo\Manifest\ManifestElement" not found in /home/sipz1328/public_html/vendor/phar-io/manifest/src/xml/BundlesElement.php:13
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/phar-io/manifest/src/xml/BundlesElement.php on line 13
+[16-Nov-2025 11:55:41 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PharIo\Manifest\ManifestElement" not found in /home/sipz1328/public_html/vendor/phar-io/manifest/src/xml/ComponentElement.php:13
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/phar-io/manifest/src/xml/ComponentElement.php on line 13
+[16-Nov-2025 11:55:41 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PharIo\Manifest\ElementCollection" not found in /home/sipz1328/public_html/vendor/phar-io/manifest/src/xml/ComponentElementCollection.php:13
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/phar-io/manifest/src/xml/ComponentElementCollection.php on line 13
+[16-Nov-2025 11:55:41 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PharIo\Manifest\ManifestElement" not found in /home/sipz1328/public_html/vendor/phar-io/manifest/src/xml/ContainsElement.php:13
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/phar-io/manifest/src/xml/ContainsElement.php on line 13
+[16-Nov-2025 11:55:41 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PharIo\Manifest\ManifestElement" not found in /home/sipz1328/public_html/vendor/phar-io/manifest/src/xml/CopyrightElement.php:13
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/phar-io/manifest/src/xml/CopyrightElement.php on line 13
+[16-Nov-2025 11:55:42 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PharIo\Manifest\ManifestElement" not found in /home/sipz1328/public_html/vendor/phar-io/manifest/src/xml/ExtElement.php:13
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/phar-io/manifest/src/xml/ExtElement.php on line 13
+[16-Nov-2025 11:55:42 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PharIo\Manifest\ElementCollection" not found in /home/sipz1328/public_html/vendor/phar-io/manifest/src/xml/ExtElementCollection.php:13
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/phar-io/manifest/src/xml/ExtElementCollection.php on line 13
+[16-Nov-2025 11:55:42 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PharIo\Manifest\ManifestElement" not found in /home/sipz1328/public_html/vendor/phar-io/manifest/src/xml/ExtensionElement.php:13
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/phar-io/manifest/src/xml/ExtensionElement.php on line 13
+[16-Nov-2025 11:55:43 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PharIo\Manifest\ManifestElement" not found in /home/sipz1328/public_html/vendor/phar-io/manifest/src/xml/LicenseElement.php:13
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/phar-io/manifest/src/xml/LicenseElement.php on line 13
+[16-Nov-2025 11:55:43 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PharIo\Manifest\ManifestElement" not found in /home/sipz1328/public_html/vendor/phar-io/manifest/src/xml/PhpElement.php:13
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/phar-io/manifest/src/xml/PhpElement.php on line 13
+[16-Nov-2025 11:55:43 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PharIo\Manifest\ManifestElement" not found in /home/sipz1328/public_html/vendor/phar-io/manifest/src/xml/RequiresElement.php:13
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/phar-io/manifest/src/xml/RequiresElement.php on line 13

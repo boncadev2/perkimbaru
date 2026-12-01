@@ -1,0 +1,428 @@
+[01-Jul-2025 12:01:16 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PHPUnit\Framework\AssertionFailedError" not found in /home/sipz1328/public_html/vendor/phpunit/phpunit/src/Framework/Exception/IncompleteTestError.php:15
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/phpunit/phpunit/src/Framework/Exception/IncompleteTestError.php on line 15
+[01-Jul-2025 12:01:16 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PHPUnit\Framework\AssertionFailedError" not found in /home/sipz1328/public_html/vendor/phpunit/phpunit/src/Framework/Exception/SkippedTestSuiteError.php:15
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/phpunit/phpunit/src/Framework/Exception/SkippedTestSuiteError.php on line 15
+[01-Jul-2025 12:01:17 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PHPUnit\Framework\RiskyTestError" not found in /home/sipz1328/public_html/vendor/phpunit/phpunit/src/Framework/Exception/MissingCoversAnnotationException.php:15
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/phpunit/phpunit/src/Framework/Exception/MissingCoversAnnotationException.php on line 15
+[01-Jul-2025 12:01:17 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PHPUnit\Framework\AssertionFailedError" not found in /home/sipz1328/public_html/vendor/phpunit/phpunit/src/Framework/Exception/OutputError.php:15
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/phpunit/phpunit/src/Framework/Exception/OutputError.php on line 15
+[01-Jul-2025 12:01:17 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PHPUnit\Framework\Exception" not found in /home/sipz1328/public_html/vendor/phpunit/phpunit/src/Framework/Exception/NoChildTestSuiteException.php:15
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/phpunit/phpunit/src/Framework/Exception/NoChildTestSuiteException.php on line 15
+[01-Jul-2025 12:01:18 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PHPUnit\Framework\SyntheticError" not found in /home/sipz1328/public_html/vendor/phpunit/phpunit/src/Framework/Exception/PHPTAssertionFailedError.php:15
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/phpunit/phpunit/src/Framework/Exception/PHPTAssertionFailedError.php on line 15
+[01-Jul-2025 12:01:19 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PHPUnit\Framework\Exception" not found in /home/sipz1328/public_html/vendor/phpunit/phpunit/src/Framework/Exception/InvalidDataProviderException.php:15
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/phpunit/phpunit/src/Framework/Exception/InvalidDataProviderException.php on line 15
+[01-Jul-2025 12:01:19 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PHPUnit\Framework\Exception" not found in /home/sipz1328/public_html/vendor/phpunit/phpunit/src/Framework/Exception/ComparisonMethodDoesNotDeclareBoolReturnTypeException.php:18
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/phpunit/phpunit/src/Framework/Exception/ComparisonMethodDoesNotDeclareBoolReturnTypeException.php on line 18
+[01-Jul-2025 12:01:20 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PHPUnit\Framework\Exception" not found in /home/sipz1328/public_html/vendor/phpunit/phpunit/src/Framework/Exception/InvalidArgumentException.php:20
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/phpunit/phpunit/src/Framework/Exception/InvalidArgumentException.php on line 20
+[01-Jul-2025 12:01:21 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PHPUnit\Framework\Exception" not found in /home/sipz1328/public_html/vendor/phpunit/phpunit/src/Framework/Exception/ComparisonMethodDoesNotDeclareParameterTypeException.php:18
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/phpunit/phpunit/src/Framework/Exception/ComparisonMethodDoesNotDeclareParameterTypeException.php on line 18
+[01-Jul-2025 12:01:23 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PHPUnit\Framework\Exception" not found in /home/sipz1328/public_html/vendor/phpunit/phpunit/src/Framework/Exception/ComparisonMethodDoesNotExistException.php:18
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/phpunit/phpunit/src/Framework/Exception/ComparisonMethodDoesNotExistException.php on line 18
+[01-Jul-2025 12:01:24 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PHPUnit\Framework\RiskyTestError" not found in /home/sipz1328/public_html/vendor/phpunit/phpunit/src/Framework/Exception/CoveredCodeNotExecutedException.php:15
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/phpunit/phpunit/src/Framework/Exception/CoveredCodeNotExecutedException.php on line 15
+[01-Jul-2025 12:01:25 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PHPUnit\Framework\AssertionFailedError" not found in /home/sipz1328/public_html/vendor/phpunit/phpunit/src/Framework/Exception/RiskyTestError.php:15
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/phpunit/phpunit/src/Framework/Exception/RiskyTestError.php on line 15
+[01-Jul-2025 12:01:26 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PHPUnit\Framework\Exception" not found in /home/sipz1328/public_html/vendor/phpunit/phpunit/src/Framework/Exception/AssertionFailedError.php:15
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/phpunit/phpunit/src/Framework/Exception/AssertionFailedError.php on line 15
+[01-Jul-2025 12:01:26 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PHPUnit\Framework\AssertionFailedError" not found in /home/sipz1328/public_html/vendor/phpunit/phpunit/src/Framework/Exception/SyntheticError.php:15
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/phpunit/phpunit/src/Framework/Exception/SyntheticError.php on line 15
+[01-Jul-2025 12:01:27 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PHPUnit\Framework\Exception" not found in /home/sipz1328/public_html/vendor/phpunit/phpunit/src/Framework/Exception/ActualValueIsNotAnObjectException.php:17
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/phpunit/phpunit/src/Framework/Exception/ActualValueIsNotAnObjectException.php on line 17
+[01-Jul-2025 12:01:27 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PHPUnit\Framework\Exception" not found in /home/sipz1328/public_html/vendor/phpunit/phpunit/src/Framework/Exception/Error.php:15
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/phpunit/phpunit/src/Framework/Exception/Error.php on line 15
+[01-Jul-2025 12:01:28 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PHPUnit\Framework\RiskyTestError" not found in /home/sipz1328/public_html/vendor/phpunit/phpunit/src/Framework/Exception/UnintentionallyCoveredCodeError.php:15
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/phpunit/phpunit/src/Framework/Exception/UnintentionallyCoveredCodeError.php on line 15
+[01-Jul-2025 12:01:29 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PHPUnit\Framework\SyntheticError" not found in /home/sipz1328/public_html/vendor/phpunit/phpunit/src/Framework/Exception/SyntheticSkippedError.php:15
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/phpunit/phpunit/src/Framework/Exception/SyntheticSkippedError.php on line 15
+[01-Jul-2025 12:01:30 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PHPUnit\Framework\Exception" not found in /home/sipz1328/public_html/vendor/phpunit/phpunit/src/Framework/Exception/ComparisonMethodDoesNotAcceptParameterTypeException.php:18
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/phpunit/phpunit/src/Framework/Exception/ComparisonMethodDoesNotAcceptParameterTypeException.php on line 18
+[01-Jul-2025 12:01:31 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PHPUnit\Framework\Exception" not found in /home/sipz1328/public_html/vendor/phpunit/phpunit/src/Framework/Exception/CodeCoverageException.php:15
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/phpunit/phpunit/src/Framework/Exception/CodeCoverageException.php on line 15
+[01-Jul-2025 12:01:31 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PHPUnit\Framework\Exception" not found in /home/sipz1328/public_html/vendor/phpunit/phpunit/src/Framework/Exception/Warning.php:15
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/phpunit/phpunit/src/Framework/Exception/Warning.php on line 15
+[01-Jul-2025 12:01:32 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PHPUnit\Framework\Exception" not found in /home/sipz1328/public_html/vendor/phpunit/phpunit/src/Framework/Exception/ComparisonMethodDoesNotDeclareExactlyOneParameterException.php:18
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/phpunit/phpunit/src/Framework/Exception/ComparisonMethodDoesNotDeclareExactlyOneParameterException.php on line 18
+[01-Jul-2025 12:01:32 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PHPUnit\Framework\AssertionFailedError" not found in /home/sipz1328/public_html/vendor/phpunit/phpunit/src/Framework/Exception/ExpectationFailedException.php:24
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/phpunit/phpunit/src/Framework/Exception/ExpectationFailedException.php on line 24
+[01-Jul-2025 12:01:33 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PHPUnit\Framework\AssertionFailedError" not found in /home/sipz1328/public_html/vendor/phpunit/phpunit/src/Framework/Exception/SkippedTestError.php:15
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/phpunit/phpunit/src/Framework/Exception/SkippedTestError.php on line 15
+[01-Jul-2025 12:01:34 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PHPUnit\Framework\CodeCoverageException" not found in /home/sipz1328/public_html/vendor/phpunit/phpunit/src/Framework/Exception/InvalidCoversTargetException.php:15
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/phpunit/phpunit/src/Framework/Exception/InvalidCoversTargetException.php on line 15
+[03-Oct-2025 09:51:59 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PHPUnit\Framework\Exception" not found in /home/sipz1328/public_html/vendor/phpunit/phpunit/src/Framework/Exception/ActualValueIsNotAnObjectException.php:17
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/phpunit/phpunit/src/Framework/Exception/ActualValueIsNotAnObjectException.php on line 17
+[03-Oct-2025 09:51:59 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PHPUnit\Framework\Exception" not found in /home/sipz1328/public_html/vendor/phpunit/phpunit/src/Framework/Exception/AssertionFailedError.php:15
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/phpunit/phpunit/src/Framework/Exception/AssertionFailedError.php on line 15
+[03-Oct-2025 09:51:59 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PHPUnit\Framework\Exception" not found in /home/sipz1328/public_html/vendor/phpunit/phpunit/src/Framework/Exception/CodeCoverageException.php:15
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/phpunit/phpunit/src/Framework/Exception/CodeCoverageException.php on line 15
+[03-Oct-2025 09:51:59 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PHPUnit\Framework\Exception" not found in /home/sipz1328/public_html/vendor/phpunit/phpunit/src/Framework/Exception/ComparisonMethodDoesNotAcceptParameterTypeException.php:18
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/phpunit/phpunit/src/Framework/Exception/ComparisonMethodDoesNotAcceptParameterTypeException.php on line 18
+[03-Oct-2025 09:51:59 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PHPUnit\Framework\Exception" not found in /home/sipz1328/public_html/vendor/phpunit/phpunit/src/Framework/Exception/ComparisonMethodDoesNotDeclareBoolReturnTypeException.php:18
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/phpunit/phpunit/src/Framework/Exception/ComparisonMethodDoesNotDeclareBoolReturnTypeException.php on line 18
+[03-Oct-2025 09:51:59 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PHPUnit\Framework\Exception" not found in /home/sipz1328/public_html/vendor/phpunit/phpunit/src/Framework/Exception/ComparisonMethodDoesNotDeclareExactlyOneParameterException.php:18
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/phpunit/phpunit/src/Framework/Exception/ComparisonMethodDoesNotDeclareExactlyOneParameterException.php on line 18
+[03-Oct-2025 09:51:59 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PHPUnit\Framework\Exception" not found in /home/sipz1328/public_html/vendor/phpunit/phpunit/src/Framework/Exception/ComparisonMethodDoesNotDeclareParameterTypeException.php:18
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/phpunit/phpunit/src/Framework/Exception/ComparisonMethodDoesNotDeclareParameterTypeException.php on line 18
+[03-Oct-2025 09:51:59 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PHPUnit\Framework\Exception" not found in /home/sipz1328/public_html/vendor/phpunit/phpunit/src/Framework/Exception/ComparisonMethodDoesNotExistException.php:18
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/phpunit/phpunit/src/Framework/Exception/ComparisonMethodDoesNotExistException.php on line 18
+[03-Oct-2025 09:52:00 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PHPUnit\Framework\RiskyTestError" not found in /home/sipz1328/public_html/vendor/phpunit/phpunit/src/Framework/Exception/CoveredCodeNotExecutedException.php:15
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/phpunit/phpunit/src/Framework/Exception/CoveredCodeNotExecutedException.php on line 15
+[03-Oct-2025 09:52:00 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PHPUnit\Framework\Exception" not found in /home/sipz1328/public_html/vendor/phpunit/phpunit/src/Framework/Exception/Error.php:15
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/phpunit/phpunit/src/Framework/Exception/Error.php on line 15
+[03-Oct-2025 09:52:00 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Interface "PHPUnit\Exception" not found in /home/sipz1328/public_html/vendor/phpunit/phpunit/src/Framework/Exception/Exception.php:40
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/phpunit/phpunit/src/Framework/Exception/Exception.php on line 40
+[03-Oct-2025 09:52:00 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PHPUnit\Framework\AssertionFailedError" not found in /home/sipz1328/public_html/vendor/phpunit/phpunit/src/Framework/Exception/ExpectationFailedException.php:24
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/phpunit/phpunit/src/Framework/Exception/ExpectationFailedException.php on line 24
+[03-Oct-2025 09:52:00 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PHPUnit\Framework\AssertionFailedError" not found in /home/sipz1328/public_html/vendor/phpunit/phpunit/src/Framework/Exception/IncompleteTestError.php:15
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/phpunit/phpunit/src/Framework/Exception/IncompleteTestError.php on line 15
+[03-Oct-2025 09:52:00 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PHPUnit\Framework\Exception" not found in /home/sipz1328/public_html/vendor/phpunit/phpunit/src/Framework/Exception/InvalidArgumentException.php:20
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/phpunit/phpunit/src/Framework/Exception/InvalidArgumentException.php on line 20
+[03-Oct-2025 09:52:00 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PHPUnit\Framework\CodeCoverageException" not found in /home/sipz1328/public_html/vendor/phpunit/phpunit/src/Framework/Exception/InvalidCoversTargetException.php:15
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/phpunit/phpunit/src/Framework/Exception/InvalidCoversTargetException.php on line 15
+[03-Oct-2025 09:52:00 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PHPUnit\Framework\Exception" not found in /home/sipz1328/public_html/vendor/phpunit/phpunit/src/Framework/Exception/InvalidDataProviderException.php:15
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/phpunit/phpunit/src/Framework/Exception/InvalidDataProviderException.php on line 15
+[03-Oct-2025 09:52:01 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PHPUnit\Framework\RiskyTestError" not found in /home/sipz1328/public_html/vendor/phpunit/phpunit/src/Framework/Exception/MissingCoversAnnotationException.php:15
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/phpunit/phpunit/src/Framework/Exception/MissingCoversAnnotationException.php on line 15
+[03-Oct-2025 09:52:01 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PHPUnit\Framework\Exception" not found in /home/sipz1328/public_html/vendor/phpunit/phpunit/src/Framework/Exception/NoChildTestSuiteException.php:15
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/phpunit/phpunit/src/Framework/Exception/NoChildTestSuiteException.php on line 15
+[03-Oct-2025 09:52:01 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PHPUnit\Framework\AssertionFailedError" not found in /home/sipz1328/public_html/vendor/phpunit/phpunit/src/Framework/Exception/OutputError.php:15
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/phpunit/phpunit/src/Framework/Exception/OutputError.php on line 15
+[03-Oct-2025 09:52:01 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PHPUnit\Framework\SyntheticError" not found in /home/sipz1328/public_html/vendor/phpunit/phpunit/src/Framework/Exception/PHPTAssertionFailedError.php:15
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/phpunit/phpunit/src/Framework/Exception/PHPTAssertionFailedError.php on line 15
+[03-Oct-2025 09:52:01 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PHPUnit\Framework\AssertionFailedError" not found in /home/sipz1328/public_html/vendor/phpunit/phpunit/src/Framework/Exception/RiskyTestError.php:15
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/phpunit/phpunit/src/Framework/Exception/RiskyTestError.php on line 15
+[03-Oct-2025 09:52:01 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PHPUnit\Framework\AssertionFailedError" not found in /home/sipz1328/public_html/vendor/phpunit/phpunit/src/Framework/Exception/SkippedTestError.php:15
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/phpunit/phpunit/src/Framework/Exception/SkippedTestError.php on line 15
+[03-Oct-2025 09:52:01 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PHPUnit\Framework\AssertionFailedError" not found in /home/sipz1328/public_html/vendor/phpunit/phpunit/src/Framework/Exception/SkippedTestSuiteError.php:15
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/phpunit/phpunit/src/Framework/Exception/SkippedTestSuiteError.php on line 15
+[03-Oct-2025 09:52:01 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PHPUnit\Framework\AssertionFailedError" not found in /home/sipz1328/public_html/vendor/phpunit/phpunit/src/Framework/Exception/SyntheticError.php:15
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/phpunit/phpunit/src/Framework/Exception/SyntheticError.php on line 15
+[03-Oct-2025 09:52:02 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PHPUnit\Framework\SyntheticError" not found in /home/sipz1328/public_html/vendor/phpunit/phpunit/src/Framework/Exception/SyntheticSkippedError.php:15
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/phpunit/phpunit/src/Framework/Exception/SyntheticSkippedError.php on line 15
+[03-Oct-2025 09:52:02 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PHPUnit\Framework\RiskyTestError" not found in /home/sipz1328/public_html/vendor/phpunit/phpunit/src/Framework/Exception/UnintentionallyCoveredCodeError.php:15
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/phpunit/phpunit/src/Framework/Exception/UnintentionallyCoveredCodeError.php on line 15
+[03-Oct-2025 09:52:02 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PHPUnit\Framework\Exception" not found in /home/sipz1328/public_html/vendor/phpunit/phpunit/src/Framework/Exception/Warning.php:15
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/phpunit/phpunit/src/Framework/Exception/Warning.php on line 15
+[13-Oct-2025 12:52:50 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PHPUnit\Framework\Exception" not found in /home/sipz1328/public_html/vendor/phpunit/phpunit/src/Framework/Exception/ActualValueIsNotAnObjectException.php:17
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/phpunit/phpunit/src/Framework/Exception/ActualValueIsNotAnObjectException.php on line 17
+[13-Oct-2025 12:52:52 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PHPUnit\Framework\Exception" not found in /home/sipz1328/public_html/vendor/phpunit/phpunit/src/Framework/Exception/AssertionFailedError.php:15
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/phpunit/phpunit/src/Framework/Exception/AssertionFailedError.php on line 15
+[13-Oct-2025 12:52:55 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PHPUnit\Framework\Exception" not found in /home/sipz1328/public_html/vendor/phpunit/phpunit/src/Framework/Exception/CodeCoverageException.php:15
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/phpunit/phpunit/src/Framework/Exception/CodeCoverageException.php on line 15
+[13-Oct-2025 12:52:57 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PHPUnit\Framework\Exception" not found in /home/sipz1328/public_html/vendor/phpunit/phpunit/src/Framework/Exception/ComparisonMethodDoesNotAcceptParameterTypeException.php:18
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/phpunit/phpunit/src/Framework/Exception/ComparisonMethodDoesNotAcceptParameterTypeException.php on line 18
+[13-Oct-2025 12:52:59 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PHPUnit\Framework\Exception" not found in /home/sipz1328/public_html/vendor/phpunit/phpunit/src/Framework/Exception/ComparisonMethodDoesNotDeclareBoolReturnTypeException.php:18
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/phpunit/phpunit/src/Framework/Exception/ComparisonMethodDoesNotDeclareBoolReturnTypeException.php on line 18
+[13-Oct-2025 12:53:00 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PHPUnit\Framework\Exception" not found in /home/sipz1328/public_html/vendor/phpunit/phpunit/src/Framework/Exception/ComparisonMethodDoesNotDeclareExactlyOneParameterException.php:18
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/phpunit/phpunit/src/Framework/Exception/ComparisonMethodDoesNotDeclareExactlyOneParameterException.php on line 18
+[13-Oct-2025 12:53:03 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PHPUnit\Framework\Exception" not found in /home/sipz1328/public_html/vendor/phpunit/phpunit/src/Framework/Exception/ComparisonMethodDoesNotDeclareParameterTypeException.php:18
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/phpunit/phpunit/src/Framework/Exception/ComparisonMethodDoesNotDeclareParameterTypeException.php on line 18
+[13-Oct-2025 12:53:04 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PHPUnit\Framework\Exception" not found in /home/sipz1328/public_html/vendor/phpunit/phpunit/src/Framework/Exception/ComparisonMethodDoesNotExistException.php:18
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/phpunit/phpunit/src/Framework/Exception/ComparisonMethodDoesNotExistException.php on line 18
+[13-Oct-2025 12:53:06 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PHPUnit\Framework\RiskyTestError" not found in /home/sipz1328/public_html/vendor/phpunit/phpunit/src/Framework/Exception/CoveredCodeNotExecutedException.php:15
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/phpunit/phpunit/src/Framework/Exception/CoveredCodeNotExecutedException.php on line 15
+[13-Oct-2025 12:53:09 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PHPUnit\Framework\Exception" not found in /home/sipz1328/public_html/vendor/phpunit/phpunit/src/Framework/Exception/Error.php:15
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/phpunit/phpunit/src/Framework/Exception/Error.php on line 15
+[13-Oct-2025 12:53:11 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Interface "PHPUnit\Exception" not found in /home/sipz1328/public_html/vendor/phpunit/phpunit/src/Framework/Exception/Exception.php:40
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/phpunit/phpunit/src/Framework/Exception/Exception.php on line 40
+[13-Oct-2025 12:53:13 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PHPUnit\Framework\AssertionFailedError" not found in /home/sipz1328/public_html/vendor/phpunit/phpunit/src/Framework/Exception/ExpectationFailedException.php:24
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/phpunit/phpunit/src/Framework/Exception/ExpectationFailedException.php on line 24
+[13-Oct-2025 12:53:15 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PHPUnit\Framework\AssertionFailedError" not found in /home/sipz1328/public_html/vendor/phpunit/phpunit/src/Framework/Exception/IncompleteTestError.php:15
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/phpunit/phpunit/src/Framework/Exception/IncompleteTestError.php on line 15
+[13-Oct-2025 12:53:16 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PHPUnit\Framework\Exception" not found in /home/sipz1328/public_html/vendor/phpunit/phpunit/src/Framework/Exception/InvalidArgumentException.php:20
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/phpunit/phpunit/src/Framework/Exception/InvalidArgumentException.php on line 20
+[13-Oct-2025 12:53:19 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PHPUnit\Framework\CodeCoverageException" not found in /home/sipz1328/public_html/vendor/phpunit/phpunit/src/Framework/Exception/InvalidCoversTargetException.php:15
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/phpunit/phpunit/src/Framework/Exception/InvalidCoversTargetException.php on line 15
+[13-Oct-2025 12:53:20 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PHPUnit\Framework\Exception" not found in /home/sipz1328/public_html/vendor/phpunit/phpunit/src/Framework/Exception/InvalidDataProviderException.php:15
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/phpunit/phpunit/src/Framework/Exception/InvalidDataProviderException.php on line 15
+[13-Oct-2025 12:53:22 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PHPUnit\Framework\RiskyTestError" not found in /home/sipz1328/public_html/vendor/phpunit/phpunit/src/Framework/Exception/MissingCoversAnnotationException.php:15
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/phpunit/phpunit/src/Framework/Exception/MissingCoversAnnotationException.php on line 15
+[13-Oct-2025 12:53:24 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PHPUnit\Framework\Exception" not found in /home/sipz1328/public_html/vendor/phpunit/phpunit/src/Framework/Exception/NoChildTestSuiteException.php:15
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/phpunit/phpunit/src/Framework/Exception/NoChildTestSuiteException.php on line 15
+[13-Oct-2025 12:53:25 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PHPUnit\Framework\AssertionFailedError" not found in /home/sipz1328/public_html/vendor/phpunit/phpunit/src/Framework/Exception/OutputError.php:15
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/phpunit/phpunit/src/Framework/Exception/OutputError.php on line 15
+[13-Oct-2025 12:53:27 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PHPUnit\Framework\SyntheticError" not found in /home/sipz1328/public_html/vendor/phpunit/phpunit/src/Framework/Exception/PHPTAssertionFailedError.php:15
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/phpunit/phpunit/src/Framework/Exception/PHPTAssertionFailedError.php on line 15
+[13-Oct-2025 12:53:29 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PHPUnit\Framework\AssertionFailedError" not found in /home/sipz1328/public_html/vendor/phpunit/phpunit/src/Framework/Exception/RiskyTestError.php:15
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/phpunit/phpunit/src/Framework/Exception/RiskyTestError.php on line 15
+[13-Oct-2025 12:53:31 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PHPUnit\Framework\AssertionFailedError" not found in /home/sipz1328/public_html/vendor/phpunit/phpunit/src/Framework/Exception/SkippedTestError.php:15
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/phpunit/phpunit/src/Framework/Exception/SkippedTestError.php on line 15
+[13-Oct-2025 12:53:33 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PHPUnit\Framework\AssertionFailedError" not found in /home/sipz1328/public_html/vendor/phpunit/phpunit/src/Framework/Exception/SkippedTestSuiteError.php:15
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/phpunit/phpunit/src/Framework/Exception/SkippedTestSuiteError.php on line 15
+[13-Oct-2025 12:53:35 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PHPUnit\Framework\AssertionFailedError" not found in /home/sipz1328/public_html/vendor/phpunit/phpunit/src/Framework/Exception/SyntheticError.php:15
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/phpunit/phpunit/src/Framework/Exception/SyntheticError.php on line 15
+[13-Oct-2025 12:53:36 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PHPUnit\Framework\SyntheticError" not found in /home/sipz1328/public_html/vendor/phpunit/phpunit/src/Framework/Exception/SyntheticSkippedError.php:15
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/phpunit/phpunit/src/Framework/Exception/SyntheticSkippedError.php on line 15
+[13-Oct-2025 12:53:38 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PHPUnit\Framework\RiskyTestError" not found in /home/sipz1328/public_html/vendor/phpunit/phpunit/src/Framework/Exception/UnintentionallyCoveredCodeError.php:15
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/phpunit/phpunit/src/Framework/Exception/UnintentionallyCoveredCodeError.php on line 15
+[13-Oct-2025 12:53:41 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PHPUnit\Framework\Exception" not found in /home/sipz1328/public_html/vendor/phpunit/phpunit/src/Framework/Exception/Warning.php:15
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/phpunit/phpunit/src/Framework/Exception/Warning.php on line 15
+[16-Nov-2025 12:01:18 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PHPUnit\Framework\Exception" not found in /home/sipz1328/public_html/vendor/phpunit/phpunit/src/Framework/Exception/ActualValueIsNotAnObjectException.php:17
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/phpunit/phpunit/src/Framework/Exception/ActualValueIsNotAnObjectException.php on line 17
+[16-Nov-2025 12:01:19 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PHPUnit\Framework\Exception" not found in /home/sipz1328/public_html/vendor/phpunit/phpunit/src/Framework/Exception/AssertionFailedError.php:15
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/phpunit/phpunit/src/Framework/Exception/AssertionFailedError.php on line 15
+[16-Nov-2025 12:01:19 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PHPUnit\Framework\Exception" not found in /home/sipz1328/public_html/vendor/phpunit/phpunit/src/Framework/Exception/CodeCoverageException.php:15
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/phpunit/phpunit/src/Framework/Exception/CodeCoverageException.php on line 15
+[16-Nov-2025 12:01:20 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PHPUnit\Framework\Exception" not found in /home/sipz1328/public_html/vendor/phpunit/phpunit/src/Framework/Exception/ComparisonMethodDoesNotAcceptParameterTypeException.php:18
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/phpunit/phpunit/src/Framework/Exception/ComparisonMethodDoesNotAcceptParameterTypeException.php on line 18
+[16-Nov-2025 12:01:20 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PHPUnit\Framework\Exception" not found in /home/sipz1328/public_html/vendor/phpunit/phpunit/src/Framework/Exception/ComparisonMethodDoesNotDeclareBoolReturnTypeException.php:18
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/phpunit/phpunit/src/Framework/Exception/ComparisonMethodDoesNotDeclareBoolReturnTypeException.php on line 18
+[16-Nov-2025 12:01:20 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PHPUnit\Framework\Exception" not found in /home/sipz1328/public_html/vendor/phpunit/phpunit/src/Framework/Exception/ComparisonMethodDoesNotDeclareExactlyOneParameterException.php:18
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/phpunit/phpunit/src/Framework/Exception/ComparisonMethodDoesNotDeclareExactlyOneParameterException.php on line 18
+[16-Nov-2025 12:01:21 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PHPUnit\Framework\Exception" not found in /home/sipz1328/public_html/vendor/phpunit/phpunit/src/Framework/Exception/ComparisonMethodDoesNotDeclareParameterTypeException.php:18
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/phpunit/phpunit/src/Framework/Exception/ComparisonMethodDoesNotDeclareParameterTypeException.php on line 18
+[16-Nov-2025 12:01:21 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PHPUnit\Framework\Exception" not found in /home/sipz1328/public_html/vendor/phpunit/phpunit/src/Framework/Exception/ComparisonMethodDoesNotExistException.php:18
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/phpunit/phpunit/src/Framework/Exception/ComparisonMethodDoesNotExistException.php on line 18
+[16-Nov-2025 12:01:21 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PHPUnit\Framework\RiskyTestError" not found in /home/sipz1328/public_html/vendor/phpunit/phpunit/src/Framework/Exception/CoveredCodeNotExecutedException.php:15
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/phpunit/phpunit/src/Framework/Exception/CoveredCodeNotExecutedException.php on line 15
+[16-Nov-2025 12:01:22 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PHPUnit\Framework\Exception" not found in /home/sipz1328/public_html/vendor/phpunit/phpunit/src/Framework/Exception/Error.php:15
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/phpunit/phpunit/src/Framework/Exception/Error.php on line 15
+[16-Nov-2025 12:01:22 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Interface "PHPUnit\Exception" not found in /home/sipz1328/public_html/vendor/phpunit/phpunit/src/Framework/Exception/Exception.php:40
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/phpunit/phpunit/src/Framework/Exception/Exception.php on line 40
+[16-Nov-2025 12:01:22 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PHPUnit\Framework\AssertionFailedError" not found in /home/sipz1328/public_html/vendor/phpunit/phpunit/src/Framework/Exception/ExpectationFailedException.php:24
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/phpunit/phpunit/src/Framework/Exception/ExpectationFailedException.php on line 24
+[16-Nov-2025 12:01:23 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PHPUnit\Framework\AssertionFailedError" not found in /home/sipz1328/public_html/vendor/phpunit/phpunit/src/Framework/Exception/IncompleteTestError.php:15
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/phpunit/phpunit/src/Framework/Exception/IncompleteTestError.php on line 15
+[16-Nov-2025 12:01:23 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PHPUnit\Framework\Exception" not found in /home/sipz1328/public_html/vendor/phpunit/phpunit/src/Framework/Exception/InvalidArgumentException.php:20
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/phpunit/phpunit/src/Framework/Exception/InvalidArgumentException.php on line 20
+[16-Nov-2025 12:01:23 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PHPUnit\Framework\CodeCoverageException" not found in /home/sipz1328/public_html/vendor/phpunit/phpunit/src/Framework/Exception/InvalidCoversTargetException.php:15
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/phpunit/phpunit/src/Framework/Exception/InvalidCoversTargetException.php on line 15
+[16-Nov-2025 12:01:24 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PHPUnit\Framework\Exception" not found in /home/sipz1328/public_html/vendor/phpunit/phpunit/src/Framework/Exception/InvalidDataProviderException.php:15
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/phpunit/phpunit/src/Framework/Exception/InvalidDataProviderException.php on line 15
+[16-Nov-2025 12:01:24 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PHPUnit\Framework\RiskyTestError" not found in /home/sipz1328/public_html/vendor/phpunit/phpunit/src/Framework/Exception/MissingCoversAnnotationException.php:15
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/phpunit/phpunit/src/Framework/Exception/MissingCoversAnnotationException.php on line 15
+[16-Nov-2025 12:01:24 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PHPUnit\Framework\Exception" not found in /home/sipz1328/public_html/vendor/phpunit/phpunit/src/Framework/Exception/NoChildTestSuiteException.php:15
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/phpunit/phpunit/src/Framework/Exception/NoChildTestSuiteException.php on line 15
+[16-Nov-2025 12:01:25 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PHPUnit\Framework\AssertionFailedError" not found in /home/sipz1328/public_html/vendor/phpunit/phpunit/src/Framework/Exception/OutputError.php:15
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/phpunit/phpunit/src/Framework/Exception/OutputError.php on line 15
+[16-Nov-2025 12:01:25 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PHPUnit\Framework\SyntheticError" not found in /home/sipz1328/public_html/vendor/phpunit/phpunit/src/Framework/Exception/PHPTAssertionFailedError.php:15
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/phpunit/phpunit/src/Framework/Exception/PHPTAssertionFailedError.php on line 15
+[16-Nov-2025 12:01:25 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PHPUnit\Framework\AssertionFailedError" not found in /home/sipz1328/public_html/vendor/phpunit/phpunit/src/Framework/Exception/RiskyTestError.php:15
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/phpunit/phpunit/src/Framework/Exception/RiskyTestError.php on line 15
+[16-Nov-2025 12:01:26 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PHPUnit\Framework\AssertionFailedError" not found in /home/sipz1328/public_html/vendor/phpunit/phpunit/src/Framework/Exception/SkippedTestError.php:15
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/phpunit/phpunit/src/Framework/Exception/SkippedTestError.php on line 15
+[16-Nov-2025 12:01:26 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PHPUnit\Framework\AssertionFailedError" not found in /home/sipz1328/public_html/vendor/phpunit/phpunit/src/Framework/Exception/SkippedTestSuiteError.php:15
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/phpunit/phpunit/src/Framework/Exception/SkippedTestSuiteError.php on line 15
+[16-Nov-2025 12:01:27 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PHPUnit\Framework\AssertionFailedError" not found in /home/sipz1328/public_html/vendor/phpunit/phpunit/src/Framework/Exception/SyntheticError.php:15
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/phpunit/phpunit/src/Framework/Exception/SyntheticError.php on line 15
+[16-Nov-2025 12:01:27 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PHPUnit\Framework\SyntheticError" not found in /home/sipz1328/public_html/vendor/phpunit/phpunit/src/Framework/Exception/SyntheticSkippedError.php:15
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/phpunit/phpunit/src/Framework/Exception/SyntheticSkippedError.php on line 15
+[16-Nov-2025 12:01:27 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PHPUnit\Framework\RiskyTestError" not found in /home/sipz1328/public_html/vendor/phpunit/phpunit/src/Framework/Exception/UnintentionallyCoveredCodeError.php:15
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/phpunit/phpunit/src/Framework/Exception/UnintentionallyCoveredCodeError.php on line 15
+[16-Nov-2025 12:01:28 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PHPUnit\Framework\Exception" not found in /home/sipz1328/public_html/vendor/phpunit/phpunit/src/Framework/Exception/Warning.php:15
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/phpunit/phpunit/src/Framework/Exception/Warning.php on line 15

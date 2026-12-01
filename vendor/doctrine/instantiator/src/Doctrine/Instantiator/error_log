@@ -1,0 +1,20 @@
+[01-Jul-2025 12:10:14 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Interface "Doctrine\Instantiator\InstantiatorInterface" not found in /home/sipz1328/public_html/vendor/doctrine/instantiator/src/Doctrine/Instantiator/Instantiator.php:25
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/doctrine/instantiator/src/Doctrine/Instantiator/Instantiator.php on line 25
+[03-Oct-2025 09:45:27 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Interface "Doctrine\Instantiator\InstantiatorInterface" not found in /home/sipz1328/public_html/vendor/doctrine/instantiator/src/Doctrine/Instantiator/Instantiator.php:25
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/doctrine/instantiator/src/Doctrine/Instantiator/Instantiator.php on line 25
+[08-Oct-2025 16:40:54 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Interface "Doctrine\Instantiator\InstantiatorInterface" not found in /home/sipz1328/public_html/vendor/doctrine/instantiator/src/Doctrine/Instantiator/Instantiator.php:25
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/doctrine/instantiator/src/Doctrine/Instantiator/Instantiator.php on line 25
+[08-Oct-2025 16:40:55 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Interface "Doctrine\Instantiator\InstantiatorInterface" not found in /home/sipz1328/public_html/vendor/doctrine/instantiator/src/Doctrine/Instantiator/Instantiator.php:25
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/doctrine/instantiator/src/Doctrine/Instantiator/Instantiator.php on line 25
+[13-Oct-2025 11:19:47 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Interface "Doctrine\Instantiator\InstantiatorInterface" not found in /home/sipz1328/public_html/vendor/doctrine/instantiator/src/Doctrine/Instantiator/Instantiator.php:25
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/doctrine/instantiator/src/Doctrine/Instantiator/Instantiator.php on line 25

@@ -1,0 +1,32 @@
+[01-Jul-2025 12:00:56 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Interface "SebastianBergmann\Timer\Exception" not found in /home/sipz1328/public_html/vendor/phpunit/php-timer/src/exceptions/TimeSinceStartOfRequestNotAvailableException.php:14
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/phpunit/php-timer/src/exceptions/TimeSinceStartOfRequestNotAvailableException.php on line 14
+[01-Jul-2025 12:00:56 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Interface "SebastianBergmann\Timer\Exception" not found in /home/sipz1328/public_html/vendor/phpunit/php-timer/src/exceptions/NoActiveTimerException.php:14
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/phpunit/php-timer/src/exceptions/NoActiveTimerException.php on line 14
+[03-Oct-2025 09:51:48 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Interface "SebastianBergmann\Timer\Exception" not found in /home/sipz1328/public_html/vendor/phpunit/php-timer/src/exceptions/NoActiveTimerException.php:14
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/phpunit/php-timer/src/exceptions/NoActiveTimerException.php on line 14
+[03-Oct-2025 09:51:48 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Interface "SebastianBergmann\Timer\Exception" not found in /home/sipz1328/public_html/vendor/phpunit/php-timer/src/exceptions/TimeSinceStartOfRequestNotAvailableException.php:14
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/phpunit/php-timer/src/exceptions/TimeSinceStartOfRequestNotAvailableException.php on line 14
+[13-Oct-2025 12:48:53 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Interface "SebastianBergmann\Timer\Exception" not found in /home/sipz1328/public_html/vendor/phpunit/php-timer/src/exceptions/NoActiveTimerException.php:14
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/phpunit/php-timer/src/exceptions/NoActiveTimerException.php on line 14
+[13-Oct-2025 12:48:55 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Interface "SebastianBergmann\Timer\Exception" not found in /home/sipz1328/public_html/vendor/phpunit/php-timer/src/exceptions/TimeSinceStartOfRequestNotAvailableException.php:14
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/phpunit/php-timer/src/exceptions/TimeSinceStartOfRequestNotAvailableException.php on line 14
+[16-Nov-2025 12:00:36 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Interface "SebastianBergmann\Timer\Exception" not found in /home/sipz1328/public_html/vendor/phpunit/php-timer/src/exceptions/NoActiveTimerException.php:14
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/phpunit/php-timer/src/exceptions/NoActiveTimerException.php on line 14
+[16-Nov-2025 12:00:37 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Interface "SebastianBergmann\Timer\Exception" not found in /home/sipz1328/public_html/vendor/phpunit/php-timer/src/exceptions/TimeSinceStartOfRequestNotAvailableException.php:14
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/phpunit/php-timer/src/exceptions/TimeSinceStartOfRequestNotAvailableException.php on line 14

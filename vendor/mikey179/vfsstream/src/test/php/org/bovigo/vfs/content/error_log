@@ -1,0 +1,28 @@
+[03-Oct-2025 09:46:33 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "BC_PHPUnit_Framework_TestCase" not found in /home/sipz1328/public_html/vendor/mikey179/vfsstream/src/test/php/org/bovigo/vfs/content/LargeFileContentTestCase.php:17
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/mikey179/vfsstream/src/test/php/org/bovigo/vfs/content/LargeFileContentTestCase.php on line 17
+[03-Oct-2025 09:46:34 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "BC_PHPUnit_Framework_TestCase" not found in /home/sipz1328/public_html/vendor/mikey179/vfsstream/src/test/php/org/bovigo/vfs/content/StringBasedFileContentTestCase.php:17
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/mikey179/vfsstream/src/test/php/org/bovigo/vfs/content/StringBasedFileContentTestCase.php on line 17
+[08-Oct-2025 16:42:10 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "BC_PHPUnit_Framework_TestCase" not found in /home/sipz1328/public_html/vendor/mikey179/vfsstream/src/test/php/org/bovigo/vfs/content/LargeFileContentTestCase.php:17
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/mikey179/vfsstream/src/test/php/org/bovigo/vfs/content/LargeFileContentTestCase.php on line 17
+[08-Oct-2025 16:42:11 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "BC_PHPUnit_Framework_TestCase" not found in /home/sipz1328/public_html/vendor/mikey179/vfsstream/src/test/php/org/bovigo/vfs/content/StringBasedFileContentTestCase.php:17
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/mikey179/vfsstream/src/test/php/org/bovigo/vfs/content/StringBasedFileContentTestCase.php on line 17
+[08-Oct-2025 16:42:51 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "BC_PHPUnit_Framework_TestCase" not found in /home/sipz1328/public_html/vendor/mikey179/vfsstream/src/test/php/org/bovigo/vfs/content/StringBasedFileContentTestCase.php:17
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/mikey179/vfsstream/src/test/php/org/bovigo/vfs/content/StringBasedFileContentTestCase.php on line 17
+[13-Oct-2025 11:33:51 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "BC_PHPUnit_Framework_TestCase" not found in /home/sipz1328/public_html/vendor/mikey179/vfsstream/src/test/php/org/bovigo/vfs/content/LargeFileContentTestCase.php:17
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/mikey179/vfsstream/src/test/php/org/bovigo/vfs/content/LargeFileContentTestCase.php on line 17
+[13-Oct-2025 11:33:55 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "BC_PHPUnit_Framework_TestCase" not found in /home/sipz1328/public_html/vendor/mikey179/vfsstream/src/test/php/org/bovigo/vfs/content/StringBasedFileContentTestCase.php:17
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/mikey179/vfsstream/src/test/php/org/bovigo/vfs/content/StringBasedFileContentTestCase.php on line 17

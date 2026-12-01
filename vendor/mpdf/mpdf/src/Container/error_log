@@ -1,0 +1,24 @@
+[03-Oct-2025 09:47:55 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "Mpdf\MpdfException" not found in /home/sipz1328/public_html/vendor/mpdf/mpdf/src/Container/NotFoundException.php:5
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/mpdf/mpdf/src/Container/NotFoundException.php on line 5
+[03-Oct-2025 09:47:55 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Interface "Mpdf\Container\ContainerInterface" not found in /home/sipz1328/public_html/vendor/mpdf/mpdf/src/Container/SimpleContainer.php:5
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/mpdf/mpdf/src/Container/SimpleContainer.php on line 5
+[08-Oct-2025 16:44:21 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "Mpdf\MpdfException" not found in /home/sipz1328/public_html/vendor/mpdf/mpdf/src/Container/NotFoundException.php:5
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/mpdf/mpdf/src/Container/NotFoundException.php on line 5
+[08-Oct-2025 16:44:22 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Interface "Mpdf\Container\ContainerInterface" not found in /home/sipz1328/public_html/vendor/mpdf/mpdf/src/Container/SimpleContainer.php:5
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/mpdf/mpdf/src/Container/SimpleContainer.php on line 5
+[13-Oct-2025 11:47:51 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "Mpdf\MpdfException" not found in /home/sipz1328/public_html/vendor/mpdf/mpdf/src/Container/NotFoundException.php:5
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/mpdf/mpdf/src/Container/NotFoundException.php on line 5
+[13-Oct-2025 11:47:53 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Interface "Mpdf\Container\ContainerInterface" not found in /home/sipz1328/public_html/vendor/mpdf/mpdf/src/Container/SimpleContainer.php:5
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/mpdf/mpdf/src/Container/SimpleContainer.php on line 5

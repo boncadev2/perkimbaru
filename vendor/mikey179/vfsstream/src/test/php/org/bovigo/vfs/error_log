@@ -1,0 +1,429 @@
+[03-Oct-2025 09:46:30 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "BC_PHPUnit_Framework_TestCase" not found in /home/sipz1328/public_html/vendor/mikey179/vfsstream/src/test/php/org/bovigo/vfs/vfsStreamWrapperBaseTestCase.php:14
+Stack trace:
+#0 /home/sipz1328/public_html/vendor/mikey179/vfsstream/src/test/php/org/bovigo/vfs/DirectoryIterationTestCase.php(11): require_once()
+#1 {main}
+  thrown in /home/sipz1328/public_html/vendor/mikey179/vfsstream/src/test/php/org/bovigo/vfs/vfsStreamWrapperBaseTestCase.php on line 14
+[03-Oct-2025 09:46:30 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "BC_PHPUnit_Framework_TestCase" not found in /home/sipz1328/public_html/vendor/mikey179/vfsstream/src/test/php/org/bovigo/vfs/FilenameTestCase.php:18
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/mikey179/vfsstream/src/test/php/org/bovigo/vfs/FilenameTestCase.php on line 18
+[03-Oct-2025 09:46:31 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "BC_PHPUnit_Framework_TestCase" not found in /home/sipz1328/public_html/vendor/mikey179/vfsstream/src/test/php/org/bovigo/vfs/Issue104TestCase.php:16
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/mikey179/vfsstream/src/test/php/org/bovigo/vfs/Issue104TestCase.php on line 16
+[03-Oct-2025 09:46:31 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "BC_PHPUnit_Framework_TestCase" not found in /home/sipz1328/public_html/vendor/mikey179/vfsstream/src/test/php/org/bovigo/vfs/PermissionsTestCase.php:16
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/mikey179/vfsstream/src/test/php/org/bovigo/vfs/PermissionsTestCase.php on line 16
+[03-Oct-2025 09:46:31 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "BC_PHPUnit_Framework_TestCase" not found in /home/sipz1328/public_html/vendor/mikey179/vfsstream/src/test/php/org/bovigo/vfs/QuotaTestCase.php:16
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/mikey179/vfsstream/src/test/php/org/bovigo/vfs/QuotaTestCase.php on line 16
+[03-Oct-2025 09:46:32 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "BC_PHPUnit_Framework_TestCase" not found in /home/sipz1328/public_html/vendor/mikey179/vfsstream/src/test/php/org/bovigo/vfs/UnlinkTestCase.php:16
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/mikey179/vfsstream/src/test/php/org/bovigo/vfs/UnlinkTestCase.php on line 16
+[03-Oct-2025 09:46:35 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "org\bovigo\vfs\vfsStreamAbstractContent" not found in /home/sipz1328/public_html/vendor/mikey179/vfsstream/src/test/php/org/bovigo/vfs/vfsStreamAbstractContentTestCase.php:14
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/mikey179/vfsstream/src/test/php/org/bovigo/vfs/vfsStreamAbstractContentTestCase.php on line 14
+[03-Oct-2025 09:46:35 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "BC_PHPUnit_Framework_TestCase" not found in /home/sipz1328/public_html/vendor/mikey179/vfsstream/src/test/php/org/bovigo/vfs/vfsStreamBlockTestCase.php:14
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/mikey179/vfsstream/src/test/php/org/bovigo/vfs/vfsStreamBlockTestCase.php on line 14
+[03-Oct-2025 09:46:36 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "BC_PHPUnit_Framework_TestCase" not found in /home/sipz1328/public_html/vendor/mikey179/vfsstream/src/test/php/org/bovigo/vfs/vfsStreamContainerIteratorTestCase.php:14
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/mikey179/vfsstream/src/test/php/org/bovigo/vfs/vfsStreamContainerIteratorTestCase.php on line 14
+[03-Oct-2025 09:46:36 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "BC_PHPUnit_Framework_TestCase" not found in /home/sipz1328/public_html/vendor/mikey179/vfsstream/src/test/php/org/bovigo/vfs/vfsStreamDirectoryIssue18TestCase.php:16
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/mikey179/vfsstream/src/test/php/org/bovigo/vfs/vfsStreamDirectoryIssue18TestCase.php on line 16
+[03-Oct-2025 09:46:36 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "BC_PHPUnit_Framework_TestCase" not found in /home/sipz1328/public_html/vendor/mikey179/vfsstream/src/test/php/org/bovigo/vfs/vfsStreamDirectoryIssue134TestCase.php:13
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/mikey179/vfsstream/src/test/php/org/bovigo/vfs/vfsStreamDirectoryIssue134TestCase.php on line 13
+[03-Oct-2025 09:46:37 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "BC_PHPUnit_Framework_TestCase" not found in /home/sipz1328/public_html/vendor/mikey179/vfsstream/src/test/php/org/bovigo/vfs/vfsStreamDirectoryTestCase.php:14
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/mikey179/vfsstream/src/test/php/org/bovigo/vfs/vfsStreamDirectoryTestCase.php on line 14
+[03-Oct-2025 09:46:37 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "BC_PHPUnit_Framework_TestCase" not found in /home/sipz1328/public_html/vendor/mikey179/vfsstream/src/test/php/org/bovigo/vfs/vfsStreamExLockTestCase.php:17
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/mikey179/vfsstream/src/test/php/org/bovigo/vfs/vfsStreamExLockTestCase.php on line 17
+[03-Oct-2025 09:46:38 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "BC_PHPUnit_Framework_TestCase" not found in /home/sipz1328/public_html/vendor/mikey179/vfsstream/src/test/php/org/bovigo/vfs/vfsStreamFileTestCase.php:14
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/mikey179/vfsstream/src/test/php/org/bovigo/vfs/vfsStreamFileTestCase.php on line 14
+[03-Oct-2025 09:46:38 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "BC_PHPUnit_Framework_TestCase" not found in /home/sipz1328/public_html/vendor/mikey179/vfsstream/src/test/php/org/bovigo/vfs/vfsStreamGlobTestCase.php:17
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/mikey179/vfsstream/src/test/php/org/bovigo/vfs/vfsStreamGlobTestCase.php on line 17
+[03-Oct-2025 09:46:39 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "BC_PHPUnit_Framework_TestCase" not found in /home/sipz1328/public_html/vendor/mikey179/vfsstream/src/test/php/org/bovigo/vfs/vfsStreamResolveIncludePathTestCase.php:17
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/mikey179/vfsstream/src/test/php/org/bovigo/vfs/vfsStreamResolveIncludePathTestCase.php on line 17
+[03-Oct-2025 09:46:39 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "BC_PHPUnit_Framework_TestCase" not found in /home/sipz1328/public_html/vendor/mikey179/vfsstream/src/test/php/org/bovigo/vfs/vfsStreamTestCase.php:17
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/mikey179/vfsstream/src/test/php/org/bovigo/vfs/vfsStreamTestCase.php on line 17
+[03-Oct-2025 09:46:39 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "BC_PHPUnit_Framework_TestCase" not found in /home/sipz1328/public_html/vendor/mikey179/vfsstream/src/test/php/org/bovigo/vfs/vfsStreamUmaskTestCase.php:18
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/mikey179/vfsstream/src/test/php/org/bovigo/vfs/vfsStreamUmaskTestCase.php on line 18
+[03-Oct-2025 09:46:40 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "org\bovigo\vfs\vfsStreamWrapper" not found in /home/sipz1328/public_html/vendor/mikey179/vfsstream/src/test/php/org/bovigo/vfs/vfsStreamWrapperAlreadyRegisteredTestCase.php:14
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/mikey179/vfsstream/src/test/php/org/bovigo/vfs/vfsStreamWrapperAlreadyRegisteredTestCase.php on line 14
+[03-Oct-2025 09:46:40 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "BC_PHPUnit_Framework_TestCase" not found in /home/sipz1328/public_html/vendor/mikey179/vfsstream/src/test/php/org/bovigo/vfs/vfsStreamWrapperBaseTestCase.php:14
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/mikey179/vfsstream/src/test/php/org/bovigo/vfs/vfsStreamWrapperBaseTestCase.php on line 14
+[03-Oct-2025 09:46:41 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "BC_PHPUnit_Framework_TestCase" not found in /home/sipz1328/public_html/vendor/mikey179/vfsstream/src/test/php/org/bovigo/vfs/vfsStreamWrapperDirSeparatorTestCase.php:17
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/mikey179/vfsstream/src/test/php/org/bovigo/vfs/vfsStreamWrapperDirSeparatorTestCase.php on line 17
+[03-Oct-2025 09:46:41 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "BC_PHPUnit_Framework_TestCase" not found in /home/sipz1328/public_html/vendor/mikey179/vfsstream/src/test/php/org/bovigo/vfs/vfsStreamWrapperBaseTestCase.php:14
+Stack trace:
+#0 /home/sipz1328/public_html/vendor/mikey179/vfsstream/src/test/php/org/bovigo/vfs/vfsStreamWrapperDirTestCase.php(11): require_once()
+#1 {main}
+  thrown in /home/sipz1328/public_html/vendor/mikey179/vfsstream/src/test/php/org/bovigo/vfs/vfsStreamWrapperBaseTestCase.php on line 14
+[03-Oct-2025 09:46:41 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "BC_PHPUnit_Framework_TestCase" not found in /home/sipz1328/public_html/vendor/mikey179/vfsstream/src/test/php/org/bovigo/vfs/vfsStreamWrapperBaseTestCase.php:14
+Stack trace:
+#0 /home/sipz1328/public_html/vendor/mikey179/vfsstream/src/test/php/org/bovigo/vfs/vfsStreamWrapperFileTestCase.php(11): require_once()
+#1 {main}
+  thrown in /home/sipz1328/public_html/vendor/mikey179/vfsstream/src/test/php/org/bovigo/vfs/vfsStreamWrapperBaseTestCase.php on line 14
+[03-Oct-2025 09:46:42 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "BC_PHPUnit_Framework_TestCase" not found in /home/sipz1328/public_html/vendor/mikey179/vfsstream/src/test/php/org/bovigo/vfs/vfsStreamWrapperFileTimesTestCase.php:16
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/mikey179/vfsstream/src/test/php/org/bovigo/vfs/vfsStreamWrapperFileTimesTestCase.php on line 16
+[03-Oct-2025 09:46:42 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "BC_PHPUnit_Framework_TestCase" not found in /home/sipz1328/public_html/vendor/mikey179/vfsstream/src/test/php/org/bovigo/vfs/vfsStreamWrapperFlockTestCase.php:20
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/mikey179/vfsstream/src/test/php/org/bovigo/vfs/vfsStreamWrapperFlockTestCase.php on line 20
+[03-Oct-2025 09:46:42 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "BC_PHPUnit_Framework_TestCase" not found in /home/sipz1328/public_html/vendor/mikey179/vfsstream/src/test/php/org/bovigo/vfs/vfsStreamWrapperLargeFileTestCase.php:20
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/mikey179/vfsstream/src/test/php/org/bovigo/vfs/vfsStreamWrapperLargeFileTestCase.php on line 20
+[03-Oct-2025 09:46:43 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "BC_PHPUnit_Framework_TestCase" not found in /home/sipz1328/public_html/vendor/mikey179/vfsstream/src/test/php/org/bovigo/vfs/vfsStreamWrapperQuotaTestCase.php:16
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/mikey179/vfsstream/src/test/php/org/bovigo/vfs/vfsStreamWrapperQuotaTestCase.php on line 16
+[03-Oct-2025 09:46:43 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "BC_PHPUnit_Framework_TestCase" not found in /home/sipz1328/public_html/vendor/mikey179/vfsstream/src/test/php/org/bovigo/vfs/vfsStreamWrapperSetOptionTestCase.php:18
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/mikey179/vfsstream/src/test/php/org/bovigo/vfs/vfsStreamWrapperSetOptionTestCase.php on line 18
+[03-Oct-2025 09:46:43 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "BC_PHPUnit_Framework_TestCase" not found in /home/sipz1328/public_html/vendor/mikey179/vfsstream/src/test/php/org/bovigo/vfs/vfsStreamWrapperStreamSelectTestCase.php:17
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/mikey179/vfsstream/src/test/php/org/bovigo/vfs/vfsStreamWrapperStreamSelectTestCase.php on line 17
+[03-Oct-2025 09:46:44 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "BC_PHPUnit_Framework_TestCase" not found in /home/sipz1328/public_html/vendor/mikey179/vfsstream/src/test/php/org/bovigo/vfs/vfsStreamWrapperBaseTestCase.php:14
+Stack trace:
+#0 /home/sipz1328/public_html/vendor/mikey179/vfsstream/src/test/php/org/bovigo/vfs/vfsStreamWrapperTestCase.php(11): require_once()
+#1 {main}
+  thrown in /home/sipz1328/public_html/vendor/mikey179/vfsstream/src/test/php/org/bovigo/vfs/vfsStreamWrapperBaseTestCase.php on line 14
+[03-Oct-2025 09:46:44 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "BC_PHPUnit_Framework_TestCase" not found in /home/sipz1328/public_html/vendor/mikey179/vfsstream/src/test/php/org/bovigo/vfs/vfsStreamWrapperUnregisterTestCase.php:15
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/mikey179/vfsstream/src/test/php/org/bovigo/vfs/vfsStreamWrapperUnregisterTestCase.php on line 15
+[03-Oct-2025 09:46:44 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "BC_PHPUnit_Framework_TestCase" not found in /home/sipz1328/public_html/vendor/mikey179/vfsstream/src/test/php/org/bovigo/vfs/vfsStreamWrapperWithoutRootTestCase.php:14
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/mikey179/vfsstream/src/test/php/org/bovigo/vfs/vfsStreamWrapperWithoutRootTestCase.php on line 14
+[03-Oct-2025 09:46:45 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "BC_PHPUnit_Framework_TestCase" not found in /home/sipz1328/public_html/vendor/mikey179/vfsstream/src/test/php/org/bovigo/vfs/vfsStreamZipTestCase.php:16
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/mikey179/vfsstream/src/test/php/org/bovigo/vfs/vfsStreamZipTestCase.php on line 16
+[08-Oct-2025 16:42:07 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "BC_PHPUnit_Framework_TestCase" not found in /home/sipz1328/public_html/vendor/mikey179/vfsstream/src/test/php/org/bovigo/vfs/vfsStreamWrapperBaseTestCase.php:14
+Stack trace:
+#0 /home/sipz1328/public_html/vendor/mikey179/vfsstream/src/test/php/org/bovigo/vfs/DirectoryIterationTestCase.php(11): require_once()
+#1 {main}
+  thrown in /home/sipz1328/public_html/vendor/mikey179/vfsstream/src/test/php/org/bovigo/vfs/vfsStreamWrapperBaseTestCase.php on line 14
+[08-Oct-2025 16:42:08 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "BC_PHPUnit_Framework_TestCase" not found in /home/sipz1328/public_html/vendor/mikey179/vfsstream/src/test/php/org/bovigo/vfs/FilenameTestCase.php:18
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/mikey179/vfsstream/src/test/php/org/bovigo/vfs/FilenameTestCase.php on line 18
+[08-Oct-2025 16:42:08 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "BC_PHPUnit_Framework_TestCase" not found in /home/sipz1328/public_html/vendor/mikey179/vfsstream/src/test/php/org/bovigo/vfs/Issue104TestCase.php:16
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/mikey179/vfsstream/src/test/php/org/bovigo/vfs/Issue104TestCase.php on line 16
+[08-Oct-2025 16:42:08 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "BC_PHPUnit_Framework_TestCase" not found in /home/sipz1328/public_html/vendor/mikey179/vfsstream/src/test/php/org/bovigo/vfs/PermissionsTestCase.php:16
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/mikey179/vfsstream/src/test/php/org/bovigo/vfs/PermissionsTestCase.php on line 16
+[08-Oct-2025 16:42:09 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "BC_PHPUnit_Framework_TestCase" not found in /home/sipz1328/public_html/vendor/mikey179/vfsstream/src/test/php/org/bovigo/vfs/QuotaTestCase.php:16
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/mikey179/vfsstream/src/test/php/org/bovigo/vfs/QuotaTestCase.php on line 16
+[08-Oct-2025 16:42:09 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "BC_PHPUnit_Framework_TestCase" not found in /home/sipz1328/public_html/vendor/mikey179/vfsstream/src/test/php/org/bovigo/vfs/Issue104TestCase.php:16
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/mikey179/vfsstream/src/test/php/org/bovigo/vfs/Issue104TestCase.php on line 16
+[08-Oct-2025 16:42:10 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "BC_PHPUnit_Framework_TestCase" not found in /home/sipz1328/public_html/vendor/mikey179/vfsstream/src/test/php/org/bovigo/vfs/UnlinkTestCase.php:16
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/mikey179/vfsstream/src/test/php/org/bovigo/vfs/UnlinkTestCase.php on line 16
+[08-Oct-2025 16:42:15 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "org\bovigo\vfs\vfsStreamAbstractContent" not found in /home/sipz1328/public_html/vendor/mikey179/vfsstream/src/test/php/org/bovigo/vfs/vfsStreamAbstractContentTestCase.php:14
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/mikey179/vfsstream/src/test/php/org/bovigo/vfs/vfsStreamAbstractContentTestCase.php on line 14
+[08-Oct-2025 16:42:15 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "BC_PHPUnit_Framework_TestCase" not found in /home/sipz1328/public_html/vendor/mikey179/vfsstream/src/test/php/org/bovigo/vfs/vfsStreamBlockTestCase.php:14
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/mikey179/vfsstream/src/test/php/org/bovigo/vfs/vfsStreamBlockTestCase.php on line 14
+[08-Oct-2025 16:42:16 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "BC_PHPUnit_Framework_TestCase" not found in /home/sipz1328/public_html/vendor/mikey179/vfsstream/src/test/php/org/bovigo/vfs/vfsStreamContainerIteratorTestCase.php:14
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/mikey179/vfsstream/src/test/php/org/bovigo/vfs/vfsStreamContainerIteratorTestCase.php on line 14
+[08-Oct-2025 16:42:16 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "BC_PHPUnit_Framework_TestCase" not found in /home/sipz1328/public_html/vendor/mikey179/vfsstream/src/test/php/org/bovigo/vfs/vfsStreamDirectoryIssue18TestCase.php:16
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/mikey179/vfsstream/src/test/php/org/bovigo/vfs/vfsStreamDirectoryIssue18TestCase.php on line 16
+[08-Oct-2025 16:42:17 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "BC_PHPUnit_Framework_TestCase" not found in /home/sipz1328/public_html/vendor/mikey179/vfsstream/src/test/php/org/bovigo/vfs/vfsStreamDirectoryIssue134TestCase.php:13
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/mikey179/vfsstream/src/test/php/org/bovigo/vfs/vfsStreamDirectoryIssue134TestCase.php on line 13
+[08-Oct-2025 16:42:18 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "BC_PHPUnit_Framework_TestCase" not found in /home/sipz1328/public_html/vendor/mikey179/vfsstream/src/test/php/org/bovigo/vfs/vfsStreamDirectoryTestCase.php:14
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/mikey179/vfsstream/src/test/php/org/bovigo/vfs/vfsStreamDirectoryTestCase.php on line 14
+[08-Oct-2025 16:42:18 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "BC_PHPUnit_Framework_TestCase" not found in /home/sipz1328/public_html/vendor/mikey179/vfsstream/src/test/php/org/bovigo/vfs/vfsStreamExLockTestCase.php:17
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/mikey179/vfsstream/src/test/php/org/bovigo/vfs/vfsStreamExLockTestCase.php on line 17
+[08-Oct-2025 16:42:18 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "BC_PHPUnit_Framework_TestCase" not found in /home/sipz1328/public_html/vendor/mikey179/vfsstream/src/test/php/org/bovigo/vfs/vfsStreamFileTestCase.php:14
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/mikey179/vfsstream/src/test/php/org/bovigo/vfs/vfsStreamFileTestCase.php on line 14
+[08-Oct-2025 16:42:19 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "BC_PHPUnit_Framework_TestCase" not found in /home/sipz1328/public_html/vendor/mikey179/vfsstream/src/test/php/org/bovigo/vfs/vfsStreamGlobTestCase.php:17
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/mikey179/vfsstream/src/test/php/org/bovigo/vfs/vfsStreamGlobTestCase.php on line 17
+[08-Oct-2025 16:42:19 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "BC_PHPUnit_Framework_TestCase" not found in /home/sipz1328/public_html/vendor/mikey179/vfsstream/src/test/php/org/bovigo/vfs/vfsStreamResolveIncludePathTestCase.php:17
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/mikey179/vfsstream/src/test/php/org/bovigo/vfs/vfsStreamResolveIncludePathTestCase.php on line 17
+[08-Oct-2025 16:42:19 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "BC_PHPUnit_Framework_TestCase" not found in /home/sipz1328/public_html/vendor/mikey179/vfsstream/src/test/php/org/bovigo/vfs/vfsStreamFileTestCase.php:14
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/mikey179/vfsstream/src/test/php/org/bovigo/vfs/vfsStreamFileTestCase.php on line 14
+[08-Oct-2025 16:42:19 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "BC_PHPUnit_Framework_TestCase" not found in /home/sipz1328/public_html/vendor/mikey179/vfsstream/src/test/php/org/bovigo/vfs/vfsStreamTestCase.php:17
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/mikey179/vfsstream/src/test/php/org/bovigo/vfs/vfsStreamTestCase.php on line 17
+[08-Oct-2025 16:42:20 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "BC_PHPUnit_Framework_TestCase" not found in /home/sipz1328/public_html/vendor/mikey179/vfsstream/src/test/php/org/bovigo/vfs/vfsStreamUmaskTestCase.php:18
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/mikey179/vfsstream/src/test/php/org/bovigo/vfs/vfsStreamUmaskTestCase.php on line 18
+[08-Oct-2025 16:42:20 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "org\bovigo\vfs\vfsStreamWrapper" not found in /home/sipz1328/public_html/vendor/mikey179/vfsstream/src/test/php/org/bovigo/vfs/vfsStreamWrapperAlreadyRegisteredTestCase.php:14
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/mikey179/vfsstream/src/test/php/org/bovigo/vfs/vfsStreamWrapperAlreadyRegisteredTestCase.php on line 14
+[08-Oct-2025 16:42:20 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "BC_PHPUnit_Framework_TestCase" not found in /home/sipz1328/public_html/vendor/mikey179/vfsstream/src/test/php/org/bovigo/vfs/vfsStreamTestCase.php:17
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/mikey179/vfsstream/src/test/php/org/bovigo/vfs/vfsStreamTestCase.php on line 17
+[08-Oct-2025 16:42:20 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "BC_PHPUnit_Framework_TestCase" not found in /home/sipz1328/public_html/vendor/mikey179/vfsstream/src/test/php/org/bovigo/vfs/vfsStreamWrapperBaseTestCase.php:14
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/mikey179/vfsstream/src/test/php/org/bovigo/vfs/vfsStreamWrapperBaseTestCase.php on line 14
+[08-Oct-2025 16:42:20 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "BC_PHPUnit_Framework_TestCase" not found in /home/sipz1328/public_html/vendor/mikey179/vfsstream/src/test/php/org/bovigo/vfs/vfsStreamWrapperDirSeparatorTestCase.php:17
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/mikey179/vfsstream/src/test/php/org/bovigo/vfs/vfsStreamWrapperDirSeparatorTestCase.php on line 17
+[08-Oct-2025 16:42:21 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "BC_PHPUnit_Framework_TestCase" not found in /home/sipz1328/public_html/vendor/mikey179/vfsstream/src/test/php/org/bovigo/vfs/vfsStreamWrapperDirSeparatorTestCase.php:17
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/mikey179/vfsstream/src/test/php/org/bovigo/vfs/vfsStreamWrapperDirSeparatorTestCase.php on line 17
+[08-Oct-2025 16:42:21 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "BC_PHPUnit_Framework_TestCase" not found in /home/sipz1328/public_html/vendor/mikey179/vfsstream/src/test/php/org/bovigo/vfs/vfsStreamWrapperBaseTestCase.php:14
+Stack trace:
+#0 /home/sipz1328/public_html/vendor/mikey179/vfsstream/src/test/php/org/bovigo/vfs/vfsStreamWrapperDirTestCase.php(11): require_once()
+#1 {main}
+  thrown in /home/sipz1328/public_html/vendor/mikey179/vfsstream/src/test/php/org/bovigo/vfs/vfsStreamWrapperBaseTestCase.php on line 14
+[08-Oct-2025 16:42:22 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "BC_PHPUnit_Framework_TestCase" not found in /home/sipz1328/public_html/vendor/mikey179/vfsstream/src/test/php/org/bovigo/vfs/vfsStreamWrapperBaseTestCase.php:14
+Stack trace:
+#0 /home/sipz1328/public_html/vendor/mikey179/vfsstream/src/test/php/org/bovigo/vfs/vfsStreamWrapperFileTestCase.php(11): require_once()
+#1 {main}
+  thrown in /home/sipz1328/public_html/vendor/mikey179/vfsstream/src/test/php/org/bovigo/vfs/vfsStreamWrapperBaseTestCase.php on line 14
+[08-Oct-2025 16:42:23 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "BC_PHPUnit_Framework_TestCase" not found in /home/sipz1328/public_html/vendor/mikey179/vfsstream/src/test/php/org/bovigo/vfs/vfsStreamWrapperFileTimesTestCase.php:16
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/mikey179/vfsstream/src/test/php/org/bovigo/vfs/vfsStreamWrapperFileTimesTestCase.php on line 16
+[08-Oct-2025 16:42:23 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "BC_PHPUnit_Framework_TestCase" not found in /home/sipz1328/public_html/vendor/mikey179/vfsstream/src/test/php/org/bovigo/vfs/vfsStreamWrapperFlockTestCase.php:20
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/mikey179/vfsstream/src/test/php/org/bovigo/vfs/vfsStreamWrapperFlockTestCase.php on line 20
+[08-Oct-2025 16:42:23 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "BC_PHPUnit_Framework_TestCase" not found in /home/sipz1328/public_html/vendor/mikey179/vfsstream/src/test/php/org/bovigo/vfs/vfsStreamWrapperLargeFileTestCase.php:20
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/mikey179/vfsstream/src/test/php/org/bovigo/vfs/vfsStreamWrapperLargeFileTestCase.php on line 20
+[08-Oct-2025 16:42:24 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "BC_PHPUnit_Framework_TestCase" not found in /home/sipz1328/public_html/vendor/mikey179/vfsstream/src/test/php/org/bovigo/vfs/vfsStreamWrapperQuotaTestCase.php:16
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/mikey179/vfsstream/src/test/php/org/bovigo/vfs/vfsStreamWrapperQuotaTestCase.php on line 16
+[08-Oct-2025 16:42:24 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "BC_PHPUnit_Framework_TestCase" not found in /home/sipz1328/public_html/vendor/mikey179/vfsstream/src/test/php/org/bovigo/vfs/vfsStreamWrapperSetOptionTestCase.php:18
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/mikey179/vfsstream/src/test/php/org/bovigo/vfs/vfsStreamWrapperSetOptionTestCase.php on line 18
+[08-Oct-2025 16:42:24 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "BC_PHPUnit_Framework_TestCase" not found in /home/sipz1328/public_html/vendor/mikey179/vfsstream/src/test/php/org/bovigo/vfs/vfsStreamWrapperStreamSelectTestCase.php:17
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/mikey179/vfsstream/src/test/php/org/bovigo/vfs/vfsStreamWrapperStreamSelectTestCase.php on line 17
+[08-Oct-2025 16:42:24 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "BC_PHPUnit_Framework_TestCase" not found in /home/sipz1328/public_html/vendor/mikey179/vfsstream/src/test/php/org/bovigo/vfs/vfsStreamWrapperBaseTestCase.php:14
+Stack trace:
+#0 /home/sipz1328/public_html/vendor/mikey179/vfsstream/src/test/php/org/bovigo/vfs/vfsStreamWrapperTestCase.php(11): require_once()
+#1 {main}
+  thrown in /home/sipz1328/public_html/vendor/mikey179/vfsstream/src/test/php/org/bovigo/vfs/vfsStreamWrapperBaseTestCase.php on line 14
+[08-Oct-2025 16:42:25 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "BC_PHPUnit_Framework_TestCase" not found in /home/sipz1328/public_html/vendor/mikey179/vfsstream/src/test/php/org/bovigo/vfs/vfsStreamWrapperBaseTestCase.php:14
+Stack trace:
+#0 /home/sipz1328/public_html/vendor/mikey179/vfsstream/src/test/php/org/bovigo/vfs/vfsStreamWrapperTestCase.php(11): require_once()
+#1 {main}
+  thrown in /home/sipz1328/public_html/vendor/mikey179/vfsstream/src/test/php/org/bovigo/vfs/vfsStreamWrapperBaseTestCase.php on line 14
+[08-Oct-2025 16:42:25 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "BC_PHPUnit_Framework_TestCase" not found in /home/sipz1328/public_html/vendor/mikey179/vfsstream/src/test/php/org/bovigo/vfs/vfsStreamWrapperUnregisterTestCase.php:15
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/mikey179/vfsstream/src/test/php/org/bovigo/vfs/vfsStreamWrapperUnregisterTestCase.php on line 15
+[08-Oct-2025 16:42:26 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "BC_PHPUnit_Framework_TestCase" not found in /home/sipz1328/public_html/vendor/mikey179/vfsstream/src/test/php/org/bovigo/vfs/vfsStreamWrapperWithoutRootTestCase.php:14
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/mikey179/vfsstream/src/test/php/org/bovigo/vfs/vfsStreamWrapperWithoutRootTestCase.php on line 14
+[08-Oct-2025 16:42:26 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "BC_PHPUnit_Framework_TestCase" not found in /home/sipz1328/public_html/vendor/mikey179/vfsstream/src/test/php/org/bovigo/vfs/vfsStreamZipTestCase.php:16
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/mikey179/vfsstream/src/test/php/org/bovigo/vfs/vfsStreamZipTestCase.php on line 16
+[13-Oct-2025 11:33:20 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "BC_PHPUnit_Framework_TestCase" not found in /home/sipz1328/public_html/vendor/mikey179/vfsstream/src/test/php/org/bovigo/vfs/vfsStreamWrapperBaseTestCase.php:14
+Stack trace:
+#0 /home/sipz1328/public_html/vendor/mikey179/vfsstream/src/test/php/org/bovigo/vfs/DirectoryIterationTestCase.php(11): require_once()
+#1 {main}
+  thrown in /home/sipz1328/public_html/vendor/mikey179/vfsstream/src/test/php/org/bovigo/vfs/vfsStreamWrapperBaseTestCase.php on line 14
+[13-Oct-2025 11:33:24 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "BC_PHPUnit_Framework_TestCase" not found in /home/sipz1328/public_html/vendor/mikey179/vfsstream/src/test/php/org/bovigo/vfs/FilenameTestCase.php:18
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/mikey179/vfsstream/src/test/php/org/bovigo/vfs/FilenameTestCase.php on line 18
+[13-Oct-2025 11:33:27 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "BC_PHPUnit_Framework_TestCase" not found in /home/sipz1328/public_html/vendor/mikey179/vfsstream/src/test/php/org/bovigo/vfs/Issue104TestCase.php:16
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/mikey179/vfsstream/src/test/php/org/bovigo/vfs/Issue104TestCase.php on line 16
+[13-Oct-2025 11:33:31 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "BC_PHPUnit_Framework_TestCase" not found in /home/sipz1328/public_html/vendor/mikey179/vfsstream/src/test/php/org/bovigo/vfs/PermissionsTestCase.php:16
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/mikey179/vfsstream/src/test/php/org/bovigo/vfs/PermissionsTestCase.php on line 16
+[13-Oct-2025 11:33:35 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "BC_PHPUnit_Framework_TestCase" not found in /home/sipz1328/public_html/vendor/mikey179/vfsstream/src/test/php/org/bovigo/vfs/QuotaTestCase.php:16
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/mikey179/vfsstream/src/test/php/org/bovigo/vfs/QuotaTestCase.php on line 16
+[13-Oct-2025 11:33:39 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "BC_PHPUnit_Framework_TestCase" not found in /home/sipz1328/public_html/vendor/mikey179/vfsstream/src/test/php/org/bovigo/vfs/UnlinkTestCase.php:16
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/mikey179/vfsstream/src/test/php/org/bovigo/vfs/UnlinkTestCase.php on line 16
+[13-Oct-2025 11:34:08 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "org\bovigo\vfs\vfsStreamAbstractContent" not found in /home/sipz1328/public_html/vendor/mikey179/vfsstream/src/test/php/org/bovigo/vfs/vfsStreamAbstractContentTestCase.php:14
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/mikey179/vfsstream/src/test/php/org/bovigo/vfs/vfsStreamAbstractContentTestCase.php on line 14
+[13-Oct-2025 11:34:12 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "BC_PHPUnit_Framework_TestCase" not found in /home/sipz1328/public_html/vendor/mikey179/vfsstream/src/test/php/org/bovigo/vfs/vfsStreamBlockTestCase.php:14
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/mikey179/vfsstream/src/test/php/org/bovigo/vfs/vfsStreamBlockTestCase.php on line 14
+[13-Oct-2025 11:34:16 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "BC_PHPUnit_Framework_TestCase" not found in /home/sipz1328/public_html/vendor/mikey179/vfsstream/src/test/php/org/bovigo/vfs/vfsStreamContainerIteratorTestCase.php:14
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/mikey179/vfsstream/src/test/php/org/bovigo/vfs/vfsStreamContainerIteratorTestCase.php on line 14
+[13-Oct-2025 11:34:20 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "BC_PHPUnit_Framework_TestCase" not found in /home/sipz1328/public_html/vendor/mikey179/vfsstream/src/test/php/org/bovigo/vfs/vfsStreamDirectoryIssue18TestCase.php:16
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/mikey179/vfsstream/src/test/php/org/bovigo/vfs/vfsStreamDirectoryIssue18TestCase.php on line 16
+[13-Oct-2025 11:34:24 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "BC_PHPUnit_Framework_TestCase" not found in /home/sipz1328/public_html/vendor/mikey179/vfsstream/src/test/php/org/bovigo/vfs/vfsStreamDirectoryIssue134TestCase.php:13
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/mikey179/vfsstream/src/test/php/org/bovigo/vfs/vfsStreamDirectoryIssue134TestCase.php on line 13
+[13-Oct-2025 11:34:27 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "BC_PHPUnit_Framework_TestCase" not found in /home/sipz1328/public_html/vendor/mikey179/vfsstream/src/test/php/org/bovigo/vfs/vfsStreamDirectoryTestCase.php:14
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/mikey179/vfsstream/src/test/php/org/bovigo/vfs/vfsStreamDirectoryTestCase.php on line 14
+[13-Oct-2025 11:34:31 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "BC_PHPUnit_Framework_TestCase" not found in /home/sipz1328/public_html/vendor/mikey179/vfsstream/src/test/php/org/bovigo/vfs/vfsStreamExLockTestCase.php:17
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/mikey179/vfsstream/src/test/php/org/bovigo/vfs/vfsStreamExLockTestCase.php on line 17
+[13-Oct-2025 11:34:35 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "BC_PHPUnit_Framework_TestCase" not found in /home/sipz1328/public_html/vendor/mikey179/vfsstream/src/test/php/org/bovigo/vfs/vfsStreamFileTestCase.php:14
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/mikey179/vfsstream/src/test/php/org/bovigo/vfs/vfsStreamFileTestCase.php on line 14
+[13-Oct-2025 11:34:38 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "BC_PHPUnit_Framework_TestCase" not found in /home/sipz1328/public_html/vendor/mikey179/vfsstream/src/test/php/org/bovigo/vfs/vfsStreamGlobTestCase.php:17
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/mikey179/vfsstream/src/test/php/org/bovigo/vfs/vfsStreamGlobTestCase.php on line 17
+[13-Oct-2025 11:34:42 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "BC_PHPUnit_Framework_TestCase" not found in /home/sipz1328/public_html/vendor/mikey179/vfsstream/src/test/php/org/bovigo/vfs/vfsStreamResolveIncludePathTestCase.php:17
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/mikey179/vfsstream/src/test/php/org/bovigo/vfs/vfsStreamResolveIncludePathTestCase.php on line 17
+[13-Oct-2025 11:34:46 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "BC_PHPUnit_Framework_TestCase" not found in /home/sipz1328/public_html/vendor/mikey179/vfsstream/src/test/php/org/bovigo/vfs/vfsStreamTestCase.php:17
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/mikey179/vfsstream/src/test/php/org/bovigo/vfs/vfsStreamTestCase.php on line 17
+[13-Oct-2025 11:34:49 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "BC_PHPUnit_Framework_TestCase" not found in /home/sipz1328/public_html/vendor/mikey179/vfsstream/src/test/php/org/bovigo/vfs/vfsStreamUmaskTestCase.php:18
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/mikey179/vfsstream/src/test/php/org/bovigo/vfs/vfsStreamUmaskTestCase.php on line 18
+[13-Oct-2025 11:34:53 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "org\bovigo\vfs\vfsStreamWrapper" not found in /home/sipz1328/public_html/vendor/mikey179/vfsstream/src/test/php/org/bovigo/vfs/vfsStreamWrapperAlreadyRegisteredTestCase.php:14
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/mikey179/vfsstream/src/test/php/org/bovigo/vfs/vfsStreamWrapperAlreadyRegisteredTestCase.php on line 14
+[13-Oct-2025 11:34:58 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "BC_PHPUnit_Framework_TestCase" not found in /home/sipz1328/public_html/vendor/mikey179/vfsstream/src/test/php/org/bovigo/vfs/vfsStreamWrapperBaseTestCase.php:14
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/mikey179/vfsstream/src/test/php/org/bovigo/vfs/vfsStreamWrapperBaseTestCase.php on line 14
+[13-Oct-2025 11:35:01 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "BC_PHPUnit_Framework_TestCase" not found in /home/sipz1328/public_html/vendor/mikey179/vfsstream/src/test/php/org/bovigo/vfs/vfsStreamWrapperDirSeparatorTestCase.php:17
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/mikey179/vfsstream/src/test/php/org/bovigo/vfs/vfsStreamWrapperDirSeparatorTestCase.php on line 17
+[13-Oct-2025 11:35:06 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "BC_PHPUnit_Framework_TestCase" not found in /home/sipz1328/public_html/vendor/mikey179/vfsstream/src/test/php/org/bovigo/vfs/vfsStreamWrapperBaseTestCase.php:14
+Stack trace:
+#0 /home/sipz1328/public_html/vendor/mikey179/vfsstream/src/test/php/org/bovigo/vfs/vfsStreamWrapperDirTestCase.php(11): require_once()
+#1 {main}
+  thrown in /home/sipz1328/public_html/vendor/mikey179/vfsstream/src/test/php/org/bovigo/vfs/vfsStreamWrapperBaseTestCase.php on line 14
+[13-Oct-2025 11:35:09 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "BC_PHPUnit_Framework_TestCase" not found in /home/sipz1328/public_html/vendor/mikey179/vfsstream/src/test/php/org/bovigo/vfs/vfsStreamWrapperBaseTestCase.php:14
+Stack trace:
+#0 /home/sipz1328/public_html/vendor/mikey179/vfsstream/src/test/php/org/bovigo/vfs/vfsStreamWrapperFileTestCase.php(11): require_once()
+#1 {main}
+  thrown in /home/sipz1328/public_html/vendor/mikey179/vfsstream/src/test/php/org/bovigo/vfs/vfsStreamWrapperBaseTestCase.php on line 14
+[13-Oct-2025 11:35:12 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "BC_PHPUnit_Framework_TestCase" not found in /home/sipz1328/public_html/vendor/mikey179/vfsstream/src/test/php/org/bovigo/vfs/vfsStreamWrapperFileTimesTestCase.php:16
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/mikey179/vfsstream/src/test/php/org/bovigo/vfs/vfsStreamWrapperFileTimesTestCase.php on line 16
+[13-Oct-2025 11:35:16 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "BC_PHPUnit_Framework_TestCase" not found in /home/sipz1328/public_html/vendor/mikey179/vfsstream/src/test/php/org/bovigo/vfs/vfsStreamWrapperFlockTestCase.php:20
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/mikey179/vfsstream/src/test/php/org/bovigo/vfs/vfsStreamWrapperFlockTestCase.php on line 20
+[13-Oct-2025 11:35:19 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "BC_PHPUnit_Framework_TestCase" not found in /home/sipz1328/public_html/vendor/mikey179/vfsstream/src/test/php/org/bovigo/vfs/vfsStreamWrapperLargeFileTestCase.php:20
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/mikey179/vfsstream/src/test/php/org/bovigo/vfs/vfsStreamWrapperLargeFileTestCase.php on line 20
+[13-Oct-2025 11:35:22 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "BC_PHPUnit_Framework_TestCase" not found in /home/sipz1328/public_html/vendor/mikey179/vfsstream/src/test/php/org/bovigo/vfs/vfsStreamWrapperQuotaTestCase.php:16
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/mikey179/vfsstream/src/test/php/org/bovigo/vfs/vfsStreamWrapperQuotaTestCase.php on line 16
+[13-Oct-2025 11:35:24 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "BC_PHPUnit_Framework_TestCase" not found in /home/sipz1328/public_html/vendor/mikey179/vfsstream/src/test/php/org/bovigo/vfs/vfsStreamWrapperSetOptionTestCase.php:18
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/mikey179/vfsstream/src/test/php/org/bovigo/vfs/vfsStreamWrapperSetOptionTestCase.php on line 18
+[13-Oct-2025 11:35:27 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "BC_PHPUnit_Framework_TestCase" not found in /home/sipz1328/public_html/vendor/mikey179/vfsstream/src/test/php/org/bovigo/vfs/vfsStreamWrapperStreamSelectTestCase.php:17
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/mikey179/vfsstream/src/test/php/org/bovigo/vfs/vfsStreamWrapperStreamSelectTestCase.php on line 17
+[13-Oct-2025 11:35:31 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "BC_PHPUnit_Framework_TestCase" not found in /home/sipz1328/public_html/vendor/mikey179/vfsstream/src/test/php/org/bovigo/vfs/vfsStreamWrapperBaseTestCase.php:14
+Stack trace:
+#0 /home/sipz1328/public_html/vendor/mikey179/vfsstream/src/test/php/org/bovigo/vfs/vfsStreamWrapperTestCase.php(11): require_once()
+#1 {main}
+  thrown in /home/sipz1328/public_html/vendor/mikey179/vfsstream/src/test/php/org/bovigo/vfs/vfsStreamWrapperBaseTestCase.php on line 14
+[13-Oct-2025 11:35:33 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "BC_PHPUnit_Framework_TestCase" not found in /home/sipz1328/public_html/vendor/mikey179/vfsstream/src/test/php/org/bovigo/vfs/vfsStreamWrapperUnregisterTestCase.php:15
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/mikey179/vfsstream/src/test/php/org/bovigo/vfs/vfsStreamWrapperUnregisterTestCase.php on line 15
+[13-Oct-2025 11:35:36 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "BC_PHPUnit_Framework_TestCase" not found in /home/sipz1328/public_html/vendor/mikey179/vfsstream/src/test/php/org/bovigo/vfs/vfsStreamWrapperWithoutRootTestCase.php:14
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/mikey179/vfsstream/src/test/php/org/bovigo/vfs/vfsStreamWrapperWithoutRootTestCase.php on line 14
+[13-Oct-2025 11:35:39 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "BC_PHPUnit_Framework_TestCase" not found in /home/sipz1328/public_html/vendor/mikey179/vfsstream/src/test/php/org/bovigo/vfs/vfsStreamZipTestCase.php:16
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/mikey179/vfsstream/src/test/php/org/bovigo/vfs/vfsStreamZipTestCase.php on line 16

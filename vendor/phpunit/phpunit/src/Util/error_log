@@ -1,0 +1,28 @@
+[01-Jul-2025 12:06:01 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Interface "PHPUnit\Exception" not found in /home/sipz1328/public_html/vendor/phpunit/phpunit/src/Util/InvalidDataSetException.php:18
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/phpunit/phpunit/src/Util/InvalidDataSetException.php on line 18
+[03-Oct-2025 09:52:37 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Interface "PHPUnit\Exception" not found in /home/sipz1328/public_html/vendor/phpunit/phpunit/src/Util/Exception.php:17
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/phpunit/phpunit/src/Util/Exception.php on line 17
+[03-Oct-2025 09:52:38 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Interface "PHPUnit\Exception" not found in /home/sipz1328/public_html/vendor/phpunit/phpunit/src/Util/InvalidDataSetException.php:18
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/phpunit/phpunit/src/Util/InvalidDataSetException.php on line 18
+[13-Oct-2025 13:01:57 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Interface "PHPUnit\Exception" not found in /home/sipz1328/public_html/vendor/phpunit/phpunit/src/Util/Exception.php:17
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/phpunit/phpunit/src/Util/Exception.php on line 17
+[13-Oct-2025 13:02:06 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Interface "PHPUnit\Exception" not found in /home/sipz1328/public_html/vendor/phpunit/phpunit/src/Util/InvalidDataSetException.php:18
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/phpunit/phpunit/src/Util/InvalidDataSetException.php on line 18
+[16-Nov-2025 12:02:30 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Interface "PHPUnit\Exception" not found in /home/sipz1328/public_html/vendor/phpunit/phpunit/src/Util/Exception.php:17
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/phpunit/phpunit/src/Util/Exception.php on line 17
+[16-Nov-2025 12:02:31 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Interface "PHPUnit\Exception" not found in /home/sipz1328/public_html/vendor/phpunit/phpunit/src/Util/InvalidDataSetException.php:18
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/phpunit/phpunit/src/Util/InvalidDataSetException.php on line 18

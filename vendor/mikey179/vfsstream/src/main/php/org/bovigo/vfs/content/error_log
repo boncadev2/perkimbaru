@@ -1,0 +1,36 @@
+[03-Oct-2025 09:46:17 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "org\bovigo\vfs\content\SeekableFileContent" not found in /home/sipz1328/public_html/vendor/mikey179/vfsstream/src/main/php/org/bovigo/vfs/content/LargeFileContent.php:25
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/mikey179/vfsstream/src/main/php/org/bovigo/vfs/content/LargeFileContent.php on line 25
+[03-Oct-2025 09:46:18 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Interface "org\bovigo\vfs\content\FileContent" not found in /home/sipz1328/public_html/vendor/mikey179/vfsstream/src/main/php/org/bovigo/vfs/content/SeekableFileContent.php:16
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/mikey179/vfsstream/src/main/php/org/bovigo/vfs/content/SeekableFileContent.php on line 16
+[03-Oct-2025 09:46:18 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "org\bovigo\vfs\content\SeekableFileContent" not found in /home/sipz1328/public_html/vendor/mikey179/vfsstream/src/main/php/org/bovigo/vfs/content/StringBasedFileContent.php:16
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/mikey179/vfsstream/src/main/php/org/bovigo/vfs/content/StringBasedFileContent.php on line 16
+[08-Oct-2025 16:41:55 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "org\bovigo\vfs\content\SeekableFileContent" not found in /home/sipz1328/public_html/vendor/mikey179/vfsstream/src/main/php/org/bovigo/vfs/content/LargeFileContent.php:25
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/mikey179/vfsstream/src/main/php/org/bovigo/vfs/content/LargeFileContent.php on line 25
+[08-Oct-2025 16:41:55 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Interface "org\bovigo\vfs\content\FileContent" not found in /home/sipz1328/public_html/vendor/mikey179/vfsstream/src/main/php/org/bovigo/vfs/content/SeekableFileContent.php:16
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/mikey179/vfsstream/src/main/php/org/bovigo/vfs/content/SeekableFileContent.php on line 16
+[08-Oct-2025 16:41:56 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "org\bovigo\vfs\content\SeekableFileContent" not found in /home/sipz1328/public_html/vendor/mikey179/vfsstream/src/main/php/org/bovigo/vfs/content/StringBasedFileContent.php:16
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/mikey179/vfsstream/src/main/php/org/bovigo/vfs/content/StringBasedFileContent.php on line 16
+[13-Oct-2025 11:31:02 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "org\bovigo\vfs\content\SeekableFileContent" not found in /home/sipz1328/public_html/vendor/mikey179/vfsstream/src/main/php/org/bovigo/vfs/content/LargeFileContent.php:25
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/mikey179/vfsstream/src/main/php/org/bovigo/vfs/content/LargeFileContent.php on line 25
+[13-Oct-2025 11:31:07 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Interface "org\bovigo\vfs\content\FileContent" not found in /home/sipz1328/public_html/vendor/mikey179/vfsstream/src/main/php/org/bovigo/vfs/content/SeekableFileContent.php:16
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/mikey179/vfsstream/src/main/php/org/bovigo/vfs/content/SeekableFileContent.php on line 16
+[13-Oct-2025 11:31:10 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "org\bovigo\vfs\content\SeekableFileContent" not found in /home/sipz1328/public_html/vendor/mikey179/vfsstream/src/main/php/org/bovigo/vfs/content/StringBasedFileContent.php:16
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/mikey179/vfsstream/src/main/php/org/bovigo/vfs/content/StringBasedFileContent.php on line 16

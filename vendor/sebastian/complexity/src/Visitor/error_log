@@ -1,0 +1,20 @@
+[03-Oct-2025 09:52:57 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PhpParser\NodeVisitorAbstract" not found in /home/sipz1328/public_html/vendor/sebastian/complexity/src/Visitor/ComplexityCalculatingVisitor.php:24
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/sebastian/complexity/src/Visitor/ComplexityCalculatingVisitor.php on line 24
+[13-Oct-2025 13:06:03 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PhpParser\NodeVisitorAbstract" not found in /home/sipz1328/public_html/vendor/sebastian/complexity/src/Visitor/ComplexityCalculatingVisitor.php:24
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/sebastian/complexity/src/Visitor/ComplexityCalculatingVisitor.php on line 24
+[13-Oct-2025 13:06:04 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PhpParser\NodeVisitorAbstract" not found in /home/sipz1328/public_html/vendor/sebastian/complexity/src/Visitor/CyclomaticComplexityCalculatingVisitor.php:28
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/sebastian/complexity/src/Visitor/CyclomaticComplexityCalculatingVisitor.php on line 28
+[16-Nov-2025 12:03:03 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PhpParser\NodeVisitorAbstract" not found in /home/sipz1328/public_html/vendor/sebastian/complexity/src/Visitor/ComplexityCalculatingVisitor.php:24
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/sebastian/complexity/src/Visitor/ComplexityCalculatingVisitor.php on line 24
+[16-Nov-2025 12:03:03 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PhpParser\NodeVisitorAbstract" not found in /home/sipz1328/public_html/vendor/sebastian/complexity/src/Visitor/CyclomaticComplexityCalculatingVisitor.php:28
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/sebastian/complexity/src/Visitor/CyclomaticComplexityCalculatingVisitor.php on line 28

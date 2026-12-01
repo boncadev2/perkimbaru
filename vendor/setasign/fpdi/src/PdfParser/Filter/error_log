@@ -1,0 +1,100 @@
+[15-Mar-2025 20:02:57 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Interface "setasign\Fpdi\PdfParser\Filter\FilterInterface" not found in /home/sipz1328/public_html/vendor/setasign/fpdi/src/PdfParser/Filter/Flate.php:16
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/setasign/fpdi/src/PdfParser/Filter/Flate.php on line 16
+[01-Jul-2025 12:13:20 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Interface "setasign\Fpdi\PdfParser\Filter\FilterInterface" not found in /home/sipz1328/public_html/vendor/setasign/fpdi/src/PdfParser/Filter/Flate.php:16
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/setasign/fpdi/src/PdfParser/Filter/Flate.php on line 16
+[01-Jul-2025 12:13:26 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "setasign\Fpdi\PdfParser\Filter\FilterException" not found in /home/sipz1328/public_html/vendor/setasign/fpdi/src/PdfParser/Filter/Ascii85Exception.php:16
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/setasign/fpdi/src/PdfParser/Filter/Ascii85Exception.php on line 16
+[01-Jul-2025 12:13:31 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "setasign\Fpdi\PdfParser\Filter\FilterException" not found in /home/sipz1328/public_html/vendor/setasign/fpdi/src/PdfParser/Filter/LzwException.php:16
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/setasign/fpdi/src/PdfParser/Filter/LzwException.php on line 16
+[01-Jul-2025 12:13:33 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Interface "setasign\Fpdi\PdfParser\Filter\FilterInterface" not found in /home/sipz1328/public_html/vendor/setasign/fpdi/src/PdfParser/Filter/Ascii85.php:16
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/setasign/fpdi/src/PdfParser/Filter/Ascii85.php on line 16
+[01-Jul-2025 12:13:36 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Interface "setasign\Fpdi\PdfParser\Filter\FilterInterface" not found in /home/sipz1328/public_html/vendor/setasign/fpdi/src/PdfParser/Filter/AsciiHex.php:16
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/setasign/fpdi/src/PdfParser/Filter/AsciiHex.php on line 16
+[01-Jul-2025 12:13:39 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "setasign\Fpdi\PdfParser\PdfParserException" not found in /home/sipz1328/public_html/vendor/setasign/fpdi/src/PdfParser/Filter/FilterException.php:18
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/setasign/fpdi/src/PdfParser/Filter/FilterException.php on line 18
+[01-Jul-2025 12:13:40 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "setasign\Fpdi\PdfParser\Filter\FilterException" not found in /home/sipz1328/public_html/vendor/setasign/fpdi/src/PdfParser/Filter/FlateException.php:16
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/setasign/fpdi/src/PdfParser/Filter/FlateException.php on line 16
+[01-Jul-2025 12:13:41 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Interface "setasign\Fpdi\PdfParser\Filter\FilterInterface" not found in /home/sipz1328/public_html/vendor/setasign/fpdi/src/PdfParser/Filter/Lzw.php:16
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/setasign/fpdi/src/PdfParser/Filter/Lzw.php on line 16
+[13-Oct-2025 13:10:12 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Interface "setasign\Fpdi\PdfParser\Filter\FilterInterface" not found in /home/sipz1328/public_html/vendor/setasign/fpdi/src/PdfParser/Filter/Ascii85.php:16
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/setasign/fpdi/src/PdfParser/Filter/Ascii85.php on line 16
+[13-Oct-2025 13:10:14 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "setasign\Fpdi\PdfParser\Filter\FilterException" not found in /home/sipz1328/public_html/vendor/setasign/fpdi/src/PdfParser/Filter/Ascii85Exception.php:16
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/setasign/fpdi/src/PdfParser/Filter/Ascii85Exception.php on line 16
+[13-Oct-2025 13:10:16 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Interface "setasign\Fpdi\PdfParser\Filter\FilterInterface" not found in /home/sipz1328/public_html/vendor/setasign/fpdi/src/PdfParser/Filter/AsciiHex.php:16
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/setasign/fpdi/src/PdfParser/Filter/AsciiHex.php on line 16
+[13-Oct-2025 13:10:18 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "setasign\Fpdi\PdfParser\PdfParserException" not found in /home/sipz1328/public_html/vendor/setasign/fpdi/src/PdfParser/Filter/FilterException.php:18
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/setasign/fpdi/src/PdfParser/Filter/FilterException.php on line 18
+[13-Oct-2025 13:10:20 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Interface "setasign\Fpdi\PdfParser\Filter\FilterInterface" not found in /home/sipz1328/public_html/vendor/setasign/fpdi/src/PdfParser/Filter/Flate.php:16
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/setasign/fpdi/src/PdfParser/Filter/Flate.php on line 16
+[13-Oct-2025 13:10:22 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "setasign\Fpdi\PdfParser\Filter\FilterException" not found in /home/sipz1328/public_html/vendor/setasign/fpdi/src/PdfParser/Filter/FlateException.php:16
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/setasign/fpdi/src/PdfParser/Filter/FlateException.php on line 16
+[13-Oct-2025 13:10:23 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Interface "setasign\Fpdi\PdfParser\Filter\FilterInterface" not found in /home/sipz1328/public_html/vendor/setasign/fpdi/src/PdfParser/Filter/Lzw.php:16
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/setasign/fpdi/src/PdfParser/Filter/Lzw.php on line 16
+[13-Oct-2025 13:10:25 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "setasign\Fpdi\PdfParser\Filter\FilterException" not found in /home/sipz1328/public_html/vendor/setasign/fpdi/src/PdfParser/Filter/LzwException.php:16
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/setasign/fpdi/src/PdfParser/Filter/LzwException.php on line 16
+[16-Nov-2025 12:03:31 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Interface "setasign\Fpdi\PdfParser\Filter\FilterInterface" not found in /home/sipz1328/public_html/vendor/setasign/fpdi/src/PdfParser/Filter/Ascii85.php:16
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/setasign/fpdi/src/PdfParser/Filter/Ascii85.php on line 16
+[16-Nov-2025 12:03:31 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "setasign\Fpdi\PdfParser\Filter\FilterException" not found in /home/sipz1328/public_html/vendor/setasign/fpdi/src/PdfParser/Filter/Ascii85Exception.php:16
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/setasign/fpdi/src/PdfParser/Filter/Ascii85Exception.php on line 16
+[16-Nov-2025 12:03:31 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Interface "setasign\Fpdi\PdfParser\Filter\FilterInterface" not found in /home/sipz1328/public_html/vendor/setasign/fpdi/src/PdfParser/Filter/AsciiHex.php:16
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/setasign/fpdi/src/PdfParser/Filter/AsciiHex.php on line 16
+[16-Nov-2025 12:03:31 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "setasign\Fpdi\PdfParser\PdfParserException" not found in /home/sipz1328/public_html/vendor/setasign/fpdi/src/PdfParser/Filter/FilterException.php:18
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/setasign/fpdi/src/PdfParser/Filter/FilterException.php on line 18
+[16-Nov-2025 12:03:31 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Interface "setasign\Fpdi\PdfParser\Filter\FilterInterface" not found in /home/sipz1328/public_html/vendor/setasign/fpdi/src/PdfParser/Filter/Flate.php:16
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/setasign/fpdi/src/PdfParser/Filter/Flate.php on line 16
+[16-Nov-2025 12:03:31 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "setasign\Fpdi\PdfParser\Filter\FilterException" not found in /home/sipz1328/public_html/vendor/setasign/fpdi/src/PdfParser/Filter/FlateException.php:16
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/setasign/fpdi/src/PdfParser/Filter/FlateException.php on line 16
+[16-Nov-2025 12:03:31 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Interface "setasign\Fpdi\PdfParser\Filter\FilterInterface" not found in /home/sipz1328/public_html/vendor/setasign/fpdi/src/PdfParser/Filter/Lzw.php:16
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/setasign/fpdi/src/PdfParser/Filter/Lzw.php on line 16
+[16-Nov-2025 12:03:31 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "setasign\Fpdi\PdfParser\Filter\FilterException" not found in /home/sipz1328/public_html/vendor/setasign/fpdi/src/PdfParser/Filter/LzwException.php:16
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/setasign/fpdi/src/PdfParser/Filter/LzwException.php on line 16

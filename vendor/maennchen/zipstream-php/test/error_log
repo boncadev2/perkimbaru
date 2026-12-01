@@ -1,0 +1,164 @@
+[01-Jul-2025 11:59:28 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PHPUnit\Framework\TestCase" not found in /home/sipz1328/public_html/vendor/maennchen/zipstream-php/test/TimeTest.php:12
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/maennchen/zipstream-php/test/TimeTest.php on line 12
+[01-Jul-2025 11:59:28 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PHPUnit\Framework\TestCase" not found in /home/sipz1328/public_html/vendor/maennchen/zipstream-php/test/DataDescriptorTest.php:10
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/maennchen/zipstream-php/test/DataDescriptorTest.php on line 10
+[01-Jul-2025 04:59:28 UTC] PHP Warning:  require(/home/sipz1328/public_html/vendor/maennchen/zipstream-php/test/../vendor/autoload.php): Failed to open stream: No such file or directory in /home/sipz1328/public_html/vendor/maennchen/zipstream-php/test/bootstrap.php on line 7
+[01-Jul-2025 04:59:28 UTC] PHP Fatal error:  Uncaught Error: Failed opening required '/home/sipz1328/public_html/vendor/maennchen/zipstream-php/test/../vendor/autoload.php' (include_path='.:/opt/alt/php82/usr/share/pear:/opt/alt/php82/usr/share/php:/usr/share/pear:/usr/share/php') in /home/sipz1328/public_html/vendor/maennchen/zipstream-php/test/bootstrap.php:7
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/maennchen/zipstream-php/test/bootstrap.php on line 7
+[01-Jul-2025 11:59:30 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PHPUnit\Framework\TestCase" not found in /home/sipz1328/public_html/vendor/maennchen/zipstream-php/test/LocalFileHeaderTest.php:12
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/maennchen/zipstream-php/test/LocalFileHeaderTest.php on line 12
+[01-Jul-2025 11:59:30 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PHPUnit\Framework\TestCase" not found in /home/sipz1328/public_html/vendor/maennchen/zipstream-php/test/CentralDirectoryFileHeaderTest.php:12
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/maennchen/zipstream-php/test/CentralDirectoryFileHeaderTest.php on line 12
+[01-Jul-2025 11:59:32 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Interface "Psr\Http\Message\StreamInterface" not found in /home/sipz1328/public_html/vendor/maennchen/zipstream-php/test/EndlessCycleStream.php:10
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/maennchen/zipstream-php/test/EndlessCycleStream.php on line 10
+[01-Jul-2025 11:59:32 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PHPUnit\Framework\TestCase" not found in /home/sipz1328/public_html/vendor/maennchen/zipstream-php/test/ZipStreamTest.php:28
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/maennchen/zipstream-php/test/ZipStreamTest.php on line 28
+[01-Jul-2025 11:59:32 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Interface "Psr\Http\Message\StreamInterface" not found in /home/sipz1328/public_html/vendor/maennchen/zipstream-php/test/ResourceStream.php:13
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/maennchen/zipstream-php/test/ResourceStream.php on line 13
+[01-Jul-2025 11:59:32 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PHPUnit\Framework\TestCase" not found in /home/sipz1328/public_html/vendor/maennchen/zipstream-php/test/PackFieldTest.php:11
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/maennchen/zipstream-php/test/PackFieldTest.php on line 11
+[01-Jul-2025 11:59:33 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PHPUnit\Framework\TestCase" not found in /home/sipz1328/public_html/vendor/maennchen/zipstream-php/test/EndOfCentralDirectoryTest.php:10
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/maennchen/zipstream-php/test/EndOfCentralDirectoryTest.php on line 10
+[03-Oct-2025 09:45:43 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PHPUnit\Framework\TestCase" not found in /home/sipz1328/public_html/vendor/maennchen/zipstream-php/test/CentralDirectoryFileHeaderTest.php:12
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/maennchen/zipstream-php/test/CentralDirectoryFileHeaderTest.php on line 12
+[03-Oct-2025 09:45:44 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PHPUnit\Framework\TestCase" not found in /home/sipz1328/public_html/vendor/maennchen/zipstream-php/test/DataDescriptorTest.php:10
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/maennchen/zipstream-php/test/DataDescriptorTest.php on line 10
+[03-Oct-2025 09:45:44 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PHPUnit\Framework\TestCase" not found in /home/sipz1328/public_html/vendor/maennchen/zipstream-php/test/EndOfCentralDirectoryTest.php:10
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/maennchen/zipstream-php/test/EndOfCentralDirectoryTest.php on line 10
+[03-Oct-2025 09:45:45 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Interface "Psr\Http\Message\StreamInterface" not found in /home/sipz1328/public_html/vendor/maennchen/zipstream-php/test/EndlessCycleStream.php:10
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/maennchen/zipstream-php/test/EndlessCycleStream.php on line 10
+[03-Oct-2025 09:45:45 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PHPUnit\Framework\TestCase" not found in /home/sipz1328/public_html/vendor/maennchen/zipstream-php/test/LocalFileHeaderTest.php:12
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/maennchen/zipstream-php/test/LocalFileHeaderTest.php on line 12
+[03-Oct-2025 09:45:46 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PHPUnit\Framework\TestCase" not found in /home/sipz1328/public_html/vendor/maennchen/zipstream-php/test/PackFieldTest.php:11
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/maennchen/zipstream-php/test/PackFieldTest.php on line 11
+[03-Oct-2025 09:45:46 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Interface "Psr\Http\Message\StreamInterface" not found in /home/sipz1328/public_html/vendor/maennchen/zipstream-php/test/ResourceStream.php:13
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/maennchen/zipstream-php/test/ResourceStream.php on line 13
+[03-Oct-2025 09:45:46 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PHPUnit\Framework\TestCase" not found in /home/sipz1328/public_html/vendor/maennchen/zipstream-php/test/TimeTest.php:12
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/maennchen/zipstream-php/test/TimeTest.php on line 12
+[03-Oct-2025 09:45:49 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PHPUnit\Framework\TestCase" not found in /home/sipz1328/public_html/vendor/maennchen/zipstream-php/test/ZipStreamTest.php:28
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/maennchen/zipstream-php/test/ZipStreamTest.php on line 28
+[03-Oct-2025 02:45:51 UTC] PHP Warning:  require(/home/sipz1328/public_html/vendor/maennchen/zipstream-php/test/../vendor/autoload.php): Failed to open stream: No such file or directory in /home/sipz1328/public_html/vendor/maennchen/zipstream-php/test/bootstrap.php on line 7
+[03-Oct-2025 02:45:51 UTC] PHP Fatal error:  Uncaught Error: Failed opening required '/home/sipz1328/public_html/vendor/maennchen/zipstream-php/test/../vendor/autoload.php' (include_path='.:/opt/alt/php82/usr/share/pear:/opt/alt/php82/usr/share/php:/usr/share/pear:/usr/share/php') in /home/sipz1328/public_html/vendor/maennchen/zipstream-php/test/bootstrap.php:7
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/maennchen/zipstream-php/test/bootstrap.php on line 7
+[08-Oct-2025 16:41:22 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PHPUnit\Framework\TestCase" not found in /home/sipz1328/public_html/vendor/maennchen/zipstream-php/test/CentralDirectoryFileHeaderTest.php:12
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/maennchen/zipstream-php/test/CentralDirectoryFileHeaderTest.php on line 12
+[08-Oct-2025 16:41:23 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PHPUnit\Framework\TestCase" not found in /home/sipz1328/public_html/vendor/maennchen/zipstream-php/test/DataDescriptorTest.php:10
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/maennchen/zipstream-php/test/DataDescriptorTest.php on line 10
+[08-Oct-2025 16:41:23 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PHPUnit\Framework\TestCase" not found in /home/sipz1328/public_html/vendor/maennchen/zipstream-php/test/EndOfCentralDirectoryTest.php:10
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/maennchen/zipstream-php/test/EndOfCentralDirectoryTest.php on line 10
+[08-Oct-2025 16:41:23 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Interface "Psr\Http\Message\StreamInterface" not found in /home/sipz1328/public_html/vendor/maennchen/zipstream-php/test/EndlessCycleStream.php:10
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/maennchen/zipstream-php/test/EndlessCycleStream.php on line 10
+[08-Oct-2025 16:41:23 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PHPUnit\Framework\TestCase" not found in /home/sipz1328/public_html/vendor/maennchen/zipstream-php/test/LocalFileHeaderTest.php:12
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/maennchen/zipstream-php/test/LocalFileHeaderTest.php on line 12
+[08-Oct-2025 16:41:24 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PHPUnit\Framework\TestCase" not found in /home/sipz1328/public_html/vendor/maennchen/zipstream-php/test/PackFieldTest.php:11
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/maennchen/zipstream-php/test/PackFieldTest.php on line 11
+[08-Oct-2025 16:41:24 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Interface "Psr\Http\Message\StreamInterface" not found in /home/sipz1328/public_html/vendor/maennchen/zipstream-php/test/ResourceStream.php:13
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/maennchen/zipstream-php/test/ResourceStream.php on line 13
+[08-Oct-2025 16:41:24 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PHPUnit\Framework\TestCase" not found in /home/sipz1328/public_html/vendor/maennchen/zipstream-php/test/TimeTest.php:12
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/maennchen/zipstream-php/test/TimeTest.php on line 12
+[08-Oct-2025 16:41:27 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PHPUnit\Framework\TestCase" not found in /home/sipz1328/public_html/vendor/maennchen/zipstream-php/test/ZipStreamTest.php:28
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/maennchen/zipstream-php/test/ZipStreamTest.php on line 28
+[08-Oct-2025 09:41:28 UTC] PHP Warning:  require(/home/sipz1328/public_html/vendor/maennchen/zipstream-php/test/../vendor/autoload.php): Failed to open stream: No such file or directory in /home/sipz1328/public_html/vendor/maennchen/zipstream-php/test/bootstrap.php on line 7
+[08-Oct-2025 09:41:28 UTC] PHP Fatal error:  Uncaught Error: Failed opening required '/home/sipz1328/public_html/vendor/maennchen/zipstream-php/test/../vendor/autoload.php' (include_path='.:/opt/alt/php82/usr/share/pear:/opt/alt/php82/usr/share/php:/usr/share/pear:/usr/share/php') in /home/sipz1328/public_html/vendor/maennchen/zipstream-php/test/bootstrap.php:7
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/maennchen/zipstream-php/test/bootstrap.php on line 7
+[13-Oct-2025 11:24:55 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PHPUnit\Framework\TestCase" not found in /home/sipz1328/public_html/vendor/maennchen/zipstream-php/test/CentralDirectoryFileHeaderTest.php:12
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/maennchen/zipstream-php/test/CentralDirectoryFileHeaderTest.php on line 12
+[13-Oct-2025 11:24:59 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PHPUnit\Framework\TestCase" not found in /home/sipz1328/public_html/vendor/maennchen/zipstream-php/test/DataDescriptorTest.php:10
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/maennchen/zipstream-php/test/DataDescriptorTest.php on line 10
+[13-Oct-2025 11:25:04 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PHPUnit\Framework\TestCase" not found in /home/sipz1328/public_html/vendor/maennchen/zipstream-php/test/EndOfCentralDirectoryTest.php:10
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/maennchen/zipstream-php/test/EndOfCentralDirectoryTest.php on line 10
+[13-Oct-2025 11:25:08 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Interface "Psr\Http\Message\StreamInterface" not found in /home/sipz1328/public_html/vendor/maennchen/zipstream-php/test/EndlessCycleStream.php:10
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/maennchen/zipstream-php/test/EndlessCycleStream.php on line 10
+[13-Oct-2025 11:25:14 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PHPUnit\Framework\TestCase" not found in /home/sipz1328/public_html/vendor/maennchen/zipstream-php/test/LocalFileHeaderTest.php:12
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/maennchen/zipstream-php/test/LocalFileHeaderTest.php on line 12
+[13-Oct-2025 11:25:18 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PHPUnit\Framework\TestCase" not found in /home/sipz1328/public_html/vendor/maennchen/zipstream-php/test/PackFieldTest.php:11
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/maennchen/zipstream-php/test/PackFieldTest.php on line 11
+[13-Oct-2025 11:25:22 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Interface "Psr\Http\Message\StreamInterface" not found in /home/sipz1328/public_html/vendor/maennchen/zipstream-php/test/ResourceStream.php:13
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/maennchen/zipstream-php/test/ResourceStream.php on line 13
+[13-Oct-2025 11:25:26 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PHPUnit\Framework\TestCase" not found in /home/sipz1328/public_html/vendor/maennchen/zipstream-php/test/TimeTest.php:12
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/maennchen/zipstream-php/test/TimeTest.php on line 12
+[13-Oct-2025 11:26:04 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PHPUnit\Framework\TestCase" not found in /home/sipz1328/public_html/vendor/maennchen/zipstream-php/test/ZipStreamTest.php:28
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/maennchen/zipstream-php/test/ZipStreamTest.php on line 28
+[13-Oct-2025 04:26:21 UTC] PHP Warning:  require(/home/sipz1328/public_html/vendor/maennchen/zipstream-php/test/../vendor/autoload.php): Failed to open stream: No such file or directory in /home/sipz1328/public_html/vendor/maennchen/zipstream-php/test/bootstrap.php on line 7
+[13-Oct-2025 04:26:21 UTC] PHP Fatal error:  Uncaught Error: Failed opening required '/home/sipz1328/public_html/vendor/maennchen/zipstream-php/test/../vendor/autoload.php' (include_path='.:/opt/alt/php82/usr/share/pear:/opt/alt/php82/usr/share/php:/usr/share/pear:/usr/share/php') in /home/sipz1328/public_html/vendor/maennchen/zipstream-php/test/bootstrap.php:7
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/maennchen/zipstream-php/test/bootstrap.php on line 7

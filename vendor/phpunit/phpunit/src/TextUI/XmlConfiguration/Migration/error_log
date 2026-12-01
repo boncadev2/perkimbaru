@@ -1,0 +1,32 @@
+[01-Jul-2025 12:04:27 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Interface "PHPUnit\Exception" not found in /home/sipz1328/public_html/vendor/phpunit/phpunit/src/TextUI/XmlConfiguration/Migration/MigrationException.php:18
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/phpunit/phpunit/src/TextUI/XmlConfiguration/Migration/MigrationException.php on line 18
+[01-Jul-2025 12:04:28 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Interface "PHPUnit\Exception" not found in /home/sipz1328/public_html/vendor/phpunit/phpunit/src/TextUI/XmlConfiguration/Migration/MigrationBuilderException.php:18
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/phpunit/phpunit/src/TextUI/XmlConfiguration/Migration/MigrationBuilderException.php on line 18
+[03-Oct-2025 09:52:29 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Interface "PHPUnit\Exception" not found in /home/sipz1328/public_html/vendor/phpunit/phpunit/src/TextUI/XmlConfiguration/Migration/MigrationBuilderException.php:18
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/phpunit/phpunit/src/TextUI/XmlConfiguration/Migration/MigrationBuilderException.php on line 18
+[03-Oct-2025 09:52:29 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Interface "PHPUnit\Exception" not found in /home/sipz1328/public_html/vendor/phpunit/phpunit/src/TextUI/XmlConfiguration/Migration/MigrationException.php:18
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/phpunit/phpunit/src/TextUI/XmlConfiguration/Migration/MigrationException.php on line 18
+[13-Oct-2025 13:00:24 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Interface "PHPUnit\Exception" not found in /home/sipz1328/public_html/vendor/phpunit/phpunit/src/TextUI/XmlConfiguration/Migration/MigrationBuilderException.php:18
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/phpunit/phpunit/src/TextUI/XmlConfiguration/Migration/MigrationBuilderException.php on line 18
+[13-Oct-2025 13:00:26 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Interface "PHPUnit\Exception" not found in /home/sipz1328/public_html/vendor/phpunit/phpunit/src/TextUI/XmlConfiguration/Migration/MigrationException.php:18
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/phpunit/phpunit/src/TextUI/XmlConfiguration/Migration/MigrationException.php on line 18
+[16-Nov-2025 12:02:22 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Interface "PHPUnit\Exception" not found in /home/sipz1328/public_html/vendor/phpunit/phpunit/src/TextUI/XmlConfiguration/Migration/MigrationBuilderException.php:18
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/phpunit/phpunit/src/TextUI/XmlConfiguration/Migration/MigrationBuilderException.php on line 18
+[16-Nov-2025 12:02:22 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Interface "PHPUnit\Exception" not found in /home/sipz1328/public_html/vendor/phpunit/phpunit/src/TextUI/XmlConfiguration/Migration/MigrationException.php:18
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/phpunit/phpunit/src/TextUI/XmlConfiguration/Migration/MigrationException.php on line 18

@@ -1,0 +1,172 @@
+[03-Oct-2025 09:51:01 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Interface "PhpOffice\PhpSpreadsheet\Reader\IReader" not found in /home/sipz1328/public_html/vendor/phpoffice/phpspreadsheet/src/PhpSpreadsheet/Reader/BaseReader.php:11
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/phpoffice/phpspreadsheet/src/PhpSpreadsheet/Reader/BaseReader.php on line 11
+[03-Oct-2025 09:51:01 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PhpOffice\PhpSpreadsheet\Reader\BaseReader" not found in /home/sipz1328/public_html/vendor/phpoffice/phpspreadsheet/src/PhpSpreadsheet/Reader/Csv.php:14
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/phpoffice/phpspreadsheet/src/PhpSpreadsheet/Reader/Csv.php on line 14
+[03-Oct-2025 09:51:01 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Interface "PhpOffice\PhpSpreadsheet\Reader\IReadFilter" not found in /home/sipz1328/public_html/vendor/phpoffice/phpspreadsheet/src/PhpSpreadsheet/Reader/DefaultReadFilter.php:5
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/phpoffice/phpspreadsheet/src/PhpSpreadsheet/Reader/DefaultReadFilter.php on line 5
+[03-Oct-2025 09:51:02 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PhpOffice\PhpSpreadsheet\Reader\BaseReader" not found in /home/sipz1328/public_html/vendor/phpoffice/phpspreadsheet/src/PhpSpreadsheet/Reader/Gnumeric.php:21
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/phpoffice/phpspreadsheet/src/PhpSpreadsheet/Reader/Gnumeric.php on line 21
+[03-Oct-2025 09:51:02 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PhpOffice\PhpSpreadsheet\Reader\BaseReader" not found in /home/sipz1328/public_html/vendor/phpoffice/phpspreadsheet/src/PhpSpreadsheet/Reader/Html.php:28
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/phpoffice/phpspreadsheet/src/PhpSpreadsheet/Reader/Html.php on line 28
+[03-Oct-2025 09:51:03 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PhpOffice\PhpSpreadsheet\Reader\BaseReader" not found in /home/sipz1328/public_html/vendor/phpoffice/phpspreadsheet/src/PhpSpreadsheet/Reader/Ods.php:30
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/phpoffice/phpspreadsheet/src/PhpSpreadsheet/Reader/Ods.php on line 30
+[03-Oct-2025 09:51:04 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PhpOffice\PhpSpreadsheet\Reader\BaseReader" not found in /home/sipz1328/public_html/vendor/phpoffice/phpspreadsheet/src/PhpSpreadsheet/Reader/Slk.php:15
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/phpoffice/phpspreadsheet/src/PhpSpreadsheet/Reader/Slk.php on line 15
+[03-Oct-2025 09:51:04 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PhpOffice\PhpSpreadsheet\Reader\BaseReader" not found in /home/sipz1328/public_html/vendor/phpoffice/phpspreadsheet/src/PhpSpreadsheet/Reader/Xls.php:69
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/phpoffice/phpspreadsheet/src/PhpSpreadsheet/Reader/Xls.php on line 69
+[03-Oct-2025 09:51:06 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PhpOffice\PhpSpreadsheet\Reader\BaseReader" not found in /home/sipz1328/public_html/vendor/phpoffice/phpspreadsheet/src/PhpSpreadsheet/Reader/Xlsx.php:47
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/phpoffice/phpspreadsheet/src/PhpSpreadsheet/Reader/Xlsx.php on line 47
+[03-Oct-2025 09:51:09 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PhpOffice\PhpSpreadsheet\Reader\BaseReader" not found in /home/sipz1328/public_html/vendor/phpoffice/phpspreadsheet/src/PhpSpreadsheet/Reader/Xml.php:31
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/phpoffice/phpspreadsheet/src/PhpSpreadsheet/Reader/Xml.php on line 31
+[08-Oct-2025 16:51:14 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Interface "PhpOffice\PhpSpreadsheet\Reader\IReader" not found in /home/sipz1328/public_html/vendor/phpoffice/phpspreadsheet/src/PhpSpreadsheet/Reader/BaseReader.php:11
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/phpoffice/phpspreadsheet/src/PhpSpreadsheet/Reader/BaseReader.php on line 11
+[08-Oct-2025 16:51:14 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PhpOffice\PhpSpreadsheet\Reader\BaseReader" not found in /home/sipz1328/public_html/vendor/phpoffice/phpspreadsheet/src/PhpSpreadsheet/Reader/Csv.php:14
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/phpoffice/phpspreadsheet/src/PhpSpreadsheet/Reader/Csv.php on line 14
+[08-Oct-2025 16:51:16 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Interface "PhpOffice\PhpSpreadsheet\Reader\IReadFilter" not found in /home/sipz1328/public_html/vendor/phpoffice/phpspreadsheet/src/PhpSpreadsheet/Reader/DefaultReadFilter.php:5
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/phpoffice/phpspreadsheet/src/PhpSpreadsheet/Reader/DefaultReadFilter.php on line 5
+[08-Oct-2025 16:51:16 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PhpOffice\PhpSpreadsheet\Exception" not found in /home/sipz1328/public_html/vendor/phpoffice/phpspreadsheet/src/PhpSpreadsheet/Reader/Exception.php:7
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/phpoffice/phpspreadsheet/src/PhpSpreadsheet/Reader/Exception.php on line 7
+[08-Oct-2025 16:51:17 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PhpOffice\PhpSpreadsheet\Reader\BaseReader" not found in /home/sipz1328/public_html/vendor/phpoffice/phpspreadsheet/src/PhpSpreadsheet/Reader/Gnumeric.php:21
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/phpoffice/phpspreadsheet/src/PhpSpreadsheet/Reader/Gnumeric.php on line 21
+[08-Oct-2025 16:51:19 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PhpOffice\PhpSpreadsheet\Reader\BaseReader" not found in /home/sipz1328/public_html/vendor/phpoffice/phpspreadsheet/src/PhpSpreadsheet/Reader/Html.php:28
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/phpoffice/phpspreadsheet/src/PhpSpreadsheet/Reader/Html.php on line 28
+[08-Oct-2025 16:51:20 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PhpOffice\PhpSpreadsheet\Reader\BaseReader" not found in /home/sipz1328/public_html/vendor/phpoffice/phpspreadsheet/src/PhpSpreadsheet/Reader/Ods.php:30
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/phpoffice/phpspreadsheet/src/PhpSpreadsheet/Reader/Ods.php on line 30
+[08-Oct-2025 16:51:25 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PhpOffice\PhpSpreadsheet\Reader\BaseReader" not found in /home/sipz1328/public_html/vendor/phpoffice/phpspreadsheet/src/PhpSpreadsheet/Reader/Slk.php:15
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/phpoffice/phpspreadsheet/src/PhpSpreadsheet/Reader/Slk.php on line 15
+[08-Oct-2025 16:51:26 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PhpOffice\PhpSpreadsheet\Reader\BaseReader" not found in /home/sipz1328/public_html/vendor/phpoffice/phpspreadsheet/src/PhpSpreadsheet/Reader/Xls.php:69
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/phpoffice/phpspreadsheet/src/PhpSpreadsheet/Reader/Xls.php on line 69
+[08-Oct-2025 16:51:34 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PhpOffice\PhpSpreadsheet\Reader\BaseReader" not found in /home/sipz1328/public_html/vendor/phpoffice/phpspreadsheet/src/PhpSpreadsheet/Reader/Xlsx.php:47
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/phpoffice/phpspreadsheet/src/PhpSpreadsheet/Reader/Xlsx.php on line 47
+[08-Oct-2025 16:51:39 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PhpOffice\PhpSpreadsheet\Reader\BaseReader" not found in /home/sipz1328/public_html/vendor/phpoffice/phpspreadsheet/src/PhpSpreadsheet/Reader/Xml.php:31
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/phpoffice/phpspreadsheet/src/PhpSpreadsheet/Reader/Xml.php on line 31
+[13-Oct-2025 12:33:21 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Interface "PhpOffice\PhpSpreadsheet\Reader\IReader" not found in /home/sipz1328/public_html/vendor/phpoffice/phpspreadsheet/src/PhpSpreadsheet/Reader/BaseReader.php:11
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/phpoffice/phpspreadsheet/src/PhpSpreadsheet/Reader/BaseReader.php on line 11
+[13-Oct-2025 12:33:23 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PhpOffice\PhpSpreadsheet\Reader\BaseReader" not found in /home/sipz1328/public_html/vendor/phpoffice/phpspreadsheet/src/PhpSpreadsheet/Reader/Csv.php:14
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/phpoffice/phpspreadsheet/src/PhpSpreadsheet/Reader/Csv.php on line 14
+[13-Oct-2025 12:33:31 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Interface "PhpOffice\PhpSpreadsheet\Reader\IReadFilter" not found in /home/sipz1328/public_html/vendor/phpoffice/phpspreadsheet/src/PhpSpreadsheet/Reader/DefaultReadFilter.php:5
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/phpoffice/phpspreadsheet/src/PhpSpreadsheet/Reader/DefaultReadFilter.php on line 5
+[13-Oct-2025 12:33:33 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PhpOffice\PhpSpreadsheet\Exception" not found in /home/sipz1328/public_html/vendor/phpoffice/phpspreadsheet/src/PhpSpreadsheet/Reader/Exception.php:7
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/phpoffice/phpspreadsheet/src/PhpSpreadsheet/Reader/Exception.php on line 7
+[13-Oct-2025 12:33:35 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PhpOffice\PhpSpreadsheet\Reader\BaseReader" not found in /home/sipz1328/public_html/vendor/phpoffice/phpspreadsheet/src/PhpSpreadsheet/Reader/Gnumeric.php:21
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/phpoffice/phpspreadsheet/src/PhpSpreadsheet/Reader/Gnumeric.php on line 21
+[13-Oct-2025 12:33:46 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PhpOffice\PhpSpreadsheet\Reader\BaseReader" not found in /home/sipz1328/public_html/vendor/phpoffice/phpspreadsheet/src/PhpSpreadsheet/Reader/Html.php:28
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/phpoffice/phpspreadsheet/src/PhpSpreadsheet/Reader/Html.php on line 28
+[13-Oct-2025 12:33:53 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PhpOffice\PhpSpreadsheet\Reader\BaseReader" not found in /home/sipz1328/public_html/vendor/phpoffice/phpspreadsheet/src/PhpSpreadsheet/Reader/Ods.php:30
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/phpoffice/phpspreadsheet/src/PhpSpreadsheet/Reader/Ods.php on line 30
+[13-Oct-2025 12:34:18 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PhpOffice\PhpSpreadsheet\Reader\BaseReader" not found in /home/sipz1328/public_html/vendor/phpoffice/phpspreadsheet/src/PhpSpreadsheet/Reader/Slk.php:15
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/phpoffice/phpspreadsheet/src/PhpSpreadsheet/Reader/Slk.php on line 15
+[13-Oct-2025 12:34:19 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PhpOffice\PhpSpreadsheet\Reader\BaseReader" not found in /home/sipz1328/public_html/vendor/phpoffice/phpspreadsheet/src/PhpSpreadsheet/Reader/Xls.php:69
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/phpoffice/phpspreadsheet/src/PhpSpreadsheet/Reader/Xls.php on line 69
+[13-Oct-2025 12:35:07 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PhpOffice\PhpSpreadsheet\Reader\BaseReader" not found in /home/sipz1328/public_html/vendor/phpoffice/phpspreadsheet/src/PhpSpreadsheet/Reader/Xlsx.php:47
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/phpoffice/phpspreadsheet/src/PhpSpreadsheet/Reader/Xlsx.php on line 47
+[13-Oct-2025 12:35:55 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PhpOffice\PhpSpreadsheet\Reader\BaseReader" not found in /home/sipz1328/public_html/vendor/phpoffice/phpspreadsheet/src/PhpSpreadsheet/Reader/Xml.php:31
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/phpoffice/phpspreadsheet/src/PhpSpreadsheet/Reader/Xml.php on line 31
+[16-Nov-2025 11:57:58 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Interface "PhpOffice\PhpSpreadsheet\Reader\IReader" not found in /home/sipz1328/public_html/vendor/phpoffice/phpspreadsheet/src/PhpSpreadsheet/Reader/BaseReader.php:11
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/phpoffice/phpspreadsheet/src/PhpSpreadsheet/Reader/BaseReader.php on line 11
+[16-Nov-2025 11:57:59 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PhpOffice\PhpSpreadsheet\Reader\BaseReader" not found in /home/sipz1328/public_html/vendor/phpoffice/phpspreadsheet/src/PhpSpreadsheet/Reader/Csv.php:14
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/phpoffice/phpspreadsheet/src/PhpSpreadsheet/Reader/Csv.php on line 14
+[16-Nov-2025 11:58:00 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Interface "PhpOffice\PhpSpreadsheet\Reader\IReadFilter" not found in /home/sipz1328/public_html/vendor/phpoffice/phpspreadsheet/src/PhpSpreadsheet/Reader/DefaultReadFilter.php:5
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/phpoffice/phpspreadsheet/src/PhpSpreadsheet/Reader/DefaultReadFilter.php on line 5
+[16-Nov-2025 11:58:00 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PhpOffice\PhpSpreadsheet\Exception" not found in /home/sipz1328/public_html/vendor/phpoffice/phpspreadsheet/src/PhpSpreadsheet/Reader/Exception.php:7
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/phpoffice/phpspreadsheet/src/PhpSpreadsheet/Reader/Exception.php on line 7
+[16-Nov-2025 11:58:00 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PhpOffice\PhpSpreadsheet\Reader\BaseReader" not found in /home/sipz1328/public_html/vendor/phpoffice/phpspreadsheet/src/PhpSpreadsheet/Reader/Gnumeric.php:21
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/phpoffice/phpspreadsheet/src/PhpSpreadsheet/Reader/Gnumeric.php on line 21
+[16-Nov-2025 11:58:02 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PhpOffice\PhpSpreadsheet\Reader\BaseReader" not found in /home/sipz1328/public_html/vendor/phpoffice/phpspreadsheet/src/PhpSpreadsheet/Reader/Html.php:28
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/phpoffice/phpspreadsheet/src/PhpSpreadsheet/Reader/Html.php on line 28
+[16-Nov-2025 11:58:03 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PhpOffice\PhpSpreadsheet\Reader\BaseReader" not found in /home/sipz1328/public_html/vendor/phpoffice/phpspreadsheet/src/PhpSpreadsheet/Reader/Ods.php:30
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/phpoffice/phpspreadsheet/src/PhpSpreadsheet/Reader/Ods.php on line 30
+[16-Nov-2025 11:58:08 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PhpOffice\PhpSpreadsheet\Reader\BaseReader" not found in /home/sipz1328/public_html/vendor/phpoffice/phpspreadsheet/src/PhpSpreadsheet/Reader/Slk.php:15
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/phpoffice/phpspreadsheet/src/PhpSpreadsheet/Reader/Slk.php on line 15
+[16-Nov-2025 11:58:08 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PhpOffice\PhpSpreadsheet\Reader\BaseReader" not found in /home/sipz1328/public_html/vendor/phpoffice/phpspreadsheet/src/PhpSpreadsheet/Reader/Xls.php:69
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/phpoffice/phpspreadsheet/src/PhpSpreadsheet/Reader/Xls.php on line 69
+[16-Nov-2025 11:58:16 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PhpOffice\PhpSpreadsheet\Reader\BaseReader" not found in /home/sipz1328/public_html/vendor/phpoffice/phpspreadsheet/src/PhpSpreadsheet/Reader/Xlsx.php:47
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/phpoffice/phpspreadsheet/src/PhpSpreadsheet/Reader/Xlsx.php on line 47
+[16-Nov-2025 11:58:23 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PhpOffice\PhpSpreadsheet\Reader\BaseReader" not found in /home/sipz1328/public_html/vendor/phpoffice/phpspreadsheet/src/PhpSpreadsheet/Reader/Xml.php:31
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/phpoffice/phpspreadsheet/src/PhpSpreadsheet/Reader/Xml.php on line 31

@@ -1,0 +1,127 @@
+[01-Jul-2025 12:00:02 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Interface "PharIo\Manifest\Requirement" not found in /home/sipz1328/public_html/vendor/phar-io/manifest/src/values/PhpExtensionRequirement.php:13
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/phar-io/manifest/src/values/PhpExtensionRequirement.php on line 13
+[01-Jul-2025 12:00:02 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Interface "PharIo\Manifest\Requirement" not found in /home/sipz1328/public_html/vendor/phar-io/manifest/src/values/PhpVersionRequirement.php:15
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/phar-io/manifest/src/values/PhpVersionRequirement.php on line 15
+[01-Jul-2025 12:00:02 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PharIo\Manifest\Type" not found in /home/sipz1328/public_html/vendor/phar-io/manifest/src/values/Application.php:13
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/phar-io/manifest/src/values/Application.php on line 13
+[01-Jul-2025 12:00:03 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PharIo\Manifest\Type" not found in /home/sipz1328/public_html/vendor/phar-io/manifest/src/values/Extension.php:16
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/phar-io/manifest/src/values/Extension.php on line 16
+[01-Jul-2025 12:00:04 Asia/Jakarta] PHP Fatal error:  Could not check compatibility between PharIo\Manifest\AuthorCollection::getIterator(): PharIo\Manifest\AuthorCollectionIterator and IteratorAggregate::getIterator(): Traversable, because class PharIo\Manifest\AuthorCollectionIterator is not available in /home/sipz1328/public_html/vendor/phar-io/manifest/src/values/AuthorCollection.php on line 37
+[01-Jul-2025 12:00:05 Asia/Jakarta] PHP Fatal error:  Could not check compatibility between PharIo\Manifest\BundledComponentCollection::getIterator(): PharIo\Manifest\BundledComponentCollectionIterator and IteratorAggregate::getIterator(): Traversable, because class PharIo\Manifest\BundledComponentCollectionIterator is not available in /home/sipz1328/public_html/vendor/phar-io/manifest/src/values/BundledComponentCollection.php on line 37
+[01-Jul-2025 12:00:06 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PharIo\Manifest\Type" not found in /home/sipz1328/public_html/vendor/phar-io/manifest/src/values/Library.php:13
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/phar-io/manifest/src/values/Library.php on line 13
+[01-Jul-2025 12:00:07 Asia/Jakarta] PHP Fatal error:  Could not check compatibility between PharIo\Manifest\RequirementCollection::getIterator(): PharIo\Manifest\RequirementCollectionIterator and IteratorAggregate::getIterator(): Traversable, because class PharIo\Manifest\RequirementCollectionIterator is not available in /home/sipz1328/public_html/vendor/phar-io/manifest/src/values/RequirementCollection.php on line 37
+[03-Oct-2025 09:49:54 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PharIo\Manifest\Type" not found in /home/sipz1328/public_html/vendor/phar-io/manifest/src/values/Application.php:13
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/phar-io/manifest/src/values/Application.php on line 13
+[03-Oct-2025 09:49:54 Asia/Jakarta] PHP Fatal error:  Could not check compatibility between PharIo\Manifest\AuthorCollection::getIterator(): PharIo\Manifest\AuthorCollectionIterator and IteratorAggregate::getIterator(): Traversable, because class PharIo\Manifest\AuthorCollectionIterator is not available in /home/sipz1328/public_html/vendor/phar-io/manifest/src/values/AuthorCollection.php on line 37
+[03-Oct-2025 09:49:55 Asia/Jakarta] PHP Fatal error:  Could not check compatibility between PharIo\Manifest\BundledComponentCollection::getIterator(): PharIo\Manifest\BundledComponentCollectionIterator and IteratorAggregate::getIterator(): Traversable, because class PharIo\Manifest\BundledComponentCollectionIterator is not available in /home/sipz1328/public_html/vendor/phar-io/manifest/src/values/BundledComponentCollection.php on line 37
+[03-Oct-2025 09:49:56 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PharIo\Manifest\Type" not found in /home/sipz1328/public_html/vendor/phar-io/manifest/src/values/Extension.php:16
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/phar-io/manifest/src/values/Extension.php on line 16
+[03-Oct-2025 09:49:56 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PharIo\Manifest\Type" not found in /home/sipz1328/public_html/vendor/phar-io/manifest/src/values/Library.php:13
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/phar-io/manifest/src/values/Library.php on line 13
+[03-Oct-2025 09:49:56 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Interface "PharIo\Manifest\Requirement" not found in /home/sipz1328/public_html/vendor/phar-io/manifest/src/values/PhpExtensionRequirement.php:13
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/phar-io/manifest/src/values/PhpExtensionRequirement.php on line 13
+[03-Oct-2025 09:49:56 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Interface "PharIo\Manifest\Requirement" not found in /home/sipz1328/public_html/vendor/phar-io/manifest/src/values/PhpVersionRequirement.php:15
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/phar-io/manifest/src/values/PhpVersionRequirement.php on line 15
+[03-Oct-2025 09:49:57 Asia/Jakarta] PHP Fatal error:  Could not check compatibility between PharIo\Manifest\RequirementCollection::getIterator(): PharIo\Manifest\RequirementCollectionIterator and IteratorAggregate::getIterator(): Traversable, because class PharIo\Manifest\RequirementCollectionIterator is not available in /home/sipz1328/public_html/vendor/phar-io/manifest/src/values/RequirementCollection.php on line 37
+[08-Oct-2025 16:48:25 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PharIo\Manifest\Type" not found in /home/sipz1328/public_html/vendor/phar-io/manifest/src/values/Application.php:13
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/phar-io/manifest/src/values/Application.php on line 13
+[08-Oct-2025 16:48:26 Asia/Jakarta] PHP Fatal error:  Could not check compatibility between PharIo\Manifest\AuthorCollection::getIterator(): PharIo\Manifest\AuthorCollectionIterator and IteratorAggregate::getIterator(): Traversable, because class PharIo\Manifest\AuthorCollectionIterator is not available in /home/sipz1328/public_html/vendor/phar-io/manifest/src/values/AuthorCollection.php on line 37
+[08-Oct-2025 16:48:26 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PharIo\Manifest\Type" not found in /home/sipz1328/public_html/vendor/phar-io/manifest/src/values/Application.php:13
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/phar-io/manifest/src/values/Application.php on line 13
+[08-Oct-2025 16:48:26 Asia/Jakarta] PHP Fatal error:  Could not check compatibility between PharIo\Manifest\BundledComponentCollection::getIterator(): PharIo\Manifest\BundledComponentCollectionIterator and IteratorAggregate::getIterator(): Traversable, because class PharIo\Manifest\BundledComponentCollectionIterator is not available in /home/sipz1328/public_html/vendor/phar-io/manifest/src/values/BundledComponentCollection.php on line 37
+[08-Oct-2025 16:48:28 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PharIo\Manifest\Type" not found in /home/sipz1328/public_html/vendor/phar-io/manifest/src/values/Extension.php:16
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/phar-io/manifest/src/values/Extension.php on line 16
+[08-Oct-2025 16:48:29 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PharIo\Manifest\Type" not found in /home/sipz1328/public_html/vendor/phar-io/manifest/src/values/Library.php:13
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/phar-io/manifest/src/values/Library.php on line 13
+[08-Oct-2025 16:48:31 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PharIo\Manifest\Type" not found in /home/sipz1328/public_html/vendor/phar-io/manifest/src/values/Extension.php:16
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/phar-io/manifest/src/values/Extension.php on line 16
+[08-Oct-2025 16:48:31 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Interface "PharIo\Manifest\Requirement" not found in /home/sipz1328/public_html/vendor/phar-io/manifest/src/values/PhpExtensionRequirement.php:13
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/phar-io/manifest/src/values/PhpExtensionRequirement.php on line 13
+[08-Oct-2025 16:48:31 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Interface "PharIo\Manifest\Requirement" not found in /home/sipz1328/public_html/vendor/phar-io/manifest/src/values/PhpVersionRequirement.php:15
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/phar-io/manifest/src/values/PhpVersionRequirement.php on line 15
+[08-Oct-2025 16:48:32 Asia/Jakarta] PHP Fatal error:  Could not check compatibility between PharIo\Manifest\RequirementCollection::getIterator(): PharIo\Manifest\RequirementCollectionIterator and IteratorAggregate::getIterator(): Traversable, because class PharIo\Manifest\RequirementCollectionIterator is not available in /home/sipz1328/public_html/vendor/phar-io/manifest/src/values/RequirementCollection.php on line 37
+[08-Oct-2025 16:48:32 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Interface "PharIo\Manifest\Requirement" not found in /home/sipz1328/public_html/vendor/phar-io/manifest/src/values/PhpVersionRequirement.php:15
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/phar-io/manifest/src/values/PhpVersionRequirement.php on line 15
+[13-Oct-2025 12:14:25 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PharIo\Manifest\Type" not found in /home/sipz1328/public_html/vendor/phar-io/manifest/src/values/Application.php:13
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/phar-io/manifest/src/values/Application.php on line 13
+[13-Oct-2025 12:14:30 Asia/Jakarta] PHP Fatal error:  Could not check compatibility between PharIo\Manifest\AuthorCollection::getIterator(): PharIo\Manifest\AuthorCollectionIterator and IteratorAggregate::getIterator(): Traversable, because class PharIo\Manifest\AuthorCollectionIterator is not available in /home/sipz1328/public_html/vendor/phar-io/manifest/src/values/AuthorCollection.php on line 37
+[13-Oct-2025 12:14:36 Asia/Jakarta] PHP Fatal error:  Could not check compatibility between PharIo\Manifest\BundledComponentCollection::getIterator(): PharIo\Manifest\BundledComponentCollectionIterator and IteratorAggregate::getIterator(): Traversable, because class PharIo\Manifest\BundledComponentCollectionIterator is not available in /home/sipz1328/public_html/vendor/phar-io/manifest/src/values/BundledComponentCollection.php on line 37
+[13-Oct-2025 12:14:44 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PharIo\Manifest\Type" not found in /home/sipz1328/public_html/vendor/phar-io/manifest/src/values/Extension.php:16
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/phar-io/manifest/src/values/Extension.php on line 16
+[13-Oct-2025 12:14:45 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PharIo\Manifest\Type" not found in /home/sipz1328/public_html/vendor/phar-io/manifest/src/values/Library.php:13
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/phar-io/manifest/src/values/Library.php on line 13
+[13-Oct-2025 12:14:51 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Interface "PharIo\Manifest\Requirement" not found in /home/sipz1328/public_html/vendor/phar-io/manifest/src/values/PhpExtensionRequirement.php:13
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/phar-io/manifest/src/values/PhpExtensionRequirement.php on line 13
+[13-Oct-2025 12:14:53 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Interface "PharIo\Manifest\Requirement" not found in /home/sipz1328/public_html/vendor/phar-io/manifest/src/values/PhpVersionRequirement.php:15
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/phar-io/manifest/src/values/PhpVersionRequirement.php on line 15
+[13-Oct-2025 12:14:57 Asia/Jakarta] PHP Fatal error:  Could not check compatibility between PharIo\Manifest\RequirementCollection::getIterator(): PharIo\Manifest\RequirementCollectionIterator and IteratorAggregate::getIterator(): Traversable, because class PharIo\Manifest\RequirementCollectionIterator is not available in /home/sipz1328/public_html/vendor/phar-io/manifest/src/values/RequirementCollection.php on line 37
+[16-Nov-2025 11:55:34 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PharIo\Manifest\Type" not found in /home/sipz1328/public_html/vendor/phar-io/manifest/src/values/Application.php:13
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/phar-io/manifest/src/values/Application.php on line 13
+[16-Nov-2025 11:55:34 Asia/Jakarta] PHP Fatal error:  Could not check compatibility between PharIo\Manifest\AuthorCollection::getIterator(): PharIo\Manifest\AuthorCollectionIterator and IteratorAggregate::getIterator(): Traversable, because class PharIo\Manifest\AuthorCollectionIterator is not available in /home/sipz1328/public_html/vendor/phar-io/manifest/src/values/AuthorCollection.php on line 37
+[16-Nov-2025 11:55:35 Asia/Jakarta] PHP Fatal error:  Could not check compatibility between PharIo\Manifest\BundledComponentCollection::getIterator(): PharIo\Manifest\BundledComponentCollectionIterator and IteratorAggregate::getIterator(): Traversable, because class PharIo\Manifest\BundledComponentCollectionIterator is not available in /home/sipz1328/public_html/vendor/phar-io/manifest/src/values/BundledComponentCollection.php on line 37
+[16-Nov-2025 11:55:36 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PharIo\Manifest\Type" not found in /home/sipz1328/public_html/vendor/phar-io/manifest/src/values/Extension.php:16
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/phar-io/manifest/src/values/Extension.php on line 16
+[16-Nov-2025 11:55:36 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PharIo\Manifest\Type" not found in /home/sipz1328/public_html/vendor/phar-io/manifest/src/values/Library.php:13
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/phar-io/manifest/src/values/Library.php on line 13
+[16-Nov-2025 11:55:37 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Interface "PharIo\Manifest\Requirement" not found in /home/sipz1328/public_html/vendor/phar-io/manifest/src/values/PhpExtensionRequirement.php:13
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/phar-io/manifest/src/values/PhpExtensionRequirement.php on line 13
+[16-Nov-2025 11:55:37 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Interface "PharIo\Manifest\Requirement" not found in /home/sipz1328/public_html/vendor/phar-io/manifest/src/values/PhpVersionRequirement.php:15
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/phar-io/manifest/src/values/PhpVersionRequirement.php on line 15
+[16-Nov-2025 11:55:38 Asia/Jakarta] PHP Fatal error:  Could not check compatibility between PharIo\Manifest\RequirementCollection::getIterator(): PharIo\Manifest\RequirementCollectionIterator and IteratorAggregate::getIterator(): Traversable, because class PharIo\Manifest\RequirementCollectionIterator is not available in /home/sipz1328/public_html/vendor/phar-io/manifest/src/values/RequirementCollection.php on line 37

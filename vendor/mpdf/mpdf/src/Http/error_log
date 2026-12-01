@@ -1,0 +1,6 @@
+[03-Oct-2025 09:48:06 Asia/Jakarta] PHP Fatal error:  Trait "Mpdf\PsrLogAwareTrait\PsrLogAwareTrait" not found in /home/sipz1328/public_html/vendor/mpdf/mpdf/src/Http/CurlHttpClient.php on line 13
+[03-Oct-2025 09:48:07 Asia/Jakarta] PHP Fatal error:  Trait "Mpdf\PsrLogAwareTrait\PsrLogAwareTrait" not found in /home/sipz1328/public_html/vendor/mpdf/mpdf/src/Http/SocketHttpClient.php on line 12
+[08-Oct-2025 16:44:37 Asia/Jakarta] PHP Fatal error:  Trait "Mpdf\PsrLogAwareTrait\PsrLogAwareTrait" not found in /home/sipz1328/public_html/vendor/mpdf/mpdf/src/Http/CurlHttpClient.php on line 13
+[08-Oct-2025 16:44:39 Asia/Jakarta] PHP Fatal error:  Trait "Mpdf\PsrLogAwareTrait\PsrLogAwareTrait" not found in /home/sipz1328/public_html/vendor/mpdf/mpdf/src/Http/SocketHttpClient.php on line 12
+[13-Oct-2025 11:50:04 Asia/Jakarta] PHP Fatal error:  Trait "Mpdf\PsrLogAwareTrait\PsrLogAwareTrait" not found in /home/sipz1328/public_html/vendor/mpdf/mpdf/src/Http/CurlHttpClient.php on line 13
+[13-Oct-2025 11:50:22 Asia/Jakarta] PHP Fatal error:  Trait "Mpdf\PsrLogAwareTrait\PsrLogAwareTrait" not found in /home/sipz1328/public_html/vendor/mpdf/mpdf/src/Http/SocketHttpClient.php on line 12

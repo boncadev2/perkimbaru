@@ -1,0 +1,28 @@
+[01-Jul-2025 12:08:48 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "SebastianBergmann\CodeCoverage\Node\AbstractNode" not found in /home/sipz1328/public_html/vendor/phpunit/php-code-coverage/src/Node/Directory.php:20
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/phpunit/php-code-coverage/src/Node/Directory.php on line 20
+[08-Oct-2025 16:53:51 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "SebastianBergmann\CodeCoverage\Node\AbstractNode" not found in /home/sipz1328/public_html/vendor/phpunit/php-code-coverage/src/Node/Directory.php:20
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/phpunit/php-code-coverage/src/Node/Directory.php on line 20
+[08-Oct-2025 16:53:51 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "SebastianBergmann\CodeCoverage\Node\AbstractNode" not found in /home/sipz1328/public_html/vendor/phpunit/php-code-coverage/src/Node/File.php:19
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/phpunit/php-code-coverage/src/Node/File.php on line 19
+[13-Oct-2025 12:45:31 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "SebastianBergmann\CodeCoverage\Node\AbstractNode" not found in /home/sipz1328/public_html/vendor/phpunit/php-code-coverage/src/Node/Directory.php:20
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/phpunit/php-code-coverage/src/Node/Directory.php on line 20
+[13-Oct-2025 12:45:33 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "SebastianBergmann\CodeCoverage\Node\AbstractNode" not found in /home/sipz1328/public_html/vendor/phpunit/php-code-coverage/src/Node/File.php:19
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/phpunit/php-code-coverage/src/Node/File.php on line 19
+[16-Nov-2025 12:00:03 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "SebastianBergmann\CodeCoverage\Node\AbstractNode" not found in /home/sipz1328/public_html/vendor/phpunit/php-code-coverage/src/Node/Directory.php:20
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/phpunit/php-code-coverage/src/Node/Directory.php on line 20
+[16-Nov-2025 12:00:03 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "SebastianBergmann\CodeCoverage\Node\AbstractNode" not found in /home/sipz1328/public_html/vendor/phpunit/php-code-coverage/src/Node/File.php:19
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/phpunit/php-code-coverage/src/Node/File.php on line 19

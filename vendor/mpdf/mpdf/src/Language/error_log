@@ -1,0 +1,24 @@
+[03-Oct-2025 09:48:10 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Interface "Mpdf\Language\LanguageToFontInterface" not found in /home/sipz1328/public_html/vendor/mpdf/mpdf/src/Language/LanguageToFont.php:5
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/mpdf/mpdf/src/Language/LanguageToFont.php on line 5
+[03-Oct-2025 09:48:10 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Interface "Mpdf\Language\ScriptToLanguageInterface" not found in /home/sipz1328/public_html/vendor/mpdf/mpdf/src/Language/ScriptToLanguage.php:7
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/mpdf/mpdf/src/Language/ScriptToLanguage.php on line 7
+[08-Oct-2025 16:44:42 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Interface "Mpdf\Language\LanguageToFontInterface" not found in /home/sipz1328/public_html/vendor/mpdf/mpdf/src/Language/LanguageToFont.php:5
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/mpdf/mpdf/src/Language/LanguageToFont.php on line 5
+[08-Oct-2025 16:44:43 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Interface "Mpdf\Language\ScriptToLanguageInterface" not found in /home/sipz1328/public_html/vendor/mpdf/mpdf/src/Language/ScriptToLanguage.php:7
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/mpdf/mpdf/src/Language/ScriptToLanguage.php on line 7
+[13-Oct-2025 11:50:50 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Interface "Mpdf\Language\LanguageToFontInterface" not found in /home/sipz1328/public_html/vendor/mpdf/mpdf/src/Language/LanguageToFont.php:5
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/mpdf/mpdf/src/Language/LanguageToFont.php on line 5
+[13-Oct-2025 11:50:56 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Interface "Mpdf\Language\ScriptToLanguageInterface" not found in /home/sipz1328/public_html/vendor/mpdf/mpdf/src/Language/ScriptToLanguage.php:7
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/mpdf/mpdf/src/Language/ScriptToLanguage.php on line 7

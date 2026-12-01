@@ -1,0 +1,32 @@
+[03-Oct-2025 09:50:59 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Interface "Psr\SimpleCache\CacheInterface" not found in /home/sipz1328/public_html/vendor/phpoffice/phpspreadsheet/src/PhpSpreadsheet/Collection/Memory/SimpleCache1.php:13
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/phpoffice/phpspreadsheet/src/PhpSpreadsheet/Collection/Memory/SimpleCache1.php on line 13
+[03-Oct-2025 09:50:59 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Interface "Psr\SimpleCache\CacheInterface" not found in /home/sipz1328/public_html/vendor/phpoffice/phpspreadsheet/src/PhpSpreadsheet/Collection/Memory/SimpleCache3.php:14
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/phpoffice/phpspreadsheet/src/PhpSpreadsheet/Collection/Memory/SimpleCache3.php on line 14
+[08-Oct-2025 16:51:03 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Interface "Psr\SimpleCache\CacheInterface" not found in /home/sipz1328/public_html/vendor/phpoffice/phpspreadsheet/src/PhpSpreadsheet/Collection/Memory/SimpleCache1.php:13
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/phpoffice/phpspreadsheet/src/PhpSpreadsheet/Collection/Memory/SimpleCache1.php on line 13
+[08-Oct-2025 16:51:04 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Interface "Psr\SimpleCache\CacheInterface" not found in /home/sipz1328/public_html/vendor/phpoffice/phpspreadsheet/src/PhpSpreadsheet/Collection/Memory/SimpleCache3.php:14
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/phpoffice/phpspreadsheet/src/PhpSpreadsheet/Collection/Memory/SimpleCache3.php on line 14
+[13-Oct-2025 12:32:34 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Interface "Psr\SimpleCache\CacheInterface" not found in /home/sipz1328/public_html/vendor/phpoffice/phpspreadsheet/src/PhpSpreadsheet/Collection/Memory/SimpleCache1.php:13
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/phpoffice/phpspreadsheet/src/PhpSpreadsheet/Collection/Memory/SimpleCache1.php on line 13
+[13-Oct-2025 12:32:36 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Interface "Psr\SimpleCache\CacheInterface" not found in /home/sipz1328/public_html/vendor/phpoffice/phpspreadsheet/src/PhpSpreadsheet/Collection/Memory/SimpleCache3.php:14
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/phpoffice/phpspreadsheet/src/PhpSpreadsheet/Collection/Memory/SimpleCache3.php on line 14
+[16-Nov-2025 11:57:50 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Interface "Psr\SimpleCache\CacheInterface" not found in /home/sipz1328/public_html/vendor/phpoffice/phpspreadsheet/src/PhpSpreadsheet/Collection/Memory/SimpleCache1.php:13
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/phpoffice/phpspreadsheet/src/PhpSpreadsheet/Collection/Memory/SimpleCache1.php on line 13
+[16-Nov-2025 11:57:51 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Interface "Psr\SimpleCache\CacheInterface" not found in /home/sipz1328/public_html/vendor/phpoffice/phpspreadsheet/src/PhpSpreadsheet/Collection/Memory/SimpleCache3.php:14
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/phpoffice/phpspreadsheet/src/PhpSpreadsheet/Collection/Memory/SimpleCache3.php on line 14

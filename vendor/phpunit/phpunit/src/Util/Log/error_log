@@ -1,0 +1,32 @@
+[01-Jul-2025 12:06:18 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PHPUnit\Util\Printer" not found in /home/sipz1328/public_html/vendor/phpunit/phpunit/src/Util/Log/JUnit.php:39
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/phpunit/phpunit/src/Util/Log/JUnit.php on line 39
+[01-Jul-2025 12:06:18 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PHPUnit\TextUI\DefaultResultPrinter" not found in /home/sipz1328/public_html/vendor/phpunit/phpunit/src/Util/Log/TeamCity.php:45
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/phpunit/phpunit/src/Util/Log/TeamCity.php on line 45
+[03-Oct-2025 09:52:38 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PHPUnit\Util\Printer" not found in /home/sipz1328/public_html/vendor/phpunit/phpunit/src/Util/Log/JUnit.php:39
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/phpunit/phpunit/src/Util/Log/JUnit.php on line 39
+[03-Oct-2025 09:52:38 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PHPUnit\TextUI\DefaultResultPrinter" not found in /home/sipz1328/public_html/vendor/phpunit/phpunit/src/Util/Log/TeamCity.php:45
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/phpunit/phpunit/src/Util/Log/TeamCity.php on line 45
+[13-Oct-2025 13:02:11 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PHPUnit\Util\Printer" not found in /home/sipz1328/public_html/vendor/phpunit/phpunit/src/Util/Log/JUnit.php:39
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/phpunit/phpunit/src/Util/Log/JUnit.php on line 39
+[13-Oct-2025 13:02:12 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PHPUnit\TextUI\DefaultResultPrinter" not found in /home/sipz1328/public_html/vendor/phpunit/phpunit/src/Util/Log/TeamCity.php:45
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/phpunit/phpunit/src/Util/Log/TeamCity.php on line 45
+[16-Nov-2025 12:02:33 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PHPUnit\Util\Printer" not found in /home/sipz1328/public_html/vendor/phpunit/phpunit/src/Util/Log/JUnit.php:39
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/phpunit/phpunit/src/Util/Log/JUnit.php on line 39
+[16-Nov-2025 12:02:33 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PHPUnit\TextUI\DefaultResultPrinter" not found in /home/sipz1328/public_html/vendor/phpunit/phpunit/src/Util/Log/TeamCity.php:45
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/phpunit/phpunit/src/Util/Log/TeamCity.php on line 45

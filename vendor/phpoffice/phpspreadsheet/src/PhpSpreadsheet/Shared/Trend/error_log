@@ -1,0 +1,80 @@
+[03-Oct-2025 09:51:21 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PhpOffice\PhpSpreadsheet\Shared\Trend\BestFit" not found in /home/sipz1328/public_html/vendor/phpoffice/phpspreadsheet/src/PhpSpreadsheet/Shared/Trend/ExponentialBestFit.php:5
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/phpoffice/phpspreadsheet/src/PhpSpreadsheet/Shared/Trend/ExponentialBestFit.php on line 5
+[03-Oct-2025 09:51:21 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PhpOffice\PhpSpreadsheet\Shared\Trend\BestFit" not found in /home/sipz1328/public_html/vendor/phpoffice/phpspreadsheet/src/PhpSpreadsheet/Shared/Trend/LinearBestFit.php:5
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/phpoffice/phpspreadsheet/src/PhpSpreadsheet/Shared/Trend/LinearBestFit.php on line 5
+[03-Oct-2025 09:51:21 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PhpOffice\PhpSpreadsheet\Shared\Trend\BestFit" not found in /home/sipz1328/public_html/vendor/phpoffice/phpspreadsheet/src/PhpSpreadsheet/Shared/Trend/LogarithmicBestFit.php:5
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/phpoffice/phpspreadsheet/src/PhpSpreadsheet/Shared/Trend/LogarithmicBestFit.php on line 5
+[03-Oct-2025 09:51:21 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PhpOffice\PhpSpreadsheet\Shared\Trend\BestFit" not found in /home/sipz1328/public_html/vendor/phpoffice/phpspreadsheet/src/PhpSpreadsheet/Shared/Trend/PolynomialBestFit.php:11
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/phpoffice/phpspreadsheet/src/PhpSpreadsheet/Shared/Trend/PolynomialBestFit.php on line 11
+[03-Oct-2025 09:51:21 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PhpOffice\PhpSpreadsheet\Shared\Trend\BestFit" not found in /home/sipz1328/public_html/vendor/phpoffice/phpspreadsheet/src/PhpSpreadsheet/Shared/Trend/PowerBestFit.php:5
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/phpoffice/phpspreadsheet/src/PhpSpreadsheet/Shared/Trend/PowerBestFit.php on line 5
+[08-Oct-2025 16:52:09 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PhpOffice\PhpSpreadsheet\Shared\Trend\BestFit" not found in /home/sipz1328/public_html/vendor/phpoffice/phpspreadsheet/src/PhpSpreadsheet/Shared/Trend/ExponentialBestFit.php:5
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/phpoffice/phpspreadsheet/src/PhpSpreadsheet/Shared/Trend/ExponentialBestFit.php on line 5
+[08-Oct-2025 16:52:09 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PhpOffice\PhpSpreadsheet\Shared\Trend\BestFit" not found in /home/sipz1328/public_html/vendor/phpoffice/phpspreadsheet/src/PhpSpreadsheet/Shared/Trend/LinearBestFit.php:5
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/phpoffice/phpspreadsheet/src/PhpSpreadsheet/Shared/Trend/LinearBestFit.php on line 5
+[08-Oct-2025 16:52:10 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PhpOffice\PhpSpreadsheet\Shared\Trend\BestFit" not found in /home/sipz1328/public_html/vendor/phpoffice/phpspreadsheet/src/PhpSpreadsheet/Shared/Trend/LogarithmicBestFit.php:5
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/phpoffice/phpspreadsheet/src/PhpSpreadsheet/Shared/Trend/LogarithmicBestFit.php on line 5
+[08-Oct-2025 16:52:10 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PhpOffice\PhpSpreadsheet\Shared\Trend\BestFit" not found in /home/sipz1328/public_html/vendor/phpoffice/phpspreadsheet/src/PhpSpreadsheet/Shared/Trend/PolynomialBestFit.php:11
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/phpoffice/phpspreadsheet/src/PhpSpreadsheet/Shared/Trend/PolynomialBestFit.php on line 11
+[08-Oct-2025 16:52:11 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PhpOffice\PhpSpreadsheet\Shared\Trend\BestFit" not found in /home/sipz1328/public_html/vendor/phpoffice/phpspreadsheet/src/PhpSpreadsheet/Shared/Trend/PowerBestFit.php:5
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/phpoffice/phpspreadsheet/src/PhpSpreadsheet/Shared/Trend/PowerBestFit.php on line 5
+[13-Oct-2025 12:38:23 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PhpOffice\PhpSpreadsheet\Shared\Trend\BestFit" not found in /home/sipz1328/public_html/vendor/phpoffice/phpspreadsheet/src/PhpSpreadsheet/Shared/Trend/ExponentialBestFit.php:5
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/phpoffice/phpspreadsheet/src/PhpSpreadsheet/Shared/Trend/ExponentialBestFit.php on line 5
+[13-Oct-2025 12:38:25 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PhpOffice\PhpSpreadsheet\Shared\Trend\BestFit" not found in /home/sipz1328/public_html/vendor/phpoffice/phpspreadsheet/src/PhpSpreadsheet/Shared/Trend/LinearBestFit.php:5
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/phpoffice/phpspreadsheet/src/PhpSpreadsheet/Shared/Trend/LinearBestFit.php on line 5
+[13-Oct-2025 12:38:26 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PhpOffice\PhpSpreadsheet\Shared\Trend\BestFit" not found in /home/sipz1328/public_html/vendor/phpoffice/phpspreadsheet/src/PhpSpreadsheet/Shared/Trend/LogarithmicBestFit.php:5
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/phpoffice/phpspreadsheet/src/PhpSpreadsheet/Shared/Trend/LogarithmicBestFit.php on line 5
+[13-Oct-2025 12:38:28 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PhpOffice\PhpSpreadsheet\Shared\Trend\BestFit" not found in /home/sipz1328/public_html/vendor/phpoffice/phpspreadsheet/src/PhpSpreadsheet/Shared/Trend/PolynomialBestFit.php:11
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/phpoffice/phpspreadsheet/src/PhpSpreadsheet/Shared/Trend/PolynomialBestFit.php on line 11
+[13-Oct-2025 12:38:31 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PhpOffice\PhpSpreadsheet\Shared\Trend\BestFit" not found in /home/sipz1328/public_html/vendor/phpoffice/phpspreadsheet/src/PhpSpreadsheet/Shared/Trend/PowerBestFit.php:5
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/phpoffice/phpspreadsheet/src/PhpSpreadsheet/Shared/Trend/PowerBestFit.php on line 5
+[16-Nov-2025 11:58:42 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PhpOffice\PhpSpreadsheet\Shared\Trend\BestFit" not found in /home/sipz1328/public_html/vendor/phpoffice/phpspreadsheet/src/PhpSpreadsheet/Shared/Trend/ExponentialBestFit.php:5
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/phpoffice/phpspreadsheet/src/PhpSpreadsheet/Shared/Trend/ExponentialBestFit.php on line 5
+[16-Nov-2025 11:58:43 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PhpOffice\PhpSpreadsheet\Shared\Trend\BestFit" not found in /home/sipz1328/public_html/vendor/phpoffice/phpspreadsheet/src/PhpSpreadsheet/Shared/Trend/LinearBestFit.php:5
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/phpoffice/phpspreadsheet/src/PhpSpreadsheet/Shared/Trend/LinearBestFit.php on line 5
+[16-Nov-2025 11:58:43 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PhpOffice\PhpSpreadsheet\Shared\Trend\BestFit" not found in /home/sipz1328/public_html/vendor/phpoffice/phpspreadsheet/src/PhpSpreadsheet/Shared/Trend/LogarithmicBestFit.php:5
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/phpoffice/phpspreadsheet/src/PhpSpreadsheet/Shared/Trend/LogarithmicBestFit.php on line 5
+[16-Nov-2025 11:58:43 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PhpOffice\PhpSpreadsheet\Shared\Trend\BestFit" not found in /home/sipz1328/public_html/vendor/phpoffice/phpspreadsheet/src/PhpSpreadsheet/Shared/Trend/PolynomialBestFit.php:11
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/phpoffice/phpspreadsheet/src/PhpSpreadsheet/Shared/Trend/PolynomialBestFit.php on line 11
+[16-Nov-2025 11:58:44 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PhpOffice\PhpSpreadsheet\Shared\Trend\BestFit" not found in /home/sipz1328/public_html/vendor/phpoffice/phpspreadsheet/src/PhpSpreadsheet/Shared/Trend/PowerBestFit.php:5
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/phpoffice/phpspreadsheet/src/PhpSpreadsheet/Shared/Trend/PowerBestFit.php on line 5

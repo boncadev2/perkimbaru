@@ -1,0 +1,48 @@
+[03-Oct-2025 09:51:12 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Interface "PhpOffice\PhpSpreadsheet\IComparable" not found in /home/sipz1328/public_html/vendor/phpoffice/phpspreadsheet/src/PhpSpreadsheet/RichText/RichText.php:10
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/phpoffice/phpspreadsheet/src/PhpSpreadsheet/RichText/RichText.php on line 10
+[03-Oct-2025 09:51:12 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PhpOffice\PhpSpreadsheet\RichText\TextElement" not found in /home/sipz1328/public_html/vendor/phpoffice/phpspreadsheet/src/PhpSpreadsheet/RichText/Run.php:8
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/phpoffice/phpspreadsheet/src/PhpSpreadsheet/RichText/Run.php on line 8
+[03-Oct-2025 09:51:13 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Interface "PhpOffice\PhpSpreadsheet\RichText\ITextElement" not found in /home/sipz1328/public_html/vendor/phpoffice/phpspreadsheet/src/PhpSpreadsheet/RichText/TextElement.php:7
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/phpoffice/phpspreadsheet/src/PhpSpreadsheet/RichText/TextElement.php on line 7
+[08-Oct-2025 16:51:44 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Interface "PhpOffice\PhpSpreadsheet\IComparable" not found in /home/sipz1328/public_html/vendor/phpoffice/phpspreadsheet/src/PhpSpreadsheet/RichText/RichText.php:10
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/phpoffice/phpspreadsheet/src/PhpSpreadsheet/RichText/RichText.php on line 10
+[08-Oct-2025 16:51:44 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PhpOffice\PhpSpreadsheet\RichText\TextElement" not found in /home/sipz1328/public_html/vendor/phpoffice/phpspreadsheet/src/PhpSpreadsheet/RichText/Run.php:8
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/phpoffice/phpspreadsheet/src/PhpSpreadsheet/RichText/Run.php on line 8
+[08-Oct-2025 16:51:45 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Interface "PhpOffice\PhpSpreadsheet\RichText\ITextElement" not found in /home/sipz1328/public_html/vendor/phpoffice/phpspreadsheet/src/PhpSpreadsheet/RichText/TextElement.php:7
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/phpoffice/phpspreadsheet/src/PhpSpreadsheet/RichText/TextElement.php on line 7
+[13-Oct-2025 12:36:39 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Interface "PhpOffice\PhpSpreadsheet\IComparable" not found in /home/sipz1328/public_html/vendor/phpoffice/phpspreadsheet/src/PhpSpreadsheet/RichText/RichText.php:10
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/phpoffice/phpspreadsheet/src/PhpSpreadsheet/RichText/RichText.php on line 10
+[13-Oct-2025 12:36:41 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PhpOffice\PhpSpreadsheet\RichText\TextElement" not found in /home/sipz1328/public_html/vendor/phpoffice/phpspreadsheet/src/PhpSpreadsheet/RichText/Run.php:8
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/phpoffice/phpspreadsheet/src/PhpSpreadsheet/RichText/Run.php on line 8
+[13-Oct-2025 12:36:43 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Interface "PhpOffice\PhpSpreadsheet\RichText\ITextElement" not found in /home/sipz1328/public_html/vendor/phpoffice/phpspreadsheet/src/PhpSpreadsheet/RichText/TextElement.php:7
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/phpoffice/phpspreadsheet/src/PhpSpreadsheet/RichText/TextElement.php on line 7
+[16-Nov-2025 11:58:28 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Interface "PhpOffice\PhpSpreadsheet\IComparable" not found in /home/sipz1328/public_html/vendor/phpoffice/phpspreadsheet/src/PhpSpreadsheet/RichText/RichText.php:10
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/phpoffice/phpspreadsheet/src/PhpSpreadsheet/RichText/RichText.php on line 10
+[16-Nov-2025 11:58:28 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PhpOffice\PhpSpreadsheet\RichText\TextElement" not found in /home/sipz1328/public_html/vendor/phpoffice/phpspreadsheet/src/PhpSpreadsheet/RichText/Run.php:8
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/phpoffice/phpspreadsheet/src/PhpSpreadsheet/RichText/Run.php on line 8
+[16-Nov-2025 11:58:28 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Interface "PhpOffice\PhpSpreadsheet\RichText\ITextElement" not found in /home/sipz1328/public_html/vendor/phpoffice/phpspreadsheet/src/PhpSpreadsheet/RichText/TextElement.php:7
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/phpoffice/phpspreadsheet/src/PhpSpreadsheet/RichText/TextElement.php on line 7

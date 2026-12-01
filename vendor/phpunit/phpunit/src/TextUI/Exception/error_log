@@ -1,0 +1,64 @@
+[01-Jul-2025 12:04:08 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Interface "PHPUnit\TextUI\Exception" not found in /home/sipz1328/public_html/vendor/phpunit/phpunit/src/TextUI/Exception/ReflectionException.php:17
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/phpunit/phpunit/src/TextUI/Exception/ReflectionException.php on line 17
+[01-Jul-2025 12:04:09 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Interface "PHPUnit\TextUI\Exception" not found in /home/sipz1328/public_html/vendor/phpunit/phpunit/src/TextUI/Exception/RuntimeException.php:15
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/phpunit/phpunit/src/TextUI/Exception/RuntimeException.php on line 15
+[01-Jul-2025 12:04:10 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Interface "PHPUnit\TextUI\Exception" not found in /home/sipz1328/public_html/vendor/phpunit/phpunit/src/TextUI/Exception/TestFileNotFoundException.php:18
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/phpunit/phpunit/src/TextUI/Exception/TestFileNotFoundException.php on line 18
+[01-Jul-2025 12:04:11 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Interface "PHPUnit\TextUI\Exception" not found in /home/sipz1328/public_html/vendor/phpunit/phpunit/src/TextUI/Exception/TestDirectoryNotFoundException.php:18
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/phpunit/phpunit/src/TextUI/Exception/TestDirectoryNotFoundException.php on line 18
+[03-Oct-2025 09:52:22 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Interface "PHPUnit\TextUI\Exception" not found in /home/sipz1328/public_html/vendor/phpunit/phpunit/src/TextUI/Exception/ReflectionException.php:17
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/phpunit/phpunit/src/TextUI/Exception/ReflectionException.php on line 17
+[03-Oct-2025 09:52:22 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Interface "PHPUnit\TextUI\Exception" not found in /home/sipz1328/public_html/vendor/phpunit/phpunit/src/TextUI/Exception/RuntimeException.php:15
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/phpunit/phpunit/src/TextUI/Exception/RuntimeException.php on line 15
+[03-Oct-2025 09:52:22 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Interface "PHPUnit\TextUI\Exception" not found in /home/sipz1328/public_html/vendor/phpunit/phpunit/src/TextUI/Exception/TestDirectoryNotFoundException.php:18
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/phpunit/phpunit/src/TextUI/Exception/TestDirectoryNotFoundException.php on line 18
+[03-Oct-2025 09:52:22 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Interface "PHPUnit\TextUI\Exception" not found in /home/sipz1328/public_html/vendor/phpunit/phpunit/src/TextUI/Exception/TestFileNotFoundException.php:18
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/phpunit/phpunit/src/TextUI/Exception/TestFileNotFoundException.php on line 18
+[13-Oct-2025 12:58:45 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Interface "PHPUnit\TextUI\Exception" not found in /home/sipz1328/public_html/vendor/phpunit/phpunit/src/TextUI/Exception/ReflectionException.php:17
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/phpunit/phpunit/src/TextUI/Exception/ReflectionException.php on line 17
+[13-Oct-2025 12:58:47 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Interface "PHPUnit\TextUI\Exception" not found in /home/sipz1328/public_html/vendor/phpunit/phpunit/src/TextUI/Exception/RuntimeException.php:15
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/phpunit/phpunit/src/TextUI/Exception/RuntimeException.php on line 15
+[13-Oct-2025 12:58:49 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Interface "PHPUnit\TextUI\Exception" not found in /home/sipz1328/public_html/vendor/phpunit/phpunit/src/TextUI/Exception/TestDirectoryNotFoundException.php:18
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/phpunit/phpunit/src/TextUI/Exception/TestDirectoryNotFoundException.php on line 18
+[13-Oct-2025 12:58:51 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Interface "PHPUnit\TextUI\Exception" not found in /home/sipz1328/public_html/vendor/phpunit/phpunit/src/TextUI/Exception/TestFileNotFoundException.php:18
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/phpunit/phpunit/src/TextUI/Exception/TestFileNotFoundException.php on line 18
+[16-Nov-2025 12:02:10 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Interface "PHPUnit\TextUI\Exception" not found in /home/sipz1328/public_html/vendor/phpunit/phpunit/src/TextUI/Exception/ReflectionException.php:17
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/phpunit/phpunit/src/TextUI/Exception/ReflectionException.php on line 17
+[16-Nov-2025 12:02:10 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Interface "PHPUnit\TextUI\Exception" not found in /home/sipz1328/public_html/vendor/phpunit/phpunit/src/TextUI/Exception/RuntimeException.php:15
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/phpunit/phpunit/src/TextUI/Exception/RuntimeException.php on line 15
+[16-Nov-2025 12:02:10 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Interface "PHPUnit\TextUI\Exception" not found in /home/sipz1328/public_html/vendor/phpunit/phpunit/src/TextUI/Exception/TestDirectoryNotFoundException.php:18
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/phpunit/phpunit/src/TextUI/Exception/TestDirectoryNotFoundException.php on line 18
+[16-Nov-2025 12:02:10 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Interface "PHPUnit\TextUI\Exception" not found in /home/sipz1328/public_html/vendor/phpunit/phpunit/src/TextUI/Exception/TestFileNotFoundException.php:18
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/phpunit/phpunit/src/TextUI/Exception/TestFileNotFoundException.php on line 18

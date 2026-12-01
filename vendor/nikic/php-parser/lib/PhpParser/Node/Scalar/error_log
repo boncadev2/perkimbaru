@@ -1,0 +1,165 @@
+[03-Oct-2025 09:49:31 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PhpParser\Node\Scalar" not found in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/Node/Scalar/Float_.php:7
+Stack trace:
+#0 /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/Node/Scalar/DNumber.php(3): require()
+#1 {main}
+  thrown in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/Node/Scalar/Float_.php on line 7
+[03-Oct-2025 09:49:31 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PhpParser\Node\Scalar" not found in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/Node/Scalar/InterpolatedString.php:9
+Stack trace:
+#0 /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/Node/Scalar/Encapsed.php(3): require()
+#1 {main}
+  thrown in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/Node/Scalar/InterpolatedString.php on line 9
+[03-Oct-2025 09:49:31 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PhpParser\NodeAbstract" not found in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/Node/InterpolatedStringPart.php:7
+Stack trace:
+#0 /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/Node/Scalar/EncapsedStringPart.php(3): require()
+#1 {main}
+  thrown in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/Node/InterpolatedStringPart.php on line 7
+[03-Oct-2025 09:49:31 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PhpParser\Node\Scalar" not found in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/Node/Scalar/Float_.php:7
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/Node/Scalar/Float_.php on line 7
+[03-Oct-2025 09:49:32 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PhpParser\Node\Scalar" not found in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/Node/Scalar/Int_.php:8
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/Node/Scalar/Int_.php on line 8
+[03-Oct-2025 09:49:32 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PhpParser\Node\Scalar" not found in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/Node/Scalar/InterpolatedString.php:9
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/Node/Scalar/InterpolatedString.php on line 9
+[03-Oct-2025 09:49:32 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PhpParser\Node\Scalar" not found in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/Node/Scalar/Int_.php:8
+Stack trace:
+#0 /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/Node/Scalar/LNumber.php(3): require()
+#1 {main}
+  thrown in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/Node/Scalar/Int_.php on line 8
+[03-Oct-2025 09:49:32 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PhpParser\Node\Scalar" not found in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/Node/Scalar/MagicConst.php:7
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/Node/Scalar/MagicConst.php on line 7
+[03-Oct-2025 09:49:33 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PhpParser\Node\Scalar" not found in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/Node/Scalar/String_.php:8
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/Node/Scalar/String_.php on line 8
+[08-Oct-2025 16:47:29 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PhpParser\Node\Scalar" not found in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/Node/Scalar/Float_.php:7
+Stack trace:
+#0 /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/Node/Scalar/DNumber.php(3): require()
+#1 {main}
+  thrown in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/Node/Scalar/Float_.php on line 7
+[08-Oct-2025 16:47:29 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PhpParser\Node\Scalar" not found in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/Node/Scalar/InterpolatedString.php:9
+Stack trace:
+#0 /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/Node/Scalar/Encapsed.php(3): require()
+#1 {main}
+  thrown in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/Node/Scalar/InterpolatedString.php on line 9
+[08-Oct-2025 16:47:29 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PhpParser\NodeAbstract" not found in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/Node/InterpolatedStringPart.php:7
+Stack trace:
+#0 /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/Node/Scalar/EncapsedStringPart.php(3): require()
+#1 {main}
+  thrown in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/Node/InterpolatedStringPart.php on line 7
+[08-Oct-2025 16:47:30 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PhpParser\Node\Scalar" not found in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/Node/Scalar/Float_.php:7
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/Node/Scalar/Float_.php on line 7
+[08-Oct-2025 16:47:30 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PhpParser\Node\Scalar" not found in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/Node/Scalar/Int_.php:8
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/Node/Scalar/Int_.php on line 8
+[08-Oct-2025 16:47:30 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PhpParser\Node\Scalar" not found in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/Node/Scalar/InterpolatedString.php:9
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/Node/Scalar/InterpolatedString.php on line 9
+[08-Oct-2025 16:47:30 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PhpParser\Node\Scalar" not found in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/Node/Scalar/Int_.php:8
+Stack trace:
+#0 /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/Node/Scalar/LNumber.php(3): require()
+#1 {main}
+  thrown in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/Node/Scalar/Int_.php on line 8
+[08-Oct-2025 16:47:30 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PhpParser\Node\Scalar" not found in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/Node/Scalar/InterpolatedString.php:9
+Stack trace:
+#0 /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/Node/Scalar/Encapsed.php(3): require()
+#1 {main}
+  thrown in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/Node/Scalar/InterpolatedString.php on line 9
+[08-Oct-2025 16:47:30 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PhpParser\Node\Scalar" not found in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/Node/Scalar/MagicConst.php:7
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/Node/Scalar/MagicConst.php on line 7
+[08-Oct-2025 16:47:34 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PhpParser\Node\Scalar" not found in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/Node/Scalar/String_.php:8
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/Node/Scalar/String_.php on line 8
+[13-Oct-2025 12:09:04 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PhpParser\Node\Scalar" not found in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/Node/Scalar/Float_.php:7
+Stack trace:
+#0 /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/Node/Scalar/DNumber.php(3): require()
+#1 {main}
+  thrown in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/Node/Scalar/Float_.php on line 7
+[13-Oct-2025 12:09:08 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PhpParser\Node\Scalar" not found in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/Node/Scalar/InterpolatedString.php:9
+Stack trace:
+#0 /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/Node/Scalar/Encapsed.php(3): require()
+#1 {main}
+  thrown in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/Node/Scalar/InterpolatedString.php on line 9
+[13-Oct-2025 12:09:10 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PhpParser\NodeAbstract" not found in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/Node/InterpolatedStringPart.php:7
+Stack trace:
+#0 /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/Node/Scalar/EncapsedStringPart.php(3): require()
+#1 {main}
+  thrown in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/Node/InterpolatedStringPart.php on line 7
+[13-Oct-2025 12:09:12 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PhpParser\Node\Scalar" not found in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/Node/Scalar/Float_.php:7
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/Node/Scalar/Float_.php on line 7
+[13-Oct-2025 12:09:14 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PhpParser\Node\Scalar" not found in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/Node/Scalar/Int_.php:8
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/Node/Scalar/Int_.php on line 8
+[13-Oct-2025 12:09:16 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PhpParser\Node\Scalar" not found in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/Node/Scalar/InterpolatedString.php:9
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/Node/Scalar/InterpolatedString.php on line 9
+[13-Oct-2025 12:09:18 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PhpParser\Node\Scalar" not found in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/Node/Scalar/Int_.php:8
+Stack trace:
+#0 /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/Node/Scalar/LNumber.php(3): require()
+#1 {main}
+  thrown in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/Node/Scalar/Int_.php on line 8
+[13-Oct-2025 12:09:20 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PhpParser\Node\Scalar" not found in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/Node/Scalar/MagicConst.php:7
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/Node/Scalar/MagicConst.php on line 7
+[13-Oct-2025 12:09:43 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PhpParser\Node\Scalar" not found in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/Node/Scalar/String_.php:8
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/Node/Scalar/String_.php on line 8
+[16-Nov-2025 11:54:43 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PhpParser\Node\Scalar" not found in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/Node/Scalar/Float_.php:7
+Stack trace:
+#0 /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/Node/Scalar/DNumber.php(3): require()
+#1 {main}
+  thrown in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/Node/Scalar/Float_.php on line 7
+[16-Nov-2025 11:54:44 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PhpParser\Node\Scalar" not found in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/Node/Scalar/InterpolatedString.php:9
+Stack trace:
+#0 /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/Node/Scalar/Encapsed.php(3): require()
+#1 {main}
+  thrown in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/Node/Scalar/InterpolatedString.php on line 9
+[16-Nov-2025 11:54:44 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PhpParser\NodeAbstract" not found in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/Node/InterpolatedStringPart.php:7
+Stack trace:
+#0 /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/Node/Scalar/EncapsedStringPart.php(3): require()
+#1 {main}
+  thrown in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/Node/InterpolatedStringPart.php on line 7
+[16-Nov-2025 11:54:44 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PhpParser\Node\Scalar" not found in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/Node/Scalar/Float_.php:7
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/Node/Scalar/Float_.php on line 7
+[16-Nov-2025 11:54:45 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PhpParser\Node\Scalar" not found in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/Node/Scalar/Int_.php:8
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/Node/Scalar/Int_.php on line 8
+[16-Nov-2025 11:54:45 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PhpParser\Node\Scalar" not found in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/Node/Scalar/InterpolatedString.php:9
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/Node/Scalar/InterpolatedString.php on line 9
+[16-Nov-2025 11:54:45 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PhpParser\Node\Scalar" not found in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/Node/Scalar/Int_.php:8
+Stack trace:
+#0 /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/Node/Scalar/LNumber.php(3): require()
+#1 {main}
+  thrown in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/Node/Scalar/Int_.php on line 8
+[16-Nov-2025 11:54:46 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PhpParser\Node\Scalar" not found in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/Node/Scalar/MagicConst.php:7
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/Node/Scalar/MagicConst.php on line 7
+[16-Nov-2025 11:54:51 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PhpParser\Node\Scalar" not found in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/Node/Scalar/String_.php:8
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/Node/Scalar/String_.php on line 8

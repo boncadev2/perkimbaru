@@ -1,0 +1,200 @@
+[01-Jul-2025 12:00:09 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Interface "PharIo\Manifest\Exception" not found in /home/sipz1328/public_html/vendor/phar-io/manifest/src/exceptions/InvalidApplicationNameException.php:15
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/phar-io/manifest/src/exceptions/InvalidApplicationNameException.php on line 15
+[01-Jul-2025 12:00:09 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Interface "PharIo\Manifest\Exception" not found in /home/sipz1328/public_html/vendor/phar-io/manifest/src/exceptions/ManifestElementException.php:15
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/phar-io/manifest/src/exceptions/ManifestElementException.php on line 15
+[01-Jul-2025 12:00:10 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Interface "PharIo\Manifest\Exception" not found in /home/sipz1328/public_html/vendor/phar-io/manifest/src/exceptions/ManifestDocumentLoadingException.php:16
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/phar-io/manifest/src/exceptions/ManifestDocumentLoadingException.php on line 16
+[01-Jul-2025 12:00:11 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Interface "PharIo\Manifest\Exception" not found in /home/sipz1328/public_html/vendor/phar-io/manifest/src/exceptions/InvalidUrlException.php:15
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/phar-io/manifest/src/exceptions/InvalidUrlException.php on line 15
+[01-Jul-2025 12:00:12 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Interface "PharIo\Manifest\Exception" not found in /home/sipz1328/public_html/vendor/phar-io/manifest/src/exceptions/InvalidEmailException.php:15
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/phar-io/manifest/src/exceptions/InvalidEmailException.php on line 15
+[01-Jul-2025 12:00:12 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Interface "PharIo\Manifest\Exception" not found in /home/sipz1328/public_html/vendor/phar-io/manifest/src/exceptions/ManifestDocumentMapperException.php:15
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/phar-io/manifest/src/exceptions/ManifestDocumentMapperException.php on line 15
+[01-Jul-2025 12:00:13 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Interface "PharIo\Manifest\Exception" not found in /home/sipz1328/public_html/vendor/phar-io/manifest/src/exceptions/ElementCollectionException.php:15
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/phar-io/manifest/src/exceptions/ElementCollectionException.php on line 15
+[01-Jul-2025 12:00:16 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Interface "PharIo\Manifest\Exception" not found in /home/sipz1328/public_html/vendor/phar-io/manifest/src/exceptions/ManifestDocumentException.php:15
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/phar-io/manifest/src/exceptions/ManifestDocumentException.php on line 15
+[01-Jul-2025 12:00:17 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Interface "PharIo\Manifest\Exception" not found in /home/sipz1328/public_html/vendor/phar-io/manifest/src/exceptions/ManifestLoaderException.php:13
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/phar-io/manifest/src/exceptions/ManifestLoaderException.php on line 13
+[01-Jul-2025 12:00:17 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Interface "PharIo\Manifest\Exception" not found in /home/sipz1328/public_html/vendor/phar-io/manifest/src/exceptions/NoEmailAddressException.php:15
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/phar-io/manifest/src/exceptions/NoEmailAddressException.php on line 15
+[03-Oct-2025 09:49:52 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Interface "PharIo\Manifest\Exception" not found in /home/sipz1328/public_html/vendor/phar-io/manifest/src/exceptions/ElementCollectionException.php:15
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/phar-io/manifest/src/exceptions/ElementCollectionException.php on line 15
+[03-Oct-2025 09:49:52 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Interface "PharIo\Manifest\Exception" not found in /home/sipz1328/public_html/vendor/phar-io/manifest/src/exceptions/InvalidApplicationNameException.php:15
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/phar-io/manifest/src/exceptions/InvalidApplicationNameException.php on line 15
+[03-Oct-2025 09:49:52 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Interface "PharIo\Manifest\Exception" not found in /home/sipz1328/public_html/vendor/phar-io/manifest/src/exceptions/InvalidEmailException.php:15
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/phar-io/manifest/src/exceptions/InvalidEmailException.php on line 15
+[03-Oct-2025 09:49:53 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Interface "PharIo\Manifest\Exception" not found in /home/sipz1328/public_html/vendor/phar-io/manifest/src/exceptions/InvalidUrlException.php:15
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/phar-io/manifest/src/exceptions/InvalidUrlException.php on line 15
+[03-Oct-2025 09:49:53 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Interface "PharIo\Manifest\Exception" not found in /home/sipz1328/public_html/vendor/phar-io/manifest/src/exceptions/ManifestDocumentException.php:15
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/phar-io/manifest/src/exceptions/ManifestDocumentException.php on line 15
+[03-Oct-2025 09:49:53 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Interface "PharIo\Manifest\Exception" not found in /home/sipz1328/public_html/vendor/phar-io/manifest/src/exceptions/ManifestDocumentLoadingException.php:16
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/phar-io/manifest/src/exceptions/ManifestDocumentLoadingException.php on line 16
+[03-Oct-2025 09:49:53 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Interface "PharIo\Manifest\Exception" not found in /home/sipz1328/public_html/vendor/phar-io/manifest/src/exceptions/ManifestDocumentMapperException.php:15
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/phar-io/manifest/src/exceptions/ManifestDocumentMapperException.php on line 15
+[03-Oct-2025 09:49:53 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Interface "PharIo\Manifest\Exception" not found in /home/sipz1328/public_html/vendor/phar-io/manifest/src/exceptions/ManifestElementException.php:15
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/phar-io/manifest/src/exceptions/ManifestElementException.php on line 15
+[03-Oct-2025 09:49:53 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Interface "PharIo\Manifest\Exception" not found in /home/sipz1328/public_html/vendor/phar-io/manifest/src/exceptions/ManifestLoaderException.php:13
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/phar-io/manifest/src/exceptions/ManifestLoaderException.php on line 13
+[03-Oct-2025 09:49:53 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Interface "PharIo\Manifest\Exception" not found in /home/sipz1328/public_html/vendor/phar-io/manifest/src/exceptions/NoEmailAddressException.php:15
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/phar-io/manifest/src/exceptions/NoEmailAddressException.php on line 15
+[08-Oct-2025 16:48:20 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Interface "PharIo\Manifest\Exception" not found in /home/sipz1328/public_html/vendor/phar-io/manifest/src/exceptions/ElementCollectionException.php:15
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/phar-io/manifest/src/exceptions/ElementCollectionException.php on line 15
+[08-Oct-2025 16:48:21 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Interface "PharIo\Manifest\Exception" not found in /home/sipz1328/public_html/vendor/phar-io/manifest/src/exceptions/InvalidApplicationNameException.php:15
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/phar-io/manifest/src/exceptions/InvalidApplicationNameException.php on line 15
+[08-Oct-2025 16:48:21 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Interface "PharIo\Manifest\Exception" not found in /home/sipz1328/public_html/vendor/phar-io/manifest/src/exceptions/InvalidEmailException.php:15
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/phar-io/manifest/src/exceptions/InvalidEmailException.php on line 15
+[08-Oct-2025 16:48:22 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Interface "PharIo\Manifest\Exception" not found in /home/sipz1328/public_html/vendor/phar-io/manifest/src/exceptions/InvalidUrlException.php:15
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/phar-io/manifest/src/exceptions/InvalidUrlException.php on line 15
+[08-Oct-2025 16:48:22 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Interface "PharIo\Manifest\Exception" not found in /home/sipz1328/public_html/vendor/phar-io/manifest/src/exceptions/ManifestDocumentException.php:15
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/phar-io/manifest/src/exceptions/ManifestDocumentException.php on line 15
+[08-Oct-2025 16:48:23 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Interface "PharIo\Manifest\Exception" not found in /home/sipz1328/public_html/vendor/phar-io/manifest/src/exceptions/ManifestDocumentLoadingException.php:16
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/phar-io/manifest/src/exceptions/ManifestDocumentLoadingException.php on line 16
+[08-Oct-2025 16:48:23 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Interface "PharIo\Manifest\Exception" not found in /home/sipz1328/public_html/vendor/phar-io/manifest/src/exceptions/ManifestDocumentMapperException.php:15
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/phar-io/manifest/src/exceptions/ManifestDocumentMapperException.php on line 15
+[08-Oct-2025 16:48:23 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Interface "PharIo\Manifest\Exception" not found in /home/sipz1328/public_html/vendor/phar-io/manifest/src/exceptions/ManifestElementException.php:15
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/phar-io/manifest/src/exceptions/ManifestElementException.php on line 15
+[08-Oct-2025 16:48:23 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Interface "PharIo\Manifest\Exception" not found in /home/sipz1328/public_html/vendor/phar-io/manifest/src/exceptions/ManifestLoaderException.php:13
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/phar-io/manifest/src/exceptions/ManifestLoaderException.php on line 13
+[08-Oct-2025 16:48:23 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Interface "PharIo\Manifest\Exception" not found in /home/sipz1328/public_html/vendor/phar-io/manifest/src/exceptions/NoEmailAddressException.php:15
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/phar-io/manifest/src/exceptions/NoEmailAddressException.php on line 15
+[13-Oct-2025 12:13:59 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Interface "PharIo\Manifest\Exception" not found in /home/sipz1328/public_html/vendor/phar-io/manifest/src/exceptions/ElementCollectionException.php:15
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/phar-io/manifest/src/exceptions/ElementCollectionException.php on line 15
+[13-Oct-2025 12:14:03 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Interface "PharIo\Manifest\Exception" not found in /home/sipz1328/public_html/vendor/phar-io/manifest/src/exceptions/InvalidApplicationNameException.php:15
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/phar-io/manifest/src/exceptions/InvalidApplicationNameException.php on line 15
+[13-Oct-2025 12:14:06 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Interface "PharIo\Manifest\Exception" not found in /home/sipz1328/public_html/vendor/phar-io/manifest/src/exceptions/InvalidEmailException.php:15
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/phar-io/manifest/src/exceptions/InvalidEmailException.php on line 15
+[13-Oct-2025 12:14:08 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Interface "PharIo\Manifest\Exception" not found in /home/sipz1328/public_html/vendor/phar-io/manifest/src/exceptions/InvalidUrlException.php:15
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/phar-io/manifest/src/exceptions/InvalidUrlException.php on line 15
+[13-Oct-2025 12:14:10 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Interface "PharIo\Manifest\Exception" not found in /home/sipz1328/public_html/vendor/phar-io/manifest/src/exceptions/ManifestDocumentException.php:15
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/phar-io/manifest/src/exceptions/ManifestDocumentException.php on line 15
+[13-Oct-2025 12:14:12 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Interface "PharIo\Manifest\Exception" not found in /home/sipz1328/public_html/vendor/phar-io/manifest/src/exceptions/ManifestDocumentLoadingException.php:16
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/phar-io/manifest/src/exceptions/ManifestDocumentLoadingException.php on line 16
+[13-Oct-2025 12:14:13 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Interface "PharIo\Manifest\Exception" not found in /home/sipz1328/public_html/vendor/phar-io/manifest/src/exceptions/ManifestDocumentMapperException.php:15
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/phar-io/manifest/src/exceptions/ManifestDocumentMapperException.php on line 15
+[13-Oct-2025 12:14:15 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Interface "PharIo\Manifest\Exception" not found in /home/sipz1328/public_html/vendor/phar-io/manifest/src/exceptions/ManifestElementException.php:15
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/phar-io/manifest/src/exceptions/ManifestElementException.php on line 15
+[13-Oct-2025 12:14:17 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Interface "PharIo\Manifest\Exception" not found in /home/sipz1328/public_html/vendor/phar-io/manifest/src/exceptions/ManifestLoaderException.php:13
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/phar-io/manifest/src/exceptions/ManifestLoaderException.php on line 13
+[13-Oct-2025 12:14:19 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Interface "PharIo\Manifest\Exception" not found in /home/sipz1328/public_html/vendor/phar-io/manifest/src/exceptions/NoEmailAddressException.php:15
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/phar-io/manifest/src/exceptions/NoEmailAddressException.php on line 15
+[16-Nov-2025 11:55:30 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Interface "PharIo\Manifest\Exception" not found in /home/sipz1328/public_html/vendor/phar-io/manifest/src/exceptions/ElementCollectionException.php:15
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/phar-io/manifest/src/exceptions/ElementCollectionException.php on line 15
+[16-Nov-2025 11:55:31 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Interface "PharIo\Manifest\Exception" not found in /home/sipz1328/public_html/vendor/phar-io/manifest/src/exceptions/InvalidApplicationNameException.php:15
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/phar-io/manifest/src/exceptions/InvalidApplicationNameException.php on line 15
+[16-Nov-2025 11:55:31 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Interface "PharIo\Manifest\Exception" not found in /home/sipz1328/public_html/vendor/phar-io/manifest/src/exceptions/InvalidEmailException.php:15
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/phar-io/manifest/src/exceptions/InvalidEmailException.php on line 15
+[16-Nov-2025 11:55:31 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Interface "PharIo\Manifest\Exception" not found in /home/sipz1328/public_html/vendor/phar-io/manifest/src/exceptions/InvalidUrlException.php:15
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/phar-io/manifest/src/exceptions/InvalidUrlException.php on line 15
+[16-Nov-2025 11:55:31 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Interface "PharIo\Manifest\Exception" not found in /home/sipz1328/public_html/vendor/phar-io/manifest/src/exceptions/ManifestDocumentException.php:15
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/phar-io/manifest/src/exceptions/ManifestDocumentException.php on line 15
+[16-Nov-2025 11:55:32 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Interface "PharIo\Manifest\Exception" not found in /home/sipz1328/public_html/vendor/phar-io/manifest/src/exceptions/ManifestDocumentLoadingException.php:16
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/phar-io/manifest/src/exceptions/ManifestDocumentLoadingException.php on line 16
+[16-Nov-2025 11:55:32 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Interface "PharIo\Manifest\Exception" not found in /home/sipz1328/public_html/vendor/phar-io/manifest/src/exceptions/ManifestDocumentMapperException.php:15
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/phar-io/manifest/src/exceptions/ManifestDocumentMapperException.php on line 15
+[16-Nov-2025 11:55:32 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Interface "PharIo\Manifest\Exception" not found in /home/sipz1328/public_html/vendor/phar-io/manifest/src/exceptions/ManifestElementException.php:15
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/phar-io/manifest/src/exceptions/ManifestElementException.php on line 15
+[16-Nov-2025 11:55:33 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Interface "PharIo\Manifest\Exception" not found in /home/sipz1328/public_html/vendor/phar-io/manifest/src/exceptions/ManifestLoaderException.php:13
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/phar-io/manifest/src/exceptions/ManifestLoaderException.php on line 13
+[16-Nov-2025 11:55:33 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Interface "PharIo\Manifest\Exception" not found in /home/sipz1328/public_html/vendor/phar-io/manifest/src/exceptions/NoEmailAddressException.php:15
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/phar-io/manifest/src/exceptions/NoEmailAddressException.php on line 15

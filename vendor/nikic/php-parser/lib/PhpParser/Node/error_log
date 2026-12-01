@@ -1,0 +1,400 @@
+[03-Oct-2025 09:49:12 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PhpParser\NodeAbstract" not found in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/Node/Arg.php:7
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/Node/Arg.php on line 7
+[03-Oct-2025 09:49:12 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PhpParser\NodeAbstract" not found in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/Node/ArrayItem.php:7
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/Node/ArrayItem.php on line 7
+[03-Oct-2025 09:49:13 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PhpParser\NodeAbstract" not found in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/Node/Attribute.php:8
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/Node/Attribute.php on line 8
+[03-Oct-2025 09:49:13 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PhpParser\NodeAbstract" not found in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/Node/AttributeGroup.php:7
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/Node/AttributeGroup.php on line 7
+[03-Oct-2025 09:49:13 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PhpParser\NodeAbstract" not found in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/Node/ClosureUse.php:7
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/Node/ClosureUse.php on line 7
+[03-Oct-2025 09:49:13 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PhpParser\NodeAbstract" not found in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/Node/ComplexType.php:12
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/Node/ComplexType.php on line 12
+[03-Oct-2025 09:49:13 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PhpParser\NodeAbstract" not found in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/Node/DeclareItem.php:8
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/Node/DeclareItem.php on line 8
+[03-Oct-2025 09:49:13 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PhpParser\NodeAbstract" not found in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/Node/Expr.php:7
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/Node/Expr.php on line 7
+[03-Oct-2025 09:49:29 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Interface "PhpParser\Node" not found in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/Node/FunctionLike.php:7
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/Node/FunctionLike.php on line 7
+[03-Oct-2025 09:49:29 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PhpParser\NodeAbstract" not found in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/Node/Identifier.php:10
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/Node/Identifier.php on line 10
+[03-Oct-2025 09:49:29 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PhpParser\NodeAbstract" not found in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/Node/InterpolatedStringPart.php:7
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/Node/InterpolatedStringPart.php on line 7
+[03-Oct-2025 09:49:29 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PhpParser\Node\ComplexType" not found in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/Node/IntersectionType.php:5
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/Node/IntersectionType.php on line 5
+[03-Oct-2025 09:49:29 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PhpParser\NodeAbstract" not found in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/Node/MatchArm.php:8
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/Node/MatchArm.php on line 8
+[03-Oct-2025 09:49:29 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PhpParser\NodeAbstract" not found in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/Node/Name.php:7
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/Node/Name.php on line 7
+[03-Oct-2025 09:49:30 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PhpParser\Node\ComplexType" not found in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/Node/NullableType.php:7
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/Node/NullableType.php on line 7
+[03-Oct-2025 09:49:30 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PhpParser\NodeAbstract" not found in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/Node/Param.php:9
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/Node/Param.php on line 9
+[03-Oct-2025 09:49:30 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PhpParser\NodeAbstract" not found in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/Node/PropertyItem.php:8
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/Node/PropertyItem.php on line 8
+[03-Oct-2025 09:49:31 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PhpParser\Node\Expr" not found in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/Node/Scalar.php:5
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/Node/Scalar.php on line 5
+[03-Oct-2025 09:49:34 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PhpParser\NodeAbstract" not found in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/Node/StaticVar.php:8
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/Node/StaticVar.php on line 8
+[03-Oct-2025 09:49:34 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PhpParser\NodeAbstract" not found in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/Node/Stmt.php:7
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/Node/Stmt.php on line 7
+[03-Oct-2025 09:49:42 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PhpParser\Node\ComplexType" not found in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/Node/UnionType.php:5
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/Node/UnionType.php on line 5
+[03-Oct-2025 09:49:42 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PhpParser\NodeAbstract" not found in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/Node/UseItem.php:9
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/Node/UseItem.php on line 9
+[03-Oct-2025 09:49:42 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PhpParser\Node\Identifier" not found in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/Node/VarLikeIdentifier.php:12
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/Node/VarLikeIdentifier.php on line 12
+[03-Oct-2025 09:49:43 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PhpParser\NodeAbstract" not found in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/Node/VariadicPlaceholder.php:10
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/Node/VariadicPlaceholder.php on line 10
+[08-Oct-2025 16:46:47 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PhpParser\NodeAbstract" not found in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/Node/Arg.php:7
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/Node/Arg.php on line 7
+[08-Oct-2025 16:46:47 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PhpParser\NodeAbstract" not found in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/Node/ArrayItem.php:7
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/Node/ArrayItem.php on line 7
+[08-Oct-2025 16:46:48 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PhpParser\NodeAbstract" not found in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/Node/Attribute.php:8
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/Node/Attribute.php on line 8
+[08-Oct-2025 16:46:48 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PhpParser\NodeAbstract" not found in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/Node/AttributeGroup.php:7
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/Node/AttributeGroup.php on line 7
+[08-Oct-2025 16:46:48 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PhpParser\NodeAbstract" not found in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/Node/ClosureUse.php:7
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/Node/ClosureUse.php on line 7
+[08-Oct-2025 16:46:48 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PhpParser\NodeAbstract" not found in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/Node/ComplexType.php:12
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/Node/ComplexType.php on line 12
+[08-Oct-2025 16:46:49 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PhpParser\NodeAbstract" not found in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/Node/Const_.php:7
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/Node/Const_.php on line 7
+[08-Oct-2025 16:46:49 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PhpParser\NodeAbstract" not found in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/Node/DeclareItem.php:8
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/Node/DeclareItem.php on line 8
+[08-Oct-2025 16:46:49 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PhpParser\NodeAbstract" not found in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/Node/Expr.php:7
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/Node/Expr.php on line 7
+[08-Oct-2025 16:46:50 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PhpParser\NodeAbstract" not found in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/Node/Expr.php:7
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/Node/Expr.php on line 7
+[08-Oct-2025 16:47:24 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Interface "PhpParser\Node" not found in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/Node/FunctionLike.php:7
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/Node/FunctionLike.php on line 7
+[08-Oct-2025 16:47:25 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PhpParser\NodeAbstract" not found in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/Node/Identifier.php:10
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/Node/Identifier.php on line 10
+[08-Oct-2025 16:47:25 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PhpParser\NodeAbstract" not found in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/Node/InterpolatedStringPart.php:7
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/Node/InterpolatedStringPart.php on line 7
+[08-Oct-2025 16:47:26 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PhpParser\Node\ComplexType" not found in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/Node/IntersectionType.php:5
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/Node/IntersectionType.php on line 5
+[08-Oct-2025 16:47:26 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PhpParser\NodeAbstract" not found in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/Node/MatchArm.php:8
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/Node/MatchArm.php on line 8
+[08-Oct-2025 16:47:26 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PhpParser\NodeAbstract" not found in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/Node/Name.php:7
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/Node/Name.php on line 7
+[08-Oct-2025 16:47:27 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PhpParser\Node\ComplexType" not found in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/Node/NullableType.php:7
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/Node/NullableType.php on line 7
+[08-Oct-2025 16:47:28 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PhpParser\NodeAbstract" not found in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/Node/Param.php:9
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/Node/Param.php on line 9
+[08-Oct-2025 16:47:28 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PhpParser\NodeAbstract" not found in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/Node/PropertyItem.php:8
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/Node/PropertyItem.php on line 8
+[08-Oct-2025 16:47:28 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PhpParser\Node\Expr" not found in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/Node/Scalar.php:5
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/Node/Scalar.php on line 5
+[08-Oct-2025 16:47:35 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PhpParser\NodeAbstract" not found in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/Node/StaticVar.php:8
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/Node/StaticVar.php on line 8
+[08-Oct-2025 16:47:35 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PhpParser\NodeAbstract" not found in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/Node/Stmt.php:7
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/Node/Stmt.php on line 7
+[08-Oct-2025 16:47:53 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PhpParser\Node\ComplexType" not found in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/Node/UnionType.php:5
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/Node/UnionType.php on line 5
+[08-Oct-2025 16:47:53 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PhpParser\NodeAbstract" not found in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/Node/UseItem.php:9
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/Node/UseItem.php on line 9
+[08-Oct-2025 16:47:54 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PhpParser\Node\Identifier" not found in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/Node/VarLikeIdentifier.php:12
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/Node/VarLikeIdentifier.php on line 12
+[08-Oct-2025 16:47:54 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PhpParser\NodeAbstract" not found in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/Node/VariadicPlaceholder.php:10
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/Node/VariadicPlaceholder.php on line 10
+[13-Oct-2025 12:03:40 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PhpParser\NodeAbstract" not found in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/Node/Arg.php:7
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/Node/Arg.php on line 7
+[13-Oct-2025 12:03:43 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PhpParser\NodeAbstract" not found in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/Node/ArrayItem.php:7
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/Node/ArrayItem.php on line 7
+[13-Oct-2025 12:03:45 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PhpParser\NodeAbstract" not found in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/Node/Attribute.php:8
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/Node/Attribute.php on line 8
+[13-Oct-2025 12:03:47 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PhpParser\NodeAbstract" not found in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/Node/AttributeGroup.php:7
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/Node/AttributeGroup.php on line 7
+[13-Oct-2025 12:03:50 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PhpParser\NodeAbstract" not found in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/Node/ClosureUse.php:7
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/Node/ClosureUse.php on line 7
+[13-Oct-2025 12:03:52 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PhpParser\NodeAbstract" not found in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/Node/ComplexType.php:12
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/Node/ComplexType.php on line 12
+[13-Oct-2025 12:03:55 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PhpParser\NodeAbstract" not found in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/Node/Const_.php:7
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/Node/Const_.php on line 7
+[13-Oct-2025 12:03:58 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PhpParser\NodeAbstract" not found in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/Node/DeclareItem.php:8
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/Node/DeclareItem.php on line 8
+[13-Oct-2025 12:04:02 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PhpParser\NodeAbstract" not found in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/Node/Expr.php:7
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/Node/Expr.php on line 7
+[13-Oct-2025 12:08:30 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Interface "PhpParser\Node" not found in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/Node/FunctionLike.php:7
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/Node/FunctionLike.php on line 7
+[13-Oct-2025 12:08:32 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PhpParser\NodeAbstract" not found in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/Node/Identifier.php:10
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/Node/Identifier.php on line 10
+[13-Oct-2025 12:08:34 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PhpParser\NodeAbstract" not found in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/Node/InterpolatedStringPart.php:7
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/Node/InterpolatedStringPart.php on line 7
+[13-Oct-2025 12:08:36 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PhpParser\Node\ComplexType" not found in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/Node/IntersectionType.php:5
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/Node/IntersectionType.php on line 5
+[13-Oct-2025 12:08:38 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PhpParser\NodeAbstract" not found in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/Node/MatchArm.php:8
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/Node/MatchArm.php on line 8
+[13-Oct-2025 12:08:40 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PhpParser\NodeAbstract" not found in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/Node/Name.php:7
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/Node/Name.php on line 7
+[13-Oct-2025 12:08:50 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PhpParser\Node\ComplexType" not found in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/Node/NullableType.php:7
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/Node/NullableType.php on line 7
+[13-Oct-2025 12:08:53 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PhpParser\NodeAbstract" not found in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/Node/Param.php:9
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/Node/Param.php on line 9
+[13-Oct-2025 12:08:55 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PhpParser\NodeAbstract" not found in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/Node/PropertyItem.php:8
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/Node/PropertyItem.php on line 8
+[13-Oct-2025 12:08:57 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PhpParser\Node\Expr" not found in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/Node/Scalar.php:5
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/Node/Scalar.php on line 5
+[13-Oct-2025 12:09:45 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PhpParser\NodeAbstract" not found in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/Node/StaticVar.php:8
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/Node/StaticVar.php on line 8
+[13-Oct-2025 12:09:47 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PhpParser\NodeAbstract" not found in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/Node/Stmt.php:7
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/Node/Stmt.php on line 7
+[13-Oct-2025 12:11:43 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PhpParser\Node\ComplexType" not found in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/Node/UnionType.php:5
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/Node/UnionType.php on line 5
+[13-Oct-2025 12:11:47 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PhpParser\NodeAbstract" not found in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/Node/UseItem.php:9
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/Node/UseItem.php on line 9
+[13-Oct-2025 12:11:48 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PhpParser\Node\Identifier" not found in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/Node/VarLikeIdentifier.php:12
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/Node/VarLikeIdentifier.php on line 12
+[13-Oct-2025 12:11:50 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PhpParser\NodeAbstract" not found in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/Node/VariadicPlaceholder.php:10
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/Node/VariadicPlaceholder.php on line 10
+[16-Nov-2025 11:52:45 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PhpParser\NodeAbstract" not found in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/Node/Arg.php:7
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/Node/Arg.php on line 7
+[16-Nov-2025 11:52:46 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PhpParser\NodeAbstract" not found in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/Node/ArrayItem.php:7
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/Node/ArrayItem.php on line 7
+[16-Nov-2025 11:52:47 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PhpParser\NodeAbstract" not found in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/Node/Attribute.php:8
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/Node/Attribute.php on line 8
+[16-Nov-2025 11:52:49 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PhpParser\NodeAbstract" not found in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/Node/AttributeGroup.php:7
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/Node/AttributeGroup.php on line 7
+[16-Nov-2025 11:52:49 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PhpParser\NodeAbstract" not found in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/Node/ClosureUse.php:7
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/Node/ClosureUse.php on line 7
+[16-Nov-2025 11:52:51 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PhpParser\NodeAbstract" not found in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/Node/ComplexType.php:12
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/Node/ComplexType.php on line 12
+[16-Nov-2025 11:52:52 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PhpParser\NodeAbstract" not found in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/Node/Const_.php:7
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/Node/Const_.php on line 7
+[16-Nov-2025 11:52:53 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PhpParser\NodeAbstract" not found in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/Node/DeclareItem.php:8
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/Node/DeclareItem.php on line 8
+[16-Nov-2025 11:52:54 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PhpParser\NodeAbstract" not found in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/Node/Expr.php:7
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/Node/Expr.php on line 7
+[16-Nov-2025 11:54:35 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Interface "PhpParser\Node" not found in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/Node/FunctionLike.php:7
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/Node/FunctionLike.php on line 7
+[16-Nov-2025 11:54:36 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PhpParser\NodeAbstract" not found in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/Node/Identifier.php:10
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/Node/Identifier.php on line 10
+[16-Nov-2025 11:54:36 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PhpParser\NodeAbstract" not found in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/Node/InterpolatedStringPart.php:7
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/Node/InterpolatedStringPart.php on line 7
+[16-Nov-2025 11:54:37 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PhpParser\Node\ComplexType" not found in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/Node/IntersectionType.php:5
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/Node/IntersectionType.php on line 5
+[16-Nov-2025 11:54:37 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PhpParser\NodeAbstract" not found in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/Node/MatchArm.php:8
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/Node/MatchArm.php on line 8
+[16-Nov-2025 11:54:38 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PhpParser\NodeAbstract" not found in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/Node/Name.php:7
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/Node/Name.php on line 7
+[16-Nov-2025 11:54:41 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PhpParser\Node\ComplexType" not found in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/Node/NullableType.php:7
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/Node/NullableType.php on line 7
+[16-Nov-2025 11:54:41 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PhpParser\NodeAbstract" not found in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/Node/Param.php:9
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/Node/Param.php on line 9
+[16-Nov-2025 11:54:42 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PhpParser\NodeAbstract" not found in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/Node/PropertyItem.php:8
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/Node/PropertyItem.php on line 8
+[16-Nov-2025 11:54:42 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PhpParser\Node\Expr" not found in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/Node/Scalar.php:5
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/Node/Scalar.php on line 5
+[16-Nov-2025 11:54:52 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PhpParser\NodeAbstract" not found in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/Node/StaticVar.php:8
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/Node/StaticVar.php on line 8
+[16-Nov-2025 11:54:52 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PhpParser\NodeAbstract" not found in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/Node/Stmt.php:7
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/Node/Stmt.php on line 7
+[16-Nov-2025 11:55:10 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PhpParser\Node\ComplexType" not found in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/Node/UnionType.php:5
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/Node/UnionType.php on line 5
+[16-Nov-2025 11:55:10 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PhpParser\NodeAbstract" not found in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/Node/UseItem.php:9
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/Node/UseItem.php on line 9
+[16-Nov-2025 11:55:11 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PhpParser\Node\Identifier" not found in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/Node/VarLikeIdentifier.php:12
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/Node/VarLikeIdentifier.php on line 12
+[16-Nov-2025 11:55:11 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PhpParser\NodeAbstract" not found in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/Node/VariadicPlaceholder.php:10
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/Node/VariadicPlaceholder.php on line 10

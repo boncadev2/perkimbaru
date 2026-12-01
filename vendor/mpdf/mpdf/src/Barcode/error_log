@@ -1,0 +1,180 @@
+[03-Oct-2025 09:47:48 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "Mpdf\MpdfException" not found in /home/sipz1328/public_html/vendor/mpdf/mpdf/src/Barcode/BarcodeException.php:5
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/mpdf/mpdf/src/Barcode/BarcodeException.php on line 5
+[03-Oct-2025 09:47:48 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "Mpdf\Barcode\AbstractBarcode" not found in /home/sipz1328/public_html/vendor/mpdf/mpdf/src/Barcode/Codabar.php:9
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/mpdf/mpdf/src/Barcode/Codabar.php on line 9
+[03-Oct-2025 09:47:49 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "Mpdf\Barcode\AbstractBarcode" not found in /home/sipz1328/public_html/vendor/mpdf/mpdf/src/Barcode/Code11.php:9
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/mpdf/mpdf/src/Barcode/Code11.php on line 9
+[03-Oct-2025 09:47:49 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "Mpdf\Barcode\AbstractBarcode" not found in /home/sipz1328/public_html/vendor/mpdf/mpdf/src/Barcode/Code39.php:8
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/mpdf/mpdf/src/Barcode/Code39.php on line 8
+[03-Oct-2025 09:47:49 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "Mpdf\Barcode\AbstractBarcode" not found in /home/sipz1328/public_html/vendor/mpdf/mpdf/src/Barcode/Code93.php:9
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/mpdf/mpdf/src/Barcode/Code93.php on line 9
+[03-Oct-2025 09:47:49 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "Mpdf\Barcode\AbstractBarcode" not found in /home/sipz1328/public_html/vendor/mpdf/mpdf/src/Barcode/Code128.php:11
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/mpdf/mpdf/src/Barcode/Code128.php on line 11
+[03-Oct-2025 09:47:50 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "Mpdf\Barcode\AbstractBarcode" not found in /home/sipz1328/public_html/vendor/mpdf/mpdf/src/Barcode/EanExt.php:10
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/mpdf/mpdf/src/Barcode/EanExt.php on line 10
+[03-Oct-2025 09:47:50 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "Mpdf\Barcode\AbstractBarcode" not found in /home/sipz1328/public_html/vendor/mpdf/mpdf/src/Barcode/EanUpc.php:11
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/mpdf/mpdf/src/Barcode/EanUpc.php on line 11
+[03-Oct-2025 09:47:50 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "Mpdf\Barcode\AbstractBarcode" not found in /home/sipz1328/public_html/vendor/mpdf/mpdf/src/Barcode/I25.php:10
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/mpdf/mpdf/src/Barcode/I25.php on line 10
+[03-Oct-2025 09:47:50 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "Mpdf\Barcode\AbstractBarcode" not found in /home/sipz1328/public_html/vendor/mpdf/mpdf/src/Barcode/Imb.php:34
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/mpdf/mpdf/src/Barcode/Imb.php on line 34
+[03-Oct-2025 09:47:51 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "Mpdf\Barcode\AbstractBarcode" not found in /home/sipz1328/public_html/vendor/mpdf/mpdf/src/Barcode/Msi.php:9
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/mpdf/mpdf/src/Barcode/Msi.php on line 9
+[03-Oct-2025 09:47:51 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "Mpdf\Barcode\AbstractBarcode" not found in /home/sipz1328/public_html/vendor/mpdf/mpdf/src/Barcode/Postnet.php:9
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/mpdf/mpdf/src/Barcode/Postnet.php on line 9
+[03-Oct-2025 09:47:51 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "Mpdf\Barcode\AbstractBarcode" not found in /home/sipz1328/public_html/vendor/mpdf/mpdf/src/Barcode/Rm4Scc.php:5
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/mpdf/mpdf/src/Barcode/Rm4Scc.php on line 5
+[03-Oct-2025 09:47:51 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "Mpdf\Barcode\AbstractBarcode" not found in /home/sipz1328/public_html/vendor/mpdf/mpdf/src/Barcode/S25.php:10
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/mpdf/mpdf/src/Barcode/S25.php on line 10
+[08-Oct-2025 16:44:14 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "Mpdf\MpdfException" not found in /home/sipz1328/public_html/vendor/mpdf/mpdf/src/Barcode/BarcodeException.php:5
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/mpdf/mpdf/src/Barcode/BarcodeException.php on line 5
+[08-Oct-2025 16:44:15 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "Mpdf\Barcode\AbstractBarcode" not found in /home/sipz1328/public_html/vendor/mpdf/mpdf/src/Barcode/Codabar.php:9
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/mpdf/mpdf/src/Barcode/Codabar.php on line 9
+[08-Oct-2025 16:44:15 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "Mpdf\Barcode\AbstractBarcode" not found in /home/sipz1328/public_html/vendor/mpdf/mpdf/src/Barcode/Code11.php:9
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/mpdf/mpdf/src/Barcode/Code11.php on line 9
+[08-Oct-2025 16:44:16 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "Mpdf\Barcode\AbstractBarcode" not found in /home/sipz1328/public_html/vendor/mpdf/mpdf/src/Barcode/Code39.php:8
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/mpdf/mpdf/src/Barcode/Code39.php on line 8
+[08-Oct-2025 16:44:16 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "Mpdf\Barcode\AbstractBarcode" not found in /home/sipz1328/public_html/vendor/mpdf/mpdf/src/Barcode/Code93.php:9
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/mpdf/mpdf/src/Barcode/Code93.php on line 9
+[08-Oct-2025 16:44:16 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "Mpdf\Barcode\AbstractBarcode" not found in /home/sipz1328/public_html/vendor/mpdf/mpdf/src/Barcode/Code128.php:11
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/mpdf/mpdf/src/Barcode/Code128.php on line 11
+[08-Oct-2025 16:44:16 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "Mpdf\Barcode\AbstractBarcode" not found in /home/sipz1328/public_html/vendor/mpdf/mpdf/src/Barcode/EanExt.php:10
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/mpdf/mpdf/src/Barcode/EanExt.php on line 10
+[08-Oct-2025 16:44:17 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "Mpdf\Barcode\AbstractBarcode" not found in /home/sipz1328/public_html/vendor/mpdf/mpdf/src/Barcode/EanUpc.php:11
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/mpdf/mpdf/src/Barcode/EanUpc.php on line 11
+[08-Oct-2025 16:44:17 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "Mpdf\Barcode\AbstractBarcode" not found in /home/sipz1328/public_html/vendor/mpdf/mpdf/src/Barcode/I25.php:10
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/mpdf/mpdf/src/Barcode/I25.php on line 10
+[08-Oct-2025 16:44:17 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "Mpdf\Barcode\AbstractBarcode" not found in /home/sipz1328/public_html/vendor/mpdf/mpdf/src/Barcode/Imb.php:34
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/mpdf/mpdf/src/Barcode/Imb.php on line 34
+[08-Oct-2025 16:44:17 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "Mpdf\Barcode\AbstractBarcode" not found in /home/sipz1328/public_html/vendor/mpdf/mpdf/src/Barcode/EanExt.php:10
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/mpdf/mpdf/src/Barcode/EanExt.php on line 10
+[08-Oct-2025 16:44:17 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "Mpdf\Barcode\AbstractBarcode" not found in /home/sipz1328/public_html/vendor/mpdf/mpdf/src/Barcode/Msi.php:9
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/mpdf/mpdf/src/Barcode/Msi.php on line 9
+[08-Oct-2025 16:44:17 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "Mpdf\Barcode\AbstractBarcode" not found in /home/sipz1328/public_html/vendor/mpdf/mpdf/src/Barcode/Postnet.php:9
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/mpdf/mpdf/src/Barcode/Postnet.php on line 9
+[08-Oct-2025 16:44:18 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "Mpdf\Barcode\AbstractBarcode" not found in /home/sipz1328/public_html/vendor/mpdf/mpdf/src/Barcode/Rm4Scc.php:5
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/mpdf/mpdf/src/Barcode/Rm4Scc.php on line 5
+[08-Oct-2025 16:44:18 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "Mpdf\Barcode\AbstractBarcode" not found in /home/sipz1328/public_html/vendor/mpdf/mpdf/src/Barcode/S25.php:10
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/mpdf/mpdf/src/Barcode/S25.php on line 10
+[08-Oct-2025 16:44:18 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "Mpdf\Barcode\AbstractBarcode" not found in /home/sipz1328/public_html/vendor/mpdf/mpdf/src/Barcode/Postnet.php:9
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/mpdf/mpdf/src/Barcode/Postnet.php on line 9
+[08-Oct-2025 16:44:18 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "Mpdf\Barcode\AbstractBarcode" not found in /home/sipz1328/public_html/vendor/mpdf/mpdf/src/Barcode/Msi.php:9
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/mpdf/mpdf/src/Barcode/Msi.php on line 9
+[13-Oct-2025 11:46:49 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "Mpdf\MpdfException" not found in /home/sipz1328/public_html/vendor/mpdf/mpdf/src/Barcode/BarcodeException.php:5
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/mpdf/mpdf/src/Barcode/BarcodeException.php on line 5
+[13-Oct-2025 11:46:54 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "Mpdf\Barcode\AbstractBarcode" not found in /home/sipz1328/public_html/vendor/mpdf/mpdf/src/Barcode/Codabar.php:9
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/mpdf/mpdf/src/Barcode/Codabar.php on line 9
+[13-Oct-2025 11:46:57 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "Mpdf\Barcode\AbstractBarcode" not found in /home/sipz1328/public_html/vendor/mpdf/mpdf/src/Barcode/Code11.php:9
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/mpdf/mpdf/src/Barcode/Code11.php on line 9
+[13-Oct-2025 11:46:59 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "Mpdf\Barcode\AbstractBarcode" not found in /home/sipz1328/public_html/vendor/mpdf/mpdf/src/Barcode/Code39.php:8
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/mpdf/mpdf/src/Barcode/Code39.php on line 8
+[13-Oct-2025 11:47:01 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "Mpdf\Barcode\AbstractBarcode" not found in /home/sipz1328/public_html/vendor/mpdf/mpdf/src/Barcode/Code93.php:9
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/mpdf/mpdf/src/Barcode/Code93.php on line 9
+[13-Oct-2025 11:47:03 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "Mpdf\Barcode\AbstractBarcode" not found in /home/sipz1328/public_html/vendor/mpdf/mpdf/src/Barcode/Code128.php:11
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/mpdf/mpdf/src/Barcode/Code128.php on line 11
+[13-Oct-2025 11:47:05 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "Mpdf\Barcode\AbstractBarcode" not found in /home/sipz1328/public_html/vendor/mpdf/mpdf/src/Barcode/EanExt.php:10
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/mpdf/mpdf/src/Barcode/EanExt.php on line 10
+[13-Oct-2025 11:47:07 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "Mpdf\Barcode\AbstractBarcode" not found in /home/sipz1328/public_html/vendor/mpdf/mpdf/src/Barcode/EanUpc.php:11
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/mpdf/mpdf/src/Barcode/EanUpc.php on line 11
+[13-Oct-2025 11:47:09 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "Mpdf\Barcode\AbstractBarcode" not found in /home/sipz1328/public_html/vendor/mpdf/mpdf/src/Barcode/I25.php:10
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/mpdf/mpdf/src/Barcode/I25.php on line 10
+[13-Oct-2025 11:47:11 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "Mpdf\Barcode\AbstractBarcode" not found in /home/sipz1328/public_html/vendor/mpdf/mpdf/src/Barcode/Imb.php:34
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/mpdf/mpdf/src/Barcode/Imb.php on line 34
+[13-Oct-2025 11:47:13 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "Mpdf\Barcode\AbstractBarcode" not found in /home/sipz1328/public_html/vendor/mpdf/mpdf/src/Barcode/Msi.php:9
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/mpdf/mpdf/src/Barcode/Msi.php on line 9
+[13-Oct-2025 11:47:15 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "Mpdf\Barcode\AbstractBarcode" not found in /home/sipz1328/public_html/vendor/mpdf/mpdf/src/Barcode/Postnet.php:9
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/mpdf/mpdf/src/Barcode/Postnet.php on line 9
+[13-Oct-2025 11:47:17 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "Mpdf\Barcode\AbstractBarcode" not found in /home/sipz1328/public_html/vendor/mpdf/mpdf/src/Barcode/Rm4Scc.php:5
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/mpdf/mpdf/src/Barcode/Rm4Scc.php on line 5
+[13-Oct-2025 11:47:20 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "Mpdf\Barcode\AbstractBarcode" not found in /home/sipz1328/public_html/vendor/mpdf/mpdf/src/Barcode/S25.php:10
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/mpdf/mpdf/src/Barcode/S25.php on line 10

@@ -1,0 +1,52 @@
+[12-Feb-2025 08:44:31 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PHPUnit\Util\PHP\AbstractPhpProcess" not found in /home/sipz1328/public_html/vendor/phpunit/phpunit/src/Util/PHP/DefaultPhpProcess.php:34
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/phpunit/phpunit/src/Util/PHP/DefaultPhpProcess.php on line 34
+[12-Feb-2025 08:44:31 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PHPUnit\Util\PHP\AbstractPhpProcess" not found in /home/sipz1328/public_html/vendor/phpunit/phpunit/src/Util/PHP/DefaultPhpProcess.php:34
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/phpunit/phpunit/src/Util/PHP/DefaultPhpProcess.php on line 34
+[12-Feb-2025 08:44:32 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PHPUnit\Util\PHP\DefaultPhpProcess" not found in /home/sipz1328/public_html/vendor/phpunit/phpunit/src/Util/PHP/WindowsPhpProcess.php:21
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/phpunit/phpunit/src/Util/PHP/WindowsPhpProcess.php on line 21
+[12-Feb-2025 08:44:34 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PHPUnit\Util\PHP\DefaultPhpProcess" not found in /home/sipz1328/public_html/vendor/phpunit/phpunit/src/Util/PHP/WindowsPhpProcess.php:21
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/phpunit/phpunit/src/Util/PHP/WindowsPhpProcess.php on line 21
+[15-Mar-2025 20:02:30 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PHPUnit\Util\PHP\AbstractPhpProcess" not found in /home/sipz1328/public_html/vendor/phpunit/phpunit/src/Util/PHP/DefaultPhpProcess.php:34
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/phpunit/phpunit/src/Util/PHP/DefaultPhpProcess.php on line 34
+[01-Jul-2025 12:06:22 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PHPUnit\Util\PHP\DefaultPhpProcess" not found in /home/sipz1328/public_html/vendor/phpunit/phpunit/src/Util/PHP/WindowsPhpProcess.php:21
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/phpunit/phpunit/src/Util/PHP/WindowsPhpProcess.php on line 21
+[01-Jul-2025 12:06:23 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PHPUnit\Util\PHP\AbstractPhpProcess" not found in /home/sipz1328/public_html/vendor/phpunit/phpunit/src/Util/PHP/DefaultPhpProcess.php:34
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/phpunit/phpunit/src/Util/PHP/DefaultPhpProcess.php on line 34
+[03-Oct-2025 09:52:38 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PHPUnit\Util\PHP\AbstractPhpProcess" not found in /home/sipz1328/public_html/vendor/phpunit/phpunit/src/Util/PHP/DefaultPhpProcess.php:34
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/phpunit/phpunit/src/Util/PHP/DefaultPhpProcess.php on line 34
+[03-Oct-2025 09:52:39 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PHPUnit\Util\PHP\DefaultPhpProcess" not found in /home/sipz1328/public_html/vendor/phpunit/phpunit/src/Util/PHP/WindowsPhpProcess.php:21
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/phpunit/phpunit/src/Util/PHP/WindowsPhpProcess.php on line 21
+[13-Oct-2025 13:02:17 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PHPUnit\Util\PHP\AbstractPhpProcess" not found in /home/sipz1328/public_html/vendor/phpunit/phpunit/src/Util/PHP/DefaultPhpProcess.php:34
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/phpunit/phpunit/src/Util/PHP/DefaultPhpProcess.php on line 34
+[13-Oct-2025 13:02:21 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PHPUnit\Util\PHP\DefaultPhpProcess" not found in /home/sipz1328/public_html/vendor/phpunit/phpunit/src/Util/PHP/WindowsPhpProcess.php:21
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/phpunit/phpunit/src/Util/PHP/WindowsPhpProcess.php on line 21
+[16-Nov-2025 12:02:34 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PHPUnit\Util\PHP\AbstractPhpProcess" not found in /home/sipz1328/public_html/vendor/phpunit/phpunit/src/Util/PHP/DefaultPhpProcess.php:34
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/phpunit/phpunit/src/Util/PHP/DefaultPhpProcess.php on line 34
+[16-Nov-2025 12:02:34 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PHPUnit\Util\PHP\DefaultPhpProcess" not found in /home/sipz1328/public_html/vendor/phpunit/phpunit/src/Util/PHP/WindowsPhpProcess.php:21
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/phpunit/phpunit/src/Util/PHP/WindowsPhpProcess.php on line 21

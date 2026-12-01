@@ -1,0 +1,24 @@
+[03-Oct-2025 09:52:59 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "SebastianBergmann\Diff\InvalidArgumentException" not found in /home/sipz1328/public_html/vendor/sebastian/diff/src/Exception/ConfigurationException.php:18
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/sebastian/diff/src/Exception/ConfigurationException.php on line 18
+[03-Oct-2025 09:52:59 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Interface "SebastianBergmann\Diff\Exception" not found in /home/sipz1328/public_html/vendor/sebastian/diff/src/Exception/InvalidArgumentException.php:12
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/sebastian/diff/src/Exception/InvalidArgumentException.php on line 12
+[13-Oct-2025 13:06:18 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "SebastianBergmann\Diff\InvalidArgumentException" not found in /home/sipz1328/public_html/vendor/sebastian/diff/src/Exception/ConfigurationException.php:18
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/sebastian/diff/src/Exception/ConfigurationException.php on line 18
+[13-Oct-2025 13:06:21 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Interface "SebastianBergmann\Diff\Exception" not found in /home/sipz1328/public_html/vendor/sebastian/diff/src/Exception/InvalidArgumentException.php:12
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/sebastian/diff/src/Exception/InvalidArgumentException.php on line 12
+[16-Nov-2025 12:03:04 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "SebastianBergmann\Diff\InvalidArgumentException" not found in /home/sipz1328/public_html/vendor/sebastian/diff/src/Exception/ConfigurationException.php:18
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/sebastian/diff/src/Exception/ConfigurationException.php on line 18
+[16-Nov-2025 12:03:04 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Interface "SebastianBergmann\Diff\Exception" not found in /home/sipz1328/public_html/vendor/sebastian/diff/src/Exception/InvalidArgumentException.php:12
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/sebastian/diff/src/Exception/InvalidArgumentException.php on line 12

@@ -1,0 +1,12 @@
+[03-Oct-2025 09:53:07 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Interface "SebastianBergmann\RecursionContext\Exception" not found in /home/sipz1328/public_html/vendor/sebastian/recursion-context/src/InvalidArgumentException.php:12
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/sebastian/recursion-context/src/InvalidArgumentException.php on line 12
+[13-Oct-2025 13:08:11 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Interface "SebastianBergmann\RecursionContext\Exception" not found in /home/sipz1328/public_html/vendor/sebastian/recursion-context/src/InvalidArgumentException.php:12
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/sebastian/recursion-context/src/InvalidArgumentException.php on line 12
+[16-Nov-2025 12:03:17 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Interface "SebastianBergmann\RecursionContext\Exception" not found in /home/sipz1328/public_html/vendor/sebastian/recursion-context/src/InvalidArgumentException.php:12
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/sebastian/recursion-context/src/InvalidArgumentException.php on line 12

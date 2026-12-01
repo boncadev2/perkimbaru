@@ -1,0 +1,204 @@
+[03-Oct-2025 09:52:30 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Interface "PHPUnit\TextUI\XmlConfiguration\Migration" not found in /home/sipz1328/public_html/vendor/phpunit/phpunit/src/TextUI/XmlConfiguration/Migration/Migrations/ConvertLogTypes.php:18
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/phpunit/phpunit/src/TextUI/XmlConfiguration/Migration/Migrations/ConvertLogTypes.php on line 18
+[03-Oct-2025 09:52:30 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PHPUnit\TextUI\XmlConfiguration\LogToReportMigration" not found in /home/sipz1328/public_html/vendor/phpunit/phpunit/src/TextUI/XmlConfiguration/Migration/Migrations/CoverageCloverToReport.php:17
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/phpunit/phpunit/src/TextUI/XmlConfiguration/Migration/Migrations/CoverageCloverToReport.php on line 17
+[03-Oct-2025 09:52:30 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PHPUnit\TextUI\XmlConfiguration\LogToReportMigration" not found in /home/sipz1328/public_html/vendor/phpunit/phpunit/src/TextUI/XmlConfiguration/Migration/Migrations/CoverageCrap4jToReport.php:17
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/phpunit/phpunit/src/TextUI/XmlConfiguration/Migration/Migrations/CoverageCrap4jToReport.php on line 17
+[03-Oct-2025 09:52:30 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PHPUnit\TextUI\XmlConfiguration\LogToReportMigration" not found in /home/sipz1328/public_html/vendor/phpunit/phpunit/src/TextUI/XmlConfiguration/Migration/Migrations/CoverageHtmlToReport.php:17
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/phpunit/phpunit/src/TextUI/XmlConfiguration/Migration/Migrations/CoverageHtmlToReport.php on line 17
+[03-Oct-2025 09:52:30 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PHPUnit\TextUI\XmlConfiguration\LogToReportMigration" not found in /home/sipz1328/public_html/vendor/phpunit/phpunit/src/TextUI/XmlConfiguration/Migration/Migrations/CoveragePhpToReport.php:17
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/phpunit/phpunit/src/TextUI/XmlConfiguration/Migration/Migrations/CoveragePhpToReport.php on line 17
+[03-Oct-2025 09:52:30 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PHPUnit\TextUI\XmlConfiguration\LogToReportMigration" not found in /home/sipz1328/public_html/vendor/phpunit/phpunit/src/TextUI/XmlConfiguration/Migration/Migrations/CoverageTextToReport.php:17
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/phpunit/phpunit/src/TextUI/XmlConfiguration/Migration/Migrations/CoverageTextToReport.php on line 17
+[03-Oct-2025 09:52:31 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PHPUnit\TextUI\XmlConfiguration\LogToReportMigration" not found in /home/sipz1328/public_html/vendor/phpunit/phpunit/src/TextUI/XmlConfiguration/Migration/Migrations/CoverageXmlToReport.php:17
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/phpunit/phpunit/src/TextUI/XmlConfiguration/Migration/Migrations/CoverageXmlToReport.php on line 17
+[03-Oct-2025 09:52:32 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Interface "PHPUnit\TextUI\XmlConfiguration\Migration" not found in /home/sipz1328/public_html/vendor/phpunit/phpunit/src/TextUI/XmlConfiguration/Migration/Migrations/IntroduceCoverageElement.php:17
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/phpunit/phpunit/src/TextUI/XmlConfiguration/Migration/Migrations/IntroduceCoverageElement.php on line 17
+[03-Oct-2025 09:52:32 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Interface "PHPUnit\TextUI\XmlConfiguration\Migration" not found in /home/sipz1328/public_html/vendor/phpunit/phpunit/src/TextUI/XmlConfiguration/Migration/Migrations/LogToReportMigration.php:20
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/phpunit/phpunit/src/TextUI/XmlConfiguration/Migration/Migrations/LogToReportMigration.php on line 20
+[03-Oct-2025 09:52:32 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Interface "PHPUnit\TextUI\XmlConfiguration\Migration" not found in /home/sipz1328/public_html/vendor/phpunit/phpunit/src/TextUI/XmlConfiguration/Migration/Migrations/MoveAttributesFromFilterWhitelistToCoverage.php:18
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/phpunit/phpunit/src/TextUI/XmlConfiguration/Migration/Migrations/MoveAttributesFromFilterWhitelistToCoverage.php on line 18
+[03-Oct-2025 09:52:32 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Interface "PHPUnit\TextUI\XmlConfiguration\Migration" not found in /home/sipz1328/public_html/vendor/phpunit/phpunit/src/TextUI/XmlConfiguration/Migration/Migrations/MoveAttributesFromRootToCoverage.php:18
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/phpunit/phpunit/src/TextUI/XmlConfiguration/Migration/Migrations/MoveAttributesFromRootToCoverage.php on line 18
+[03-Oct-2025 09:52:32 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Interface "PHPUnit\TextUI\XmlConfiguration\Migration" not found in /home/sipz1328/public_html/vendor/phpunit/phpunit/src/TextUI/XmlConfiguration/Migration/Migrations/MoveWhitelistExcludesToCoverage.php:21
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/phpunit/phpunit/src/TextUI/XmlConfiguration/Migration/Migrations/MoveWhitelistExcludesToCoverage.php on line 21
+[03-Oct-2025 09:52:32 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Interface "PHPUnit\TextUI\XmlConfiguration\Migration" not found in /home/sipz1328/public_html/vendor/phpunit/phpunit/src/TextUI/XmlConfiguration/Migration/Migrations/MoveWhitelistIncludesToCoverage.php:19
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/phpunit/phpunit/src/TextUI/XmlConfiguration/Migration/Migrations/MoveWhitelistIncludesToCoverage.php on line 19
+[03-Oct-2025 09:52:32 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Interface "PHPUnit\TextUI\XmlConfiguration\Migration" not found in /home/sipz1328/public_html/vendor/phpunit/phpunit/src/TextUI/XmlConfiguration/Migration/Migrations/RemoveCacheTokensAttribute.php:17
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/phpunit/phpunit/src/TextUI/XmlConfiguration/Migration/Migrations/RemoveCacheTokensAttribute.php on line 17
+[03-Oct-2025 09:52:32 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Interface "PHPUnit\TextUI\XmlConfiguration\Migration" not found in /home/sipz1328/public_html/vendor/phpunit/phpunit/src/TextUI/XmlConfiguration/Migration/Migrations/RemoveEmptyFilter.php:19
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/phpunit/phpunit/src/TextUI/XmlConfiguration/Migration/Migrations/RemoveEmptyFilter.php on line 19
+[03-Oct-2025 09:52:33 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Interface "PHPUnit\TextUI\XmlConfiguration\Migration" not found in /home/sipz1328/public_html/vendor/phpunit/phpunit/src/TextUI/XmlConfiguration/Migration/Migrations/RemoveLogTypes.php:20
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/phpunit/phpunit/src/TextUI/XmlConfiguration/Migration/Migrations/RemoveLogTypes.php on line 20
+[03-Oct-2025 09:52:33 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Interface "PHPUnit\TextUI\XmlConfiguration\Migration" not found in /home/sipz1328/public_html/vendor/phpunit/phpunit/src/TextUI/XmlConfiguration/Migration/Migrations/UpdateSchemaLocationTo93.php:17
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/phpunit/phpunit/src/TextUI/XmlConfiguration/Migration/Migrations/UpdateSchemaLocationTo93.php on line 17
+[13-Oct-2025 13:00:31 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Interface "PHPUnit\TextUI\XmlConfiguration\Migration" not found in /home/sipz1328/public_html/vendor/phpunit/phpunit/src/TextUI/XmlConfiguration/Migration/Migrations/ConvertLogTypes.php:18
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/phpunit/phpunit/src/TextUI/XmlConfiguration/Migration/Migrations/ConvertLogTypes.php on line 18
+[13-Oct-2025 13:00:33 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PHPUnit\TextUI\XmlConfiguration\LogToReportMigration" not found in /home/sipz1328/public_html/vendor/phpunit/phpunit/src/TextUI/XmlConfiguration/Migration/Migrations/CoverageCloverToReport.php:17
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/phpunit/phpunit/src/TextUI/XmlConfiguration/Migration/Migrations/CoverageCloverToReport.php on line 17
+[13-Oct-2025 13:00:34 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PHPUnit\TextUI\XmlConfiguration\LogToReportMigration" not found in /home/sipz1328/public_html/vendor/phpunit/phpunit/src/TextUI/XmlConfiguration/Migration/Migrations/CoverageCrap4jToReport.php:17
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/phpunit/phpunit/src/TextUI/XmlConfiguration/Migration/Migrations/CoverageCrap4jToReport.php on line 17
+[13-Oct-2025 13:00:36 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PHPUnit\TextUI\XmlConfiguration\LogToReportMigration" not found in /home/sipz1328/public_html/vendor/phpunit/phpunit/src/TextUI/XmlConfiguration/Migration/Migrations/CoverageHtmlToReport.php:17
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/phpunit/phpunit/src/TextUI/XmlConfiguration/Migration/Migrations/CoverageHtmlToReport.php on line 17
+[13-Oct-2025 13:00:37 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PHPUnit\TextUI\XmlConfiguration\LogToReportMigration" not found in /home/sipz1328/public_html/vendor/phpunit/phpunit/src/TextUI/XmlConfiguration/Migration/Migrations/CoveragePhpToReport.php:17
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/phpunit/phpunit/src/TextUI/XmlConfiguration/Migration/Migrations/CoveragePhpToReport.php on line 17
+[13-Oct-2025 13:00:39 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PHPUnit\TextUI\XmlConfiguration\LogToReportMigration" not found in /home/sipz1328/public_html/vendor/phpunit/phpunit/src/TextUI/XmlConfiguration/Migration/Migrations/CoverageTextToReport.php:17
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/phpunit/phpunit/src/TextUI/XmlConfiguration/Migration/Migrations/CoverageTextToReport.php on line 17
+[13-Oct-2025 13:00:40 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PHPUnit\TextUI\XmlConfiguration\LogToReportMigration" not found in /home/sipz1328/public_html/vendor/phpunit/phpunit/src/TextUI/XmlConfiguration/Migration/Migrations/CoverageXmlToReport.php:17
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/phpunit/phpunit/src/TextUI/XmlConfiguration/Migration/Migrations/CoverageXmlToReport.php on line 17
+[13-Oct-2025 13:00:42 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Interface "PHPUnit\TextUI\XmlConfiguration\Migration" not found in /home/sipz1328/public_html/vendor/phpunit/phpunit/src/TextUI/XmlConfiguration/Migration/Migrations/IntroduceCoverageElement.php:17
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/phpunit/phpunit/src/TextUI/XmlConfiguration/Migration/Migrations/IntroduceCoverageElement.php on line 17
+[13-Oct-2025 13:00:44 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Interface "PHPUnit\TextUI\XmlConfiguration\Migration" not found in /home/sipz1328/public_html/vendor/phpunit/phpunit/src/TextUI/XmlConfiguration/Migration/Migrations/LogToReportMigration.php:20
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/phpunit/phpunit/src/TextUI/XmlConfiguration/Migration/Migrations/LogToReportMigration.php on line 20
+[13-Oct-2025 13:00:47 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Interface "PHPUnit\TextUI\XmlConfiguration\Migration" not found in /home/sipz1328/public_html/vendor/phpunit/phpunit/src/TextUI/XmlConfiguration/Migration/Migrations/MoveAttributesFromFilterWhitelistToCoverage.php:18
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/phpunit/phpunit/src/TextUI/XmlConfiguration/Migration/Migrations/MoveAttributesFromFilterWhitelistToCoverage.php on line 18
+[13-Oct-2025 13:00:48 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Interface "PHPUnit\TextUI\XmlConfiguration\Migration" not found in /home/sipz1328/public_html/vendor/phpunit/phpunit/src/TextUI/XmlConfiguration/Migration/Migrations/MoveAttributesFromRootToCoverage.php:18
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/phpunit/phpunit/src/TextUI/XmlConfiguration/Migration/Migrations/MoveAttributesFromRootToCoverage.php on line 18
+[13-Oct-2025 13:00:49 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Interface "PHPUnit\TextUI\XmlConfiguration\Migration" not found in /home/sipz1328/public_html/vendor/phpunit/phpunit/src/TextUI/XmlConfiguration/Migration/Migrations/MoveWhitelistExcludesToCoverage.php:21
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/phpunit/phpunit/src/TextUI/XmlConfiguration/Migration/Migrations/MoveWhitelistExcludesToCoverage.php on line 21
+[13-Oct-2025 13:00:51 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Interface "PHPUnit\TextUI\XmlConfiguration\Migration" not found in /home/sipz1328/public_html/vendor/phpunit/phpunit/src/TextUI/XmlConfiguration/Migration/Migrations/MoveWhitelistIncludesToCoverage.php:19
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/phpunit/phpunit/src/TextUI/XmlConfiguration/Migration/Migrations/MoveWhitelistIncludesToCoverage.php on line 19
+[13-Oct-2025 13:00:52 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Interface "PHPUnit\TextUI\XmlConfiguration\Migration" not found in /home/sipz1328/public_html/vendor/phpunit/phpunit/src/TextUI/XmlConfiguration/Migration/Migrations/RemoveCacheTokensAttribute.php:17
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/phpunit/phpunit/src/TextUI/XmlConfiguration/Migration/Migrations/RemoveCacheTokensAttribute.php on line 17
+[13-Oct-2025 13:00:54 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Interface "PHPUnit\TextUI\XmlConfiguration\Migration" not found in /home/sipz1328/public_html/vendor/phpunit/phpunit/src/TextUI/XmlConfiguration/Migration/Migrations/RemoveEmptyFilter.php:19
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/phpunit/phpunit/src/TextUI/XmlConfiguration/Migration/Migrations/RemoveEmptyFilter.php on line 19
+[13-Oct-2025 13:00:55 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Interface "PHPUnit\TextUI\XmlConfiguration\Migration" not found in /home/sipz1328/public_html/vendor/phpunit/phpunit/src/TextUI/XmlConfiguration/Migration/Migrations/RemoveLogTypes.php:20
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/phpunit/phpunit/src/TextUI/XmlConfiguration/Migration/Migrations/RemoveLogTypes.php on line 20
+[13-Oct-2025 13:00:56 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Interface "PHPUnit\TextUI\XmlConfiguration\Migration" not found in /home/sipz1328/public_html/vendor/phpunit/phpunit/src/TextUI/XmlConfiguration/Migration/Migrations/UpdateSchemaLocationTo93.php:17
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/phpunit/phpunit/src/TextUI/XmlConfiguration/Migration/Migrations/UpdateSchemaLocationTo93.php on line 17
+[16-Nov-2025 12:02:22 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Interface "PHPUnit\TextUI\XmlConfiguration\Migration" not found in /home/sipz1328/public_html/vendor/phpunit/phpunit/src/TextUI/XmlConfiguration/Migration/Migrations/ConvertLogTypes.php:18
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/phpunit/phpunit/src/TextUI/XmlConfiguration/Migration/Migrations/ConvertLogTypes.php on line 18
+[16-Nov-2025 12:02:22 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PHPUnit\TextUI\XmlConfiguration\LogToReportMigration" not found in /home/sipz1328/public_html/vendor/phpunit/phpunit/src/TextUI/XmlConfiguration/Migration/Migrations/CoverageCloverToReport.php:17
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/phpunit/phpunit/src/TextUI/XmlConfiguration/Migration/Migrations/CoverageCloverToReport.php on line 17
+[16-Nov-2025 12:02:22 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PHPUnit\TextUI\XmlConfiguration\LogToReportMigration" not found in /home/sipz1328/public_html/vendor/phpunit/phpunit/src/TextUI/XmlConfiguration/Migration/Migrations/CoverageCrap4jToReport.php:17
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/phpunit/phpunit/src/TextUI/XmlConfiguration/Migration/Migrations/CoverageCrap4jToReport.php on line 17
+[16-Nov-2025 12:02:23 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PHPUnit\TextUI\XmlConfiguration\LogToReportMigration" not found in /home/sipz1328/public_html/vendor/phpunit/phpunit/src/TextUI/XmlConfiguration/Migration/Migrations/CoverageHtmlToReport.php:17
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/phpunit/phpunit/src/TextUI/XmlConfiguration/Migration/Migrations/CoverageHtmlToReport.php on line 17
+[16-Nov-2025 12:02:23 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PHPUnit\TextUI\XmlConfiguration\LogToReportMigration" not found in /home/sipz1328/public_html/vendor/phpunit/phpunit/src/TextUI/XmlConfiguration/Migration/Migrations/CoveragePhpToReport.php:17
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/phpunit/phpunit/src/TextUI/XmlConfiguration/Migration/Migrations/CoveragePhpToReport.php on line 17
+[16-Nov-2025 12:02:23 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PHPUnit\TextUI\XmlConfiguration\LogToReportMigration" not found in /home/sipz1328/public_html/vendor/phpunit/phpunit/src/TextUI/XmlConfiguration/Migration/Migrations/CoverageTextToReport.php:17
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/phpunit/phpunit/src/TextUI/XmlConfiguration/Migration/Migrations/CoverageTextToReport.php on line 17
+[16-Nov-2025 12:02:23 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PHPUnit\TextUI\XmlConfiguration\LogToReportMigration" not found in /home/sipz1328/public_html/vendor/phpunit/phpunit/src/TextUI/XmlConfiguration/Migration/Migrations/CoverageXmlToReport.php:17
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/phpunit/phpunit/src/TextUI/XmlConfiguration/Migration/Migrations/CoverageXmlToReport.php on line 17
+[16-Nov-2025 12:02:23 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Interface "PHPUnit\TextUI\XmlConfiguration\Migration" not found in /home/sipz1328/public_html/vendor/phpunit/phpunit/src/TextUI/XmlConfiguration/Migration/Migrations/IntroduceCoverageElement.php:17
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/phpunit/phpunit/src/TextUI/XmlConfiguration/Migration/Migrations/IntroduceCoverageElement.php on line 17
+[16-Nov-2025 12:02:23 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Interface "PHPUnit\TextUI\XmlConfiguration\Migration" not found in /home/sipz1328/public_html/vendor/phpunit/phpunit/src/TextUI/XmlConfiguration/Migration/Migrations/LogToReportMigration.php:20
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/phpunit/phpunit/src/TextUI/XmlConfiguration/Migration/Migrations/LogToReportMigration.php on line 20
+[16-Nov-2025 12:02:23 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Interface "PHPUnit\TextUI\XmlConfiguration\Migration" not found in /home/sipz1328/public_html/vendor/phpunit/phpunit/src/TextUI/XmlConfiguration/Migration/Migrations/MoveAttributesFromFilterWhitelistToCoverage.php:18
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/phpunit/phpunit/src/TextUI/XmlConfiguration/Migration/Migrations/MoveAttributesFromFilterWhitelistToCoverage.php on line 18
+[16-Nov-2025 12:02:23 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Interface "PHPUnit\TextUI\XmlConfiguration\Migration" not found in /home/sipz1328/public_html/vendor/phpunit/phpunit/src/TextUI/XmlConfiguration/Migration/Migrations/MoveAttributesFromRootToCoverage.php:18
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/phpunit/phpunit/src/TextUI/XmlConfiguration/Migration/Migrations/MoveAttributesFromRootToCoverage.php on line 18
+[16-Nov-2025 12:02:24 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Interface "PHPUnit\TextUI\XmlConfiguration\Migration" not found in /home/sipz1328/public_html/vendor/phpunit/phpunit/src/TextUI/XmlConfiguration/Migration/Migrations/MoveWhitelistExcludesToCoverage.php:21
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/phpunit/phpunit/src/TextUI/XmlConfiguration/Migration/Migrations/MoveWhitelistExcludesToCoverage.php on line 21
+[16-Nov-2025 12:02:24 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Interface "PHPUnit\TextUI\XmlConfiguration\Migration" not found in /home/sipz1328/public_html/vendor/phpunit/phpunit/src/TextUI/XmlConfiguration/Migration/Migrations/MoveWhitelistIncludesToCoverage.php:19
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/phpunit/phpunit/src/TextUI/XmlConfiguration/Migration/Migrations/MoveWhitelistIncludesToCoverage.php on line 19
+[16-Nov-2025 12:02:24 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Interface "PHPUnit\TextUI\XmlConfiguration\Migration" not found in /home/sipz1328/public_html/vendor/phpunit/phpunit/src/TextUI/XmlConfiguration/Migration/Migrations/RemoveCacheTokensAttribute.php:17
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/phpunit/phpunit/src/TextUI/XmlConfiguration/Migration/Migrations/RemoveCacheTokensAttribute.php on line 17
+[16-Nov-2025 12:02:24 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Interface "PHPUnit\TextUI\XmlConfiguration\Migration" not found in /home/sipz1328/public_html/vendor/phpunit/phpunit/src/TextUI/XmlConfiguration/Migration/Migrations/RemoveEmptyFilter.php:19
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/phpunit/phpunit/src/TextUI/XmlConfiguration/Migration/Migrations/RemoveEmptyFilter.php on line 19
+[16-Nov-2025 12:02:24 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Interface "PHPUnit\TextUI\XmlConfiguration\Migration" not found in /home/sipz1328/public_html/vendor/phpunit/phpunit/src/TextUI/XmlConfiguration/Migration/Migrations/RemoveLogTypes.php:20
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/phpunit/phpunit/src/TextUI/XmlConfiguration/Migration/Migrations/RemoveLogTypes.php on line 20
+[16-Nov-2025 12:02:24 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Interface "PHPUnit\TextUI\XmlConfiguration\Migration" not found in /home/sipz1328/public_html/vendor/phpunit/phpunit/src/TextUI/XmlConfiguration/Migration/Migrations/UpdateSchemaLocationTo93.php:17
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/phpunit/phpunit/src/TextUI/XmlConfiguration/Migration/Migrations/UpdateSchemaLocationTo93.php on line 17

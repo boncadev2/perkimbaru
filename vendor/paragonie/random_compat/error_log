@@ -1,0 +1,25 @@
+[01-Jul-2025 12:15:47 Asia/Jakarta] PHP Warning:  require_once(lib/byte_safe_strings.php): Failed to open stream: No such file or directory in /home/sipz1328/public_html/vendor/paragonie/random_compat/psalm-autoload.php on line 3
+[01-Jul-2025 12:15:47 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Failed opening required 'lib/byte_safe_strings.php' (include_path='.:/opt/alt/php82/usr/share/pear:/opt/alt/php82/usr/share/php:/usr/share/pear:/usr/share/php') in /home/sipz1328/public_html/vendor/paragonie/random_compat/psalm-autoload.php:3
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/paragonie/random_compat/psalm-autoload.php on line 3
+[03-Oct-2025 09:49:50 Asia/Jakarta] PHP Warning:  require_once(lib/byte_safe_strings.php): Failed to open stream: No such file or directory in /home/sipz1328/public_html/vendor/paragonie/random_compat/psalm-autoload.php on line 3
+[03-Oct-2025 09:49:50 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Failed opening required 'lib/byte_safe_strings.php' (include_path='.:/opt/alt/php82/usr/share/pear:/opt/alt/php82/usr/share/php:/usr/share/pear:/usr/share/php') in /home/sipz1328/public_html/vendor/paragonie/random_compat/psalm-autoload.php:3
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/paragonie/random_compat/psalm-autoload.php on line 3
+[08-Oct-2025 16:48:14 Asia/Jakarta] PHP Warning:  require_once(lib/byte_safe_strings.php): Failed to open stream: No such file or directory in /home/sipz1328/public_html/vendor/paragonie/random_compat/psalm-autoload.php on line 3
+[08-Oct-2025 16:48:14 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Failed opening required 'lib/byte_safe_strings.php' (include_path='.:/opt/alt/php82/usr/share/pear:/opt/alt/php82/usr/share/php:/usr/share/pear:/usr/share/php') in /home/sipz1328/public_html/vendor/paragonie/random_compat/psalm-autoload.php:3
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/paragonie/random_compat/psalm-autoload.php on line 3
+[13-Oct-2025 12:13:30 Asia/Jakarta] PHP Warning:  require_once(lib/byte_safe_strings.php): Failed to open stream: No such file or directory in /home/sipz1328/public_html/vendor/paragonie/random_compat/psalm-autoload.php on line 3
+[13-Oct-2025 12:13:30 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Failed opening required 'lib/byte_safe_strings.php' (include_path='.:/opt/alt/php82/usr/share/pear:/opt/alt/php82/usr/share/php:/usr/share/pear:/usr/share/php') in /home/sipz1328/public_html/vendor/paragonie/random_compat/psalm-autoload.php:3
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/paragonie/random_compat/psalm-autoload.php on line 3
+[16-Nov-2025 11:55:27 Asia/Jakarta] PHP Warning:  require_once(lib/byte_safe_strings.php): Failed to open stream: No such file or directory in /home/sipz1328/public_html/vendor/paragonie/random_compat/psalm-autoload.php on line 3
+[16-Nov-2025 11:55:27 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Failed opening required 'lib/byte_safe_strings.php' (include_path='.:/opt/alt/php82/usr/share/pear:/opt/alt/php82/usr/share/php:/usr/share/pear:/usr/share/php') in /home/sipz1328/public_html/vendor/paragonie/random_compat/psalm-autoload.php:3
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/paragonie/random_compat/psalm-autoload.php on line 3

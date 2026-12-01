@@ -1,0 +1,60 @@
+[01-Jul-2025 12:08:21 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Interface "SebastianBergmann\CodeCoverage\StaticAnalysis\FileAnalyser" not found in /home/sipz1328/public_html/vendor/phpunit/php-code-coverage/src/StaticAnalysis/CachingFileAnalyser.php:25
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/phpunit/php-code-coverage/src/StaticAnalysis/CachingFileAnalyser.php on line 25
+[01-Jul-2025 12:08:24 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PhpParser\NodeVisitorAbstract" not found in /home/sipz1328/public_html/vendor/phpunit/php-code-coverage/src/StaticAnalysis/IgnoredLinesFindingVisitor.php:28
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/phpunit/php-code-coverage/src/StaticAnalysis/IgnoredLinesFindingVisitor.php on line 28
+[01-Jul-2025 12:08:26 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PhpParser\NodeVisitorAbstract" not found in /home/sipz1328/public_html/vendor/phpunit/php-code-coverage/src/StaticAnalysis/CodeUnitFindingVisitor.php:37
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/phpunit/php-code-coverage/src/StaticAnalysis/CodeUnitFindingVisitor.php on line 37
+[01-Jul-2025 12:08:28 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Interface "SebastianBergmann\CodeCoverage\StaticAnalysis\FileAnalyser" not found in /home/sipz1328/public_html/vendor/phpunit/php-code-coverage/src/StaticAnalysis/ParsingFileAnalyser.php:35
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/phpunit/php-code-coverage/src/StaticAnalysis/ParsingFileAnalyser.php on line 35
+[01-Jul-2025 12:08:28 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PhpParser\NodeVisitorAbstract" not found in /home/sipz1328/public_html/vendor/phpunit/php-code-coverage/src/StaticAnalysis/ExecutableLinesFindingVisitor.php:30
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/phpunit/php-code-coverage/src/StaticAnalysis/ExecutableLinesFindingVisitor.php on line 30
+[13-Oct-2025 12:47:06 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Interface "SebastianBergmann\CodeCoverage\StaticAnalysis\FileAnalyser" not found in /home/sipz1328/public_html/vendor/phpunit/php-code-coverage/src/StaticAnalysis/CachingFileAnalyser.php:25
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/phpunit/php-code-coverage/src/StaticAnalysis/CachingFileAnalyser.php on line 25
+[13-Oct-2025 12:47:07 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PhpParser\NodeVisitorAbstract" not found in /home/sipz1328/public_html/vendor/phpunit/php-code-coverage/src/StaticAnalysis/CodeUnitFindingVisitor.php:37
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/phpunit/php-code-coverage/src/StaticAnalysis/CodeUnitFindingVisitor.php on line 37
+[13-Oct-2025 12:47:09 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PhpParser\NodeVisitorAbstract" not found in /home/sipz1328/public_html/vendor/phpunit/php-code-coverage/src/StaticAnalysis/ExecutableLinesFindingVisitor.php:30
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/phpunit/php-code-coverage/src/StaticAnalysis/ExecutableLinesFindingVisitor.php on line 30
+[13-Oct-2025 12:47:13 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PhpParser\NodeVisitorAbstract" not found in /home/sipz1328/public_html/vendor/phpunit/php-code-coverage/src/StaticAnalysis/IgnoredLinesFindingVisitor.php:28
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/phpunit/php-code-coverage/src/StaticAnalysis/IgnoredLinesFindingVisitor.php on line 28
+[13-Oct-2025 12:47:15 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Interface "SebastianBergmann\CodeCoverage\StaticAnalysis\FileAnalyser" not found in /home/sipz1328/public_html/vendor/phpunit/php-code-coverage/src/StaticAnalysis/ParsingFileAnalyser.php:35
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/phpunit/php-code-coverage/src/StaticAnalysis/ParsingFileAnalyser.php on line 35
+[16-Nov-2025 12:00:20 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Interface "SebastianBergmann\CodeCoverage\StaticAnalysis\FileAnalyser" not found in /home/sipz1328/public_html/vendor/phpunit/php-code-coverage/src/StaticAnalysis/CachingFileAnalyser.php:25
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/phpunit/php-code-coverage/src/StaticAnalysis/CachingFileAnalyser.php on line 25
+[16-Nov-2025 12:00:20 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PhpParser\NodeVisitorAbstract" not found in /home/sipz1328/public_html/vendor/phpunit/php-code-coverage/src/StaticAnalysis/CodeUnitFindingVisitor.php:37
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/phpunit/php-code-coverage/src/StaticAnalysis/CodeUnitFindingVisitor.php on line 37
+[16-Nov-2025 12:00:20 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PhpParser\NodeVisitorAbstract" not found in /home/sipz1328/public_html/vendor/phpunit/php-code-coverage/src/StaticAnalysis/ExecutableLinesFindingVisitor.php:30
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/phpunit/php-code-coverage/src/StaticAnalysis/ExecutableLinesFindingVisitor.php on line 30
+[16-Nov-2025 12:00:21 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PhpParser\NodeVisitorAbstract" not found in /home/sipz1328/public_html/vendor/phpunit/php-code-coverage/src/StaticAnalysis/IgnoredLinesFindingVisitor.php:28
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/phpunit/php-code-coverage/src/StaticAnalysis/IgnoredLinesFindingVisitor.php on line 28
+[16-Nov-2025 12:00:21 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Interface "SebastianBergmann\CodeCoverage\StaticAnalysis\FileAnalyser" not found in /home/sipz1328/public_html/vendor/phpunit/php-code-coverage/src/StaticAnalysis/ParsingFileAnalyser.php:35
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/phpunit/php-code-coverage/src/StaticAnalysis/ParsingFileAnalyser.php on line 35

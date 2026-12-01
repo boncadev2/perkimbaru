@@ -1,0 +1,384 @@
+[01-Jul-2025 12:02:18 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Interface "PHPUnit\Framework\MockObject\Exception" not found in /home/sipz1328/public_html/vendor/phpunit/phpunit/src/Framework/MockObject/Exception/ReflectionException.php:17
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/phpunit/phpunit/src/Framework/MockObject/Exception/ReflectionException.php on line 17
+[01-Jul-2025 12:02:20 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PHPUnit\Framework\Exception" not found in /home/sipz1328/public_html/vendor/phpunit/phpunit/src/Framework/MockObject/Exception/CannotUseOnlyMethodsException.php:17
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/phpunit/phpunit/src/Framework/MockObject/Exception/CannotUseOnlyMethodsException.php on line 17
+[01-Jul-2025 12:02:21 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PHPUnit\Framework\Exception" not found in /home/sipz1328/public_html/vendor/phpunit/phpunit/src/Framework/MockObject/Exception/MethodParametersAlreadyConfiguredException.php:15
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/phpunit/phpunit/src/Framework/MockObject/Exception/MethodParametersAlreadyConfiguredException.php on line 15
+[01-Jul-2025 12:02:21 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PHPUnit\Framework\Exception" not found in /home/sipz1328/public_html/vendor/phpunit/phpunit/src/Framework/MockObject/Exception/MethodNameNotConfiguredException.php:15
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/phpunit/phpunit/src/Framework/MockObject/Exception/MethodNameNotConfiguredException.php on line 15
+[01-Jul-2025 12:02:22 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PHPUnit\Framework\Exception" not found in /home/sipz1328/public_html/vendor/phpunit/phpunit/src/Framework/MockObject/Exception/OriginalConstructorInvocationRequiredException.php:15
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/phpunit/phpunit/src/Framework/MockObject/Exception/OriginalConstructorInvocationRequiredException.php on line 15
+[01-Jul-2025 12:02:24 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PHPUnit\Framework\Exception" not found in /home/sipz1328/public_html/vendor/phpunit/phpunit/src/Framework/MockObject/Exception/MatcherAlreadyRegisteredException.php:17
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/phpunit/phpunit/src/Framework/MockObject/Exception/MatcherAlreadyRegisteredException.php on line 17
+[01-Jul-2025 12:02:25 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PHPUnit\Framework\Exception" not found in /home/sipz1328/public_html/vendor/phpunit/phpunit/src/Framework/MockObject/Exception/ClassIsReadonlyException.php:17
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/phpunit/phpunit/src/Framework/MockObject/Exception/ClassIsReadonlyException.php on line 17
+[01-Jul-2025 12:02:26 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PHPUnit\Framework\Exception" not found in /home/sipz1328/public_html/vendor/phpunit/phpunit/src/Framework/MockObject/Exception/MethodNameAlreadyConfiguredException.php:15
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/phpunit/phpunit/src/Framework/MockObject/Exception/MethodNameAlreadyConfiguredException.php on line 15
+[01-Jul-2025 12:02:26 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Interface "PHPUnit\Framework\MockObject\Exception" not found in /home/sipz1328/public_html/vendor/phpunit/phpunit/src/Framework/MockObject/Exception/RuntimeException.php:15
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/phpunit/phpunit/src/Framework/MockObject/Exception/RuntimeException.php on line 15
+[01-Jul-2025 12:02:27 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PHPUnit\Framework\Exception" not found in /home/sipz1328/public_html/vendor/phpunit/phpunit/src/Framework/MockObject/Exception/CannotUseAddMethodsException.php:17
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/phpunit/phpunit/src/Framework/MockObject/Exception/CannotUseAddMethodsException.php on line 17
+[01-Jul-2025 12:02:27 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PHPUnit\Framework\Exception" not found in /home/sipz1328/public_html/vendor/phpunit/phpunit/src/Framework/MockObject/Exception/ClassAlreadyExistsException.php:17
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/phpunit/phpunit/src/Framework/MockObject/Exception/ClassAlreadyExistsException.php on line 17
+[01-Jul-2025 12:02:27 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PHPUnit\Framework\Exception" not found in /home/sipz1328/public_html/vendor/phpunit/phpunit/src/Framework/MockObject/Exception/UnknownClassException.php:17
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/phpunit/phpunit/src/Framework/MockObject/Exception/UnknownClassException.php on line 17
+[01-Jul-2025 12:02:27 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PHPUnit\Framework\Exception" not found in /home/sipz1328/public_html/vendor/phpunit/phpunit/src/Framework/MockObject/Exception/ConfigurableMethodsAlreadyInitializedException.php:15
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/phpunit/phpunit/src/Framework/MockObject/Exception/ConfigurableMethodsAlreadyInitializedException.php on line 15
+[01-Jul-2025 12:02:28 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Interface "PHPUnit\Framework\MockObject\Exception" not found in /home/sipz1328/public_html/vendor/phpunit/phpunit/src/Framework/MockObject/Exception/BadMethodCallException.php:15
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/phpunit/phpunit/src/Framework/MockObject/Exception/BadMethodCallException.php on line 15
+[01-Jul-2025 12:02:29 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PHPUnit\Framework\Exception" not found in /home/sipz1328/public_html/vendor/phpunit/phpunit/src/Framework/MockObject/Exception/DuplicateMethodException.php:20
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/phpunit/phpunit/src/Framework/MockObject/Exception/DuplicateMethodException.php on line 20
+[01-Jul-2025 12:02:31 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PHPUnit\Framework\Exception" not found in /home/sipz1328/public_html/vendor/phpunit/phpunit/src/Framework/MockObject/Exception/IncompatibleReturnValueException.php:20
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/phpunit/phpunit/src/Framework/MockObject/Exception/IncompatibleReturnValueException.php on line 20
+[01-Jul-2025 12:02:32 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PHPUnit\Framework\Exception" not found in /home/sipz1328/public_html/vendor/phpunit/phpunit/src/Framework/MockObject/Exception/MatchBuilderNotFoundException.php:17
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/phpunit/phpunit/src/Framework/MockObject/Exception/MatchBuilderNotFoundException.php on line 17
+[01-Jul-2025 12:02:33 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PHPUnit\Framework\Exception" not found in /home/sipz1328/public_html/vendor/phpunit/phpunit/src/Framework/MockObject/Exception/ReturnValueNotConfiguredException.php:17
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/phpunit/phpunit/src/Framework/MockObject/Exception/ReturnValueNotConfiguredException.php on line 17
+[01-Jul-2025 12:02:34 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PHPUnit\Framework\Exception" not found in /home/sipz1328/public_html/vendor/phpunit/phpunit/src/Framework/MockObject/Exception/MethodCannotBeConfiguredException.php:17
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/phpunit/phpunit/src/Framework/MockObject/Exception/MethodCannotBeConfiguredException.php on line 17
+[01-Jul-2025 12:02:34 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PHPUnit\Framework\Exception" not found in /home/sipz1328/public_html/vendor/phpunit/phpunit/src/Framework/MockObject/Exception/UnknownTypeException.php:17
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/phpunit/phpunit/src/Framework/MockObject/Exception/UnknownTypeException.php on line 17
+[01-Jul-2025 12:02:35 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PHPUnit\Framework\Exception" not found in /home/sipz1328/public_html/vendor/phpunit/phpunit/src/Framework/MockObject/Exception/InvalidMethodNameException.php:17
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/phpunit/phpunit/src/Framework/MockObject/Exception/InvalidMethodNameException.php on line 17
+[01-Jul-2025 12:02:36 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PHPUnit\Framework\Exception" not found in /home/sipz1328/public_html/vendor/phpunit/phpunit/src/Framework/MockObject/Exception/SoapExtensionNotAvailableException.php:15
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/phpunit/phpunit/src/Framework/MockObject/Exception/SoapExtensionNotAvailableException.php on line 15
+[01-Jul-2025 12:02:36 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PHPUnit\Framework\Exception" not found in /home/sipz1328/public_html/vendor/phpunit/phpunit/src/Framework/MockObject/Exception/UnknownTraitException.php:17
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/phpunit/phpunit/src/Framework/MockObject/Exception/UnknownTraitException.php on line 17
+[01-Jul-2025 12:02:37 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PHPUnit\Framework\Exception" not found in /home/sipz1328/public_html/vendor/phpunit/phpunit/src/Framework/MockObject/Exception/ClassIsFinalException.php:17
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/phpunit/phpunit/src/Framework/MockObject/Exception/ClassIsFinalException.php on line 17
+[03-Oct-2025 09:52:05 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Interface "PHPUnit\Framework\MockObject\Exception" not found in /home/sipz1328/public_html/vendor/phpunit/phpunit/src/Framework/MockObject/Exception/BadMethodCallException.php:15
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/phpunit/phpunit/src/Framework/MockObject/Exception/BadMethodCallException.php on line 15
+[03-Oct-2025 09:52:06 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PHPUnit\Framework\Exception" not found in /home/sipz1328/public_html/vendor/phpunit/phpunit/src/Framework/MockObject/Exception/CannotUseAddMethodsException.php:17
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/phpunit/phpunit/src/Framework/MockObject/Exception/CannotUseAddMethodsException.php on line 17
+[03-Oct-2025 09:52:06 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PHPUnit\Framework\Exception" not found in /home/sipz1328/public_html/vendor/phpunit/phpunit/src/Framework/MockObject/Exception/CannotUseOnlyMethodsException.php:17
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/phpunit/phpunit/src/Framework/MockObject/Exception/CannotUseOnlyMethodsException.php on line 17
+[03-Oct-2025 09:52:06 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PHPUnit\Framework\Exception" not found in /home/sipz1328/public_html/vendor/phpunit/phpunit/src/Framework/MockObject/Exception/ClassAlreadyExistsException.php:17
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/phpunit/phpunit/src/Framework/MockObject/Exception/ClassAlreadyExistsException.php on line 17
+[03-Oct-2025 09:52:06 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PHPUnit\Framework\Exception" not found in /home/sipz1328/public_html/vendor/phpunit/phpunit/src/Framework/MockObject/Exception/ClassIsFinalException.php:17
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/phpunit/phpunit/src/Framework/MockObject/Exception/ClassIsFinalException.php on line 17
+[03-Oct-2025 09:52:06 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PHPUnit\Framework\Exception" not found in /home/sipz1328/public_html/vendor/phpunit/phpunit/src/Framework/MockObject/Exception/ClassIsReadonlyException.php:17
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/phpunit/phpunit/src/Framework/MockObject/Exception/ClassIsReadonlyException.php on line 17
+[03-Oct-2025 09:52:06 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PHPUnit\Framework\Exception" not found in /home/sipz1328/public_html/vendor/phpunit/phpunit/src/Framework/MockObject/Exception/ConfigurableMethodsAlreadyInitializedException.php:15
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/phpunit/phpunit/src/Framework/MockObject/Exception/ConfigurableMethodsAlreadyInitializedException.php on line 15
+[03-Oct-2025 09:52:06 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PHPUnit\Framework\Exception" not found in /home/sipz1328/public_html/vendor/phpunit/phpunit/src/Framework/MockObject/Exception/DuplicateMethodException.php:20
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/phpunit/phpunit/src/Framework/MockObject/Exception/DuplicateMethodException.php on line 20
+[03-Oct-2025 09:52:07 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PHPUnit\Framework\Exception" not found in /home/sipz1328/public_html/vendor/phpunit/phpunit/src/Framework/MockObject/Exception/IncompatibleReturnValueException.php:20
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/phpunit/phpunit/src/Framework/MockObject/Exception/IncompatibleReturnValueException.php on line 20
+[03-Oct-2025 09:52:07 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PHPUnit\Framework\Exception" not found in /home/sipz1328/public_html/vendor/phpunit/phpunit/src/Framework/MockObject/Exception/InvalidMethodNameException.php:17
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/phpunit/phpunit/src/Framework/MockObject/Exception/InvalidMethodNameException.php on line 17
+[03-Oct-2025 09:52:07 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PHPUnit\Framework\Exception" not found in /home/sipz1328/public_html/vendor/phpunit/phpunit/src/Framework/MockObject/Exception/MatchBuilderNotFoundException.php:17
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/phpunit/phpunit/src/Framework/MockObject/Exception/MatchBuilderNotFoundException.php on line 17
+[03-Oct-2025 09:52:07 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PHPUnit\Framework\Exception" not found in /home/sipz1328/public_html/vendor/phpunit/phpunit/src/Framework/MockObject/Exception/MatcherAlreadyRegisteredException.php:17
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/phpunit/phpunit/src/Framework/MockObject/Exception/MatcherAlreadyRegisteredException.php on line 17
+[03-Oct-2025 09:52:07 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PHPUnit\Framework\Exception" not found in /home/sipz1328/public_html/vendor/phpunit/phpunit/src/Framework/MockObject/Exception/MethodCannotBeConfiguredException.php:17
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/phpunit/phpunit/src/Framework/MockObject/Exception/MethodCannotBeConfiguredException.php on line 17
+[03-Oct-2025 09:52:08 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PHPUnit\Framework\Exception" not found in /home/sipz1328/public_html/vendor/phpunit/phpunit/src/Framework/MockObject/Exception/MethodNameAlreadyConfiguredException.php:15
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/phpunit/phpunit/src/Framework/MockObject/Exception/MethodNameAlreadyConfiguredException.php on line 15
+[03-Oct-2025 09:52:08 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PHPUnit\Framework\Exception" not found in /home/sipz1328/public_html/vendor/phpunit/phpunit/src/Framework/MockObject/Exception/MethodNameNotConfiguredException.php:15
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/phpunit/phpunit/src/Framework/MockObject/Exception/MethodNameNotConfiguredException.php on line 15
+[03-Oct-2025 09:52:08 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PHPUnit\Framework\Exception" not found in /home/sipz1328/public_html/vendor/phpunit/phpunit/src/Framework/MockObject/Exception/MethodParametersAlreadyConfiguredException.php:15
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/phpunit/phpunit/src/Framework/MockObject/Exception/MethodParametersAlreadyConfiguredException.php on line 15
+[03-Oct-2025 09:52:08 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PHPUnit\Framework\Exception" not found in /home/sipz1328/public_html/vendor/phpunit/phpunit/src/Framework/MockObject/Exception/OriginalConstructorInvocationRequiredException.php:15
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/phpunit/phpunit/src/Framework/MockObject/Exception/OriginalConstructorInvocationRequiredException.php on line 15
+[03-Oct-2025 09:52:08 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Interface "PHPUnit\Framework\MockObject\Exception" not found in /home/sipz1328/public_html/vendor/phpunit/phpunit/src/Framework/MockObject/Exception/ReflectionException.php:17
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/phpunit/phpunit/src/Framework/MockObject/Exception/ReflectionException.php on line 17
+[03-Oct-2025 09:52:08 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PHPUnit\Framework\Exception" not found in /home/sipz1328/public_html/vendor/phpunit/phpunit/src/Framework/MockObject/Exception/ReturnValueNotConfiguredException.php:17
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/phpunit/phpunit/src/Framework/MockObject/Exception/ReturnValueNotConfiguredException.php on line 17
+[03-Oct-2025 09:52:08 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Interface "PHPUnit\Framework\MockObject\Exception" not found in /home/sipz1328/public_html/vendor/phpunit/phpunit/src/Framework/MockObject/Exception/RuntimeException.php:15
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/phpunit/phpunit/src/Framework/MockObject/Exception/RuntimeException.php on line 15
+[03-Oct-2025 09:52:09 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PHPUnit\Framework\Exception" not found in /home/sipz1328/public_html/vendor/phpunit/phpunit/src/Framework/MockObject/Exception/SoapExtensionNotAvailableException.php:15
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/phpunit/phpunit/src/Framework/MockObject/Exception/SoapExtensionNotAvailableException.php on line 15
+[03-Oct-2025 09:52:09 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PHPUnit\Framework\Exception" not found in /home/sipz1328/public_html/vendor/phpunit/phpunit/src/Framework/MockObject/Exception/UnknownClassException.php:17
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/phpunit/phpunit/src/Framework/MockObject/Exception/UnknownClassException.php on line 17
+[03-Oct-2025 09:52:09 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PHPUnit\Framework\Exception" not found in /home/sipz1328/public_html/vendor/phpunit/phpunit/src/Framework/MockObject/Exception/UnknownTraitException.php:17
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/phpunit/phpunit/src/Framework/MockObject/Exception/UnknownTraitException.php on line 17
+[03-Oct-2025 09:52:09 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PHPUnit\Framework\Exception" not found in /home/sipz1328/public_html/vendor/phpunit/phpunit/src/Framework/MockObject/Exception/UnknownTypeException.php:17
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/phpunit/phpunit/src/Framework/MockObject/Exception/UnknownTypeException.php on line 17
+[13-Oct-2025 12:54:37 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Interface "PHPUnit\Framework\MockObject\Exception" not found in /home/sipz1328/public_html/vendor/phpunit/phpunit/src/Framework/MockObject/Exception/BadMethodCallException.php:15
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/phpunit/phpunit/src/Framework/MockObject/Exception/BadMethodCallException.php on line 15
+[13-Oct-2025 12:54:40 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PHPUnit\Framework\Exception" not found in /home/sipz1328/public_html/vendor/phpunit/phpunit/src/Framework/MockObject/Exception/CannotUseAddMethodsException.php:17
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/phpunit/phpunit/src/Framework/MockObject/Exception/CannotUseAddMethodsException.php on line 17
+[13-Oct-2025 12:54:43 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PHPUnit\Framework\Exception" not found in /home/sipz1328/public_html/vendor/phpunit/phpunit/src/Framework/MockObject/Exception/CannotUseOnlyMethodsException.php:17
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/phpunit/phpunit/src/Framework/MockObject/Exception/CannotUseOnlyMethodsException.php on line 17
+[13-Oct-2025 12:54:45 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PHPUnit\Framework\Exception" not found in /home/sipz1328/public_html/vendor/phpunit/phpunit/src/Framework/MockObject/Exception/ClassAlreadyExistsException.php:17
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/phpunit/phpunit/src/Framework/MockObject/Exception/ClassAlreadyExistsException.php on line 17
+[13-Oct-2025 12:54:47 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PHPUnit\Framework\Exception" not found in /home/sipz1328/public_html/vendor/phpunit/phpunit/src/Framework/MockObject/Exception/ClassIsFinalException.php:17
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/phpunit/phpunit/src/Framework/MockObject/Exception/ClassIsFinalException.php on line 17
+[13-Oct-2025 12:54:49 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PHPUnit\Framework\Exception" not found in /home/sipz1328/public_html/vendor/phpunit/phpunit/src/Framework/MockObject/Exception/ClassIsReadonlyException.php:17
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/phpunit/phpunit/src/Framework/MockObject/Exception/ClassIsReadonlyException.php on line 17
+[13-Oct-2025 12:54:51 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PHPUnit\Framework\Exception" not found in /home/sipz1328/public_html/vendor/phpunit/phpunit/src/Framework/MockObject/Exception/ConfigurableMethodsAlreadyInitializedException.php:15
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/phpunit/phpunit/src/Framework/MockObject/Exception/ConfigurableMethodsAlreadyInitializedException.php on line 15
+[13-Oct-2025 12:54:54 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PHPUnit\Framework\Exception" not found in /home/sipz1328/public_html/vendor/phpunit/phpunit/src/Framework/MockObject/Exception/DuplicateMethodException.php:20
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/phpunit/phpunit/src/Framework/MockObject/Exception/DuplicateMethodException.php on line 20
+[13-Oct-2025 12:54:58 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PHPUnit\Framework\Exception" not found in /home/sipz1328/public_html/vendor/phpunit/phpunit/src/Framework/MockObject/Exception/IncompatibleReturnValueException.php:20
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/phpunit/phpunit/src/Framework/MockObject/Exception/IncompatibleReturnValueException.php on line 20
+[13-Oct-2025 12:55:00 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PHPUnit\Framework\Exception" not found in /home/sipz1328/public_html/vendor/phpunit/phpunit/src/Framework/MockObject/Exception/InvalidMethodNameException.php:17
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/phpunit/phpunit/src/Framework/MockObject/Exception/InvalidMethodNameException.php on line 17
+[13-Oct-2025 12:55:04 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PHPUnit\Framework\Exception" not found in /home/sipz1328/public_html/vendor/phpunit/phpunit/src/Framework/MockObject/Exception/MatchBuilderNotFoundException.php:17
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/phpunit/phpunit/src/Framework/MockObject/Exception/MatchBuilderNotFoundException.php on line 17
+[13-Oct-2025 12:55:07 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PHPUnit\Framework\Exception" not found in /home/sipz1328/public_html/vendor/phpunit/phpunit/src/Framework/MockObject/Exception/MatcherAlreadyRegisteredException.php:17
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/phpunit/phpunit/src/Framework/MockObject/Exception/MatcherAlreadyRegisteredException.php on line 17
+[13-Oct-2025 12:55:09 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PHPUnit\Framework\Exception" not found in /home/sipz1328/public_html/vendor/phpunit/phpunit/src/Framework/MockObject/Exception/MethodCannotBeConfiguredException.php:17
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/phpunit/phpunit/src/Framework/MockObject/Exception/MethodCannotBeConfiguredException.php on line 17
+[13-Oct-2025 12:55:11 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PHPUnit\Framework\Exception" not found in /home/sipz1328/public_html/vendor/phpunit/phpunit/src/Framework/MockObject/Exception/MethodNameAlreadyConfiguredException.php:15
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/phpunit/phpunit/src/Framework/MockObject/Exception/MethodNameAlreadyConfiguredException.php on line 15
+[13-Oct-2025 12:55:13 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PHPUnit\Framework\Exception" not found in /home/sipz1328/public_html/vendor/phpunit/phpunit/src/Framework/MockObject/Exception/MethodNameNotConfiguredException.php:15
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/phpunit/phpunit/src/Framework/MockObject/Exception/MethodNameNotConfiguredException.php on line 15
+[13-Oct-2025 12:55:16 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PHPUnit\Framework\Exception" not found in /home/sipz1328/public_html/vendor/phpunit/phpunit/src/Framework/MockObject/Exception/MethodParametersAlreadyConfiguredException.php:15
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/phpunit/phpunit/src/Framework/MockObject/Exception/MethodParametersAlreadyConfiguredException.php on line 15
+[13-Oct-2025 12:55:17 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PHPUnit\Framework\Exception" not found in /home/sipz1328/public_html/vendor/phpunit/phpunit/src/Framework/MockObject/Exception/OriginalConstructorInvocationRequiredException.php:15
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/phpunit/phpunit/src/Framework/MockObject/Exception/OriginalConstructorInvocationRequiredException.php on line 15
+[13-Oct-2025 12:55:19 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Interface "PHPUnit\Framework\MockObject\Exception" not found in /home/sipz1328/public_html/vendor/phpunit/phpunit/src/Framework/MockObject/Exception/ReflectionException.php:17
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/phpunit/phpunit/src/Framework/MockObject/Exception/ReflectionException.php on line 17
+[13-Oct-2025 12:55:21 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PHPUnit\Framework\Exception" not found in /home/sipz1328/public_html/vendor/phpunit/phpunit/src/Framework/MockObject/Exception/ReturnValueNotConfiguredException.php:17
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/phpunit/phpunit/src/Framework/MockObject/Exception/ReturnValueNotConfiguredException.php on line 17
+[13-Oct-2025 12:55:23 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Interface "PHPUnit\Framework\MockObject\Exception" not found in /home/sipz1328/public_html/vendor/phpunit/phpunit/src/Framework/MockObject/Exception/RuntimeException.php:15
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/phpunit/phpunit/src/Framework/MockObject/Exception/RuntimeException.php on line 15
+[13-Oct-2025 12:55:25 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PHPUnit\Framework\Exception" not found in /home/sipz1328/public_html/vendor/phpunit/phpunit/src/Framework/MockObject/Exception/SoapExtensionNotAvailableException.php:15
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/phpunit/phpunit/src/Framework/MockObject/Exception/SoapExtensionNotAvailableException.php on line 15
+[13-Oct-2025 12:55:27 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PHPUnit\Framework\Exception" not found in /home/sipz1328/public_html/vendor/phpunit/phpunit/src/Framework/MockObject/Exception/UnknownClassException.php:17
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/phpunit/phpunit/src/Framework/MockObject/Exception/UnknownClassException.php on line 17
+[13-Oct-2025 12:55:29 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PHPUnit\Framework\Exception" not found in /home/sipz1328/public_html/vendor/phpunit/phpunit/src/Framework/MockObject/Exception/UnknownTraitException.php:17
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/phpunit/phpunit/src/Framework/MockObject/Exception/UnknownTraitException.php on line 17
+[13-Oct-2025 12:55:32 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PHPUnit\Framework\Exception" not found in /home/sipz1328/public_html/vendor/phpunit/phpunit/src/Framework/MockObject/Exception/UnknownTypeException.php:17
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/phpunit/phpunit/src/Framework/MockObject/Exception/UnknownTypeException.php on line 17
+[16-Nov-2025 12:01:34 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Interface "PHPUnit\Framework\MockObject\Exception" not found in /home/sipz1328/public_html/vendor/phpunit/phpunit/src/Framework/MockObject/Exception/BadMethodCallException.php:15
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/phpunit/phpunit/src/Framework/MockObject/Exception/BadMethodCallException.php on line 15
+[16-Nov-2025 12:01:34 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PHPUnit\Framework\Exception" not found in /home/sipz1328/public_html/vendor/phpunit/phpunit/src/Framework/MockObject/Exception/CannotUseAddMethodsException.php:17
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/phpunit/phpunit/src/Framework/MockObject/Exception/CannotUseAddMethodsException.php on line 17
+[16-Nov-2025 12:01:34 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PHPUnit\Framework\Exception" not found in /home/sipz1328/public_html/vendor/phpunit/phpunit/src/Framework/MockObject/Exception/CannotUseOnlyMethodsException.php:17
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/phpunit/phpunit/src/Framework/MockObject/Exception/CannotUseOnlyMethodsException.php on line 17
+[16-Nov-2025 12:01:34 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PHPUnit\Framework\Exception" not found in /home/sipz1328/public_html/vendor/phpunit/phpunit/src/Framework/MockObject/Exception/ClassAlreadyExistsException.php:17
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/phpunit/phpunit/src/Framework/MockObject/Exception/ClassAlreadyExistsException.php on line 17
+[16-Nov-2025 12:01:34 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PHPUnit\Framework\Exception" not found in /home/sipz1328/public_html/vendor/phpunit/phpunit/src/Framework/MockObject/Exception/ClassIsFinalException.php:17
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/phpunit/phpunit/src/Framework/MockObject/Exception/ClassIsFinalException.php on line 17
+[16-Nov-2025 12:01:35 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PHPUnit\Framework\Exception" not found in /home/sipz1328/public_html/vendor/phpunit/phpunit/src/Framework/MockObject/Exception/ClassIsReadonlyException.php:17
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/phpunit/phpunit/src/Framework/MockObject/Exception/ClassIsReadonlyException.php on line 17
+[16-Nov-2025 12:01:35 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PHPUnit\Framework\Exception" not found in /home/sipz1328/public_html/vendor/phpunit/phpunit/src/Framework/MockObject/Exception/ConfigurableMethodsAlreadyInitializedException.php:15
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/phpunit/phpunit/src/Framework/MockObject/Exception/ConfigurableMethodsAlreadyInitializedException.php on line 15
+[16-Nov-2025 12:01:35 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PHPUnit\Framework\Exception" not found in /home/sipz1328/public_html/vendor/phpunit/phpunit/src/Framework/MockObject/Exception/DuplicateMethodException.php:20
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/phpunit/phpunit/src/Framework/MockObject/Exception/DuplicateMethodException.php on line 20
+[16-Nov-2025 12:01:36 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PHPUnit\Framework\Exception" not found in /home/sipz1328/public_html/vendor/phpunit/phpunit/src/Framework/MockObject/Exception/IncompatibleReturnValueException.php:20
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/phpunit/phpunit/src/Framework/MockObject/Exception/IncompatibleReturnValueException.php on line 20
+[16-Nov-2025 12:01:36 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PHPUnit\Framework\Exception" not found in /home/sipz1328/public_html/vendor/phpunit/phpunit/src/Framework/MockObject/Exception/InvalidMethodNameException.php:17
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/phpunit/phpunit/src/Framework/MockObject/Exception/InvalidMethodNameException.php on line 17
+[16-Nov-2025 12:01:36 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PHPUnit\Framework\Exception" not found in /home/sipz1328/public_html/vendor/phpunit/phpunit/src/Framework/MockObject/Exception/MatchBuilderNotFoundException.php:17
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/phpunit/phpunit/src/Framework/MockObject/Exception/MatchBuilderNotFoundException.php on line 17
+[16-Nov-2025 12:01:36 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PHPUnit\Framework\Exception" not found in /home/sipz1328/public_html/vendor/phpunit/phpunit/src/Framework/MockObject/Exception/MatcherAlreadyRegisteredException.php:17
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/phpunit/phpunit/src/Framework/MockObject/Exception/MatcherAlreadyRegisteredException.php on line 17
+[16-Nov-2025 12:01:36 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PHPUnit\Framework\Exception" not found in /home/sipz1328/public_html/vendor/phpunit/phpunit/src/Framework/MockObject/Exception/MethodCannotBeConfiguredException.php:17
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/phpunit/phpunit/src/Framework/MockObject/Exception/MethodCannotBeConfiguredException.php on line 17
+[16-Nov-2025 12:01:37 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PHPUnit\Framework\Exception" not found in /home/sipz1328/public_html/vendor/phpunit/phpunit/src/Framework/MockObject/Exception/MethodNameAlreadyConfiguredException.php:15
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/phpunit/phpunit/src/Framework/MockObject/Exception/MethodNameAlreadyConfiguredException.php on line 15
+[16-Nov-2025 12:01:38 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PHPUnit\Framework\Exception" not found in /home/sipz1328/public_html/vendor/phpunit/phpunit/src/Framework/MockObject/Exception/MethodNameNotConfiguredException.php:15
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/phpunit/phpunit/src/Framework/MockObject/Exception/MethodNameNotConfiguredException.php on line 15
+[16-Nov-2025 12:01:39 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PHPUnit\Framework\Exception" not found in /home/sipz1328/public_html/vendor/phpunit/phpunit/src/Framework/MockObject/Exception/MethodParametersAlreadyConfiguredException.php:15
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/phpunit/phpunit/src/Framework/MockObject/Exception/MethodParametersAlreadyConfiguredException.php on line 15
+[16-Nov-2025 12:01:39 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PHPUnit\Framework\Exception" not found in /home/sipz1328/public_html/vendor/phpunit/phpunit/src/Framework/MockObject/Exception/OriginalConstructorInvocationRequiredException.php:15
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/phpunit/phpunit/src/Framework/MockObject/Exception/OriginalConstructorInvocationRequiredException.php on line 15
+[16-Nov-2025 12:01:39 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Interface "PHPUnit\Framework\MockObject\Exception" not found in /home/sipz1328/public_html/vendor/phpunit/phpunit/src/Framework/MockObject/Exception/ReflectionException.php:17
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/phpunit/phpunit/src/Framework/MockObject/Exception/ReflectionException.php on line 17
+[16-Nov-2025 12:01:40 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PHPUnit\Framework\Exception" not found in /home/sipz1328/public_html/vendor/phpunit/phpunit/src/Framework/MockObject/Exception/ReturnValueNotConfiguredException.php:17
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/phpunit/phpunit/src/Framework/MockObject/Exception/ReturnValueNotConfiguredException.php on line 17
+[16-Nov-2025 12:01:40 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Interface "PHPUnit\Framework\MockObject\Exception" not found in /home/sipz1328/public_html/vendor/phpunit/phpunit/src/Framework/MockObject/Exception/RuntimeException.php:15
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/phpunit/phpunit/src/Framework/MockObject/Exception/RuntimeException.php on line 15
+[16-Nov-2025 12:01:40 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PHPUnit\Framework\Exception" not found in /home/sipz1328/public_html/vendor/phpunit/phpunit/src/Framework/MockObject/Exception/SoapExtensionNotAvailableException.php:15
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/phpunit/phpunit/src/Framework/MockObject/Exception/SoapExtensionNotAvailableException.php on line 15
+[16-Nov-2025 12:01:40 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PHPUnit\Framework\Exception" not found in /home/sipz1328/public_html/vendor/phpunit/phpunit/src/Framework/MockObject/Exception/UnknownClassException.php:17
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/phpunit/phpunit/src/Framework/MockObject/Exception/UnknownClassException.php on line 17
+[16-Nov-2025 12:01:40 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PHPUnit\Framework\Exception" not found in /home/sipz1328/public_html/vendor/phpunit/phpunit/src/Framework/MockObject/Exception/UnknownTraitException.php:17
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/phpunit/phpunit/src/Framework/MockObject/Exception/UnknownTraitException.php on line 17
+[16-Nov-2025 12:01:40 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PHPUnit\Framework\Exception" not found in /home/sipz1328/public_html/vendor/phpunit/phpunit/src/Framework/MockObject/Exception/UnknownTypeException.php:17
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/phpunit/phpunit/src/Framework/MockObject/Exception/UnknownTypeException.php on line 17

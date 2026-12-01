@@ -1,0 +1,156 @@
+[01-Jul-2025 12:11:56 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "setasign\Fpdi\PdfParser\Type\PdfType" not found in /home/sipz1328/public_html/vendor/setasign/fpdi/src/PdfParser/Type/PdfIndirectObject.php:20
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/setasign/fpdi/src/PdfParser/Type/PdfIndirectObject.php on line 20
+[01-Jul-2025 12:12:02 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "setasign\Fpdi\PdfParser\Type\PdfType" not found in /home/sipz1328/public_html/vendor/setasign/fpdi/src/PdfParser/Type/PdfIndirectObjectReference.php:16
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/setasign/fpdi/src/PdfParser/Type/PdfIndirectObjectReference.php on line 16
+[01-Jul-2025 12:12:07 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "setasign\Fpdi\PdfParser\Type\PdfType" not found in /home/sipz1328/public_html/vendor/setasign/fpdi/src/PdfParser/Type/PdfToken.php:16
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/setasign/fpdi/src/PdfParser/Type/PdfToken.php on line 16
+[01-Jul-2025 12:12:08 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "setasign\Fpdi\PdfParser\Type\PdfType" not found in /home/sipz1328/public_html/vendor/setasign/fpdi/src/PdfParser/Type/PdfHexString.php:18
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/setasign/fpdi/src/PdfParser/Type/PdfHexString.php on line 18
+[01-Jul-2025 12:12:16 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "setasign\Fpdi\PdfParser\Type\PdfType" not found in /home/sipz1328/public_html/vendor/setasign/fpdi/src/PdfParser/Type/PdfArray.php:21
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/setasign/fpdi/src/PdfParser/Type/PdfArray.php on line 21
+[01-Jul-2025 12:12:23 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "setasign\Fpdi\PdfParser\Type\PdfType" not found in /home/sipz1328/public_html/vendor/setasign/fpdi/src/PdfParser/Type/PdfStream.php:27
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/setasign/fpdi/src/PdfParser/Type/PdfStream.php on line 27
+[01-Jul-2025 12:12:30 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "setasign\Fpdi\PdfParser\Type\PdfType" not found in /home/sipz1328/public_html/vendor/setasign/fpdi/src/PdfParser/Type/PdfString.php:18
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/setasign/fpdi/src/PdfParser/Type/PdfString.php on line 18
+[01-Jul-2025 12:12:37 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "setasign\Fpdi\PdfParser\Type\PdfType" not found in /home/sipz1328/public_html/vendor/setasign/fpdi/src/PdfParser/Type/PdfDictionary.php:20
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/setasign/fpdi/src/PdfParser/Type/PdfDictionary.php on line 20
+[01-Jul-2025 12:12:42 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "setasign\Fpdi\PdfParser\Type\PdfType" not found in /home/sipz1328/public_html/vendor/setasign/fpdi/src/PdfParser/Type/PdfNumeric.php:16
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/setasign/fpdi/src/PdfParser/Type/PdfNumeric.php on line 16
+[01-Jul-2025 12:12:44 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "setasign\Fpdi\PdfParser\Type\PdfType" not found in /home/sipz1328/public_html/vendor/setasign/fpdi/src/PdfParser/Type/PdfName.php:19
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/setasign/fpdi/src/PdfParser/Type/PdfName.php on line 19
+[01-Jul-2025 12:12:51 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "setasign\Fpdi\PdfParser\Type\PdfType" not found in /home/sipz1328/public_html/vendor/setasign/fpdi/src/PdfParser/Type/PdfNull.php:16
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/setasign/fpdi/src/PdfParser/Type/PdfNull.php on line 16
+[01-Jul-2025 12:12:55 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "setasign\Fpdi\PdfParser\Type\PdfType" not found in /home/sipz1328/public_html/vendor/setasign/fpdi/src/PdfParser/Type/PdfBoolean.php:16
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/setasign/fpdi/src/PdfParser/Type/PdfBoolean.php on line 16
+[01-Jul-2025 12:12:57 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "setasign\Fpdi\PdfParser\PdfParserException" not found in /home/sipz1328/public_html/vendor/setasign/fpdi/src/PdfParser/Type/PdfTypeException.php:18
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/setasign/fpdi/src/PdfParser/Type/PdfTypeException.php on line 18
+[13-Oct-2025 13:10:36 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "setasign\Fpdi\PdfParser\Type\PdfType" not found in /home/sipz1328/public_html/vendor/setasign/fpdi/src/PdfParser/Type/PdfArray.php:21
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/setasign/fpdi/src/PdfParser/Type/PdfArray.php on line 21
+[13-Oct-2025 13:10:37 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "setasign\Fpdi\PdfParser\Type\PdfType" not found in /home/sipz1328/public_html/vendor/setasign/fpdi/src/PdfParser/Type/PdfBoolean.php:16
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/setasign/fpdi/src/PdfParser/Type/PdfBoolean.php on line 16
+[13-Oct-2025 13:10:39 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "setasign\Fpdi\PdfParser\Type\PdfType" not found in /home/sipz1328/public_html/vendor/setasign/fpdi/src/PdfParser/Type/PdfDictionary.php:20
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/setasign/fpdi/src/PdfParser/Type/PdfDictionary.php on line 20
+[13-Oct-2025 13:10:40 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "setasign\Fpdi\PdfParser\Type\PdfType" not found in /home/sipz1328/public_html/vendor/setasign/fpdi/src/PdfParser/Type/PdfHexString.php:18
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/setasign/fpdi/src/PdfParser/Type/PdfHexString.php on line 18
+[13-Oct-2025 13:10:42 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "setasign\Fpdi\PdfParser\Type\PdfType" not found in /home/sipz1328/public_html/vendor/setasign/fpdi/src/PdfParser/Type/PdfIndirectObject.php:20
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/setasign/fpdi/src/PdfParser/Type/PdfIndirectObject.php on line 20
+[13-Oct-2025 13:10:43 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "setasign\Fpdi\PdfParser\Type\PdfType" not found in /home/sipz1328/public_html/vendor/setasign/fpdi/src/PdfParser/Type/PdfIndirectObjectReference.php:16
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/setasign/fpdi/src/PdfParser/Type/PdfIndirectObjectReference.php on line 16
+[13-Oct-2025 13:10:44 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "setasign\Fpdi\PdfParser\Type\PdfType" not found in /home/sipz1328/public_html/vendor/setasign/fpdi/src/PdfParser/Type/PdfName.php:19
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/setasign/fpdi/src/PdfParser/Type/PdfName.php on line 19
+[13-Oct-2025 13:10:45 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "setasign\Fpdi\PdfParser\Type\PdfType" not found in /home/sipz1328/public_html/vendor/setasign/fpdi/src/PdfParser/Type/PdfNull.php:16
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/setasign/fpdi/src/PdfParser/Type/PdfNull.php on line 16
+[13-Oct-2025 13:10:48 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "setasign\Fpdi\PdfParser\Type\PdfType" not found in /home/sipz1328/public_html/vendor/setasign/fpdi/src/PdfParser/Type/PdfNumeric.php:16
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/setasign/fpdi/src/PdfParser/Type/PdfNumeric.php on line 16
+[13-Oct-2025 13:10:49 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "setasign\Fpdi\PdfParser\Type\PdfType" not found in /home/sipz1328/public_html/vendor/setasign/fpdi/src/PdfParser/Type/PdfStream.php:27
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/setasign/fpdi/src/PdfParser/Type/PdfStream.php on line 27
+[13-Oct-2025 13:10:51 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "setasign\Fpdi\PdfParser\Type\PdfType" not found in /home/sipz1328/public_html/vendor/setasign/fpdi/src/PdfParser/Type/PdfString.php:18
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/setasign/fpdi/src/PdfParser/Type/PdfString.php on line 18
+[13-Oct-2025 13:10:52 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "setasign\Fpdi\PdfParser\Type\PdfType" not found in /home/sipz1328/public_html/vendor/setasign/fpdi/src/PdfParser/Type/PdfToken.php:16
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/setasign/fpdi/src/PdfParser/Type/PdfToken.php on line 16
+[13-Oct-2025 13:10:55 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "setasign\Fpdi\PdfParser\PdfParserException" not found in /home/sipz1328/public_html/vendor/setasign/fpdi/src/PdfParser/Type/PdfTypeException.php:18
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/setasign/fpdi/src/PdfParser/Type/PdfTypeException.php on line 18
+[16-Nov-2025 12:03:32 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "setasign\Fpdi\PdfParser\Type\PdfType" not found in /home/sipz1328/public_html/vendor/setasign/fpdi/src/PdfParser/Type/PdfArray.php:21
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/setasign/fpdi/src/PdfParser/Type/PdfArray.php on line 21
+[16-Nov-2025 12:03:32 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "setasign\Fpdi\PdfParser\Type\PdfType" not found in /home/sipz1328/public_html/vendor/setasign/fpdi/src/PdfParser/Type/PdfBoolean.php:16
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/setasign/fpdi/src/PdfParser/Type/PdfBoolean.php on line 16
+[16-Nov-2025 12:03:32 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "setasign\Fpdi\PdfParser\Type\PdfType" not found in /home/sipz1328/public_html/vendor/setasign/fpdi/src/PdfParser/Type/PdfDictionary.php:20
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/setasign/fpdi/src/PdfParser/Type/PdfDictionary.php on line 20
+[16-Nov-2025 12:03:32 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "setasign\Fpdi\PdfParser\Type\PdfType" not found in /home/sipz1328/public_html/vendor/setasign/fpdi/src/PdfParser/Type/PdfHexString.php:18
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/setasign/fpdi/src/PdfParser/Type/PdfHexString.php on line 18
+[16-Nov-2025 12:03:33 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "setasign\Fpdi\PdfParser\Type\PdfType" not found in /home/sipz1328/public_html/vendor/setasign/fpdi/src/PdfParser/Type/PdfIndirectObject.php:20
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/setasign/fpdi/src/PdfParser/Type/PdfIndirectObject.php on line 20
+[16-Nov-2025 12:03:33 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "setasign\Fpdi\PdfParser\Type\PdfType" not found in /home/sipz1328/public_html/vendor/setasign/fpdi/src/PdfParser/Type/PdfIndirectObjectReference.php:16
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/setasign/fpdi/src/PdfParser/Type/PdfIndirectObjectReference.php on line 16
+[16-Nov-2025 12:03:33 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "setasign\Fpdi\PdfParser\Type\PdfType" not found in /home/sipz1328/public_html/vendor/setasign/fpdi/src/PdfParser/Type/PdfName.php:19
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/setasign/fpdi/src/PdfParser/Type/PdfName.php on line 19
+[16-Nov-2025 12:03:33 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "setasign\Fpdi\PdfParser\Type\PdfType" not found in /home/sipz1328/public_html/vendor/setasign/fpdi/src/PdfParser/Type/PdfNull.php:16
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/setasign/fpdi/src/PdfParser/Type/PdfNull.php on line 16
+[16-Nov-2025 12:03:33 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "setasign\Fpdi\PdfParser\Type\PdfType" not found in /home/sipz1328/public_html/vendor/setasign/fpdi/src/PdfParser/Type/PdfNumeric.php:16
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/setasign/fpdi/src/PdfParser/Type/PdfNumeric.php on line 16
+[16-Nov-2025 12:03:33 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "setasign\Fpdi\PdfParser\Type\PdfType" not found in /home/sipz1328/public_html/vendor/setasign/fpdi/src/PdfParser/Type/PdfStream.php:27
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/setasign/fpdi/src/PdfParser/Type/PdfStream.php on line 27
+[16-Nov-2025 12:03:33 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "setasign\Fpdi\PdfParser\Type\PdfType" not found in /home/sipz1328/public_html/vendor/setasign/fpdi/src/PdfParser/Type/PdfString.php:18
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/setasign/fpdi/src/PdfParser/Type/PdfString.php on line 18
+[16-Nov-2025 12:03:33 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "setasign\Fpdi\PdfParser\Type\PdfType" not found in /home/sipz1328/public_html/vendor/setasign/fpdi/src/PdfParser/Type/PdfToken.php:16
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/setasign/fpdi/src/PdfParser/Type/PdfToken.php on line 16
+[16-Nov-2025 12:03:33 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "setasign\Fpdi\PdfParser\PdfParserException" not found in /home/sipz1328/public_html/vendor/setasign/fpdi/src/PdfParser/Type/PdfTypeException.php:18
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/setasign/fpdi/src/PdfParser/Type/PdfTypeException.php on line 18

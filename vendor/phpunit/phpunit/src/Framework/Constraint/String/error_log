@@ -1,0 +1,96 @@
+[01-Jul-2025 12:03:53 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PHPUnit\Framework\Constraint\Constraint" not found in /home/sipz1328/public_html/vendor/phpunit/phpunit/src/Framework/Constraint/String/StringContains.php:20
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/phpunit/phpunit/src/Framework/Constraint/String/StringContains.php on line 20
+[01-Jul-2025 12:03:53 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PHPUnit\Framework\Constraint\Constraint" not found in /home/sipz1328/public_html/vendor/phpunit/phpunit/src/Framework/Constraint/String/RegularExpression.php:18
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/phpunit/phpunit/src/Framework/Constraint/String/RegularExpression.php on line 18
+[01-Jul-2025 12:03:57 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PHPUnit\Framework\Constraint\Constraint" not found in /home/sipz1328/public_html/vendor/phpunit/phpunit/src/Framework/Constraint/String/StringStartsWith.php:18
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/phpunit/phpunit/src/Framework/Constraint/String/StringStartsWith.php on line 18
+[01-Jul-2025 12:03:58 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PHPUnit\Framework\Constraint\Constraint" not found in /home/sipz1328/public_html/vendor/phpunit/phpunit/src/Framework/Constraint/String/StringEndsWith.php:18
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/phpunit/phpunit/src/Framework/Constraint/String/StringEndsWith.php on line 18
+[01-Jul-2025 12:03:59 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PHPUnit\Framework\Constraint\Constraint" not found in /home/sipz1328/public_html/vendor/phpunit/phpunit/src/Framework/Constraint/String/IsJson.php:21
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/phpunit/phpunit/src/Framework/Constraint/String/IsJson.php on line 21
+[01-Jul-2025 12:04:00 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PHPUnit\Framework\Constraint\RegularExpression" not found in /home/sipz1328/public_html/vendor/phpunit/phpunit/src/Framework/Constraint/String/StringMatchesFormatDescription.php:25
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/phpunit/phpunit/src/Framework/Constraint/String/StringMatchesFormatDescription.php on line 25
+[03-Oct-2025 09:51:56 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PHPUnit\Framework\Constraint\Constraint" not found in /home/sipz1328/public_html/vendor/phpunit/phpunit/src/Framework/Constraint/String/IsJson.php:21
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/phpunit/phpunit/src/Framework/Constraint/String/IsJson.php on line 21
+[03-Oct-2025 09:51:56 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PHPUnit\Framework\Constraint\Constraint" not found in /home/sipz1328/public_html/vendor/phpunit/phpunit/src/Framework/Constraint/String/RegularExpression.php:18
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/phpunit/phpunit/src/Framework/Constraint/String/RegularExpression.php on line 18
+[03-Oct-2025 09:51:56 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PHPUnit\Framework\Constraint\Constraint" not found in /home/sipz1328/public_html/vendor/phpunit/phpunit/src/Framework/Constraint/String/StringContains.php:20
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/phpunit/phpunit/src/Framework/Constraint/String/StringContains.php on line 20
+[03-Oct-2025 09:51:56 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PHPUnit\Framework\Constraint\Constraint" not found in /home/sipz1328/public_html/vendor/phpunit/phpunit/src/Framework/Constraint/String/StringEndsWith.php:18
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/phpunit/phpunit/src/Framework/Constraint/String/StringEndsWith.php on line 18
+[03-Oct-2025 09:51:56 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PHPUnit\Framework\Constraint\RegularExpression" not found in /home/sipz1328/public_html/vendor/phpunit/phpunit/src/Framework/Constraint/String/StringMatchesFormatDescription.php:25
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/phpunit/phpunit/src/Framework/Constraint/String/StringMatchesFormatDescription.php on line 25
+[03-Oct-2025 09:51:56 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PHPUnit\Framework\Constraint\Constraint" not found in /home/sipz1328/public_html/vendor/phpunit/phpunit/src/Framework/Constraint/String/StringStartsWith.php:18
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/phpunit/phpunit/src/Framework/Constraint/String/StringStartsWith.php on line 18
+[13-Oct-2025 12:51:45 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PHPUnit\Framework\Constraint\Constraint" not found in /home/sipz1328/public_html/vendor/phpunit/phpunit/src/Framework/Constraint/String/IsJson.php:21
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/phpunit/phpunit/src/Framework/Constraint/String/IsJson.php on line 21
+[13-Oct-2025 12:51:47 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PHPUnit\Framework\Constraint\Constraint" not found in /home/sipz1328/public_html/vendor/phpunit/phpunit/src/Framework/Constraint/String/RegularExpression.php:18
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/phpunit/phpunit/src/Framework/Constraint/String/RegularExpression.php on line 18
+[13-Oct-2025 12:51:48 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PHPUnit\Framework\Constraint\Constraint" not found in /home/sipz1328/public_html/vendor/phpunit/phpunit/src/Framework/Constraint/String/StringContains.php:20
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/phpunit/phpunit/src/Framework/Constraint/String/StringContains.php on line 20
+[13-Oct-2025 12:51:51 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PHPUnit\Framework\Constraint\Constraint" not found in /home/sipz1328/public_html/vendor/phpunit/phpunit/src/Framework/Constraint/String/StringEndsWith.php:18
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/phpunit/phpunit/src/Framework/Constraint/String/StringEndsWith.php on line 18
+[13-Oct-2025 12:51:52 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PHPUnit\Framework\Constraint\RegularExpression" not found in /home/sipz1328/public_html/vendor/phpunit/phpunit/src/Framework/Constraint/String/StringMatchesFormatDescription.php:25
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/phpunit/phpunit/src/Framework/Constraint/String/StringMatchesFormatDescription.php on line 25
+[13-Oct-2025 12:51:54 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PHPUnit\Framework\Constraint\Constraint" not found in /home/sipz1328/public_html/vendor/phpunit/phpunit/src/Framework/Constraint/String/StringStartsWith.php:18
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/phpunit/phpunit/src/Framework/Constraint/String/StringStartsWith.php on line 18
+[16-Nov-2025 12:01:05 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PHPUnit\Framework\Constraint\Constraint" not found in /home/sipz1328/public_html/vendor/phpunit/phpunit/src/Framework/Constraint/String/IsJson.php:21
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/phpunit/phpunit/src/Framework/Constraint/String/IsJson.php on line 21
+[16-Nov-2025 12:01:05 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PHPUnit\Framework\Constraint\Constraint" not found in /home/sipz1328/public_html/vendor/phpunit/phpunit/src/Framework/Constraint/String/RegularExpression.php:18
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/phpunit/phpunit/src/Framework/Constraint/String/RegularExpression.php on line 18
+[16-Nov-2025 12:01:06 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PHPUnit\Framework\Constraint\Constraint" not found in /home/sipz1328/public_html/vendor/phpunit/phpunit/src/Framework/Constraint/String/StringContains.php:20
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/phpunit/phpunit/src/Framework/Constraint/String/StringContains.php on line 20
+[16-Nov-2025 12:01:06 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PHPUnit\Framework\Constraint\Constraint" not found in /home/sipz1328/public_html/vendor/phpunit/phpunit/src/Framework/Constraint/String/StringEndsWith.php:18
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/phpunit/phpunit/src/Framework/Constraint/String/StringEndsWith.php on line 18
+[16-Nov-2025 12:01:07 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PHPUnit\Framework\Constraint\RegularExpression" not found in /home/sipz1328/public_html/vendor/phpunit/phpunit/src/Framework/Constraint/String/StringMatchesFormatDescription.php:25
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/phpunit/phpunit/src/Framework/Constraint/String/StringMatchesFormatDescription.php on line 25
+[16-Nov-2025 12:01:07 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PHPUnit\Framework\Constraint\Constraint" not found in /home/sipz1328/public_html/vendor/phpunit/phpunit/src/Framework/Constraint/String/StringStartsWith.php:18
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/phpunit/phpunit/src/Framework/Constraint/String/StringStartsWith.php on line 18

@@ -1,0 +1,780 @@
+[03-Oct-2025 09:49:14 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PhpParser\Node\Expr" not found in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/Node/Expr/ArrayDimFetch.php:7
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/Node/Expr/ArrayDimFetch.php on line 7
+[03-Oct-2025 09:49:14 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PhpParser\NodeAbstract" not found in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/Node/ArrayItem.php:7
+Stack trace:
+#0 /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/Node/Expr/ArrayItem.php(3): require()
+#1 {main}
+  thrown in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/Node/ArrayItem.php on line 7
+[03-Oct-2025 09:49:14 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PhpParser\Node\Expr" not found in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/Node/Expr/Array_.php:8
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/Node/Expr/Array_.php on line 8
+[03-Oct-2025 09:49:15 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PhpParser\Node\Expr" not found in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/Node/Expr/ArrowFunction.php:9
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/Node/Expr/ArrowFunction.php on line 9
+[03-Oct-2025 09:49:15 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PhpParser\Node\Expr" not found in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/Node/Expr/Assign.php:7
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/Node/Expr/Assign.php on line 7
+[03-Oct-2025 09:49:15 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PhpParser\Node\Expr" not found in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/Node/Expr/AssignOp.php:7
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/Node/Expr/AssignOp.php on line 7
+[03-Oct-2025 09:49:17 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PhpParser\Node\Expr" not found in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/Node/Expr/AssignRef.php:7
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/Node/Expr/AssignRef.php on line 7
+[03-Oct-2025 09:49:17 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PhpParser\Node\Expr" not found in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/Node/Expr/BinaryOp.php:7
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/Node/Expr/BinaryOp.php on line 7
+[03-Oct-2025 09:49:21 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PhpParser\Node\Expr" not found in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/Node/Expr/BooleanNot.php:7
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/Node/Expr/BooleanNot.php on line 7
+[03-Oct-2025 09:49:22 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PhpParser\Node\Expr" not found in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/Node/Expr/CallLike.php:9
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/Node/Expr/CallLike.php on line 9
+[03-Oct-2025 09:49:22 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PhpParser\Node\Expr" not found in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/Node/Expr/Cast.php:7
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/Node/Expr/Cast.php on line 7
+[03-Oct-2025 09:49:23 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PhpParser\Node\Expr" not found in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/Node/Expr/Clone_.php:7
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/Node/Expr/Clone_.php on line 7
+[03-Oct-2025 09:49:23 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PhpParser\Node\Expr" not found in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/Node/Expr/Closure.php:10
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/Node/Expr/Closure.php on line 10
+[03-Oct-2025 09:49:23 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PhpParser\NodeAbstract" not found in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/Node/ClosureUse.php:7
+Stack trace:
+#0 /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/Node/Expr/ClosureUse.php(3): require()
+#1 {main}
+  thrown in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/Node/ClosureUse.php on line 7
+[03-Oct-2025 09:49:24 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PhpParser\Node\Expr" not found in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/Node/Expr/ConstFetch.php:8
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/Node/Expr/ConstFetch.php on line 8
+[03-Oct-2025 09:49:24 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PhpParser\Node\Expr" not found in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/Node/Expr/Empty_.php:7
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/Node/Expr/Empty_.php on line 7
+[03-Oct-2025 09:49:24 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PhpParser\Node\Expr" not found in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/Node/Expr/Error.php:13
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/Node/Expr/Error.php on line 13
+[03-Oct-2025 09:49:24 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PhpParser\Node\Expr" not found in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/Node/Expr/ErrorSuppress.php:7
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/Node/Expr/ErrorSuppress.php on line 7
+[03-Oct-2025 09:49:24 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PhpParser\Node\Expr" not found in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/Node/Expr/Eval_.php:7
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/Node/Expr/Eval_.php on line 7
+[03-Oct-2025 09:49:24 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PhpParser\Node\Expr" not found in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/Node/Expr/Exit_.php:7
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/Node/Expr/Exit_.php on line 7
+[03-Oct-2025 09:49:25 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PhpParser\Node\Expr\CallLike" not found in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/Node/Expr/FuncCall.php:8
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/Node/Expr/FuncCall.php on line 8
+[03-Oct-2025 09:49:25 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PhpParser\Node\Expr" not found in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/Node/Expr/Include_.php:7
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/Node/Expr/Include_.php on line 7
+[03-Oct-2025 09:49:25 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PhpParser\Node\Expr" not found in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/Node/Expr/Instanceof_.php:9
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/Node/Expr/Instanceof_.php on line 9
+[03-Oct-2025 09:49:25 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PhpParser\Node\Expr" not found in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/Node/Expr/Isset_.php:7
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/Node/Expr/Isset_.php on line 7
+[03-Oct-2025 09:49:25 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PhpParser\Node\Expr" not found in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/Node/Expr/List_.php:8
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/Node/Expr/List_.php on line 8
+[03-Oct-2025 09:49:25 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PhpParser\Node\Expr" not found in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/Node/Expr/Match_.php:8
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/Node/Expr/Match_.php on line 8
+[03-Oct-2025 09:49:25 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PhpParser\Node\Expr\CallLike" not found in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/Node/Expr/MethodCall.php:11
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/Node/Expr/MethodCall.php on line 11
+[03-Oct-2025 09:49:26 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PhpParser\Node\Expr\CallLike" not found in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/Node/Expr/New_.php:10
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/Node/Expr/New_.php on line 10
+[03-Oct-2025 09:49:26 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PhpParser\Node\Expr\CallLike" not found in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/Node/Expr/NullsafeMethodCall.php:11
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/Node/Expr/NullsafeMethodCall.php on line 11
+[03-Oct-2025 09:49:26 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PhpParser\Node\Expr" not found in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/Node/Expr/NullsafePropertyFetch.php:9
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/Node/Expr/NullsafePropertyFetch.php on line 9
+[03-Oct-2025 09:49:26 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PhpParser\Node\Expr" not found in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/Node/Expr/PostDec.php:7
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/Node/Expr/PostDec.php on line 7
+[03-Oct-2025 09:49:26 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PhpParser\Node\Expr" not found in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/Node/Expr/PostInc.php:7
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/Node/Expr/PostInc.php on line 7
+[03-Oct-2025 09:49:26 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PhpParser\Node\Expr" not found in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/Node/Expr/PreDec.php:7
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/Node/Expr/PreDec.php on line 7
+[03-Oct-2025 09:49:26 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PhpParser\Node\Expr" not found in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/Node/Expr/PreInc.php:7
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/Node/Expr/PreInc.php on line 7
+[03-Oct-2025 09:49:27 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PhpParser\Node\Expr" not found in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/Node/Expr/Print_.php:7
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/Node/Expr/Print_.php on line 7
+[03-Oct-2025 09:49:27 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PhpParser\Node\Expr" not found in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/Node/Expr/PropertyFetch.php:9
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/Node/Expr/PropertyFetch.php on line 9
+[03-Oct-2025 09:49:27 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PhpParser\Node\Expr" not found in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/Node/Expr/ShellExec.php:8
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/Node/Expr/ShellExec.php on line 8
+[03-Oct-2025 09:49:27 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PhpParser\Node\Expr\CallLike" not found in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/Node/Expr/StaticCall.php:11
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/Node/Expr/StaticCall.php on line 11
+[03-Oct-2025 09:49:27 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PhpParser\Node\Expr" not found in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/Node/Expr/StaticPropertyFetch.php:10
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/Node/Expr/StaticPropertyFetch.php on line 10
+[03-Oct-2025 09:49:27 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PhpParser\Node\Expr" not found in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/Node/Expr/Ternary.php:7
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/Node/Expr/Ternary.php on line 7
+[03-Oct-2025 09:49:27 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PhpParser\Node\Expr" not found in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/Node/Expr/Throw_.php:7
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/Node/Expr/Throw_.php on line 7
+[03-Oct-2025 09:49:28 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PhpParser\Node\Expr" not found in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/Node/Expr/UnaryMinus.php:7
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/Node/Expr/UnaryMinus.php on line 7
+[03-Oct-2025 09:49:28 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PhpParser\Node\Expr" not found in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/Node/Expr/UnaryPlus.php:7
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/Node/Expr/UnaryPlus.php on line 7
+[03-Oct-2025 09:49:28 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PhpParser\Node\Expr" not found in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/Node/Expr/Variable.php:7
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/Node/Expr/Variable.php on line 7
+[03-Oct-2025 09:49:28 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PhpParser\Node\Expr" not found in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/Node/Expr/YieldFrom.php:7
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/Node/Expr/YieldFrom.php on line 7
+[03-Oct-2025 09:49:28 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PhpParser\Node\Expr" not found in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/Node/Expr/Yield_.php:7
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/Node/Expr/Yield_.php on line 7
+[08-Oct-2025 16:46:50 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PhpParser\Node\Expr" not found in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/Node/Expr/ArrayDimFetch.php:7
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/Node/Expr/ArrayDimFetch.php on line 7
+[08-Oct-2025 16:46:51 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PhpParser\NodeAbstract" not found in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/Node/ArrayItem.php:7
+Stack trace:
+#0 /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/Node/Expr/ArrayItem.php(3): require()
+#1 {main}
+  thrown in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/Node/ArrayItem.php on line 7
+[08-Oct-2025 16:46:51 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PhpParser\Node\Expr" not found in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/Node/Expr/Array_.php:8
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/Node/Expr/Array_.php on line 8
+[08-Oct-2025 16:46:52 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PhpParser\Node\Expr" not found in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/Node/Expr/ArrowFunction.php:9
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/Node/Expr/ArrowFunction.php on line 9
+[08-Oct-2025 16:46:52 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PhpParser\Node\Expr" not found in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/Node/Expr/Assign.php:7
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/Node/Expr/Assign.php on line 7
+[08-Oct-2025 16:46:52 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PhpParser\Node\Expr" not found in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/Node/Expr/AssignOp.php:7
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/Node/Expr/AssignOp.php on line 7
+[08-Oct-2025 16:46:58 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PhpParser\Node\Expr" not found in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/Node/Expr/AssignRef.php:7
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/Node/Expr/AssignRef.php on line 7
+[08-Oct-2025 16:46:58 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PhpParser\Node\Expr" not found in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/Node/Expr/BinaryOp.php:7
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/Node/Expr/BinaryOp.php on line 7
+[08-Oct-2025 16:47:10 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PhpParser\Node\Expr" not found in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/Node/Expr/BitwiseNot.php:7
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/Node/Expr/BitwiseNot.php on line 7
+[08-Oct-2025 16:47:10 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PhpParser\Node\Expr" not found in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/Node/Expr/BooleanNot.php:7
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/Node/Expr/BooleanNot.php on line 7
+[08-Oct-2025 16:47:10 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PhpParser\Node\Expr" not found in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/Node/Expr/CallLike.php:9
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/Node/Expr/CallLike.php on line 9
+[08-Oct-2025 16:47:11 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PhpParser\Node\Expr" not found in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/Node/Expr/Cast.php:7
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/Node/Expr/Cast.php on line 7
+[08-Oct-2025 16:47:15 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PhpParser\Node\Expr" not found in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/Node/Expr/ClassConstFetch.php:10
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/Node/Expr/ClassConstFetch.php on line 10
+[08-Oct-2025 16:47:15 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PhpParser\Node\Expr" not found in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/Node/Expr/Clone_.php:7
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/Node/Expr/Clone_.php on line 7
+[08-Oct-2025 16:47:15 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PhpParser\Node\Expr" not found in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/Node/Expr/Closure.php:10
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/Node/Expr/Closure.php on line 10
+[08-Oct-2025 16:47:16 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PhpParser\NodeAbstract" not found in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/Node/ClosureUse.php:7
+Stack trace:
+#0 /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/Node/Expr/ClosureUse.php(3): require()
+#1 {main}
+  thrown in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/Node/ClosureUse.php on line 7
+[08-Oct-2025 16:47:16 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PhpParser\Node\Expr" not found in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/Node/Expr/ConstFetch.php:8
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/Node/Expr/ConstFetch.php on line 8
+[08-Oct-2025 16:47:16 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PhpParser\Node\Expr" not found in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/Node/Expr/Empty_.php:7
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/Node/Expr/Empty_.php on line 7
+[08-Oct-2025 16:47:16 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PhpParser\Node\Expr" not found in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/Node/Expr/Error.php:13
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/Node/Expr/Error.php on line 13
+[08-Oct-2025 16:47:17 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PhpParser\Node\Expr" not found in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/Node/Expr/ErrorSuppress.php:7
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/Node/Expr/ErrorSuppress.php on line 7
+[08-Oct-2025 16:47:17 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PhpParser\Node\Expr" not found in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/Node/Expr/Eval_.php:7
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/Node/Expr/Eval_.php on line 7
+[08-Oct-2025 16:47:17 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PhpParser\Node\Expr" not found in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/Node/Expr/Exit_.php:7
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/Node/Expr/Exit_.php on line 7
+[08-Oct-2025 16:47:18 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PhpParser\Node\Expr\CallLike" not found in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/Node/Expr/FuncCall.php:8
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/Node/Expr/FuncCall.php on line 8
+[08-Oct-2025 16:47:18 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PhpParser\Node\Expr" not found in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/Node/Expr/Include_.php:7
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/Node/Expr/Include_.php on line 7
+[08-Oct-2025 16:47:18 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PhpParser\Node\Expr" not found in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/Node/Expr/Instanceof_.php:9
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/Node/Expr/Instanceof_.php on line 9
+[08-Oct-2025 16:47:18 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PhpParser\Node\Expr" not found in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/Node/Expr/Isset_.php:7
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/Node/Expr/Isset_.php on line 7
+[08-Oct-2025 16:47:18 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PhpParser\Node\Expr" not found in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/Node/Expr/List_.php:8
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/Node/Expr/List_.php on line 8
+[08-Oct-2025 16:47:19 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PhpParser\Node\Expr" not found in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/Node/Expr/Match_.php:8
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/Node/Expr/Match_.php on line 8
+[08-Oct-2025 16:47:19 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PhpParser\Node\Expr" not found in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/Node/Expr/Instanceof_.php:9
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/Node/Expr/Instanceof_.php on line 9
+[08-Oct-2025 16:47:19 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PhpParser\Node\Expr\CallLike" not found in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/Node/Expr/New_.php:10
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/Node/Expr/New_.php on line 10
+[08-Oct-2025 16:47:19 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PhpParser\Node\Expr\CallLike" not found in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/Node/Expr/NullsafeMethodCall.php:11
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/Node/Expr/NullsafeMethodCall.php on line 11
+[08-Oct-2025 16:47:19 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PhpParser\Node\Expr" not found in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/Node/Expr/Isset_.php:7
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/Node/Expr/Isset_.php on line 7
+[08-Oct-2025 16:47:19 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PhpParser\Node\Expr" not found in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/Node/Expr/NullsafePropertyFetch.php:9
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/Node/Expr/NullsafePropertyFetch.php on line 9
+[08-Oct-2025 16:47:20 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PhpParser\Node\Expr" not found in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/Node/Expr/PostDec.php:7
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/Node/Expr/PostDec.php on line 7
+[08-Oct-2025 16:47:20 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PhpParser\Node\Expr" not found in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/Node/Expr/PostInc.php:7
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/Node/Expr/PostInc.php on line 7
+[08-Oct-2025 16:47:20 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PhpParser\Node\Expr" not found in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/Node/Expr/PreDec.php:7
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/Node/Expr/PreDec.php on line 7
+[08-Oct-2025 16:47:20 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PhpParser\Node\Expr" not found in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/Node/Expr/PreInc.php:7
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/Node/Expr/PreInc.php on line 7
+[08-Oct-2025 16:47:20 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PhpParser\Node\Expr" not found in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/Node/Expr/NullsafePropertyFetch.php:9
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/Node/Expr/NullsafePropertyFetch.php on line 9
+[08-Oct-2025 16:47:20 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PhpParser\Node\Expr" not found in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/Node/Expr/Print_.php:7
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/Node/Expr/Print_.php on line 7
+[08-Oct-2025 16:47:21 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PhpParser\Node\Expr" not found in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/Node/Expr/PropertyFetch.php:9
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/Node/Expr/PropertyFetch.php on line 9
+[08-Oct-2025 16:47:21 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PhpParser\Node\Expr" not found in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/Node/Expr/ShellExec.php:8
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/Node/Expr/ShellExec.php on line 8
+[08-Oct-2025 16:47:21 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PhpParser\Node\Expr\CallLike" not found in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/Node/Expr/StaticCall.php:11
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/Node/Expr/StaticCall.php on line 11
+[08-Oct-2025 16:47:21 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PhpParser\Node\Expr" not found in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/Node/Expr/StaticPropertyFetch.php:10
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/Node/Expr/StaticPropertyFetch.php on line 10
+[08-Oct-2025 16:47:21 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PhpParser\Node\Expr" not found in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/Node/Expr/Ternary.php:7
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/Node/Expr/Ternary.php on line 7
+[08-Oct-2025 16:47:22 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PhpParser\Node\Expr" not found in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/Node/Expr/Throw_.php:7
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/Node/Expr/Throw_.php on line 7
+[08-Oct-2025 16:47:22 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PhpParser\Node\Expr" not found in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/Node/Expr/UnaryMinus.php:7
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/Node/Expr/UnaryMinus.php on line 7
+[08-Oct-2025 16:47:22 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PhpParser\Node\Expr" not found in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/Node/Expr/Ternary.php:7
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/Node/Expr/Ternary.php on line 7
+[08-Oct-2025 16:47:22 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PhpParser\Node\Expr" not found in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/Node/Expr/UnaryPlus.php:7
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/Node/Expr/UnaryPlus.php on line 7
+[08-Oct-2025 16:47:23 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PhpParser\Node\Expr" not found in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/Node/Expr/Variable.php:7
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/Node/Expr/Variable.php on line 7
+[08-Oct-2025 16:47:24 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PhpParser\Node\Expr" not found in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/Node/Expr/YieldFrom.php:7
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/Node/Expr/YieldFrom.php on line 7
+[08-Oct-2025 16:47:24 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PhpParser\Node\Expr" not found in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/Node/Expr/Yield_.php:7
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/Node/Expr/Yield_.php on line 7
+[13-Oct-2025 12:04:09 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PhpParser\Node\Expr" not found in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/Node/Expr/ArrayDimFetch.php:7
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/Node/Expr/ArrayDimFetch.php on line 7
+[13-Oct-2025 12:04:12 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PhpParser\NodeAbstract" not found in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/Node/ArrayItem.php:7
+Stack trace:
+#0 /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/Node/Expr/ArrayItem.php(3): require()
+#1 {main}
+  thrown in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/Node/ArrayItem.php on line 7
+[13-Oct-2025 12:04:15 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PhpParser\Node\Expr" not found in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/Node/Expr/Array_.php:8
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/Node/Expr/Array_.php on line 8
+[13-Oct-2025 12:04:17 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PhpParser\Node\Expr" not found in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/Node/Expr/ArrowFunction.php:9
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/Node/Expr/ArrowFunction.php on line 9
+[13-Oct-2025 12:04:20 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PhpParser\Node\Expr" not found in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/Node/Expr/Assign.php:7
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/Node/Expr/Assign.php on line 7
+[13-Oct-2025 12:04:22 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PhpParser\Node\Expr" not found in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/Node/Expr/AssignOp.php:7
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/Node/Expr/AssignOp.php on line 7
+[13-Oct-2025 12:05:07 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PhpParser\Node\Expr" not found in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/Node/Expr/AssignRef.php:7
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/Node/Expr/AssignRef.php on line 7
+[13-Oct-2025 12:05:09 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PhpParser\Node\Expr" not found in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/Node/Expr/BinaryOp.php:7
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/Node/Expr/BinaryOp.php on line 7
+[13-Oct-2025 12:06:22 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PhpParser\Node\Expr" not found in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/Node/Expr/BitwiseNot.php:7
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/Node/Expr/BitwiseNot.php on line 7
+[13-Oct-2025 12:06:25 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PhpParser\Node\Expr" not found in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/Node/Expr/BooleanNot.php:7
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/Node/Expr/BooleanNot.php on line 7
+[13-Oct-2025 12:06:28 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PhpParser\Node\Expr" not found in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/Node/Expr/CallLike.php:9
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/Node/Expr/CallLike.php on line 9
+[13-Oct-2025 12:06:30 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PhpParser\Node\Expr" not found in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/Node/Expr/Cast.php:7
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/Node/Expr/Cast.php on line 7
+[13-Oct-2025 12:06:56 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PhpParser\Node\Expr" not found in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/Node/Expr/ClassConstFetch.php:10
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/Node/Expr/ClassConstFetch.php on line 10
+[13-Oct-2025 12:06:59 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PhpParser\Node\Expr" not found in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/Node/Expr/Clone_.php:7
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/Node/Expr/Clone_.php on line 7
+[13-Oct-2025 12:07:01 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PhpParser\Node\Expr" not found in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/Node/Expr/Closure.php:10
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/Node/Expr/Closure.php on line 10
+[13-Oct-2025 12:07:04 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PhpParser\NodeAbstract" not found in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/Node/ClosureUse.php:7
+Stack trace:
+#0 /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/Node/Expr/ClosureUse.php(3): require()
+#1 {main}
+  thrown in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/Node/ClosureUse.php on line 7
+[13-Oct-2025 12:07:06 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PhpParser\Node\Expr" not found in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/Node/Expr/ConstFetch.php:8
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/Node/Expr/ConstFetch.php on line 8
+[13-Oct-2025 12:07:08 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PhpParser\Node\Expr" not found in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/Node/Expr/Empty_.php:7
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/Node/Expr/Empty_.php on line 7
+[13-Oct-2025 12:07:12 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PhpParser\Node\Expr" not found in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/Node/Expr/Error.php:13
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/Node/Expr/Error.php on line 13
+[13-Oct-2025 12:07:15 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PhpParser\Node\Expr" not found in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/Node/Expr/ErrorSuppress.php:7
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/Node/Expr/ErrorSuppress.php on line 7
+[13-Oct-2025 12:07:17 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PhpParser\Node\Expr" not found in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/Node/Expr/Eval_.php:7
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/Node/Expr/Eval_.php on line 7
+[13-Oct-2025 12:07:19 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PhpParser\Node\Expr" not found in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/Node/Expr/Exit_.php:7
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/Node/Expr/Exit_.php on line 7
+[13-Oct-2025 12:07:21 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PhpParser\Node\Expr\CallLike" not found in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/Node/Expr/FuncCall.php:8
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/Node/Expr/FuncCall.php on line 8
+[13-Oct-2025 12:07:24 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PhpParser\Node\Expr" not found in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/Node/Expr/Include_.php:7
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/Node/Expr/Include_.php on line 7
+[13-Oct-2025 12:07:27 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PhpParser\Node\Expr" not found in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/Node/Expr/Instanceof_.php:9
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/Node/Expr/Instanceof_.php on line 9
+[13-Oct-2025 12:07:30 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PhpParser\Node\Expr" not found in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/Node/Expr/Isset_.php:7
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/Node/Expr/Isset_.php on line 7
+[13-Oct-2025 12:07:33 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PhpParser\Node\Expr" not found in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/Node/Expr/List_.php:8
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/Node/Expr/List_.php on line 8
+[13-Oct-2025 12:07:35 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PhpParser\Node\Expr" not found in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/Node/Expr/Match_.php:8
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/Node/Expr/Match_.php on line 8
+[13-Oct-2025 12:07:38 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PhpParser\Node\Expr\CallLike" not found in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/Node/Expr/MethodCall.php:11
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/Node/Expr/MethodCall.php on line 11
+[13-Oct-2025 12:07:40 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PhpParser\Node\Expr\CallLike" not found in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/Node/Expr/New_.php:10
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/Node/Expr/New_.php on line 10
+[13-Oct-2025 12:07:43 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PhpParser\Node\Expr\CallLike" not found in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/Node/Expr/NullsafeMethodCall.php:11
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/Node/Expr/NullsafeMethodCall.php on line 11
+[13-Oct-2025 12:07:46 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PhpParser\Node\Expr" not found in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/Node/Expr/NullsafePropertyFetch.php:9
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/Node/Expr/NullsafePropertyFetch.php on line 9
+[13-Oct-2025 12:07:49 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PhpParser\Node\Expr" not found in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/Node/Expr/PostDec.php:7
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/Node/Expr/PostDec.php on line 7
+[13-Oct-2025 12:07:52 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PhpParser\Node\Expr" not found in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/Node/Expr/PostInc.php:7
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/Node/Expr/PostInc.php on line 7
+[13-Oct-2025 12:07:54 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PhpParser\Node\Expr" not found in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/Node/Expr/PreDec.php:7
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/Node/Expr/PreDec.php on line 7
+[13-Oct-2025 12:07:56 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PhpParser\Node\Expr" not found in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/Node/Expr/PreInc.php:7
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/Node/Expr/PreInc.php on line 7
+[13-Oct-2025 12:07:59 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PhpParser\Node\Expr" not found in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/Node/Expr/Print_.php:7
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/Node/Expr/Print_.php on line 7
+[13-Oct-2025 12:08:01 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PhpParser\Node\Expr" not found in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/Node/Expr/PropertyFetch.php:9
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/Node/Expr/PropertyFetch.php on line 9
+[13-Oct-2025 12:08:05 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PhpParser\Node\Expr" not found in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/Node/Expr/ShellExec.php:8
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/Node/Expr/ShellExec.php on line 8
+[13-Oct-2025 12:08:08 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PhpParser\Node\Expr\CallLike" not found in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/Node/Expr/StaticCall.php:11
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/Node/Expr/StaticCall.php on line 11
+[13-Oct-2025 12:08:10 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PhpParser\Node\Expr" not found in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/Node/Expr/StaticPropertyFetch.php:10
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/Node/Expr/StaticPropertyFetch.php on line 10
+[13-Oct-2025 12:08:13 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PhpParser\Node\Expr" not found in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/Node/Expr/Ternary.php:7
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/Node/Expr/Ternary.php on line 7
+[13-Oct-2025 12:08:16 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PhpParser\Node\Expr" not found in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/Node/Expr/Throw_.php:7
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/Node/Expr/Throw_.php on line 7
+[13-Oct-2025 12:08:19 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PhpParser\Node\Expr" not found in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/Node/Expr/UnaryMinus.php:7
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/Node/Expr/UnaryMinus.php on line 7
+[13-Oct-2025 12:08:21 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PhpParser\Node\Expr" not found in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/Node/Expr/UnaryPlus.php:7
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/Node/Expr/UnaryPlus.php on line 7
+[13-Oct-2025 12:08:23 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PhpParser\Node\Expr" not found in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/Node/Expr/Variable.php:7
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/Node/Expr/Variable.php on line 7
+[13-Oct-2025 12:08:25 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PhpParser\Node\Expr" not found in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/Node/Expr/YieldFrom.php:7
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/Node/Expr/YieldFrom.php on line 7
+[13-Oct-2025 12:08:27 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PhpParser\Node\Expr" not found in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/Node/Expr/Yield_.php:7
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/Node/Expr/Yield_.php on line 7
+[16-Nov-2025 11:52:57 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PhpParser\Node\Expr" not found in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/Node/Expr/ArrayDimFetch.php:7
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/Node/Expr/ArrayDimFetch.php on line 7
+[16-Nov-2025 11:52:59 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PhpParser\NodeAbstract" not found in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/Node/ArrayItem.php:7
+Stack trace:
+#0 /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/Node/Expr/ArrayItem.php(3): require()
+#1 {main}
+  thrown in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/Node/ArrayItem.php on line 7
+[16-Nov-2025 11:53:00 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PhpParser\Node\Expr" not found in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/Node/Expr/Array_.php:8
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/Node/Expr/Array_.php on line 8
+[16-Nov-2025 11:53:01 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PhpParser\Node\Expr" not found in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/Node/Expr/ArrowFunction.php:9
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/Node/Expr/ArrowFunction.php on line 9
+[16-Nov-2025 11:53:01 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PhpParser\Node\Expr" not found in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/Node/Expr/Assign.php:7
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/Node/Expr/Assign.php on line 7
+[16-Nov-2025 11:53:02 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PhpParser\Node\Expr" not found in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/Node/Expr/AssignOp.php:7
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/Node/Expr/AssignOp.php on line 7
+[16-Nov-2025 11:53:16 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PhpParser\Node\Expr" not found in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/Node/Expr/AssignRef.php:7
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/Node/Expr/AssignRef.php on line 7
+[16-Nov-2025 11:53:17 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PhpParser\Node\Expr" not found in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/Node/Expr/BinaryOp.php:7
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/Node/Expr/BinaryOp.php on line 7
+[16-Nov-2025 11:53:41 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PhpParser\Node\Expr" not found in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/Node/Expr/BitwiseNot.php:7
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/Node/Expr/BitwiseNot.php on line 7
+[16-Nov-2025 11:53:42 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PhpParser\Node\Expr" not found in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/Node/Expr/BooleanNot.php:7
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/Node/Expr/BooleanNot.php on line 7
+[16-Nov-2025 11:53:43 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PhpParser\Node\Expr" not found in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/Node/Expr/CallLike.php:9
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/Node/Expr/CallLike.php on line 9
+[16-Nov-2025 11:53:43 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PhpParser\Node\Expr" not found in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/Node/Expr/Cast.php:7
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/Node/Expr/Cast.php on line 7
+[16-Nov-2025 11:53:51 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PhpParser\Node\Expr" not found in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/Node/Expr/ClassConstFetch.php:10
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/Node/Expr/ClassConstFetch.php on line 10
+[16-Nov-2025 11:53:52 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PhpParser\Node\Expr" not found in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/Node/Expr/Clone_.php:7
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/Node/Expr/Clone_.php on line 7
+[16-Nov-2025 11:53:54 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PhpParser\Node\Expr" not found in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/Node/Expr/Closure.php:10
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/Node/Expr/Closure.php on line 10
+[16-Nov-2025 11:53:55 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PhpParser\NodeAbstract" not found in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/Node/ClosureUse.php:7
+Stack trace:
+#0 /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/Node/Expr/ClosureUse.php(3): require()
+#1 {main}
+  thrown in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/Node/ClosureUse.php on line 7
+[16-Nov-2025 11:53:55 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PhpParser\Node\Expr" not found in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/Node/Expr/ConstFetch.php:8
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/Node/Expr/ConstFetch.php on line 8
+[16-Nov-2025 11:53:56 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PhpParser\Node\Expr" not found in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/Node/Expr/Empty_.php:7
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/Node/Expr/Empty_.php on line 7
+[16-Nov-2025 11:53:56 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PhpParser\Node\Expr" not found in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/Node/Expr/Error.php:13
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/Node/Expr/Error.php on line 13
+[16-Nov-2025 11:53:57 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PhpParser\Node\Expr" not found in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/Node/Expr/ErrorSuppress.php:7
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/Node/Expr/ErrorSuppress.php on line 7
+[16-Nov-2025 11:53:58 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PhpParser\Node\Expr" not found in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/Node/Expr/Eval_.php:7
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/Node/Expr/Eval_.php on line 7
+[16-Nov-2025 11:54:00 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PhpParser\Node\Expr" not found in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/Node/Expr/Exit_.php:7
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/Node/Expr/Exit_.php on line 7
+[16-Nov-2025 11:54:02 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PhpParser\Node\Expr\CallLike" not found in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/Node/Expr/FuncCall.php:8
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/Node/Expr/FuncCall.php on line 8
+[16-Nov-2025 11:54:03 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PhpParser\Node\Expr" not found in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/Node/Expr/Include_.php:7
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/Node/Expr/Include_.php on line 7
+[16-Nov-2025 11:54:05 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PhpParser\Node\Expr" not found in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/Node/Expr/Instanceof_.php:9
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/Node/Expr/Instanceof_.php on line 9
+[16-Nov-2025 11:54:08 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PhpParser\Node\Expr" not found in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/Node/Expr/Isset_.php:7
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/Node/Expr/Isset_.php on line 7
+[16-Nov-2025 11:54:10 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PhpParser\Node\Expr" not found in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/Node/Expr/List_.php:8
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/Node/Expr/List_.php on line 8
+[16-Nov-2025 11:54:11 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PhpParser\Node\Expr" not found in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/Node/Expr/Match_.php:8
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/Node/Expr/Match_.php on line 8
+[16-Nov-2025 11:54:12 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PhpParser\Node\Expr\CallLike" not found in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/Node/Expr/MethodCall.php:11
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/Node/Expr/MethodCall.php on line 11
+[16-Nov-2025 11:54:14 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PhpParser\Node\Expr\CallLike" not found in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/Node/Expr/New_.php:10
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/Node/Expr/New_.php on line 10
+[16-Nov-2025 11:54:16 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PhpParser\Node\Expr\CallLike" not found in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/Node/Expr/NullsafeMethodCall.php:11
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/Node/Expr/NullsafeMethodCall.php on line 11
+[16-Nov-2025 11:54:17 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PhpParser\Node\Expr" not found in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/Node/Expr/NullsafePropertyFetch.php:9
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/Node/Expr/NullsafePropertyFetch.php on line 9
+[16-Nov-2025 11:54:19 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PhpParser\Node\Expr" not found in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/Node/Expr/PostDec.php:7
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/Node/Expr/PostDec.php on line 7
+[16-Nov-2025 11:54:21 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PhpParser\Node\Expr" not found in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/Node/Expr/PostInc.php:7
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/Node/Expr/PostInc.php on line 7
+[16-Nov-2025 11:54:23 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PhpParser\Node\Expr" not found in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/Node/Expr/PreDec.php:7
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/Node/Expr/PreDec.php on line 7
+[16-Nov-2025 11:54:25 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PhpParser\Node\Expr" not found in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/Node/Expr/PreInc.php:7
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/Node/Expr/PreInc.php on line 7
+[16-Nov-2025 11:54:26 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PhpParser\Node\Expr" not found in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/Node/Expr/Print_.php:7
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/Node/Expr/Print_.php on line 7
+[16-Nov-2025 11:54:28 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PhpParser\Node\Expr" not found in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/Node/Expr/PropertyFetch.php:9
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/Node/Expr/PropertyFetch.php on line 9
+[16-Nov-2025 11:54:30 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PhpParser\Node\Expr" not found in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/Node/Expr/ShellExec.php:8
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/Node/Expr/ShellExec.php on line 8
+[16-Nov-2025 11:54:31 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PhpParser\Node\Expr\CallLike" not found in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/Node/Expr/StaticCall.php:11
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/Node/Expr/StaticCall.php on line 11
+[16-Nov-2025 11:54:31 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PhpParser\Node\Expr" not found in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/Node/Expr/StaticPropertyFetch.php:10
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/Node/Expr/StaticPropertyFetch.php on line 10
+[16-Nov-2025 11:54:32 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PhpParser\Node\Expr" not found in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/Node/Expr/Ternary.php:7
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/Node/Expr/Ternary.php on line 7
+[16-Nov-2025 11:54:32 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PhpParser\Node\Expr" not found in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/Node/Expr/Throw_.php:7
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/Node/Expr/Throw_.php on line 7
+[16-Nov-2025 11:54:33 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PhpParser\Node\Expr" not found in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/Node/Expr/UnaryMinus.php:7
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/Node/Expr/UnaryMinus.php on line 7
+[16-Nov-2025 11:54:34 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PhpParser\Node\Expr" not found in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/Node/Expr/UnaryPlus.php:7
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/Node/Expr/UnaryPlus.php on line 7
+[16-Nov-2025 11:54:34 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PhpParser\Node\Expr" not found in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/Node/Expr/Variable.php:7
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/Node/Expr/Variable.php on line 7
+[16-Nov-2025 11:54:35 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PhpParser\Node\Expr" not found in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/Node/Expr/YieldFrom.php:7
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/Node/Expr/YieldFrom.php on line 7
+[16-Nov-2025 11:54:35 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PhpParser\Node\Expr" not found in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/Node/Expr/Yield_.php:7
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/Node/Expr/Yield_.php on line 7

@@ -1,0 +1,80 @@
+[01-Jul-2025 12:03:28 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PHPUnit\Framework\Constraint\TraversableContains" not found in /home/sipz1328/public_html/vendor/phpunit/phpunit/src/Framework/Constraint/Traversable/TraversableContainsIdentical.php:17
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/phpunit/phpunit/src/Framework/Constraint/Traversable/TraversableContainsIdentical.php on line 17
+[01-Jul-2025 12:03:28 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PHPUnit\Framework\Constraint\Constraint" not found in /home/sipz1328/public_html/vendor/phpunit/phpunit/src/Framework/Constraint/Traversable/ArrayHasKey.php:20
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/phpunit/phpunit/src/Framework/Constraint/Traversable/ArrayHasKey.php on line 20
+[01-Jul-2025 12:03:29 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PHPUnit\Framework\Constraint\Constraint" not found in /home/sipz1328/public_html/vendor/phpunit/phpunit/src/Framework/Constraint/Traversable/TraversableContainsOnly.php:20
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/phpunit/phpunit/src/Framework/Constraint/Traversable/TraversableContainsOnly.php on line 20
+[01-Jul-2025 12:03:29 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PHPUnit\Framework\Constraint\Constraint" not found in /home/sipz1328/public_html/vendor/phpunit/phpunit/src/Framework/Constraint/Traversable/TraversableContains.php:20
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/phpunit/phpunit/src/Framework/Constraint/Traversable/TraversableContains.php on line 20
+[01-Jul-2025 12:03:29 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PHPUnit\Framework\Constraint\TraversableContains" not found in /home/sipz1328/public_html/vendor/phpunit/phpunit/src/Framework/Constraint/Traversable/TraversableContainsEqual.php:17
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/phpunit/phpunit/src/Framework/Constraint/Traversable/TraversableContainsEqual.php on line 17
+[03-Oct-2025 09:51:56 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PHPUnit\Framework\Constraint\Constraint" not found in /home/sipz1328/public_html/vendor/phpunit/phpunit/src/Framework/Constraint/Traversable/ArrayHasKey.php:20
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/phpunit/phpunit/src/Framework/Constraint/Traversable/ArrayHasKey.php on line 20
+[03-Oct-2025 09:51:57 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PHPUnit\Framework\Constraint\Constraint" not found in /home/sipz1328/public_html/vendor/phpunit/phpunit/src/Framework/Constraint/Traversable/TraversableContains.php:20
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/phpunit/phpunit/src/Framework/Constraint/Traversable/TraversableContains.php on line 20
+[03-Oct-2025 09:51:57 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PHPUnit\Framework\Constraint\TraversableContains" not found in /home/sipz1328/public_html/vendor/phpunit/phpunit/src/Framework/Constraint/Traversable/TraversableContainsEqual.php:17
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/phpunit/phpunit/src/Framework/Constraint/Traversable/TraversableContainsEqual.php on line 17
+[03-Oct-2025 09:51:57 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PHPUnit\Framework\Constraint\TraversableContains" not found in /home/sipz1328/public_html/vendor/phpunit/phpunit/src/Framework/Constraint/Traversable/TraversableContainsIdentical.php:17
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/phpunit/phpunit/src/Framework/Constraint/Traversable/TraversableContainsIdentical.php on line 17
+[03-Oct-2025 09:51:57 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PHPUnit\Framework\Constraint\Constraint" not found in /home/sipz1328/public_html/vendor/phpunit/phpunit/src/Framework/Constraint/Traversable/TraversableContainsOnly.php:20
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/phpunit/phpunit/src/Framework/Constraint/Traversable/TraversableContainsOnly.php on line 20
+[13-Oct-2025 12:52:00 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PHPUnit\Framework\Constraint\Constraint" not found in /home/sipz1328/public_html/vendor/phpunit/phpunit/src/Framework/Constraint/Traversable/ArrayHasKey.php:20
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/phpunit/phpunit/src/Framework/Constraint/Traversable/ArrayHasKey.php on line 20
+[13-Oct-2025 12:52:03 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PHPUnit\Framework\Constraint\Constraint" not found in /home/sipz1328/public_html/vendor/phpunit/phpunit/src/Framework/Constraint/Traversable/TraversableContains.php:20
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/phpunit/phpunit/src/Framework/Constraint/Traversable/TraversableContains.php on line 20
+[13-Oct-2025 12:52:05 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PHPUnit\Framework\Constraint\TraversableContains" not found in /home/sipz1328/public_html/vendor/phpunit/phpunit/src/Framework/Constraint/Traversable/TraversableContainsEqual.php:17
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/phpunit/phpunit/src/Framework/Constraint/Traversable/TraversableContainsEqual.php on line 17
+[13-Oct-2025 12:52:09 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PHPUnit\Framework\Constraint\TraversableContains" not found in /home/sipz1328/public_html/vendor/phpunit/phpunit/src/Framework/Constraint/Traversable/TraversableContainsIdentical.php:17
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/phpunit/phpunit/src/Framework/Constraint/Traversable/TraversableContainsIdentical.php on line 17
+[13-Oct-2025 12:52:11 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PHPUnit\Framework\Constraint\Constraint" not found in /home/sipz1328/public_html/vendor/phpunit/phpunit/src/Framework/Constraint/Traversable/TraversableContainsOnly.php:20
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/phpunit/phpunit/src/Framework/Constraint/Traversable/TraversableContainsOnly.php on line 20
+[16-Nov-2025 12:01:09 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PHPUnit\Framework\Constraint\Constraint" not found in /home/sipz1328/public_html/vendor/phpunit/phpunit/src/Framework/Constraint/Traversable/ArrayHasKey.php:20
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/phpunit/phpunit/src/Framework/Constraint/Traversable/ArrayHasKey.php on line 20
+[16-Nov-2025 12:01:09 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PHPUnit\Framework\Constraint\Constraint" not found in /home/sipz1328/public_html/vendor/phpunit/phpunit/src/Framework/Constraint/Traversable/TraversableContains.php:20
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/phpunit/phpunit/src/Framework/Constraint/Traversable/TraversableContains.php on line 20
+[16-Nov-2025 12:01:09 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PHPUnit\Framework\Constraint\TraversableContains" not found in /home/sipz1328/public_html/vendor/phpunit/phpunit/src/Framework/Constraint/Traversable/TraversableContainsEqual.php:17
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/phpunit/phpunit/src/Framework/Constraint/Traversable/TraversableContainsEqual.php on line 17
+[16-Nov-2025 12:01:10 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PHPUnit\Framework\Constraint\TraversableContains" not found in /home/sipz1328/public_html/vendor/phpunit/phpunit/src/Framework/Constraint/Traversable/TraversableContainsIdentical.php:17
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/phpunit/phpunit/src/Framework/Constraint/Traversable/TraversableContainsIdentical.php on line 17
+[16-Nov-2025 12:01:10 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PHPUnit\Framework\Constraint\Constraint" not found in /home/sipz1328/public_html/vendor/phpunit/phpunit/src/Framework/Constraint/Traversable/TraversableContainsOnly.php:20
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/phpunit/phpunit/src/Framework/Constraint/Traversable/TraversableContainsOnly.php on line 20

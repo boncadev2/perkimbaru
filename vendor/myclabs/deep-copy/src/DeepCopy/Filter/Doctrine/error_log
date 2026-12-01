@@ -1,0 +1,52 @@
+[01-Jul-2025 12:19:12 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Interface "DeepCopy\Filter\Filter" not found in /home/sipz1328/public_html/vendor/myclabs/deep-copy/src/DeepCopy/Filter/Doctrine/DoctrineCollectionFilter.php:11
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/myclabs/deep-copy/src/DeepCopy/Filter/Doctrine/DoctrineCollectionFilter.php on line 11
+[01-Jul-2025 12:19:13 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Interface "DeepCopy\Filter\Filter" not found in /home/sipz1328/public_html/vendor/myclabs/deep-copy/src/DeepCopy/Filter/Doctrine/DoctrineEmptyCollectionFilter.php:12
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/myclabs/deep-copy/src/DeepCopy/Filter/Doctrine/DoctrineEmptyCollectionFilter.php on line 12
+[01-Jul-2025 12:19:21 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Interface "DeepCopy\Filter\Filter" not found in /home/sipz1328/public_html/vendor/myclabs/deep-copy/src/DeepCopy/Filter/Doctrine/DoctrineProxyFilter.php:10
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/myclabs/deep-copy/src/DeepCopy/Filter/Doctrine/DoctrineProxyFilter.php on line 10
+[03-Oct-2025 09:48:49 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Interface "DeepCopy\Filter\Filter" not found in /home/sipz1328/public_html/vendor/myclabs/deep-copy/src/DeepCopy/Filter/Doctrine/DoctrineCollectionFilter.php:11
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/myclabs/deep-copy/src/DeepCopy/Filter/Doctrine/DoctrineCollectionFilter.php on line 11
+[03-Oct-2025 09:48:49 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Interface "DeepCopy\Filter\Filter" not found in /home/sipz1328/public_html/vendor/myclabs/deep-copy/src/DeepCopy/Filter/Doctrine/DoctrineEmptyCollectionFilter.php:12
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/myclabs/deep-copy/src/DeepCopy/Filter/Doctrine/DoctrineEmptyCollectionFilter.php on line 12
+[03-Oct-2025 09:48:49 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Interface "DeepCopy\Filter\Filter" not found in /home/sipz1328/public_html/vendor/myclabs/deep-copy/src/DeepCopy/Filter/Doctrine/DoctrineProxyFilter.php:10
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/myclabs/deep-copy/src/DeepCopy/Filter/Doctrine/DoctrineProxyFilter.php on line 10
+[08-Oct-2025 16:46:09 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Interface "DeepCopy\Filter\Filter" not found in /home/sipz1328/public_html/vendor/myclabs/deep-copy/src/DeepCopy/Filter/Doctrine/DoctrineCollectionFilter.php:11
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/myclabs/deep-copy/src/DeepCopy/Filter/Doctrine/DoctrineCollectionFilter.php on line 11
+[08-Oct-2025 16:46:10 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Interface "DeepCopy\Filter\Filter" not found in /home/sipz1328/public_html/vendor/myclabs/deep-copy/src/DeepCopy/Filter/Doctrine/DoctrineEmptyCollectionFilter.php:12
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/myclabs/deep-copy/src/DeepCopy/Filter/Doctrine/DoctrineEmptyCollectionFilter.php on line 12
+[08-Oct-2025 16:46:10 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Interface "DeepCopy\Filter\Filter" not found in /home/sipz1328/public_html/vendor/myclabs/deep-copy/src/DeepCopy/Filter/Doctrine/DoctrineProxyFilter.php:10
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/myclabs/deep-copy/src/DeepCopy/Filter/Doctrine/DoctrineProxyFilter.php on line 10
+[13-Oct-2025 11:59:05 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Interface "DeepCopy\Filter\Filter" not found in /home/sipz1328/public_html/vendor/myclabs/deep-copy/src/DeepCopy/Filter/Doctrine/DoctrineCollectionFilter.php:11
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/myclabs/deep-copy/src/DeepCopy/Filter/Doctrine/DoctrineCollectionFilter.php on line 11
+[13-Oct-2025 11:59:08 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Interface "DeepCopy\Filter\Filter" not found in /home/sipz1328/public_html/vendor/myclabs/deep-copy/src/DeepCopy/Filter/Doctrine/DoctrineEmptyCollectionFilter.php:12
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/myclabs/deep-copy/src/DeepCopy/Filter/Doctrine/DoctrineEmptyCollectionFilter.php on line 12
+[13-Oct-2025 11:59:11 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Interface "DeepCopy\Filter\Filter" not found in /home/sipz1328/public_html/vendor/myclabs/deep-copy/src/DeepCopy/Filter/Doctrine/DoctrineProxyFilter.php:10
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/myclabs/deep-copy/src/DeepCopy/Filter/Doctrine/DoctrineProxyFilter.php on line 10
+[16-Nov-2025 11:46:52 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Interface "DeepCopy\Filter\Filter" not found in /home/sipz1328/public_html/vendor/myclabs/deep-copy/src/DeepCopy/Filter/Doctrine/DoctrineProxyFilter.php:10
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/myclabs/deep-copy/src/DeepCopy/Filter/Doctrine/DoctrineProxyFilter.php on line 10

@@ -1,0 +1,120 @@
+[13-Oct-2025 13:08:44 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "SebastianBergmann\Type\Type" not found in /home/sipz1328/public_html/vendor/sebastian/type/src/type/CallableType.php:25
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/sebastian/type/src/type/CallableType.php on line 25
+[13-Oct-2025 13:08:46 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "SebastianBergmann\Type\Type" not found in /home/sipz1328/public_html/vendor/sebastian/type/src/type/FalseType.php:12
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/sebastian/type/src/type/FalseType.php on line 12
+[13-Oct-2025 13:08:47 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "SebastianBergmann\Type\Type" not found in /home/sipz1328/public_html/vendor/sebastian/type/src/type/GenericObjectType.php:12
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/sebastian/type/src/type/GenericObjectType.php on line 12
+[13-Oct-2025 13:08:48 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "SebastianBergmann\Type\Type" not found in /home/sipz1328/public_html/vendor/sebastian/type/src/type/IntersectionType.php:18
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/sebastian/type/src/type/IntersectionType.php on line 18
+[13-Oct-2025 13:08:49 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "SebastianBergmann\Type\Type" not found in /home/sipz1328/public_html/vendor/sebastian/type/src/type/IterableType.php:18
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/sebastian/type/src/type/IterableType.php on line 18
+[13-Oct-2025 13:08:51 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "SebastianBergmann\Type\Type" not found in /home/sipz1328/public_html/vendor/sebastian/type/src/type/MixedType.php:12
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/sebastian/type/src/type/MixedType.php on line 12
+[13-Oct-2025 13:08:52 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "SebastianBergmann\Type\Type" not found in /home/sipz1328/public_html/vendor/sebastian/type/src/type/NeverType.php:12
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/sebastian/type/src/type/NeverType.php on line 12
+[13-Oct-2025 13:08:54 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "SebastianBergmann\Type\Type" not found in /home/sipz1328/public_html/vendor/sebastian/type/src/type/NullType.php:12
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/sebastian/type/src/type/NullType.php on line 12
+[13-Oct-2025 13:08:55 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "SebastianBergmann\Type\Type" not found in /home/sipz1328/public_html/vendor/sebastian/type/src/type/ObjectType.php:15
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/sebastian/type/src/type/ObjectType.php on line 15
+[13-Oct-2025 13:08:57 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "SebastianBergmann\Type\Type" not found in /home/sipz1328/public_html/vendor/sebastian/type/src/type/SimpleType.php:14
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/sebastian/type/src/type/SimpleType.php on line 14
+[13-Oct-2025 13:08:59 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "SebastianBergmann\Type\Type" not found in /home/sipz1328/public_html/vendor/sebastian/type/src/type/StaticType.php:12
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/sebastian/type/src/type/StaticType.php on line 12
+[13-Oct-2025 13:09:01 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "SebastianBergmann\Type\Type" not found in /home/sipz1328/public_html/vendor/sebastian/type/src/type/TrueType.php:12
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/sebastian/type/src/type/TrueType.php on line 12
+[13-Oct-2025 13:09:05 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "SebastianBergmann\Type\Type" not found in /home/sipz1328/public_html/vendor/sebastian/type/src/type/UnionType.php:16
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/sebastian/type/src/type/UnionType.php on line 16
+[13-Oct-2025 13:09:07 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "SebastianBergmann\Type\Type" not found in /home/sipz1328/public_html/vendor/sebastian/type/src/type/UnknownType.php:12
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/sebastian/type/src/type/UnknownType.php on line 12
+[13-Oct-2025 13:09:09 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "SebastianBergmann\Type\Type" not found in /home/sipz1328/public_html/vendor/sebastian/type/src/type/VoidType.php:12
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/sebastian/type/src/type/VoidType.php on line 12
+[16-Nov-2025 12:03:22 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "SebastianBergmann\Type\Type" not found in /home/sipz1328/public_html/vendor/sebastian/type/src/type/CallableType.php:25
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/sebastian/type/src/type/CallableType.php on line 25
+[16-Nov-2025 12:03:22 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "SebastianBergmann\Type\Type" not found in /home/sipz1328/public_html/vendor/sebastian/type/src/type/FalseType.php:12
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/sebastian/type/src/type/FalseType.php on line 12
+[16-Nov-2025 12:03:22 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "SebastianBergmann\Type\Type" not found in /home/sipz1328/public_html/vendor/sebastian/type/src/type/GenericObjectType.php:12
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/sebastian/type/src/type/GenericObjectType.php on line 12
+[16-Nov-2025 12:03:22 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "SebastianBergmann\Type\Type" not found in /home/sipz1328/public_html/vendor/sebastian/type/src/type/IntersectionType.php:18
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/sebastian/type/src/type/IntersectionType.php on line 18
+[16-Nov-2025 12:03:22 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "SebastianBergmann\Type\Type" not found in /home/sipz1328/public_html/vendor/sebastian/type/src/type/IterableType.php:18
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/sebastian/type/src/type/IterableType.php on line 18
+[16-Nov-2025 12:03:22 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "SebastianBergmann\Type\Type" not found in /home/sipz1328/public_html/vendor/sebastian/type/src/type/MixedType.php:12
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/sebastian/type/src/type/MixedType.php on line 12
+[16-Nov-2025 12:03:23 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "SebastianBergmann\Type\Type" not found in /home/sipz1328/public_html/vendor/sebastian/type/src/type/NeverType.php:12
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/sebastian/type/src/type/NeverType.php on line 12
+[16-Nov-2025 12:03:23 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "SebastianBergmann\Type\Type" not found in /home/sipz1328/public_html/vendor/sebastian/type/src/type/NullType.php:12
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/sebastian/type/src/type/NullType.php on line 12
+[16-Nov-2025 12:03:26 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "SebastianBergmann\Type\Type" not found in /home/sipz1328/public_html/vendor/sebastian/type/src/type/ObjectType.php:15
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/sebastian/type/src/type/ObjectType.php on line 15
+[16-Nov-2025 12:03:26 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "SebastianBergmann\Type\Type" not found in /home/sipz1328/public_html/vendor/sebastian/type/src/type/SimpleType.php:14
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/sebastian/type/src/type/SimpleType.php on line 14
+[16-Nov-2025 12:03:26 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "SebastianBergmann\Type\Type" not found in /home/sipz1328/public_html/vendor/sebastian/type/src/type/StaticType.php:12
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/sebastian/type/src/type/StaticType.php on line 12
+[16-Nov-2025 12:03:26 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "SebastianBergmann\Type\Type" not found in /home/sipz1328/public_html/vendor/sebastian/type/src/type/TrueType.php:12
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/sebastian/type/src/type/TrueType.php on line 12
+[16-Nov-2025 12:03:26 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "SebastianBergmann\Type\Type" not found in /home/sipz1328/public_html/vendor/sebastian/type/src/type/UnionType.php:16
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/sebastian/type/src/type/UnionType.php on line 16
+[16-Nov-2025 12:03:26 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "SebastianBergmann\Type\Type" not found in /home/sipz1328/public_html/vendor/sebastian/type/src/type/UnknownType.php:12
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/sebastian/type/src/type/UnknownType.php on line 12
+[16-Nov-2025 12:03:27 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "SebastianBergmann\Type\Type" not found in /home/sipz1328/public_html/vendor/sebastian/type/src/type/VoidType.php:12
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/sebastian/type/src/type/VoidType.php on line 12

@@ -1,0 +1,80 @@
+[01-Jul-2025 12:03:32 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PHPUnit\Framework\Constraint\ClassHasAttribute" not found in /home/sipz1328/public_html/vendor/phpunit/phpunit/src/Framework/Constraint/Object/ObjectHasAttribute.php:19
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/phpunit/phpunit/src/Framework/Constraint/Object/ObjectHasAttribute.php on line 19
+[01-Jul-2025 12:03:33 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PHPUnit\Framework\Constraint\ClassHasAttribute" not found in /home/sipz1328/public_html/vendor/phpunit/phpunit/src/Framework/Constraint/Object/ClassHasStaticAttribute.php:22
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/phpunit/phpunit/src/Framework/Constraint/Object/ClassHasStaticAttribute.php on line 22
+[01-Jul-2025 12:03:34 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PHPUnit\Framework\Constraint\Constraint" not found in /home/sipz1328/public_html/vendor/phpunit/phpunit/src/Framework/Constraint/Object/ObjectEquals.php:26
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/phpunit/phpunit/src/Framework/Constraint/Object/ObjectEquals.php on line 26
+[01-Jul-2025 12:03:35 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PHPUnit\Framework\Constraint\Constraint" not found in /home/sipz1328/public_html/vendor/phpunit/phpunit/src/Framework/Constraint/Object/ObjectHasProperty.php:21
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/phpunit/phpunit/src/Framework/Constraint/Object/ObjectHasProperty.php on line 21
+[01-Jul-2025 12:03:36 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PHPUnit\Framework\Constraint\Constraint" not found in /home/sipz1328/public_html/vendor/phpunit/phpunit/src/Framework/Constraint/Object/ClassHasAttribute.php:24
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/phpunit/phpunit/src/Framework/Constraint/Object/ClassHasAttribute.php on line 24
+[03-Oct-2025 09:51:54 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PHPUnit\Framework\Constraint\Constraint" not found in /home/sipz1328/public_html/vendor/phpunit/phpunit/src/Framework/Constraint/Object/ClassHasAttribute.php:24
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/phpunit/phpunit/src/Framework/Constraint/Object/ClassHasAttribute.php on line 24
+[03-Oct-2025 09:51:54 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PHPUnit\Framework\Constraint\ClassHasAttribute" not found in /home/sipz1328/public_html/vendor/phpunit/phpunit/src/Framework/Constraint/Object/ClassHasStaticAttribute.php:22
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/phpunit/phpunit/src/Framework/Constraint/Object/ClassHasStaticAttribute.php on line 22
+[03-Oct-2025 09:51:54 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PHPUnit\Framework\Constraint\Constraint" not found in /home/sipz1328/public_html/vendor/phpunit/phpunit/src/Framework/Constraint/Object/ObjectEquals.php:26
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/phpunit/phpunit/src/Framework/Constraint/Object/ObjectEquals.php on line 26
+[03-Oct-2025 09:51:54 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PHPUnit\Framework\Constraint\ClassHasAttribute" not found in /home/sipz1328/public_html/vendor/phpunit/phpunit/src/Framework/Constraint/Object/ObjectHasAttribute.php:19
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/phpunit/phpunit/src/Framework/Constraint/Object/ObjectHasAttribute.php on line 19
+[03-Oct-2025 09:51:54 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PHPUnit\Framework\Constraint\Constraint" not found in /home/sipz1328/public_html/vendor/phpunit/phpunit/src/Framework/Constraint/Object/ObjectHasProperty.php:21
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/phpunit/phpunit/src/Framework/Constraint/Object/ObjectHasProperty.php on line 21
+[13-Oct-2025 12:51:19 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PHPUnit\Framework\Constraint\Constraint" not found in /home/sipz1328/public_html/vendor/phpunit/phpunit/src/Framework/Constraint/Object/ClassHasAttribute.php:24
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/phpunit/phpunit/src/Framework/Constraint/Object/ClassHasAttribute.php on line 24
+[13-Oct-2025 12:51:20 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PHPUnit\Framework\Constraint\ClassHasAttribute" not found in /home/sipz1328/public_html/vendor/phpunit/phpunit/src/Framework/Constraint/Object/ClassHasStaticAttribute.php:22
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/phpunit/phpunit/src/Framework/Constraint/Object/ClassHasStaticAttribute.php on line 22
+[13-Oct-2025 12:51:22 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PHPUnit\Framework\Constraint\Constraint" not found in /home/sipz1328/public_html/vendor/phpunit/phpunit/src/Framework/Constraint/Object/ObjectEquals.php:26
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/phpunit/phpunit/src/Framework/Constraint/Object/ObjectEquals.php on line 26
+[13-Oct-2025 12:51:24 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PHPUnit\Framework\Constraint\ClassHasAttribute" not found in /home/sipz1328/public_html/vendor/phpunit/phpunit/src/Framework/Constraint/Object/ObjectHasAttribute.php:19
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/phpunit/phpunit/src/Framework/Constraint/Object/ObjectHasAttribute.php on line 19
+[13-Oct-2025 12:51:25 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PHPUnit\Framework\Constraint\Constraint" not found in /home/sipz1328/public_html/vendor/phpunit/phpunit/src/Framework/Constraint/Object/ObjectHasProperty.php:21
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/phpunit/phpunit/src/Framework/Constraint/Object/ObjectHasProperty.php on line 21
+[16-Nov-2025 12:01:00 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PHPUnit\Framework\Constraint\Constraint" not found in /home/sipz1328/public_html/vendor/phpunit/phpunit/src/Framework/Constraint/Object/ClassHasAttribute.php:24
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/phpunit/phpunit/src/Framework/Constraint/Object/ClassHasAttribute.php on line 24
+[16-Nov-2025 12:01:00 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PHPUnit\Framework\Constraint\ClassHasAttribute" not found in /home/sipz1328/public_html/vendor/phpunit/phpunit/src/Framework/Constraint/Object/ClassHasStaticAttribute.php:22
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/phpunit/phpunit/src/Framework/Constraint/Object/ClassHasStaticAttribute.php on line 22
+[16-Nov-2025 12:01:00 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PHPUnit\Framework\Constraint\Constraint" not found in /home/sipz1328/public_html/vendor/phpunit/phpunit/src/Framework/Constraint/Object/ObjectEquals.php:26
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/phpunit/phpunit/src/Framework/Constraint/Object/ObjectEquals.php on line 26
+[16-Nov-2025 12:01:01 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PHPUnit\Framework\Constraint\ClassHasAttribute" not found in /home/sipz1328/public_html/vendor/phpunit/phpunit/src/Framework/Constraint/Object/ObjectHasAttribute.php:19
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/phpunit/phpunit/src/Framework/Constraint/Object/ObjectHasAttribute.php on line 19
+[16-Nov-2025 12:01:01 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "PHPUnit\Framework\Constraint\Constraint" not found in /home/sipz1328/public_html/vendor/phpunit/phpunit/src/Framework/Constraint/Object/ObjectHasProperty.php:21
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/phpunit/phpunit/src/Framework/Constraint/Object/ObjectHasProperty.php on line 21

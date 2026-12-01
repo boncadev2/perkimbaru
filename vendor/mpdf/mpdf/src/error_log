@@ -1,0 +1,99 @@
+[15-Mar-2025 20:01:44 Asia/Jakarta] PHP Fatal error:  Trait "Mpdf\Strict" not found in /home/sipz1328/public_html/vendor/mpdf/mpdf/src/Mpdf.php on line 28
+[15-Mar-2025 20:01:45 Asia/Jakarta] PHP Fatal error:  Trait "Mpdf\Strict" not found in /home/sipz1328/public_html/vendor/mpdf/mpdf/src/Otl.php on line 16
+[01-Jul-2025 12:24:44 Asia/Jakarta] PHP Fatal error:  Trait "Mpdf\Strict" not found in /home/sipz1328/public_html/vendor/mpdf/mpdf/src/Mpdf.php on line 28
+[01-Jul-2025 12:24:54 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "Mpdf\TTFontFile" not found in /home/sipz1328/public_html/vendor/mpdf/mpdf/src/TTFontFileAnalysis.php:5
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/mpdf/mpdf/src/TTFontFileAnalysis.php on line 5
+[01-Jul-2025 12:24:57 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Interface "Mpdf\Watermark" not found in /home/sipz1328/public_html/vendor/mpdf/mpdf/src/WatermarkImage.php:5
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/mpdf/mpdf/src/WatermarkImage.php on line 5
+[01-Jul-2025 12:24:59 Asia/Jakarta] PHP Fatal error:  Trait "Mpdf\PsrLogAwareTrait\PsrLogAwareTrait" not found in /home/sipz1328/public_html/vendor/mpdf/mpdf/src/SizeConverter.php on line 9
+[01-Jul-2025 12:25:04 Asia/Jakarta] PHP Fatal error:  Trait "Mpdf\Strict" not found in /home/sipz1328/public_html/vendor/mpdf/mpdf/src/Otl.php on line 16
+[01-Jul-2025 12:25:07 Asia/Jakarta] PHP Fatal error:  Trait "setasign\Fpdi\FpdiTrait" not found in /home/sipz1328/public_html/vendor/mpdf/mpdf/src/FpdiTrait.php on line 25
+[01-Jul-2025 12:25:11 Asia/Jakarta] PHP Fatal error:  Trait "Mpdf\Strict" not found in /home/sipz1328/public_html/vendor/mpdf/mpdf/src/Tag.php on line 10
+[01-Jul-2025 12:25:18 Asia/Jakarta] PHP Fatal error:  Trait "Mpdf\Strict" not found in /home/sipz1328/public_html/vendor/mpdf/mpdf/src/Form.php on line 10
+[01-Jul-2025 12:25:24 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "Mpdf\MpdfException" not found in /home/sipz1328/public_html/vendor/mpdf/mpdf/src/MpdfImageException.php:5
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/mpdf/mpdf/src/MpdfImageException.php on line 5
+[01-Jul-2025 12:25:27 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Interface "Mpdf\Watermark" not found in /home/sipz1328/public_html/vendor/mpdf/mpdf/src/WatermarkText.php:5
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/mpdf/mpdf/src/WatermarkText.php on line 5
+[01-Jul-2025 12:25:28 Asia/Jakarta] PHP Fatal error:  Trait "Mpdf\Strict" not found in /home/sipz1328/public_html/vendor/mpdf/mpdf/src/TTFontFile.php on line 49
+[01-Jul-2025 12:25:32 Asia/Jakarta] PHP Fatal error:  Trait "Mpdf\PsrLogAwareTrait\PsrLogAwareTrait" not found in /home/sipz1328/public_html/vendor/mpdf/mpdf/src/AssetFetcher.php on line 13
+[03-Oct-2025 09:47:47 Asia/Jakarta] PHP Fatal error:  Trait "Mpdf\PsrLogAwareTrait\PsrLogAwareTrait" not found in /home/sipz1328/public_html/vendor/mpdf/mpdf/src/AssetFetcher.php on line 13
+[03-Oct-2025 09:48:02 Asia/Jakarta] PHP Fatal error:  Trait "Mpdf\Strict" not found in /home/sipz1328/public_html/vendor/mpdf/mpdf/src/Form.php on line 10
+[03-Oct-2025 09:48:03 Asia/Jakarta] PHP Fatal error:  Trait "setasign\Fpdi\FpdiTrait" not found in /home/sipz1328/public_html/vendor/mpdf/mpdf/src/FpdiTrait.php on line 25
+[03-Oct-2025 09:48:11 Asia/Jakarta] PHP Fatal error:  Trait "Mpdf\Strict" not found in /home/sipz1328/public_html/vendor/mpdf/mpdf/src/Mpdf.php on line 28
+[03-Oct-2025 09:48:11 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "Mpdf\MpdfException" not found in /home/sipz1328/public_html/vendor/mpdf/mpdf/src/MpdfImageException.php:5
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/mpdf/mpdf/src/MpdfImageException.php on line 5
+[03-Oct-2025 09:48:11 Asia/Jakarta] PHP Fatal error:  Trait "Mpdf\Strict" not found in /home/sipz1328/public_html/vendor/mpdf/mpdf/src/Otl.php on line 16
+[03-Oct-2025 09:48:15 Asia/Jakarta] PHP Fatal error:  Trait "Mpdf\PsrLogAwareTrait\PsrLogAwareTrait" not found in /home/sipz1328/public_html/vendor/mpdf/mpdf/src/SizeConverter.php on line 9
+[03-Oct-2025 09:48:15 Asia/Jakarta] PHP Fatal error:  Trait "Mpdf\Strict" not found in /home/sipz1328/public_html/vendor/mpdf/mpdf/src/TTFontFile.php on line 49
+[03-Oct-2025 09:48:16 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "Mpdf\TTFontFile" not found in /home/sipz1328/public_html/vendor/mpdf/mpdf/src/TTFontFileAnalysis.php:5
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/mpdf/mpdf/src/TTFontFileAnalysis.php on line 5
+[03-Oct-2025 09:48:17 Asia/Jakarta] PHP Fatal error:  Trait "Mpdf\Strict" not found in /home/sipz1328/public_html/vendor/mpdf/mpdf/src/Tag.php on line 10
+[03-Oct-2025 09:48:38 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Interface "Mpdf\Watermark" not found in /home/sipz1328/public_html/vendor/mpdf/mpdf/src/WatermarkImage.php:5
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/mpdf/mpdf/src/WatermarkImage.php on line 5
+[03-Oct-2025 09:48:38 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Interface "Mpdf\Watermark" not found in /home/sipz1328/public_html/vendor/mpdf/mpdf/src/WatermarkText.php:5
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/mpdf/mpdf/src/WatermarkText.php on line 5
+[08-Oct-2025 16:44:13 Asia/Jakarta] PHP Fatal error:  Trait "Mpdf\PsrLogAwareTrait\PsrLogAwareTrait" not found in /home/sipz1328/public_html/vendor/mpdf/mpdf/src/AssetFetcher.php on line 13
+[08-Oct-2025 16:44:33 Asia/Jakarta] PHP Fatal error:  Trait "Mpdf\Strict" not found in /home/sipz1328/public_html/vendor/mpdf/mpdf/src/Form.php on line 10
+[08-Oct-2025 16:44:33 Asia/Jakarta] PHP Fatal error:  Trait "setasign\Fpdi\FpdiTrait" not found in /home/sipz1328/public_html/vendor/mpdf/mpdf/src/FpdiTrait.php on line 25
+[08-Oct-2025 16:44:45 Asia/Jakarta] PHP Fatal error:  Trait "Mpdf\Strict" not found in /home/sipz1328/public_html/vendor/mpdf/mpdf/src/Mpdf.php on line 28
+[08-Oct-2025 16:44:46 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "Mpdf\MpdfException" not found in /home/sipz1328/public_html/vendor/mpdf/mpdf/src/MpdfImageException.php:5
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/mpdf/mpdf/src/MpdfImageException.php on line 5
+[08-Oct-2025 16:44:47 Asia/Jakarta] PHP Fatal error:  Trait "Mpdf\Strict" not found in /home/sipz1328/public_html/vendor/mpdf/mpdf/src/Otl.php on line 16
+[08-Oct-2025 16:44:52 Asia/Jakarta] PHP Fatal error:  Trait "Mpdf\PsrLogAwareTrait\PsrLogAwareTrait" not found in /home/sipz1328/public_html/vendor/mpdf/mpdf/src/SizeConverter.php on line 9
+[08-Oct-2025 16:44:52 Asia/Jakarta] PHP Fatal error:  Trait "Mpdf\Strict" not found in /home/sipz1328/public_html/vendor/mpdf/mpdf/src/TTFontFile.php on line 49
+[08-Oct-2025 16:44:53 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "Mpdf\TTFontFile" not found in /home/sipz1328/public_html/vendor/mpdf/mpdf/src/TTFontFileAnalysis.php:5
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/mpdf/mpdf/src/TTFontFileAnalysis.php on line 5
+[08-Oct-2025 16:44:53 Asia/Jakarta] PHP Fatal error:  Trait "Mpdf\Strict" not found in /home/sipz1328/public_html/vendor/mpdf/mpdf/src/TTFontFile.php on line 49
+[08-Oct-2025 16:44:53 Asia/Jakarta] PHP Fatal error:  Trait "Mpdf\Strict" not found in /home/sipz1328/public_html/vendor/mpdf/mpdf/src/Tag.php on line 10
+[08-Oct-2025 16:45:41 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Interface "Mpdf\Watermark" not found in /home/sipz1328/public_html/vendor/mpdf/mpdf/src/WatermarkImage.php:5
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/mpdf/mpdf/src/WatermarkImage.php on line 5
+[08-Oct-2025 16:45:42 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Interface "Mpdf\Watermark" not found in /home/sipz1328/public_html/vendor/mpdf/mpdf/src/WatermarkText.php:5
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/mpdf/mpdf/src/WatermarkText.php on line 5
+[13-Oct-2025 11:46:37 Asia/Jakarta] PHP Fatal error:  Trait "Mpdf\PsrLogAwareTrait\PsrLogAwareTrait" not found in /home/sipz1328/public_html/vendor/mpdf/mpdf/src/AssetFetcher.php on line 13
+[13-Oct-2025 11:49:21 Asia/Jakarta] PHP Fatal error:  Trait "Mpdf\Strict" not found in /home/sipz1328/public_html/vendor/mpdf/mpdf/src/Form.php on line 10
+[13-Oct-2025 11:49:23 Asia/Jakarta] PHP Fatal error:  Trait "setasign\Fpdi\FpdiTrait" not found in /home/sipz1328/public_html/vendor/mpdf/mpdf/src/FpdiTrait.php on line 25
+[13-Oct-2025 11:51:09 Asia/Jakarta] PHP Fatal error:  Trait "Mpdf\Strict" not found in /home/sipz1328/public_html/vendor/mpdf/mpdf/src/Mpdf.php on line 28
+[13-Oct-2025 11:51:15 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "Mpdf\MpdfException" not found in /home/sipz1328/public_html/vendor/mpdf/mpdf/src/MpdfImageException.php:5
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/mpdf/mpdf/src/MpdfImageException.php on line 5
+[13-Oct-2025 11:51:17 Asia/Jakarta] PHP Fatal error:  Trait "Mpdf\Strict" not found in /home/sipz1328/public_html/vendor/mpdf/mpdf/src/Otl.php on line 16
+[13-Oct-2025 11:52:09 Asia/Jakarta] PHP Fatal error:  Trait "Mpdf\PsrLogAwareTrait\PsrLogAwareTrait" not found in /home/sipz1328/public_html/vendor/mpdf/mpdf/src/SizeConverter.php on line 9
+[13-Oct-2025 11:52:15 Asia/Jakarta] PHP Fatal error:  Trait "Mpdf\Strict" not found in /home/sipz1328/public_html/vendor/mpdf/mpdf/src/TTFontFile.php on line 49
+[13-Oct-2025 11:52:18 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "Mpdf\TTFontFile" not found in /home/sipz1328/public_html/vendor/mpdf/mpdf/src/TTFontFileAnalysis.php:5
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/mpdf/mpdf/src/TTFontFileAnalysis.php on line 5
+[13-Oct-2025 11:52:23 Asia/Jakarta] PHP Fatal error:  Trait "Mpdf\Strict" not found in /home/sipz1328/public_html/vendor/mpdf/mpdf/src/Tag.php on line 10
+[13-Oct-2025 11:56:56 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Interface "Mpdf\Watermark" not found in /home/sipz1328/public_html/vendor/mpdf/mpdf/src/WatermarkImage.php:5
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/mpdf/mpdf/src/WatermarkImage.php on line 5
+[13-Oct-2025 11:56:58 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Interface "Mpdf\Watermark" not found in /home/sipz1328/public_html/vendor/mpdf/mpdf/src/WatermarkText.php:5
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/mpdf/mpdf/src/WatermarkText.php on line 5

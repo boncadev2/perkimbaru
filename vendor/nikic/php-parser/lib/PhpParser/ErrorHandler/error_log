@@ -1,0 +1,36 @@
+[03-Oct-2025 09:49:06 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Interface "PhpParser\ErrorHandler" not found in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/ErrorHandler/Collecting.php:13
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/ErrorHandler/Collecting.php on line 13
+[03-Oct-2025 09:49:06 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Interface "PhpParser\ErrorHandler" not found in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/ErrorHandler/Throwing.php:13
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/ErrorHandler/Throwing.php on line 13
+[08-Oct-2025 16:46:39 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Interface "PhpParser\ErrorHandler" not found in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/ErrorHandler/Collecting.php:13
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/ErrorHandler/Collecting.php on line 13
+[08-Oct-2025 16:46:39 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Interface "PhpParser\ErrorHandler" not found in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/ErrorHandler/Throwing.php:13
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/ErrorHandler/Throwing.php on line 13
+[08-Oct-2025 16:46:40 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Interface "PhpParser\ErrorHandler" not found in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/ErrorHandler/Collecting.php:13
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/ErrorHandler/Collecting.php on line 13
+[13-Oct-2025 12:02:30 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Interface "PhpParser\ErrorHandler" not found in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/ErrorHandler/Collecting.php:13
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/ErrorHandler/Collecting.php on line 13
+[13-Oct-2025 12:02:33 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Interface "PhpParser\ErrorHandler" not found in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/ErrorHandler/Throwing.php:13
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/ErrorHandler/Throwing.php on line 13
+[16-Nov-2025 11:52:15 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Interface "PhpParser\ErrorHandler" not found in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/ErrorHandler/Collecting.php:13
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/ErrorHandler/Collecting.php on line 13
+[16-Nov-2025 11:52:16 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Interface "PhpParser\ErrorHandler" not found in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/ErrorHandler/Throwing.php:13
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/nikic/php-parser/lib/PhpParser/ErrorHandler/Throwing.php on line 13

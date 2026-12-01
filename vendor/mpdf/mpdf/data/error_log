@@ -1,0 +1,28 @@
+[15-Mar-2025 20:01:36 Asia/Jakarta] PHP Warning:  Undefined array key "filename" in /home/sipz1328/public_html/vendor/mpdf/mpdf/data/out.php on line 5
+[15-Mar-2025 20:01:36 Asia/Jakarta] PHP Warning:  Undefined array key "opname" in /home/sipz1328/public_html/vendor/mpdf/mpdf/data/out.php on line 11
+[15-Mar-2025 20:01:36 Asia/Jakarta] PHP Warning:  Undefined array key "dest" in /home/sipz1328/public_html/vendor/mpdf/mpdf/data/out.php on line 12
+[03-Oct-2025 09:46:54 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Using $this when not in object context in /home/sipz1328/public_html/vendor/mpdf/mpdf/data/CJKdata.php:18
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/mpdf/mpdf/data/CJKdata.php on line 18
+[03-Oct-2025 09:47:42 Asia/Jakarta] PHP Warning:  Undefined array key "filename" in /home/sipz1328/public_html/vendor/mpdf/mpdf/data/out.php on line 5
+[03-Oct-2025 09:47:42 Asia/Jakarta] PHP Warning:  Undefined array key "opname" in /home/sipz1328/public_html/vendor/mpdf/mpdf/data/out.php on line 11
+[03-Oct-2025 09:47:42 Asia/Jakarta] PHP Warning:  Undefined array key "dest" in /home/sipz1328/public_html/vendor/mpdf/mpdf/data/out.php on line 12
+[08-Oct-2025 16:42:45 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Using $this when not in object context in /home/sipz1328/public_html/vendor/mpdf/mpdf/data/CJKdata.php:18
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/mpdf/mpdf/data/CJKdata.php on line 18
+[08-Oct-2025 16:42:46 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Using $this when not in object context in /home/sipz1328/public_html/vendor/mpdf/mpdf/data/CJKdata.php:18
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/mpdf/mpdf/data/CJKdata.php on line 18
+[08-Oct-2025 16:44:09 Asia/Jakarta] PHP Warning:  Undefined array key "filename" in /home/sipz1328/public_html/vendor/mpdf/mpdf/data/out.php on line 5
+[08-Oct-2025 16:44:09 Asia/Jakarta] PHP Warning:  Undefined array key "opname" in /home/sipz1328/public_html/vendor/mpdf/mpdf/data/out.php on line 11
+[08-Oct-2025 16:44:09 Asia/Jakarta] PHP Warning:  Undefined array key "dest" in /home/sipz1328/public_html/vendor/mpdf/mpdf/data/out.php on line 12
+[13-Oct-2025 11:37:11 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Using $this when not in object context in /home/sipz1328/public_html/vendor/mpdf/mpdf/data/CJKdata.php:18
+Stack trace:
+#0 {main}
+  thrown in /home/sipz1328/public_html/vendor/mpdf/mpdf/data/CJKdata.php on line 18
+[13-Oct-2025 11:45:53 Asia/Jakarta] PHP Warning:  Undefined array key "filename" in /home/sipz1328/public_html/vendor/mpdf/mpdf/data/out.php on line 5
+[13-Oct-2025 11:45:53 Asia/Jakarta] PHP Warning:  Undefined array key "opname" in /home/sipz1328/public_html/vendor/mpdf/mpdf/data/out.php on line 11
+[13-Oct-2025 11:45:53 Asia/Jakarta] PHP Warning:  Undefined array key "dest" in /home/sipz1328/public_html/vendor/mpdf/mpdf/data/out.php on line 12
