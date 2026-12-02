@@ -64,7 +64,7 @@ class PsuModel extends CI_Model {
         $sql = "SELECT k.id, k.id_kec, k.nama_kecamatan, k.polygon_coordinates, k.luas_m2, k.deskripsi, k.created_at,
                        (SELECT COUNT(*) FROM psu_desa d WHERE d.id_kec = k.id_kec) AS total_desa,
                        (SELECT COUNT(*) FROM psu_sarana s 
-                        INNER JOIN psu_desa d ON (s.desa_id = d.id OR s.desa_id = d.id_desa) 
+                        INNER JOIN psu_desa d ON s.desa_id = d.id_desa 
                         WHERE d.id_kec = k.id_kec) AS total_sarana
                 FROM psu_kecamatan k
                 ORDER BY k.nama_kecamatan ASC";
@@ -134,9 +134,9 @@ class PsuModel extends CI_Model {
 
     public function getDesaList($idKec = null) {
         $sql = "SELECT d.id, d.id_kec, d.nama_kecamatan, d.id_desa, d.nama_desa, d.polygon_coordinates, d.luas_m2, d.deskripsi, d.created_at,
-                       (SELECT COUNT(*) FROM psu_sarana s WHERE (s.desa_id = d.id OR s.desa_id = d.id_desa)) AS total_sarana,
-                       (SELECT COUNT(*) FROM psu_sarana s WHERE (s.desa_id = d.id OR s.desa_id = d.id_desa) AND s.jenis_sarana = 'JALAN') AS total_jalan,
-                       (SELECT COUNT(*) FROM psu_sarana s WHERE (s.desa_id = d.id OR s.desa_id = d.id_desa) AND s.jenis_sarana = 'DRAINASE') AS total_drainase
+                       (SELECT COUNT(*) FROM psu_sarana s WHERE s.desa_id = d.id_desa) AS total_sarana,
+                       (SELECT COUNT(*) FROM psu_sarana s WHERE s.desa_id = d.id_desa AND s.jenis_sarana = 'JALAN') AS total_jalan,
+                       (SELECT COUNT(*) FROM psu_sarana s WHERE s.desa_id = d.id_desa AND s.jenis_sarana = 'DRAINASE') AS total_drainase
                 FROM psu_desa d ";
         
         if ($idKec !== null && $idKec !== '') {
@@ -148,7 +148,9 @@ class PsuModel extends CI_Model {
     }
 
     public function getDesaById($id) {
-        return $this->db->where('id', $id)->or_where('id_desa', $id)->get('psu_desa')->row();
+        $row = $this->db->where('id_desa', $id)->get('psu_desa')->row();
+        if ($row) return $row;
+        return $this->db->where('id', $id)->get('psu_desa')->row();
     }
 
     public function saveDesa($data) {
@@ -188,7 +190,7 @@ class PsuModel extends CI_Model {
                            COALESCE(d.id_kec, 0) AS id_kec,
                            COALESCE(k.nama_kecamatan, d.nama_kecamatan, '-') AS nama_kecamatan");
         $this->db->from('psu_sarana s');
-        $this->db->join('psu_desa d', '(s.desa_id = d.id OR s.desa_id = d.id_desa)', 'left');
+        $this->db->join('psu_desa d', 's.desa_id = d.id_desa', 'left');
         $this->db->join('psu_kecamatan k', 'd.id_kec = k.id_kec', 'left');
 
         if (!empty($jenis)) {
@@ -210,6 +212,7 @@ class PsuModel extends CI_Model {
             $this->db->where('s.kondisi', $kondisi);
         }
 
+        $this->db->group_by('s.id');
         $this->db->order_by('s.id', 'DESC');
         return $this->db->get()->result();
     }
@@ -220,7 +223,7 @@ class PsuModel extends CI_Model {
                            COALESCE(d.id_kec, 0) AS id_kec,
                            COALESCE(k.nama_kecamatan, d.nama_kecamatan, '-') AS nama_kecamatan");
         $this->db->from('psu_sarana s');
-        $this->db->join('psu_desa d', '(s.desa_id = d.id OR s.desa_id = d.id_desa)', 'left');
+        $this->db->join('psu_desa d', 's.desa_id = d.id_desa', 'left');
         $this->db->join('psu_kecamatan k', 'd.id_kec = k.id_kec', 'left');
         $this->db->where('s.id', $id);
         return $this->db->get()->row();
@@ -321,7 +324,7 @@ class PsuModel extends CI_Model {
                 if (!empty($ids)) {
                     $r->related_sarana_list = $this->db->select("s.id, s.nama_sarana, s.jenis_sarana, s.desa_id, s.panjang_meter, s.panjang_penanganan, s.kondisi_eksisting, s.kondisi, s.status_asset, COALESCE(d.nama_desa, '-') as nama_desa")
                                                       ->from('psu_sarana s')
-                                                      ->join('psu_desa d', '(s.desa_id = d.id OR s.desa_id = d.id_desa)', 'left')
+                                                      ->join('psu_desa d', 's.desa_id = d.id_desa', 'left')
                                                       ->where_in('s.id', $ids)
                                                       ->get()
                                                       ->result();
@@ -574,7 +577,7 @@ class PsuModel extends CI_Model {
 
         $this->db->select("s.id, s.nama_sarana, s.jenis_sarana, s.rt, s.rw, s.panjang_meter, s.lebar_meter, s.panjang_penanganan, s.lebar_penanganan, s.luas_m2, s.kondisi_eksisting, s.kondisi, s.status_asset, s.kode_paket, s.nama_paket, s.desa_id, s.koordinat_polyline, COALESCE(d.nama_desa, '-') as nama_desa")
                  ->from('psu_sarana s')
-                 ->join('psu_desa d', '(s.desa_id = d.id OR s.desa_id = d.id_desa)', 'left')
+                 ->join('psu_desa d', 's.desa_id = d.id_desa', 'left')
                  ->where('s.id !=', (int)$saranaId);
 
         // Utamakan sarana dalam desa yang sama, atau kecamatan yang sama
@@ -711,20 +714,17 @@ class PsuModel extends CI_Model {
                            COALESCE(d.id_kec, 0) AS id_kec,
                            COALESCE(k.nama_kecamatan, d.nama_kecamatan, '-') AS nama_kecamatan");
         $this->db->from('psu_sarana s');
-        $this->db->join('psu_desa d', '(s.desa_id = d.id OR s.desa_id = d.id_desa)', 'left');
+        $this->db->join('psu_desa d', 's.desa_id = d.id_desa', 'left');
         $this->db->join('psu_kecamatan k', 'd.id_kec = k.id_kec', 'left');
 
-        $this->db->group_start();
-        $this->db->where('d.id', (int)$desaId);
-        $this->db->or_where('d.id_desa', (int)$desaId);
-        $this->db->or_where('s.desa_id', (int)$desaId);
-        $this->db->group_end();
+        $this->db->where('s.desa_id', (int)$desaId);
 
         if (!empty($jenis)) {
             $this->db->where('s.jenis_sarana', strtoupper($jenis));
         }
 
         $this->db->order_by('s.jenis_sarana', 'ASC');
+        $this->db->group_by('s.id');
         $this->db->order_by('s.id', 'DESC');
         return $this->db->get()->result();
     }
@@ -748,7 +748,7 @@ class PsuModel extends CI_Model {
                 SUM(CASE WHEN s.kondisi = 'Baik' THEN 1 ELSE 0 END) AS kondisi_baik,
                 SUM(CASE WHEN s.kondisi LIKE '%Rusak%' THEN 1 ELSE 0 END) AS kondisi_rusak
             FROM psu_sarana s
-            LEFT JOIN psu_desa d ON (s.desa_id = d.id OR s.desa_id = d.id_desa)
+            LEFT JOIN psu_desa d ON s.desa_id = d.id_desa
             WHERE d.id = " . (int)$desaId . " OR d.id_desa = " . (int)$desaId . " OR s.desa_id = " . (int)$desaId;
         $row = $this->db->query($sql)->row();
 
@@ -806,7 +806,7 @@ class PsuModel extends CI_Model {
                            COALESCE(d.id_kec, 0) AS id_kec,
                            COALESCE(k.nama_kecamatan, d.nama_kecamatan, '-') AS nama_kecamatan");
         $this->db->from('psu_sarana s');
-        $this->db->join('psu_desa d', '(s.desa_id = d.id OR s.desa_id = d.id_desa)', 'left');
+        $this->db->join('psu_desa d', 's.desa_id = d.id_desa', 'left');
         $this->db->join('psu_kecamatan k', 'd.id_kec = k.id_kec', 'left');
         $this->db->where('s.koordinat_polyline IS NOT NULL', null, false);
         $this->db->where('s.koordinat_polyline !=', '');
@@ -986,7 +986,7 @@ class PsuModel extends CI_Model {
         $this->db->from('psu_paket p');
         $this->db->join('psu_sarana_riwayat r', '(r.paket_id = p.id OR (r.kode_paket IS NOT NULL AND r.kode_paket = p.kode_paket))', 'left');
         $this->db->join('psu_sarana s', 'r.sarana_id = s.id', 'left');
-        $this->db->join('psu_desa d', '(s.desa_id = d.id OR s.desa_id = d.id_desa)', 'left');
+        $this->db->join('psu_desa d', 's.desa_id = d.id_desa', 'left');
         $this->db->join('psu_kecamatan k', 'd.id_kec = k.id_kec', 'left');
 
         if (!empty($filters['tahun'])) {
@@ -1364,7 +1364,7 @@ class PsuModel extends CI_Model {
                                    COALESCE(k.nama_kecamatan, d.nama_kecamatan, '-') as nama_kecamatan")
                           ->from('psu_sarana_riwayat r')
                           ->join('psu_sarana s', 'r.sarana_id = s.id', 'left')
-                          ->join('psu_desa d', '(s.desa_id = d.id OR s.desa_id = d.id_desa)', 'left')
+                          ->join('psu_desa d', 's.desa_id = d.id_desa', 'left')
                           ->join('psu_kecamatan k', 'd.id_kec = k.id_kec', 'left')
                           ->where('(r.paket_id = ' . (int)$paket->id . ' OR r.kode_paket = ' . $this->db->escape($paket->kode_paket) . ')', null, false)
                           ->order_by('r.id', 'ASC')

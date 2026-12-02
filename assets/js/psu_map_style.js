@@ -533,4 +533,45 @@
         }
     } catch(e) {}
 
+    // Auto-add Fullscreen button to every Leaflet map on PSU pages
+    if (typeof L !== 'undefined' && L.Map && L.Control) {
+        L.Map.addInitHook(function() {
+            var map = this;
+            if (map._psuFullscreenAdded) return;
+            map._psuFullscreenAdded = true;
+            var FullscreenCtrl = L.Control.extend({
+                options: { position: 'topleft' },
+                onAdd: function() {
+                    var container = L.DomUtil.create('div', 'leaflet-bar leaflet-control');
+                    var btn = L.DomUtil.create('a', '', container);
+                    btn.href = '#';
+                    btn.title = 'Layar Penuh';
+                    btn.innerHTML = '<i class="la la-expand" style="font-size:16px;line-height:30px;"></i>';
+                    L.DomEvent.disableClickPropagation(container);
+                    L.DomEvent.on(btn, 'click', function(e) {
+                        L.DomEvent.preventDefault(e);
+                        var el = map.getContainer();
+                        if (!document.fullscreenElement) {
+                            if (el.requestFullscreen) el.requestFullscreen();
+                            else if (el.webkitRequestFullscreen) el.webkitRequestFullscreen();
+                        } else {
+                            if (document.exitFullscreen) document.exitFullscreen();
+                            else if (document.webkitExitFullscreen) document.webkitExitFullscreen();
+                        }
+                    });
+                    document.addEventListener('fullscreenchange', function() {
+                        var isFs = (document.fullscreenElement === map.getContainer());
+                        btn.innerHTML = isFs
+                            ? '<i class="la la-compress" style="font-size:16px;line-height:30px;"></i>'
+                            : '<i class="la la-expand" style="font-size:16px;line-height:30px;"></i>';
+                        btn.title = isFs ? 'Keluar Layar Penuh' : 'Layar Penuh';
+                        setTimeout(function() { map.invalidateSize(); }, 200);
+                    });
+                    return container;
+                }
+            });
+            map.addControl(new FullscreenCtrl());
+        });
+    }
+
 })(typeof window !== 'undefined' ? window : (typeof global !== 'undefined' ? global : this));

@@ -1134,7 +1134,7 @@
                                 <select class="form-control form-control-sm" name="desa_id" id="sarana_desa_id" required>
                                     <option value="">-- Pilih Desa Lokasi Saluran --</option>
                                     <?php if (!empty($desa_list)): foreach ($desa_list as $d): ?>
-                                        <option value="<?= $d->id ?: $d->id_desa ?>" data-poly='<?= htmlspecialchars($d->polygon_coordinates ?? "") ?>'>
+                                        <option value="<?= $d->id_desa ?: $d->id ?>" data-poly='<?= htmlspecialchars($d->polygon_coordinates ?? "") ?>'>
                                             <?= htmlspecialchars($d->nama_desa) ?> (Kec. <?= htmlspecialchars($d->nama_kecamatan) ?>)
                                         </option>
                                     <?php endforeach; endif; ?>

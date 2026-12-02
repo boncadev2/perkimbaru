@@ -1166,6 +1166,58 @@
                         <div id="listPembagianDanaDpa"></div>
                     </div>
 
+                    <!-- KOTAK INFORMASI KONTRAK & PENYEDIA JASA (MUNCUL OTOMATIS SAAT TAHAP REALISASI) -->
+                    <div id="containerKontrakRealisasi" class="card border rounded mb-3 bg-white shadow-sm" style="display: none; border-color: #10b981 !important;">
+                        <div class="card-header bg-light py-2 px-3 d-flex justify-content-between align-items-center" style="border-bottom: 1px solid #a7f3d0;">
+                            <span class="font-weight-bold text-dark small">
+                                <i class="la la-file-text-o text-success mr-1 font-weight-bold" style="font-size: 15px;"></i> Informasi Kontrak & Penyedia Jasa (Rekanan)
+                            </span>
+                            <span class="badge badge-success text-white font-weight-bold"><i class="la la-check mr-1"></i> Data Kontrak</span>
+                        </div>
+                        <div class="card-body p-3 bg-light">
+                            <div class="row">
+                                <div class="col-md-6">
+                                    <div class="form-group p-0 mb-2">
+                                        <label class="font-weight-bold small text-dark">Penyedia Jasa / Pelaksana (CV / PT)</label>
+                                        <input type="text" class="form-control form-control-sm" name="penyedia_jasa" id="riwayat_penyedia_jasa" placeholder="Contoh: CV. Mandiri Jaya Abadi">
+                                    </div>
+                                </div>
+                                <div class="col-md-6">
+                                    <div class="form-group p-0 mb-2">
+                                        <label class="font-weight-bold small text-dark">Nomor Surat Perjanjian / Kontrak (SPK)</label>
+                                        <input type="text" class="form-control form-control-sm" name="nomor_kontrak" id="riwayat_nomor_kontrak" placeholder="Contoh: 600/DPKPP-PSU/SPK/2026/012">
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="row">
+                                <div class="col-md-4">
+                                    <div class="form-group p-0 mb-2">
+                                        <label class="font-weight-bold small text-dark">Tanggal Kontrak</label>
+                                        <input type="date" class="form-control form-control-sm" name="tanggal_kontrak" id="riwayat_tanggal_kontrak">
+                                    </div>
+                                </div>
+                                <div class="col-md-4">
+                                    <div class="form-group p-0 mb-2">
+                                        <label class="font-weight-bold small text-dark">Nilai Kontrak (Rp)</label>
+                                        <div class="input-group input-group-sm">
+                                            <div class="input-group-prepend"><span class="input-group-text bg-white">Rp</span></div>
+                                            <input type="text" class="form-control form-control-sm" name="nilai_kontrak" id="riwayat_nilai_kontrak" placeholder="Kosongkan jika sama dgn pagu">
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-md-4">
+                                    <div class="form-group p-0 mb-2">
+                                        <label class="font-weight-bold small text-dark">Waktu Pelaksanaan (Hari)</label>
+                                        <div class="input-group input-group-sm">
+                                            <input type="number" class="form-control form-control-sm" name="waktu_pelaksanaan" id="riwayat_waktu_pelaksanaan" placeholder="Contoh: 90">
+                                            <div class="input-group-append"><span class="input-group-text bg-white">hari</span></div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
                     <!-- FOTO DOKUMENTASI -->
                     <div class="form-group p-0 mb-2">
                         <label class="font-weight-bold small d-flex justify-content-between align-items-center mb-1">
@@ -1241,7 +1293,7 @@
             </div>
             <form id="formTambahSarana" novalidate enctype="multipart/form-data">
                 <input type="hidden" name="id" id="sarana_id" value="">
-                <input type="hidden" name="desa_id" value="<?= ($desa->id ?: $desa->id_desa) ?>">
+                <input type="hidden" name="desa_id" value="<?= ($desa->id_desa ?: $desa->id) ?>">
                 <div class="modal-body p-3">
                     <div class="row">
                         <!-- KOLOM INPUT FORM -->
@@ -2618,6 +2670,7 @@ $(document).ready(function() {
 
     $('#formTambahSarana').on('submit', function(e) {
         e.preventDefault();
+        if ($(this).data('submitting')) return false;
         var poly = $('#sarana_polyline').val();
         if (!poly) {
             Swal.fire('Perhatian', 'Silakan gambar garis koordinat sarana pada peta terlebih dahulu (minimal 2 titik)!', 'warning');
@@ -2706,6 +2759,7 @@ $(document).ready(function() {
             }
         }
 
+        $('#formTambahSarana').data('submitting', true);
         var btn = $('#btnSubmitSarana').prop('disabled', true).html('<i class="la la-spinner la-spin"></i> Menyimpan...');
         var formData = new FormData(this);
 
@@ -5252,6 +5306,7 @@ $(document).ready(function() {
             $('#alertRealisasiOtomatis').hide();
             $('#containerSplitRuasParsial').hide();
             $('.box-split-rel').hide();
+            $('#containerKontrakRealisasi').slideUp(150);
             var curCode = $('#riwayat_kode_paket').val();
             if (curCode && curCode.startsWith('PKT-')) {
                 $('#riwayat_kode_paket').val(curCode.replace('PKT-', 'RENC-'));
@@ -5260,6 +5315,7 @@ $(document).ready(function() {
             if (currentModalPlanData) {
                 $('#alertRealisasiOtomatis').show();
             }
+            $('#containerKontrakRealisasi').slideDown(150);
             updateNoticePrimary();
             $('.card-related-item').each(function() {
                 var cId = $(this).data('id');

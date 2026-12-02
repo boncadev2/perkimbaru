@@ -238,7 +238,7 @@
                                 </div>
                                 <div class="flex-grow-1 min-w-0" style="min-width: 0;">
                                     <p class="card-category text-muted mb-1 small font-weight-bold text-uppercase" style="font-size: 11px; letter-spacing: 0.5px;" title="Sarana Jalan">Sarana Jalan</p>
-                                    <div class="psu-num"><?= $summary['total_jalan'] ?><small>Sarana</small></div>
+                                    <div class="psu-num"><?= $summary['total_jalan'] ?> <small>Sarana</small></div>
                                 </div>
                             </div>
                             <div class="mt-2" style="font-size: 12.5px; line-height: 1.6;">
@@ -434,7 +434,7 @@
                                                 <?php $no = 1; foreach ($desa_list as $desa): 
                                                     $hasPoly = !empty($desa->polygon_coordinates) && strlen($desa->polygon_coordinates) > 10;
                                                     $luasHa = $desa->luas_m2 > 0 ? number_format($desa->luas_m2 / 10000, 2) . ' Ha' : '-';
-                                                    $desaUrl = base_url('psu/desa/' . ($desa->id ?: $desa->id_desa));
+                                                    $desaUrl = base_url('psu/desa/' . ($desa->id_desa ?: $desa->id));
                                                 ?>
                                                     <tr class="row-desa-click" data-url="<?= $desaUrl ?>" style="cursor: pointer;" title="Klik untuk membuka inventarisasi PSU Desa <?= htmlspecialchars($desa->nama_desa) ?>">
                                                         <td class="text-center align-middle"><?= $no++ ?></td>
@@ -561,6 +561,18 @@
 
                 <!-- Status Info Bar di pojok kiri bawah peta -->
                 <div id="previewMapInfoBar" class="position-absolute bg-white px-3 py-2 rounded shadow border small" style="bottom: 25px; left: 15px; z-index: 1000; max-width: 85%; display: none;"></div>
+
+                <!-- Floating Panel List & Check/Uncheck Delineasi Desa (saat preview Kecamatan) -->
+                <div id="previewDesaDelineasiPanel" class="position-absolute bg-white rounded shadow border" style="top: 55px; right: 12px; z-index: 1000; width: 250px; max-height: 440px; display: none; font-size: 12px;">
+                    <div class="px-2 py-2 border-bottom bg-light d-flex justify-content-between align-items-center">
+                        <span class="font-weight-bold text-dark"><i class="la la-layer-group text-success mr-1"></i> Delineasi Desa (<span id="countDesaDelineasi">0</span>)</span>
+                        <div class="custom-control custom-checkbox mb-0">
+                            <input type="checkbox" class="custom-control-input" id="chkAllDesaDelineasi" checked>
+                            <label class="custom-control-label small font-weight-bold" for="chkAllDesaDelineasi" style="cursor: pointer;">Semua</label>
+                        </div>
+                    </div>
+                    <div id="listDesaDelineasiCheckboxes" class="p-2" style="max-height: 380px; overflow-y: auto;"></div>
+                </div>
             </div>
             <div class="modal-footer bg-light py-2 px-3 d-flex justify-content-between align-items-center">
                 <div id="previewMapFooterAction" class="d-flex align-items-center" style="gap: 6px;"></div>
@@ -1859,6 +1871,45 @@ $(document).ready(function() {
         $('#modalPreviewMap').modal('hide');
     });
 
+    var previewDesaLayers = {};
+    var allDesaDelineasiData = [
+        <?php if (!empty($desa_list)): foreach ($desa_list as $d): if (!empty($d->polygon_coordinates)): ?>
+        {
+            id_desa: <?= (int)$d->id_desa ?>,
+            kecamatan_id: <?= (int)$d->id_kec ?>,
+            nama_desa: <?= json_encode($d->nama_desa) ?>,
+            koordinat_polygon: <?= json_encode($d->polygon_coordinates) ?>
+        },
+        <?php endif; endforeach; endif; ?>
+    ];
+
+    $(document).on('change', '.chk-desa-delineasi', function() {
+        var dId = $(this).data('desa-id');
+        var layer = previewDesaLayers[dId];
+        if (layer && previewMap) {
+            if ($(this).is(':checked')) {
+                layer.addTo(previewMap);
+            } else {
+                previewMap.removeLayer(layer);
+            }
+        }
+        var total = $('.chk-desa-delineasi').length;
+        var checked = $('.chk-desa-delineasi:checked').length;
+        $('#chkAllDesaDelineasi').prop('checked', total > 0 && total === checked);
+    });
+
+    $(document).on('change', '#chkAllDesaDelineasi', function() {
+        var isChecked = $(this).is(':checked');
+        $('.chk-desa-delineasi').prop('checked', isChecked).each(function() {
+            var dId = $(this).data('desa-id');
+            var layer = previewDesaLayers[dId];
+            if (layer && previewMap) {
+                if (isChecked) layer.addTo(previewMap);
+                else previewMap.removeLayer(layer);
+            }
+        });
+    });
+
     $(document).on('click', '.btn-preview-poly', function(e) {
         e.preventDefault();
         e.stopPropagation();
@@ -1946,6 +1997,12 @@ $(document).ready(function() {
             layerGroupDelineasi.clearLayers();
             layerGroupJalan.clearLayers();
             layerGroupDrainase.clearLayers();
+            $.each(previewDesaLayers, function(_, lyr) {
+                if (previewMap && previewMap.hasLayer(lyr)) previewMap.removeLayer(lyr);
+            });
+            previewDesaLayers = {};
+            $('#previewDesaDelineasiPanel').hide();
+            $('#listDesaDelineasiCheckboxes').empty();
             syncPreviewFilterButtons();
 
             var bounds = L.latLngBounds([]);
@@ -1974,6 +2031,47 @@ $(document).ready(function() {
                     }
                 } catch (err) {
                     console.error("Gagal parse koordinat polygon:", err);
+                }
+            }
+
+            // 1b. Jika tipe Kecamatan, tampilkan juga delineasi Desa yang sudah ada beserta list checkbox
+            if (type === 'Kecamatan' && currentPreviewData && currentPreviewData.idKec) {
+                var kecIdTarget = parseInt(currentPreviewData.idKec, 10);
+                var matchingDesas = allDesaDelineasiData.filter(function(item) {
+                    return parseInt(item.kecamatan_id, 10) === kecIdTarget;
+                });
+                if (matchingDesas.length > 0) {
+                    $('#countDesaDelineasi').text(matchingDesas.length);
+                    $('#chkAllDesaDelineasi').prop('checked', true);
+                    var listHtml = '';
+                    matchingDesas.forEach(function(dItem) {
+                        try {
+                            var dCoords = typeof dItem.koordinat_polygon === 'string' ? JSON.parse(dItem.koordinat_polygon) : dItem.koordinat_polygon;
+                            if (Array.isArray(dCoords) && dCoords.length >= 3) {
+                                var dLatLngs = dCoords.map(function(pt) { return [pt[1], pt[0]]; });
+                                var dLayer = L.polygon(dLatLngs, {
+                                    color: '#059669',
+                                    weight: 2,
+                                    dashArray: '4, 4',
+                                    fillColor: '#10b981',
+                                    fillOpacity: 0.16
+                                }).addTo(previewMap);
+                                dLayer.bindPopup('<strong>Desa ' + dItem.nama_desa + '</strong><br><span class="badge badge-success mt-1">Delineasi Desa</span>');
+                                previewDesaLayers[dItem.id_desa] = dLayer;
+                                bounds.extend(dLayer.getBounds());
+                                hasValidPoly = true;
+
+                                listHtml += '<div class="custom-control custom-checkbox mb-1">' +
+                                    '<input type="checkbox" class="custom-control-input chk-desa-delineasi" id="chkDesaDel_' + dItem.id_desa + '" data-desa-id="' + dItem.id_desa + '" checked>' +
+                                    '<label class="custom-control-label small text-dark" for="chkDesaDel_' + dItem.id_desa + '" style="cursor: pointer;">' + dItem.nama_desa + '</label>' +
+                                '</div>';
+                            }
+                        } catch (e) {}
+                    });
+                    if (listHtml) {
+                        $('#listDesaDelineasiCheckboxes').html(listHtml);
+                        $('#previewDesaDelineasiPanel').show();
+                    }
                 }
             }
 

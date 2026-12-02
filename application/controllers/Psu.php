@@ -129,9 +129,9 @@ class Psu extends CI_Controller {
      * Export Data Wilayah (Kecamatan / Desa) dengan Pilihan Kolom Dinamis
      */
     public function export_wilayah() {
-        $tipe = strtolower(trim($this->input->post('tipe_wilayah') ?: 'kecamatan'));
+        $tipe = strtolower(trim((string)$this->input->post('tipe_wilayah') ?: 'kecamatan'));
         $selectedColumns = $this->input->post('kolom');
-        $format = strtolower(trim($this->input->post('format') ?: 'xlsx'));
+        $format = strtolower(trim((string)$this->input->post('format') ?: 'xlsx'));
         $filterIdKec = $this->input->post('filter_id_kec');
 
         if (!is_array($selectedColumns) || empty($selectedColumns)) {
@@ -525,9 +525,9 @@ class Psu extends CI_Controller {
             show_404();
         }
 
-        $filterJenis = trim($this->input->post('filter_jenis') ?: '');
-        $filterStatusAsset = trim($this->input->post('filter_status_asset') ?: '');
-        $format = strtolower(trim($this->input->post('format') ?: 'xlsx'));
+        $filterJenis = trim((string)$this->input->post('filter_jenis') ?: '');
+        $filterStatusAsset = trim((string)$this->input->post('filter_status_asset') ?: '');
+        $format = strtolower(trim((string)$this->input->post('format') ?: 'xlsx'));
         $selectedColumns = $this->input->post('kolom');
 
         if (!is_array($selectedColumns) || empty($selectedColumns)) {
@@ -842,7 +842,7 @@ class Psu extends CI_Controller {
             'id_desa'      => $this->input->post('id_desa') ?: $this->input->get('id_desa', true)
         ];
 
-        $format = strtolower(trim($this->input->post('format') ?: $this->input->get('format') ?: 'xlsx'));
+        $format = strtolower(trim((string)$this->input->post('format') ?: $this->input->get('format') ?: 'xlsx'));
         $selectedColumns = $this->input->post('kolom');
 
         if (!is_array($selectedColumns) || empty($selectedColumns)) {
@@ -1182,8 +1182,8 @@ class Psu extends CI_Controller {
         $data = $this->getCommonData();
         $data['desa'] = $desa;
         $data['title'] = 'Daftar Inventarisasi PSU Desa ' . $desa->nama_desa;
-        $data['sarana_list'] = $this->PsuModel->getSaranaByDesa($desa->id ?: $desa->id_desa);
-        $data['desa_summary'] = $this->PsuModel->getSummaryStatsByDesa($desa->id ?: $desa->id_desa);
+        $data['sarana_list'] = $this->PsuModel->getSaranaByDesa($desa->id_desa ?: $desa->id);
+        $data['desa_summary'] = $this->PsuModel->getSummaryStatsByDesa($desa->id_desa ?: $desa->id);
         $data['desa_list'] = $this->PsuModel->getDesaList();
 
         $this->load->view('_partials/header');
@@ -1468,10 +1468,10 @@ class Psu extends CI_Controller {
 
     public function simpanKecamatan() {
         $idKec = (int)$this->input->post('id_kec');
-        $namaKec = trim($this->input->post('nama_kecamatan'));
-        $polygon = trim($this->input->post('polygon_coordinates'));
+        $namaKec = trim((string)$this->input->post('nama_kecamatan'));
+        $polygon = trim((string)$this->input->post('polygon_coordinates'));
         $luasM2 = (float)$this->input->post('luas_m2');
-        $deskripsi = trim($this->input->post('deskripsi'));
+        $deskripsi = trim((string)$this->input->post('deskripsi'));
 
         if (empty($idKec) || empty($namaKec)) {
             $this->output
@@ -1510,12 +1510,12 @@ class Psu extends CI_Controller {
 
     public function simpanDesa() {
         $idKec = (int)$this->input->post('id_kec');
-        $namaKec = trim($this->input->post('nama_kecamatan'));
+        $namaKec = trim((string)$this->input->post('nama_kecamatan'));
         $idDesa = (int)$this->input->post('id_desa');
-        $namaDesa = trim($this->input->post('nama_desa'));
-        $polygon = trim($this->input->post('polygon_coordinates'));
+        $namaDesa = trim((string)$this->input->post('nama_desa'));
+        $polygon = trim((string)$this->input->post('polygon_coordinates'));
         $luasM2 = (float)$this->input->post('luas_m2');
-        $deskripsi = trim($this->input->post('deskripsi'));
+        $deskripsi = trim((string)$this->input->post('deskripsi'));
 
         if (empty($idDesa) || empty($namaDesa)) {
             $this->output
@@ -1602,11 +1602,11 @@ class Psu extends CI_Controller {
     public function simpanSarana() {
         $id          = (int)$this->input->post('id');
         $desaId      = (int)$this->input->post('desa_id');
-        $jenisSarana = strtoupper(trim($this->input->post('jenis_sarana')));
-        $namaSarana  = trim($this->input->post('nama_sarana'));
-        $polyline    = trim($this->input->post('koordinat_polyline'));
-        $rt          = trim($this->input->post('rt'));
-        $rw          = trim($this->input->post('rw'));
+        $jenisSarana = strtoupper(trim((string)$this->input->post('jenis_sarana')));
+        $namaSarana  = trim((string)$this->input->post('nama_sarana'));
+        $polyline    = trim((string)$this->input->post('koordinat_polyline'));
+        $rt          = trim((string)$this->input->post('rt'));
+        $rw          = trim((string)$this->input->post('rw'));
 
         if (empty($desaId) || empty($jenisSarana) || empty($polyline)) {
             $this->output
@@ -1701,7 +1701,7 @@ class Psu extends CI_Controller {
             $luasM2     = 0;
         }
 
-        $kondisiEksisting = trim($this->input->post('kondisi_eksisting'));
+        $kondisiEksisting = trim((string)$this->input->post('kondisi_eksisting'));
         if (empty($kondisiEksisting)) {
             $this->output
                  ->set_content_type('application/json')
@@ -1712,8 +1712,8 @@ class Psu extends CI_Controller {
             return;
         }
 
-        $jenisJalan = $jenisSarana == 'JALAN' ? trim($this->input->post('jenis_jalan')) : '';
-        $ketebalan  = $jenisSarana == 'JALAN' ? trim($this->input->post('ketebalan')) : '';
+        $jenisJalan = $jenisSarana == 'JALAN' ? trim((string)$this->input->post('jenis_jalan')) : '';
+        $ketebalan  = $jenisSarana == 'JALAN' ? trim((string)$this->input->post('ketebalan')) : '';
         if ($jenisSarana == 'JALAN' && stripos($kondisiEksisting, 'belum') === false) {
             if (empty($jenisJalan)) {
                 $this->output
@@ -1735,7 +1735,7 @@ class Psu extends CI_Controller {
             }
         }
 
-        $jenisSaluran = $jenisSarana == 'DRAINASE' ? trim($this->input->post('jenis_saluran')) : '';
+        $jenisSaluran = $jenisSarana == 'DRAINASE' ? trim((string)$this->input->post('jenis_saluran')) : '';
         if ($jenisSarana == 'DRAINASE' && $kondisiEksisting == 'Terbangun' && empty($jenisSaluran)) {
             $this->output
                  ->set_content_type('application/json')
@@ -1746,9 +1746,9 @@ class Psu extends CI_Controller {
             return;
         }
 
-        $tahunBangun      = trim($this->input->post('tahun_bangun'));
-        $sumberDana       = trim($this->input->post('sumber_dana'));
-        $jumlahDana       = trim($this->input->post('jumlah_dana'));
+        $tahunBangun      = trim((string)$this->input->post('tahun_bangun'));
+        $sumberDana       = trim((string)$this->input->post('sumber_dana'));
+        $jumlahDana       = trim((string)$this->input->post('jumlah_dana'));
 
         $isBelumJalan = ($jenisSarana == 'JALAN' && stripos($kondisiEksisting, 'belum') !== false);
         $isBelumDrainase = ($jenisSarana == 'DRAINASE' && (stripos($kondisiEksisting, 'belum') !== false || stripos($kondisiEksisting, 'tanah') !== false));
@@ -1786,10 +1786,10 @@ class Psu extends CI_Controller {
 
         $cleanDana = (int)preg_replace('/[^0-9]/', '', (string)$jumlahDana);
         $jumlahDanaInt = (!$isBelumJalan && !$isBelumDrainase) ? $cleanDana : 0;
-        $kondisi          = trim($this->input->post('kondisi') ?: 'Baik');
-        $jenisJalan       = $jenisSarana == 'JALAN' ? trim($this->input->post('jenis_jalan')) : '';
-        $ketebalan        = $jenisSarana == 'JALAN' ? trim($this->input->post('ketebalan')) : '';
-        $tipeSaluran      = $jenisSarana == 'DRAINASE' ? trim($this->input->post('tipe_saluran')) : '';
+        $kondisi          = trim((string)$this->input->post('kondisi') ?: 'Baik');
+        $jenisJalan       = $jenisSarana == 'JALAN' ? trim((string)$this->input->post('jenis_jalan')) : '';
+        $ketebalan        = $jenisSarana == 'JALAN' ? trim((string)$this->input->post('ketebalan')) : '';
+        $tipeSaluran      = $jenisSarana == 'DRAINASE' ? trim((string)$this->input->post('tipe_saluran')) : '';
 
         if ($jenisSarana == 'JALAN' && stripos($kondisiEksisting, 'belum') !== false) {
             $tahunBangun   = '';
@@ -1801,7 +1801,7 @@ class Psu extends CI_Controller {
         } elseif ($jenisSarana == 'DRAINASE') {
             $jenisJalan = '';
             $ketebalan  = '';
-            $jenisSaluran = trim($this->input->post('jenis_saluran')) ?: $tipeSaluran;
+            $jenisSaluran = trim((string)$this->input->post('jenis_saluran')) ?: $tipeSaluran;
             if (stripos($kondisiEksisting, 'belum') !== false) {
                 $tahunBangun   = '';
                 $sumberDana    = '';
@@ -1831,8 +1831,8 @@ class Psu extends CI_Controller {
             'desa_id'            => $desaId,
             'jenis_sarana'       => $jenisSarana,
             'nama_sarana'        => !empty($namaSarana) ? $namaSarana : ($jenisSarana == 'JALAN' ? 'Ruas Jalan' : 'Saluran Drainase'),
-            'rt'                 => trim($this->input->post('rt')),
-            'rw'                 => trim($this->input->post('rw')),
+            'rt'                 => trim((string)$this->input->post('rt')),
+            'rw'                 => trim((string)$this->input->post('rw')),
             'panjang_meter'      => $panjangMeter,
             'lebar_meter'        => $lebarMeter,
             'luas_m2'            => $luasM2,
@@ -1847,7 +1847,7 @@ class Psu extends CI_Controller {
             'tipe_saluran'       => $tipeSaluran,
             'jenis_saluran'      => $jenisSarana == 'DRAINASE' ? ($jenisSaluran ?: $tipeSaluran) : '',
             'kondisi'            => $kondisi,
-            'keterangan'         => trim($this->input->post('keterangan')),
+            'keterangan'         => trim((string)$this->input->post('keterangan')),
             'user_id'            => ($id > 0 && $existing && !empty($existing->user_id)) ? $existing->user_id : $currentUserId
         ];
 
@@ -1894,7 +1894,7 @@ class Psu extends CI_Controller {
                 'tipe_saluran'      => $tipeSaluran,
                 'jenis_saluran'     => $jenisSarana == 'DRAINASE' ? ($jenisSaluran ?: $tipeSaluran) : '',
                 'kondisi'           => $kondisi,
-                'keterangan'        => trim($this->input->post('keterangan')),
+                'keterangan'        => trim((string)$this->input->post('keterangan')),
             ];
             $this->PsuModel->syncKondisiToActiveRiwayat($id, $kondisiSync);
         }
@@ -2028,8 +2028,8 @@ class Psu extends CI_Controller {
     public function simpan_riwayat() {
         $saranaId = (int)$this->input->post('sarana_id');
         $riwayatId = (int)$this->input->post('riwayat_id');
-        $kegiatan = trim($this->input->post('kegiatan'));
-        $tahun = trim($this->input->post('tahun'));
+        $kegiatan = trim((string)$this->input->post('kegiatan'));
+        $tahun = trim((string)$this->input->post('tahun'));
 
         if ($saranaId <= 0 || empty($kegiatan) || empty($tahun)) {
             $this->output
@@ -2064,12 +2064,12 @@ class Psu extends CI_Controller {
             return;
         }
 
-        $tahapPenanganan  = strtolower(trim($this->input->post('tahap_penanganan') ?: 'realisasi'));
-        $kondisiEksisting = trim($this->input->post('kondisi_eksisting'));
-        $jenisJalan       = trim($this->input->post('jenis_jalan'));
-        $ketebalan        = trim($this->input->post('ketebalan'));
-        $tipeSaluran      = trim($this->input->post('tipe_saluran'));
-        $jenisSaluran     = trim($this->input->post('jenis_saluran'));
+        $tahapPenanganan  = strtolower(trim((string)$this->input->post('tahap_penanganan') ?: 'realisasi'));
+        $kondisiEksisting = trim((string)$this->input->post('kondisi_eksisting'));
+        $jenisJalan       = trim((string)$this->input->post('jenis_jalan'));
+        $ketebalan        = trim((string)$this->input->post('ketebalan'));
+        $tipeSaluran      = trim((string)$this->input->post('tipe_saluran'));
+        $jenisSaluran     = trim((string)$this->input->post('jenis_saluran'));
 
         if ($sarana->jenis_sarana == 'JALAN') {
             if (empty($jenisJalan)) {
@@ -2091,14 +2091,14 @@ class Psu extends CI_Controller {
                 return;
             }
         }
-        $kondisi          = trim($this->input->post('kondisi') ?: 'Baik');
-        $sumberDana       = trim($this->input->post('sumber_dana'));
+        $kondisi          = trim((string)$this->input->post('kondisi') ?: 'Baik');
+        $sumberDana       = trim((string)$this->input->post('sumber_dana'));
         if (empty($sumberDana) && !empty($sarana->sumber_dana)) {
             $sumberDana = $sarana->sumber_dana;
         }
         $cleanDana        = (int)preg_replace('/[^0-9]/', '', (string)$this->input->post('jumlah_dana'));
-        $keterangan       = trim($this->input->post('keterangan'));
-        $tanggalPenanganan= trim($this->input->post('tanggal_penanganan')) ?: null;
+        $keterangan       = trim((string)$this->input->post('keterangan'));
+        $tanggalPenanganan= trim((string)$this->input->post('tanggal_penanganan')) ?: null;
         $updateSaranaUtama= (int)$this->input->post('update_sarana_utama');
 
         // Status aset sebelum penanganan / sebelum dipecah
@@ -2132,18 +2132,18 @@ class Psu extends CI_Controller {
                                     ? (double)$rawLebarPenanganan
                                     : (double)$sarana->lebar_meter;
 
-        $titikSegmen          = trim($this->input->post('titik_segmen'));
+        $titikSegmen          = trim((string)$this->input->post('titik_segmen'));
 
         // Pemecahan Ruas Otomatis pada Realisasi Parsial (Auto-Split Polyline)
         $isSplitParsial       = (int)$this->input->post('is_split_parsial');
-        $splitArah            = trim($this->input->post('split_arah')) ?: 'pangkal';
+        $splitArah            = trim((string)$this->input->post('split_arah')) ?: 'pangkal';
         $splitStart           = (double)$this->input->post('split_start');
         $splitSegmentIndex    = (int)$this->input->post('split_segment_index');
 
         // Multi-aset 1 Paket DPA
         $isMultiAset      = (int)$this->input->post('is_multi_aset');
-        $kodePaket        = trim($this->input->post('kode_paket'));
-        $namaPaket        = trim($this->input->post('nama_paket'));
+        $kodePaket        = trim((string)$this->input->post('kode_paket'));
+        $namaPaket        = trim((string)$this->input->post('nama_paket'));
         $rawRelatedIds    = $this->input->post('related_sarana_ids');
 
         $relatedIds = [];
@@ -2180,15 +2180,15 @@ class Psu extends CI_Controller {
         }
 
         // Data Kontrak & Penyedia Jasa (Realisasi)
-        $penyediaJasa      = trim($this->input->post('penyedia_jasa'));
-        $nomorKontrak      = trim($this->input->post('nomor_kontrak'));
-        $tanggalKontrak    = trim($this->input->post('tanggal_kontrak')) ?: null;
+        $penyediaJasa      = trim((string)$this->input->post('penyedia_jasa'));
+        $nomorKontrak      = trim((string)$this->input->post('nomor_kontrak'));
+        $tanggalKontrak    = trim((string)$this->input->post('tanggal_kontrak')) ?: null;
         $rawNilaiKontrak   = $this->input->post('nilai_kontrak');
         $cleanNilaiKontrak = ($rawNilaiKontrak !== null && $rawNilaiKontrak !== '') 
                                 ? (int)preg_replace('/[^0-9]/', '', (string)$rawNilaiKontrak) 
                                 : (!$isPerencanaan ? $cleanDana : 0);
         $waktuPelaksanaan  = (int)$this->input->post('waktu_pelaksanaan') ?: null;
-        $konsultanPengawas = trim($this->input->post('konsultan_pengawas'));
+        $konsultanPengawas = trim((string)$this->input->post('konsultan_pengawas'));
 
         // Sinkronisasi Entitas Induk Paket (psu_paket)
         $existingPaket = $this->db->where('kode_paket', $kodePaket)->get('psu_paket')->row();
