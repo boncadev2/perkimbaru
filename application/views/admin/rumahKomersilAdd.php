@@ -275,6 +275,21 @@ td .input-group img{
                                                         <input type="text" class="woy"     name="idNamaPerumahan" style="color: black;"   id="idNamaPerumahan" size="35"> 
                                                     </td>
 													<td rowspan="19" colspan="3" class="align-top" >
+                                                        <div class="d-flex align-items-center justify-content-between mb-2 flex-wrap" style="gap: 6px;">
+                                                            <div class="d-flex align-items-center" style="gap: 6px;">
+                                                                <button type="button" class="btn btn-sm btn-outline-success" id="btnToggleDelineasi">
+                                                                    <i class="la la-draw-polygon mr-1"></i> Delineasi
+                                                                </button>
+                                                                <button type="button" class="btn btn-sm btn-outline-secondary" id="btnUndoDelineasi" style="display:none;">
+                                                                    <i class="la la-undo"></i> Undo
+                                                                </button>
+                                                                <button type="button" class="btn btn-sm btn-outline-danger" id="btnResetDelineasi" style="display:none;">
+                                                                    <i class="la la-trash"></i> Reset
+                                                                </button>
+                                                            </div>
+                                                            <small class="text-muted" id="lblStatusDelineasi">Klik peta untuk pin lokasi</small>
+                                                        </div>
+                                                        <input type="hidden" name="koordinat_polygon" id="koordinat_polygon_komersil">
                                                         <div id="map" style="width:100%;height:800px;"></div>
                                                      
                                                     </td>
@@ -856,9 +871,107 @@ td .input-group img{
 
         map = new google.maps.Map(document.getElementById("map"), mapOptions);
     
+        var delineasiMode = false;
+        var delineasiPath = [];
+        var delineasiMarkers = [];
+        var delineasiPolygon = null;
+
+        function calcPolygonAreaM2(path) {
+            if (!path || path.length < 3) return 0;
+            var R = 6378137;
+            var area = 0;
+            for (var i = 0; i < path.length; i++) {
+                var p1 = path[i];
+                var p2 = path[(i + 1) % path.length];
+                var lat1 = p1.lat() * Math.PI / 180;
+                var lat2 = p2.lat() * Math.PI / 180;
+                var dLng = (p2.lng() - p1.lng()) * Math.PI / 180;
+                area += dLng * (2 + Math.sin(lat1) + Math.sin(lat2));
+            }
+            return Math.abs(area * R * R / 2);
+        }
+
+        function updateDelineasiPolygon() {
+            if (delineasiPolygon) {
+                delineasiPolygon.setMap(null);
+            }
+            if (delineasiPath.length >= 2) {
+                delineasiPolygon = new google.maps.Polygon({
+                    paths: delineasiPath,
+                    strokeColor: '#10b981',
+                    strokeOpacity: 0.9,
+                    strokeWeight: 2.5,
+                    fillColor: '#10b981',
+                    fillOpacity: 0.25,
+                    clickable: false,
+                    map: map
+                });
+            }
+            var coords = delineasiPath.map(function(pt) { return [pt.lng(), pt.lat()]; });
+            $('#koordinat_polygon_komersil').val(coords.length >= 3 ? JSON.stringify(coords) : '');
+            if (delineasiPath.length >= 3) {
+                $('#idLuasLahan').val(Math.round(calcPolygonAreaM2(delineasiPath)));
+            } else {
+                $('#idLuasLahan').val('');
+            }
+        }
+
+        $('#btnToggleDelineasi').on('click', function() {
+            delineasiMode = !delineasiMode;
+            if (delineasiMode) {
+                $(this).removeClass('btn-outline-success').addClass('btn-success text-white')
+                       .html('<i class="la la-check mr-1"></i> Selesai Delineasi');
+                $('#btnUndoDelineasi, #btnResetDelineasi').show();
+                $('#lblStatusDelineasi').html('<strong class="text-success">Mode Delineasi Aktif:</strong> Klik peta untuk menambah titik polygon');
+                map.setOptions({ draggableCursor: 'crosshair' });
+            } else {
+                $(this).removeClass('btn-success text-white').addClass('btn-outline-success')
+                       .html('<i class="la la-draw-polygon mr-1"></i> Delineasi');
+                $('#lblStatusDelineasi').text('Klik peta untuk pin lokasi');
+                map.setOptions({ draggableCursor: null });
+            }
+        });
+
+        $('#btnUndoDelineasi').on('click', function() {
+            if (delineasiPath.length > 0) {
+                delineasiPath.pop();
+                var m = delineasiMarkers.pop();
+                if (m) m.setMap(null);
+                updateDelineasiPolygon();
+            }
+        });
+
+        $('#btnResetDelineasi').on('click', function() {
+            delineasiPath = [];
+            delineasiMarkers.forEach(function(m) { m.setMap(null); });
+            delineasiMarkers = [];
+            if (delineasiPolygon) {
+                delineasiPolygon.setMap(null);
+                delineasiPolygon = null;
+            }
+            $('#koordinat_polygon_komersil').val('');
+        });
+
         google.maps.event.addListener(map, 'click', function(event) {
-        
-            placeMarker(map, event.latLng);
+            if (delineasiMode) {
+                delineasiPath.push(event.latLng);
+                var dm = new google.maps.Marker({
+                    position: event.latLng,
+                    map: map,
+                    icon: {
+                        path: google.maps.SymbolPath.CIRCLE,
+                        scale: 5,
+                        fillColor: '#10b981',
+                        fillOpacity: 1,
+                        strokeColor: '#ffffff',
+                        strokeWeight: 1.5
+                    }
+                });
+                delineasiMarkers.push(dm);
+                updateDelineasiPolygon();
+            } else {
+                placeMarker(map, event.latLng);
+            }
         });
 
     }
@@ -1011,268 +1124,38 @@ td .input-group img{
 
 
             
-            if ( dusun == 0 ) {				
-                showError("isi Nama Dusun")
-				return false;
-			}
-            if ( idNamaPerumahan == 0 ) {				
+            if ( idNamaPerumahan == 0 ) {
                 showError("isi Nama Perumahan")
-				return false;
-			}
-            if ( idDeveloper == 0 ) {				
-                showError("Isi Nama Develover")
                 return false;
             }
-            if ( idTahun== 0 ) {				
-                showError("Isi Tahun")
+            if ( idDeveloper == 0 ) {
+                showError("Isi Nama Developer")
                 return false;
             }
-            if ( idAlamat== 0 ) {				
-                            showError("Isi Alamat")
-                            return false;
-                        }
-            if ( idKec== null ) {				
-                            showError("Kecamatan masih kosong")
-                            return false;
-                        }
-            
-            if ( idDesa== null ) {				
-                            showError(" desa masih kosong")
-                            return false;
-                        }
-            if ( lat== 0 ) {				
-                            showError("isi lat")
-                            return false;
-                        }
-            if ( lng== 0 ) {				
-                            showError("long masih kosong")
-                            return false;
-                        }
-            if ( idSerahTerima== 0 ) {				
-                            showError("serah terima masih kosong ")
-                            return false;
-                        }
-            if ( idLuasLahan== 0 ) {				
-                            showError("luas Lahan masih kosong")
-                            return false;
-                        }
-            if ( idJumlahKavling== 0 ) {				
-                            showError("jumlah kavling masih kosong")
-                            return false;
-                        }
-
-            if ( type36== 0 ) {				
-                            showError("type 36 masih kosong")
-                            return false;
-                        }
-            if ( type45== 0 ) {				
-                            showError("type 45 masih kosong")
-                            return false;
-                        }
-            if ( type54== 0 ) {				
-                            showError("type54 masih kosong")
-                            return false;
-                        }
-            if ( type48== 0 ) {				
-                            showError("type48  masih kosong")
-                            return false;
-                        }
-            if ( type38== 0 ) {				
-                            showError("type38 masih kosong")
-                            return false;
-                        }
-            if ( typelain== 0 ) {				
-                            showError("type lain masih kosong")
-                            return false;
-                        }
-            if ( idJumlahJiwa== 0 ) {				
-                            showError("jumlah jiwa masih kosong")
-                            return false;
-                        }
-            if ( taman== 0 ) {				
-                            showError("taman masih kosong")
-                            return false;
-                        }
-           
-            if ( masjid== 0 ) {				
-                            showError("jumlah Masjid masih kosong")
-                            return false;
-                        }
-            if ( sanggar== 0 ) {				
-                            showError("jumlah Sanggar masih kosong")
-                            return false;
-                        }
-            if ( musholla== 0 ) {				
-                showError("jumlah mushalla masih kosong")
+            if ( idTahun == 0 ) {
+                showError("Isi Tahun di Bangun")
                 return false;
             }
-            if ( balai=== 0 ) {				
-                showError("jumlah balai masih kosong")
+            if ( idAlamat == 0 ) {
+                showError("Isi Alamat")
                 return false;
             }
-
-            if ( gareja== 0 ) {				
-                showError("jumlah gareja masih kosong")
+            if ( idKec == null ) {
+                showError("Kecamatan masih kosong")
                 return false;
             }
-            if ( lapangan== 0 ) {				
-                showError("jumlah lapangan masih kosong")
+            if ( idDesa == null ) {
+                showError("Desa masih kosong")
                 return false;
             }
-
-            if ( ruko== 0 ) {				
-                showError("ruko masih kosong")
+            if ( lat == 0 || lng == 0 ) {
+                showError("Koordinat masih kosong")
                 return false;
             }
-
-            if ( toko== 0 ) {				
-                showError("toko masih kosong")
+            if ( $("#koordinat_polygon_komersil").val().length == 0 ) {
+                showError("Delineasi masih kosong (minimal 3 titik polygon)")
                 return false;
             }
-
-            if ( paud== 0 ) {				
-                showError("paud masih kosong")
-                return false;
-            }
-            if ( tpa== 0 ) {				
-                showError("tpa masih kosong")
-                return false;
-            }
-            if ( poskamling== 0 ) {				
-                showError(" poskamling masih kosong")
-                return false;
-            }
-
-            if ( tk== 0 ) {				
-                showError(" tk masih kosong")
-                return false;
-            }
-            
-            if ( mda== 0 ) {				
-                showError(" mda masih kosong")
-                return false;
-            }
-            if ( posyandu== 0 ) {				
-                showError(" posyandu masih kosong")
-                return false;
-            }
-
-            if ( sd== 0 ) {				
-                showError(" sd masih kosong")
-                return false;
-            }
-            
-            if (  smp== 0 ) {				
-                showError(" smp masih kosong")
-                return false;
-            }
-            if (  fasumlain== 0 ) {				
-                showError(" fasum lain masih kosong")
-                return false;
-            }
-
-            if (  smu== 0 ) {				
-                showError("smu masih kosong")
-                return false;
-            }
-            if (  sekolah_lain== 0 ) {				
-                showError(" sekolah lain masih kosong")
-                return false;
-            }
-            if (  sumur_gali== 0 ) {				
-                showError("sumur gali masih kosong")
-                return false;
-            }
-            if (  aspal== 0 ) {				
-                showError("jalan aspal masih kosong")
-                return false;
-            }
-
-            if (  sumur_bor== 0 ) {				
-                showError(" sumur bor masih kosong")
-                return false;
-            }
-            if (   beton== 0 ) {				
-                showError(" jalan beton masih kosong")
-                return false;
-            }
-
-            if (  pdam== 0 ) {				
-                showError(" pdm masih kosong")
-                return false;
-            }
-            if (  paving_blok== 0 ) {				
-                showError(" paving blok masih kosong")
-                return false;
-            }
-
-            if ( airlainya== 0 ) {				
-                showError(" jumlah air lainnya masih kosong")
-                return false;
-            }
-            if ( tanah== 0 ) {				
-                showError("tanah masih kosong")
-                return false;
-            }
-
-            if (  sungai== 0 ) {				
-                showError("sungai masih kosong")
-                return false;
-            }
-            if ( danau== 0 ) {				
-                showError("danau masih kosong")
-                return false;
-            }
-            if ( limbah_septiktenk== 0 ) {				
-                showError("limbah septik tank masih kosong")
-                return false;
-            }
-            if (   drainase_beton== 0 ) {				
-                showError(" drainase beton masih kosong")
-                return false;
-            }
-
-            if (  limbah_ipal== 0 ) {				
-                showError(" limbah ipal masih kosong")
-                return false;
-            }
-            if (   drainase_alami== 0 ) {				
-                showError(" drainase alami masih kosong")
-                return false;
-            }
-            
-
-            if (  limbah_lainnya== 0 ) {				
-                showError(" limbah lain masih kosong")
-                return false;
-            }
-            if (  wilayah_tergenang== 0 ) {				
-                showError("wilayah tergenang  masih kosong")
-                return false;
-            }
-
-            if (  bak_sampah== 0 ) {				
-                showError(" bak sampah masih kosong")
-                return false;
-            }
-            if (  hidrant_apar== 0 ) {				
-                showError(" masih kosong")
-                return false;
-            }
-
-            if (  tps3== 0 ) {				
-                showError("tps 3 masih kosong")
-                return false;
-            }
-            if (  sampah_lain== 0 ) {				
-                showError("sampah lain masih kosong")
-                return false;
-            }
-            if (  lampu_jalan== 0 ) {				
-                showError(" lampu jalan masih kosong")
-                return false;
-            }
-
             
 
             let formData = new FormData($("#idDataRumah")[0]);

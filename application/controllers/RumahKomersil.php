@@ -158,6 +158,7 @@ class RumahKomersil extends CI_Controller {
             'id_desa'=> $this->input->post('idDesa'),
             'lat'=> $this->input->post('lat'),
             'longi'=> $this->input->post('lng'),
+            'delineasi'=> $this->input->post('koordinat_polygon') ?: null,
             'status_serah_terima'=> $this->input->post('idSerahTerima'),
             'luas_lahan'=> $this->input->post('idLuasLahan'),
             'jumlah_kavling_keseluruhan'=> $this->input->post('idJumlahKavling'),
@@ -370,10 +371,11 @@ class RumahKomersil extends CI_Controller {
             'id_desa'=> $this->input->post('idDesa'),
             'lat'=> $this->input->post('lat'),
             'longi'=> $this->input->post('lng'),
+            'delineasi'=> $this->input->post('koordinat_polygon') ?: null,
             'status_serah_terima'=> $this->input->post('idSerahTerima'),
             'luas_lahan'=> $this->input->post('idLuasLahan'),
             'jumlah_kavling_keseluruhan'=> $this->input->post('idJumlahKavling'),
-            'jumlah_rumah_keseluruhan'=> ($this->input->post('type36')+$this->input->post('type45')+$this->input->post('type54')+$this->input->post('type48')+$this->input->post('type38')+$this->input->post('typelain')),
+            'jumlah_rumah_keseluruhan'=> ((int)$this->input->post('type36')+(int)$this->input->post('type45')+(int)$this->input->post('type54')+(int)$this->input->post('type48')+(int)$this->input->post('type38')+(int)$this->input->post('typelain')),
             'type36'=> $this->input->post('type36'),
             'type45'=> $this->input->post('type45'),
             'type54'=> $this->input->post('type54'),
@@ -440,6 +442,7 @@ class RumahKomersil extends CI_Controller {
             'sampah_lain'=> $this->input->post('sampah_lain'),
             'lampu_jalan'=> $this->input->post('lampu_jalan'),
             'lampu_jalan_kondisi'=> $this->input->post('lampu_jalan_kondisi'),
+            'delineasi'=> $this->input->post('koordinat_polygon') ?: null,
         );
 
      

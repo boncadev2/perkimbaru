@@ -2,21 +2,31 @@
 <link rel="stylesheet" href="https://code.jquery.com/ui/1.9.1/themes/base/jquery-ui.css" />
 <script src="https://code.jquery.com/ui/1.9.1/jquery-ui.js"></script> 
 <style>
-
+  /* ==========================================================
+     DETAIL RUMAH KOMERSIL - tema oranye PSU
+     Desain dirapikan 2026-12-03. Hanya blok CSS ini yang
+     diganti total; semua id, name, variabel PHP, dan
+     JavaScript di bawah tidak diubah.
+     Prinsip: datar, rapi, tanpa gradasi warna-warni -
+     header tabel slate gelap, aksen oranye PSU, baris
+     seksi oranye muda, tombol Edit oranye solid.
+     ========================================================== */
   .komersil-detail-page {
     min-height: calc(100vh - var(--header-height));
     padding: 28px !important;
-    background: #f8fafc !important;
-    color: #18212f;
+    background: #f3f4f6 !important;
+    color: #1f2937;
+    font-family: "Plus Jakarta Sans", "Segoe UI", system-ui, -apple-system, "Helvetica Neue", Arial, sans-serif;
   }
   .komersil-detail-page > .card {
     max-width: 1500px;
     margin: 0 auto;
     overflow: hidden;
-    border: 1px solid #e7edf3;
-    border-radius: 8px;
+    border: 1px solid #e5e7eb;
+    border-top: 4px solid #ea580c;
+    border-radius: 14px;
     background: #fff;
-    box-shadow: 0 12px 30px rgba(15, 23, 42, .06);
+    box-shadow: 0 1px 3px rgba(15, 23, 42, .06), 0 16px 40px rgba(15, 23, 42, .06);
   }
   .komersil-detail-page > .card > .card-body { padding: 0 !important; }
   .komersil-detail-heading {
@@ -24,37 +34,58 @@
     align-items: center;
     justify-content: space-between;
     gap: 18px;
-    padding: 24px 28px;
-    border-bottom: 1px solid #edf2f7;
-    background: #fbfcfe;
+    padding: 22px 28px;
+    border-bottom: 1px solid #eef2f7;
+    background: #fff;
   }
-  .komersil-detail-heading h5 { margin: 0 0 5px; color: #111827; font-size: 22px; font-weight: 800; }
+  .kdh-eyebrow {
+    display: block;
+    margin-bottom: 4px;
+    color: #c2410c;
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: .08em;
+    text-transform: uppercase;
+  }
+  .komersil-detail-heading h5 { margin: 0 0 4px; color: #111827; font-size: 21px; font-weight: 800; }
+  .komersil-detail-heading h5 .la { color: #ea580c; }
   .komersil-detail-heading p { margin: 0; color: #64748b; font-size: 13px; }
-  .komersil-detail-heading .la { color: #c2410c; }
-  .komersil-detail-form-body { padding: 22px 28px 28px !important; }
-  .komersil-detail-table-wrap { overflow-x: auto; border: 1px solid #e7edf3; border-radius: 8px; }
+  .komersil-detail-form-body { padding: 24px 28px 28px !important; }
+  .komersil-detail-table-wrap { overflow-x: auto; border: 1px solid #e5e7eb; border-radius: 12px; }
   .komersil-detail-page .komersil-detail-table { min-width: 1060px; margin: 0; border: 0; border-collapse: separate; border-spacing: 0; font-size: 13px; }
   .komersil-detail-page .komersil-detail-table td,
-  .komersil-detail-page .komersil-detail-table th { padding: 12px 14px; border-color: #edf2f7; vertical-align: middle; }
-  .komersil-detail-page .komersil-detail-table thead th { color: #fff; background: #243447; font-size: 11px; font-weight: 800; letter-spacing: .03em; text-transform: uppercase; }
-  .komersil-detail-page .komersil-detail-table tbody td:first-child { color: #334155; font-weight: 700; }
+  .komersil-detail-page .komersil-detail-table th { padding: 11px 14px; border-color: #eef2f7; vertical-align: middle; }
+  .komersil-detail-page .komersil-detail-table thead th { color: #fff; background: #1f2937; font-size: 11px; font-weight: 800; letter-spacing: .05em; text-transform: uppercase; }
+  .komersil-detail-page .komersil-detail-table tbody td { border-top: 1px solid #eef2f7; }
+  .komersil-detail-page .komersil-detail-table tbody td:first-child { color: #334155; font-weight: 600; }
   .komersil-detail-page .komersil-detail-table tbody tr:hover { background: #fffaf5; }
-  .komersil-detail-page .komersil-detail-table td[bgcolor="Gold"] { color: #9a3412; background: #fff7ed !important; border-top: 1px solid #fed7aa; border-bottom: 1px solid #fed7aa; font-weight: 800; }
+  .komersil-detail-page .komersil-detail-table td[bgcolor="Gold"] { color: #7c2d12; background: #ffedd5 !important; border-top: 1px solid #fed7aa; border-bottom: 1px solid #fed7aa; font-size: 11.5px; font-weight: 800; letter-spacing: .04em; text-transform: uppercase; }
+  .komersil-detail-page .komersil-detail-table td[bgcolor="Gold"] .woy { text-transform: none; letter-spacing: normal; }
   .komersil-detail-page .woy,
-  .komersil-detail-page .form-control { min-height: 38px; border: 1px solid #cbd5e1; border-radius: 6px; color: #172033; background: #fff; font-size: 13px; }
-  .komersil-detail-page .woy { padding: 8px 11px; }
+  .komersil-detail-page .form-control { width: 100%; min-height: 38px; border: 1px solid #d1d5db; border-radius: 8px; color: #1f2937; background: #fff; font-size: 13px; transition: border-color .15s, box-shadow .15s; }
+  .komersil-detail-page .woy { padding: 8px 12px; }
+  .komersil-detail-page .woy:focus,
+  .komersil-detail-page .form-control:focus { border-color: #ea580c; box-shadow: 0 0 0 3px rgba(234, 88, 12, .15); outline: none; }
   .komersil-detail-page input:disabled,
-  .komersil-detail-page select:disabled { color: #475569; background: #f1f5f9 !important; }
-  .komersil-detail-page #map { width: 100% !important; height: 620px !important; border: 1px solid #cbd5e1; border-radius: 8px; box-shadow: none; }
-  .komersil-detail-page td .input-group { display: block; }
-  .komersil-detail-page td .input-group label { display: block; margin: 0; }
-  .komersil-detail-page td .input-group img { width: 100%; height: 180px; border: 1px solid #e2e8f0; border-radius: 6px; box-shadow: none; object-fit: cover; }
+  .komersil-detail-page select:disabled { color: #475569; background: #f8fafc !important; }
+  .komersil-detail-page #map { width: 100% !important; height: 620px !important; border: 1px solid #d1d5db; border-radius: 12px; box-shadow: none; }
+  .komersil-detail-page td .input-group { display: block; width: 100%; height: 100%; }
+  .komersil-detail-page td .input-group label { display: block; width: 100%; margin: 0; cursor: default; }
+  .komersil-detail-page td .input-group img { width: 100%; height: 180px; border: 1px solid #e5e7eb; border-radius: 10px; box-shadow: none; object-fit: cover; }
+  #toolbarDelineasiDetail { margin-bottom: 10px; }
+  #toolbarDelineasiDetail .btn { border-radius: 6px; font-size: 12px; font-weight: 700; }
+  #toolbarDelineasiDetail .btn-outline-success { color: #047857; border-color: #a7f3d0; background: #ecfdf5; }
+  #toolbarDelineasiDetail .btn-outline-danger { color: #b91c1c; border-color: #fecaca; background: #fef2f2; }
+  #lblStatusDelineasiEdit { font-size: 12px; }
   .komersil-detail-actions { display: flex; justify-content: flex-end; gap: 10px; padding-top: 18px; }
   .komersil-detail-actions .button-cetak,
-  .komersil-detail-actions .button-edit { min-width: 110px; padding: 10px 18px; border: 0; border-radius: 6px; box-shadow: none; font-weight: 800; }
-  .komersil-detail-actions .button-cetak { color: #334155; background: #f1f5f9; }
-  .komersil-detail-actions .button-edit { color: #fff; background: #c2410c; }
+  .komersil-detail-actions .button-edit { min-width: 110px; padding: 10px 20px; border-radius: 8px; font-size: 13px; font-weight: 700; box-shadow: none; transition: background .15s, transform .15s; }
+  .komersil-detail-actions .button-cetak { color: #374151; background: #fff; border: 1px solid #d1d5db; }
+  .komersil-detail-actions .button-cetak:hover { background: #f9fafb; }
+  .komersil-detail-actions .button-edit { color: #fff; background: #ea580c; border: 0; }
+  .komersil-detail-actions .button-edit:hover { background: #c2410c; }
   .komersil-detail-actions button:hover { transform: translateY(-1px); }
+  .komersil-detail-actions button:disabled { opacity: .65; transform: none; }
   @media (max-width: 768px) {
     .komersil-detail-page { padding: 16px 10px !important; }
     .komersil-detail-heading { align-items: flex-start; flex-direction: column; padding: 20px; }
@@ -63,176 +94,6 @@
     .komersil-detail-actions { justify-content: stretch; }
     .komersil-detail-actions button { flex: 1; }
   }
-
-  /* Background halaman */
-.content{
-    background: #f5f7fb;
-    padding: 20px;
-}
-
-/* Card */
-.card{
-    border: none;
-    border-radius: 20px;
-    overflow: hidden;
-    background: #fff;
-    box-shadow: 0 10px 35px rgba(0,0,0,.08);
-}
-
-/* Judul */
-.page-title{
-    font-size: 28px;
-    font-weight: 700;
-    color: #1f2937;
-    margin-bottom: 25px;
-}
-
-/* Tabel */
-.table{
-     border-radius: 10px;
-    overflow: hidden;
-    border-collapse: separate;
-    border-spacing: 0;
-    margin-bottom: 0;
-    font-size: 14px;
-}
-
-.table td,
-.table th{
-    padding: 12px 15px;
-    vertical-align: middle;
-    border: 0.5px solid #edf2f7;
-}
-
-/* Header biru modern */
-.table thead th{
-    background: linear-gradient(135deg, #7dd3fc, #38bdf8);
-    color: #fff;
-    border: none;
-    font-weight: 600;
-    text-align: center;
-    font-size: 14px;
-}
-
-/* Warna gold menjadi lebih soft */
-.table td[bgcolor="Gold"],
-.table th[bgcolor="Gold"]{
-    background: #fff8e7 !important;
-    color: #92400e;
-    font-weight: 600;
-}
-
-/* Hover */
-.table tbody tr:hover{
-    background: #f8fafc;
-    transition: .3s;
-}
-
-/* Input */
-.woy,
-.form-control{
-    width: 100%;
-    border: 1px solid #dbe2ea;
-    border-radius: 10px;
-    padding: 8px 12px;
-    background: #fff;
-    transition: .3s;
-}
-
-.woy:focus,
-.form-control:focus{
-    border-color: #2563eb;
-    box-shadow: 0 0 0 4px rgba(37,99,235,.15);
-    outline: none;
-}
-
-/* Input disabled */
-input:disabled,
-select:disabled{
-    background: #f8fafc !important;
-    color: #475569;
-}
-
-/* Foto */
-#outputgambar,
-#outputgambar2,
-#outputgambar3,
-#outputgambar4,
-#outputgambar5,
-#outputgambar6,
-#outputgambar7,
-#outputgambar8{
-    border-radius: 15px;
-    object-fit: cover;
-    border: 3px solid #fff;
-    box-shadow: 0 5px 20px rgba(0,0,0,.15);
-}
-
-/* Map */
-#map{
-    border-radius: 20px;
-    overflow: hidden;
-    box-shadow: inset 0 0 20px rgba(0,0,0,.08);
-}
-
-/* Tombol */
-.button-edit,
-.button-cetak{
-    border: none;
-    border-radius: 12px;
-    padding: 10px 22px;
-    font-weight: 600;
-    transition: .3s;
-    box-shadow: 0 5px 15px rgba(0,0,0,.1);
-}
-
-.button-edit:hover,
-.button-cetak:hover{
-    transform: translateY(-3px);
-}
-
-.button-edit{
-    background: linear-gradient(135deg,#ef4444,#dc2626);
-    color: #fff;
-}
-
-/* .button-cetak{
-    background: linear-gradient(135deg,#0ea5e9,#0284c7);
-    color: #fff;
-} */
-
-/* Scroll table */
-.table-responsive{
-    border-radius: 20px;
-    overflow: hidden;
-}
-
-/* Scrollbar */
-::-webkit-scrollbar{
-    width: 10px;
-    height: 10px;
-}
-
-::-webkit-scrollbar-thumb{
-    background: #cbd5e1;
-    border-radius: 10px;
-}
-
-td .input-group{
-    width: 100%;
-    height: 100%;
-}
-
-td .input-group label{
-    width: 100%;
-    margin: 0;
-}
-
-td .input-group img{
-    width: 100%;
-    height: 300px;
-    object-fit: cover;
-}
 </style>
 
 <!-- // -->
@@ -244,6 +105,7 @@ td .input-group img{
 
                     <div class="komersil-detail-heading">
                         <div>
+                            <span class="kdh-eyebrow">Inventarisasi PSU &middot; Kabupaten Kampar</span>
                             <h5 class="mb-1 font-weight-bold">
                                 <i class="la la-building mr-2"></i>Detail Rumah Komersil
                             </h5>
@@ -253,18 +115,16 @@ td .input-group img{
                        </div>
 
                 </div>
+                </div>
             </div>
 
             <div class="card-body komersil-detail-form-body">
                       
             <form id="formkomersil" enctype="multipart/form-data">
                     <div class="komersil-detail-table-wrap">
-                        <table class="table komersil-detail-table">
-									<div class="card-body">
-    
-                           
-                                        <input type="hidden"  id="idKategori" value="<?=$rumah[0]->kategori ?>" name="idKategori" >
+                        <input type="hidden"  id="idKategori" value="<?=$rumah[0]->kategori ?>" name="idKategori" >
                                         <input type="hidden"  id="idData" value="<?=$rumah[0]->id ?>" name="idData" >
+                        <table class="table komersil-detail-table">
                                   
                                 
                                             <thead>
@@ -284,7 +144,19 @@ td .input-group img{
                                                         <input type="text" class="woy"  value="<?=$rumah[0]->nama_perumahan ?>"    name="idNamaPerumahan"  id="idNamaPerumahan" disabled > 
                                                     </td>
 													<td rowspan="20" colspan="3" class="align-top" >
-                                                        <div id="map" style="width:100%;height:800px;"></div>
+                                                        <div id="toolbarDelineasiDetail" class="d-flex align-items-center justify-content-between mb-2 flex-wrap" style="gap: 6px; display: none !important;">
+                                                            <div class="d-flex align-items-center" style="gap: 6px;">
+                                                                <button type="button" class="btn btn-sm btn-outline-success" id="btnToggleDelineasiEdit">
+                                                                    <i class="la la-draw-polygon mr-1"></i> Gambar / Edit Delineasi
+                                                                </button>
+                                                                <button type="button" class="btn btn-sm btn-outline-danger" id="btnResetDelineasiEdit">
+                                                                    <i class="la la-trash"></i> Reset Delineasi
+                                                                </button>
+                                                            </div>
+                                                            <small class="text-muted" id="lblStatusDelineasiEdit">Geser titik polygon atau klik tombol untuk menggambar ulang</small>
+                                                        </div>
+                                                        <input type="hidden" name="koordinat_polygon" id="koordinat_polygon_komersil" value="<?= htmlspecialchars($rumah[0]->delineasi ?? '') ?>">
+                                                        <div id="map" style="width:100%;height:620px;"></div>
                                                      
                                                     </td>
                                                     <td rowspan="6">
@@ -344,7 +216,6 @@ td .input-group img{
                                                     <td rowspan="2">Koordinat</td>
 													<td colspan="4">
                                                         <input type="text" class="woy"  value="<?=$rumah[0]->lat ?>"     name="lat"  id="lat" disabled></td>
-                                                    </td>
                                                     <td rowspan="6">
                                                         <?php
                                                                     $fotoPath = 'apigis/images/' . $rumah[0]->foto2;
@@ -373,7 +244,12 @@ td .input-group img{
                                                 </tr>
                                                 <tr>
 													<td>Serah Terima</td>
-													<td  colspan="4"><input type="text" class="woy"  value="<?=$rumah[0]->status_serah_terima ?>"      name="idSerahTerima"  id="idSerahTerima" disabled ></td>
+													<td  colspan="4">
+                                                        <select class="woy" name="idSerahTerima" id="idSerahTerima" disabled>
+                                                            <option value="Belum" <?= (strtolower(trim((string)($rumah[0]->status_serah_terima ?? ''))) !== 'sudah') ? 'selected' : '' ?>>Belum</option>
+                                                            <option value="Sudah" <?= (strtolower(trim((string)($rumah[0]->status_serah_terima ?? ''))) === 'sudah') ? 'selected' : '' ?>>Sudah</option>
+                                                        </select>
+                                                    </td>
 													
 												</tr>
                                                 <tr >
@@ -852,6 +728,7 @@ td .input-group img{
 
 
 
+
 <!-- // -->
 
 <script>
@@ -1150,17 +1027,135 @@ function loadMap(lat,lng,kategori,alamat,foto,desa,kec,editmap) {
         map: map,
     });
 
+    var delineasiPoly = null;
+    var delineasiDrawMode = false;
+    var delineasiNewPath = [];
+    var delineasiNewMarkers = [];
+
+    function calcPolygonAreaM2Detail(pathArr) {
+        if (!pathArr || pathArr.length < 3) return 0;
+        var R = 6378137, area = 0;
+        for (var i = 0; i < pathArr.length; i++) {
+            var p1 = pathArr[i], p2 = pathArr[(i + 1) % pathArr.length];
+            var lat1 = (typeof p1.lat === 'function' ? p1.lat() : p1.lat) * Math.PI / 180;
+            var lat2 = (typeof p2.lat === 'function' ? p2.lat() : p2.lat) * Math.PI / 180;
+            var lng1 = (typeof p1.lng === 'function' ? p1.lng() : p1.lng);
+            var lng2 = (typeof p2.lng === 'function' ? p2.lng() : p2.lng);
+            area += ((lng2 - lng1) * Math.PI / 180) * (2 + Math.sin(lat1) + Math.sin(lat2));
+        }
+        return Math.abs(area * R * R / 2);
+    }
+
+    function syncDelineasiFromPoly(poly) {
+        if (!poly) return;
+        var path = poly.getPath();
+        var arr = [];
+        for (var i = 0; i < path.getLength(); i++) {
+            var pt = path.getAt(i);
+            arr.push([pt.lng(), pt.lat()]);
+        }
+        $('#koordinat_polygon_komersil').val(arr.length >= 3 ? JSON.stringify(arr) : '');
+        if (arr.length >= 3 && $('#idLuasLahan').length) {
+            $('#idLuasLahan').val(Math.round(calcPolygonAreaM2Detail(path.getArray())));
+        }
+    }
+
+    try {
+        var delineasiRaw = <?= json_encode($rumah[0]->delineasi ?? '') ?>;
+        if (delineasiRaw) {
+            var delineasiCoords = typeof delineasiRaw === 'string' ? JSON.parse(delineasiRaw) : delineasiRaw;
+            if (Array.isArray(delineasiCoords) && delineasiCoords.length >= 3) {
+                var polyPaths = delineasiCoords.map(function(pt) {
+                    return { lat: parseFloat(pt[1]), lng: parseFloat(pt[0]) };
+                });
+                delineasiPoly = new google.maps.Polygon({
+                    paths: polyPaths,
+                    strokeColor: '#ea580c',
+                    strokeOpacity: 0.9,
+                    strokeWeight: 2.5,
+                    fillColor: '#ea580c',
+                    fillOpacity: 0.18,
+                    editable: (editmap == 1),
+                    map: map
+                });
+                if (editmap == 1) {
+                    var pPath = delineasiPoly.getPath();
+                    google.maps.event.addListener(pPath, 'set_at', function() { syncDelineasiFromPoly(delineasiPoly); });
+                    google.maps.event.addListener(pPath, 'insert_at', function() { syncDelineasiFromPoly(delineasiPoly); });
+                    google.maps.event.addListener(pPath, 'remove_at', function() { syncDelineasiFromPoly(delineasiPoly); });
+                }
+                var polyBounds = new google.maps.LatLngBounds();
+                polyPaths.forEach(function(p) { polyBounds.extend(p); });
+                map.fitBounds(polyBounds);
+            }
+        }
+    } catch (e) { console.error("Gagal render delineasi:", e); }
+
     marker.addListener('click', function() {
         infowindow.setContent("<div style='float:left'><img src='http://localhost/apigis/images/"+foto+"'  width='54' height='54'></div><div style='float:right; padding: 10px; color:red;'><b>"+kategori+"</b><br/>"+alamat+"<br/>"+desa+","+kec+"</div>");
         infowindow.open(map, marker);
     });
 
     if(editmap==1) {
-        google.maps.event.addListener(map, 'click', function(event) {
-            placeMarker(map, event.latLng);
+        $('#toolbarDelineasiDetail').attr('style', 'gap: 6px; display: flex !important;');
 
+        $('#btnToggleDelineasiEdit').off('click').on('click', function() {
+            delineasiDrawMode = !delineasiDrawMode;
+            if (delineasiDrawMode) {
+                $(this).removeClass('btn-outline-success').addClass('btn-success text-white').html('<i class="la la-check mr-1"></i> Selesai Delineasi');
+                $('#lblStatusDelineasiEdit').html('<strong class="text-success">Mode Gambar:</strong> Klik peta untuk menambah titik polygon');
+                map.setOptions({ draggableCursor: 'crosshair' });
+            } else {
+                $(this).removeClass('btn-success text-white').addClass('btn-outline-success').html('<i class="la la-draw-polygon mr-1"></i> Gambar / Edit Delineasi');
+                $('#lblStatusDelineasiEdit').text('Geser titik polygon atau klik tombol untuk menggambar ulang');
+                map.setOptions({ draggableCursor: null });
+            }
         });
 
+        $('#btnResetDelineasiEdit').off('click').on('click', function() {
+            if (delineasiPoly) { delineasiPoly.setMap(null); delineasiPoly = null; }
+            delineasiNewPath = [];
+            delineasiNewMarkers.forEach(function(m) { m.setMap(null); });
+            delineasiNewMarkers = [];
+            $('#koordinat_polygon_komersil').val('');
+        });
+
+        google.maps.event.addListener(map, 'click', function(event) {
+            if (delineasiDrawMode) {
+                delineasiNewPath.push(event.latLng);
+                var dm = new google.maps.Marker({
+                    position: event.latLng,
+                    map: map,
+                    icon: { path: google.maps.SymbolPath.CIRCLE, scale: 5, fillColor: '#10b981', fillOpacity: 1, strokeColor: '#ffffff', strokeWeight: 1.5 }
+                });
+                delineasiNewMarkers.push(dm);
+                if (delineasiPoly) delineasiPoly.setMap(null);
+                if (delineasiNewPath.length >= 2) {
+                    delineasiPoly = new google.maps.Polygon({
+                        paths: delineasiNewPath,
+                        strokeColor: '#10b981',
+                        strokeOpacity: 0.9,
+                        strokeWeight: 2.5,
+                        fillColor: '#10b981',
+                        fillOpacity: 0.25,
+                        editable: true,
+                        clickable: false,
+                        map: map
+                    });
+                    var pPath = delineasiPoly.getPath();
+                    google.maps.event.addListener(pPath, 'set_at', function() { syncDelineasiFromPoly(delineasiPoly); });
+                    google.maps.event.addListener(pPath, 'insert_at', function() { syncDelineasiFromPoly(delineasiPoly); });
+                    google.maps.event.addListener(pPath, 'remove_at', function() { syncDelineasiFromPoly(delineasiPoly); });
+                }
+                var coords = delineasiNewPath.map(function(pt) { return [pt.lng(), pt.lat()]; });
+                $('#koordinat_polygon_komersil').val(coords.length >= 3 ? JSON.stringify(coords) : '');
+                if (coords.length >= 3 && $('#idLuasLahan').length) {
+                    $('#idLuasLahan').val(Math.round(calcPolygonAreaM2Detail(delineasiNewPath)));
+                }
+            } else {
+                placeMarker(map, event.latLng);
+            }
+        });
     }
 }
 

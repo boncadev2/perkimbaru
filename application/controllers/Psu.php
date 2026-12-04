@@ -1185,6 +1185,7 @@ class Psu extends CI_Controller {
         $data['sarana_list'] = $this->PsuModel->getSaranaByDesa($desa->id_desa ?: $desa->id);
         $data['desa_summary'] = $this->PsuModel->getSummaryStatsByDesa($desa->id_desa ?: $desa->id);
         $data['desa_list'] = $this->PsuModel->getDesaList();
+        $data['komersil_list'] = $this->PsuModel->getKomersilWithDelineasi($desa->id_desa ?: $desa->id);
 
         $this->load->view('_partials/header');
         $this->load->view('_partials/navbar', $data);
@@ -1201,6 +1202,7 @@ class Psu extends CI_Controller {
         $data['title'] = 'Data Sarana Jalan Permukiman';
         $data['sarana_list'] = $this->PsuModel->getSaranaList('JALAN');
         $data['desa_list'] = $this->PsuModel->getDesaList();
+        $data['komersil_list'] = $this->PsuModel->getKomersilWithDelineasi();
         $data['jenis_aktif'] = 'JALAN';
 
         $this->load->view('_partials/header');
@@ -1218,6 +1220,7 @@ class Psu extends CI_Controller {
         $data['title'] = 'Data Sarana Drainase Lingkungan';
         $data['sarana_list'] = $this->PsuModel->getSaranaList('DRAINASE');
         $data['desa_list'] = $this->PsuModel->getDesaList();
+        $data['komersil_list'] = $this->PsuModel->getKomersilWithDelineasi();
         $data['jenis_aktif'] = 'DRAINASE';
 
         $this->load->view('_partials/header');
@@ -1608,34 +1611,69 @@ class Psu extends CI_Controller {
         $rt          = trim((string)$this->input->post('rt'));
         $rw          = trim((string)$this->input->post('rw'));
 
+        $komersilId  = (int)$this->input->post('komersil_id') ?: null;
+        if ($komersilId) {
+            $kRow = $this->db->where('id', $komersilId)->get('komersil')->row();
+            if ($kRow) {
+                if (!empty($kRow->id_desa)) {
+                    $desaId = (int)$kRow->id_desa;
+                }
+                if (empty($namaSarana)) {
+                    $namaSarana = !empty($kRow->alamat) ? $kRow->alamat : ('Perumahan ' . ($kRow->nama_perumahan ?? ''));
+                }
+                if (empty($rt) && !empty($kRow->rt)) {
+                    $rt = $kRow->rt;
+                }
+                if (empty($rw) && !empty($kRow->rw)) {
+                    $rw = $kRow->rw;
+                }
+            }
+        }
+
+        if ($komersilId && empty($desaId)) {
+            $this->output
+                 ->set_content_type('application/json')
+                 ->set_output(json_encode([
+                     'success' => false,
+                     'message' => 'Data Desa (id_desa) pada Perumahan ini belum terisi di tabel komersil!'
+                 ]));
+            return;
+        }
+
         if (empty($desaId) || empty($jenisSarana) || empty($polyline)) {
+            $missing = [];
+            if (empty($desaId)) $missing[] = 'Desa';
+            if (empty($jenisSarana)) $missing[] = 'Jenis Sarana';
+            if (empty($polyline)) $missing[] = 'Gambar Garis Koordinat';
             $this->output
                  ->set_content_type('application/json')
                  ->set_output(json_encode([
                      'success' => false, 
-                     'message' => 'Desa, Jenis Sarana, dan Gambar Garis Koordinat wajib diisi!'
+                     'message' => implode(', ', $missing) . ' wajib diisi!'
                  ]));
             return;
         }
 
-        if (empty($rt)) {
-            $this->output
-                 ->set_content_type('application/json')
-                 ->set_output(json_encode([
-                     'success' => false, 
-                     'message' => 'RT wajib diisi!'
-                 ]));
-            return;
-        }
+        if (empty($this->input->post('komersil_id'))) {
+            if (empty($rt)) {
+                $this->output
+                     ->set_content_type('application/json')
+                     ->set_output(json_encode([
+                         'success' => false, 
+                         'message' => 'RT wajib diisi!'
+                     ]));
+                return;
+            }
 
-        if (empty($rw)) {
-            $this->output
-                 ->set_content_type('application/json')
-                 ->set_output(json_encode([
-                     'success' => false, 
-                     'message' => 'RW wajib diisi!'
-                 ]));
-            return;
+            if (empty($rw)) {
+                $this->output
+                     ->set_content_type('application/json')
+                     ->set_output(json_encode([
+                         'success' => false, 
+                         'message' => 'RW wajib diisi!'
+                     ]));
+                return;
+            }
         }
 
         $isAdmin = $this->isAdmin();
@@ -1736,6 +1774,7 @@ class Psu extends CI_Controller {
         }
 
         $jenisSaluran = $jenisSarana == 'DRAINASE' ? trim((string)$this->input->post('jenis_saluran')) : '';
+        $klasifikasiSaluran = $jenisSarana == 'DRAINASE' ? trim((string)$this->input->post('klasifikasi_saluran')) : '';
         if ($jenisSarana == 'DRAINASE' && $kondisiEksisting == 'Terbangun' && empty($jenisSaluran)) {
             $this->output
                  ->set_content_type('application/json')
@@ -1827,9 +1866,31 @@ class Psu extends CI_Controller {
         $finalSumberDana = (!$isBelumJalan && !$isBelumDrainase) ? $sumberDana : '';
         $statusAsset     = self::determineStatusAsset($finalSumberDana);
 
+        $komersilId = (int)$this->input->post('komersil_id') ?: null;
+        if ($komersilId) {
+            $kRow = $this->db->where('id', $komersilId)->get('komersil')->row();
+            if ($kRow) {
+                if (!empty($kRow->id_desa)) {
+                    $desaId = (int)$kRow->id_desa;
+                }
+                if (empty($namaSarana)) {
+                    $namaSarana = !empty($kRow->alamat) ? $kRow->alamat : ('Perumahan ' . ($kRow->nama_perumahan ?? ''));
+                }
+                if (empty($rt) && !empty($kRow->rt)) {
+                    $rt = $kRow->rt;
+                }
+                if (empty($rw) && !empty($kRow->rw)) {
+                    $rw = $kRow->rw;
+                }
+            }
+        }
         $data = [
             'desa_id'            => $desaId,
+            'komersil_id'        => $komersilId,
             'jenis_sarana'       => $jenisSarana,
+            'nama_sarana'        => $namaSarana,
+            'rt'                 => $rt,
+            'rw'                 => $rw,
             'nama_sarana'        => !empty($namaSarana) ? $namaSarana : ($jenisSarana == 'JALAN' ? 'Ruas Jalan' : 'Saluran Drainase'),
             'rt'                 => trim((string)$this->input->post('rt')),
             'rw'                 => trim((string)$this->input->post('rw')),
@@ -1846,6 +1907,7 @@ class Psu extends CI_Controller {
             'ketebalan'          => $ketebalan,
             'tipe_saluran'       => $tipeSaluran,
             'jenis_saluran'      => $jenisSarana == 'DRAINASE' ? ($jenisSaluran ?: $tipeSaluran) : '',
+            'klasifikasi_saluran' => $jenisSarana == 'DRAINASE' ? $klasifikasiSaluran : '',
             'kondisi'            => $kondisi,
             'keterangan'         => trim((string)$this->input->post('keterangan')),
             'user_id'            => ($id > 0 && $existing && !empty($existing->user_id)) ? $existing->user_id : $currentUserId
@@ -1893,6 +1955,7 @@ class Psu extends CI_Controller {
                 'ketebalan'         => $ketebalan,
                 'tipe_saluran'      => $tipeSaluran,
                 'jenis_saluran'     => $jenisSarana == 'DRAINASE' ? ($jenisSaluran ?: $tipeSaluran) : '',
+                'klasifikasi_saluran' => $jenisSarana == 'DRAINASE' ? $klasifikasiSaluran : '',
                 'kondisi'           => $kondisi,
                 'keterangan'        => trim((string)$this->input->post('keterangan')),
             ];

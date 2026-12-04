@@ -147,6 +147,15 @@ class PsuModel extends CI_Model {
         return $this->db->query($sql)->result();
     }
 
+    public function getKomersilWithDelineasi($desaId = null) {
+        $this->db->select('id, nama_perumahan, alamat, id_desa, id_kec, delineasi');
+        $this->db->from('komersil');
+        $this->db->where('delineasi IS NOT NULL');
+        $this->db->where("delineasi != ''");
+        $this->db->order_by('nama_perumahan', 'ASC');
+        return $this->db->get()->result();
+    }
+
     public function getDesaById($id) {
         $row = $this->db->where('id_desa', $id)->get('psu_desa')->row();
         if ($row) return $row;

@@ -482,7 +482,7 @@
                                         <option value="">Semua Status</option>
                                         <option value="Aset Pemda">Aset Pemda</option>
                                         <option value="Aset Lainnya">Aset Lainnya</option>
-                                        <option value="Perencanaan">Perencanaan</option>
+                                        <option value="Perencanaan">Rencana</option>
                                     </select>
                                 </div>
                             </div>
@@ -749,17 +749,18 @@
             <div class="modal-footer bg-light py-2 d-flex justify-content-between">
                 <button type="button" class="btn btn-secondary btn-round btn-sm" data-dismiss="modal">Tutup</button>
                 <div>
-                    <?php if ($canDelete): ?>
-                    <button type="button" class="btn btn-outline-danger btn-round btn-sm mr-1 btn-hapus-sarana" id="btnHapusFromDetailSarana" data-id="" data-nama="">
-                        <i class="la la-trash mr-1"></i> Hapus
-                    </button>
-                    <?php endif; ?>
+                    
                     <button type="button" class="btn btn-outline-primary btn-round btn-sm mr-1 font-weight-bold" id="btnBukaRiwayatModal">
                         <i class="la la-plus-circle mr-1"></i> Catat Perbaikan
                     </button>
                     <button type="button" class="btn btn-danger btn-round btn-sm text-white" id="btnEditFromDetailSarana">
-                        <i class="la la-edit mr-1"></i> Edit Sarana Ini
+                        <i class="la la-edit mr-1"></i> 
                     </button>
+                    <?php if ($canDelete): ?>
+                    <button type="button" class="btn btn-outline-danger btn-round btn-sm mr-1 btn-hapus-sarana" id="btnHapusFromDetailSarana" data-id="" data-nama="">
+                        <i class="la la-trash mr-1"></i> 
+                    </button>
+                    <?php endif; ?>
                 </div>
             </div>
         </div>
@@ -1283,7 +1284,7 @@
             <div class="modal-header bg-primary text-white py-2">
                 <div>
                     <h5 class="modal-title font-weight-bold mb-0" id="modalTambahSaranaTitle">
-                        <i class="la la-plus-circle mr-1"></i> Tambah Sarana PSU Permukiman
+                        <i class="la la-plus-circle mr-1"></i> Tambah Sarana PSU 
                     </h5>
                     <small class="text-white-50">Wilayah: Desa <?= htmlspecialchars($desa->nama_desa) ?>, Kec. <?= htmlspecialchars($desa->nama_kecamatan) ?></small>
                 </div>
@@ -1298,6 +1299,30 @@
                     <div class="row">
                         <!-- KOLOM INPUT FORM -->
                         <div class="col-lg-4 col-xl-5" style="max-height: 560px; overflow-y: auto; padding-right: 15px;">
+                            <div class="form-group p-0 mb-2">
+                                <label class="font-weight-bold small d-block mb-1">Lokasi PSU</label>
+                                <div class="btn-group btn-group-toggle btn-group-sm w-100" data-toggle="buttons">
+                                    <label class="btn btn-outline-primary active font-weight-bold text-white" style="cursor:pointer;">
+                                        <input type="radio" name="lokasi_psu_tipe" value="permukiman" checked> <i class="la la-home mr-1"></i> Permukiman
+                                    </label>
+                                    <label class="btn btn-outline-primary font-weight-bold text-white" style="cursor:pointer;">
+                                        <input type="radio" name="lokasi_psu_tipe" value="perumahan"> <i class="la la-building mr-1"></i> Perumahan
+                                    </label>
+                                </div>
+                            </div>
+
+                            <div class="form-group p-0 mb-2" id="wrapperPilihPerumahan" style="display: none;">
+                                <label class="font-weight-bold small">Nama Perumahan <span class="text-danger">*</span></label>
+                                <select class="form-control form-control-sm" name="komersil_id" id="sarana_komersil_id">
+                                    <option value="">-- Pilih Perumahan --</option>
+                                    <?php if (!empty($komersil_list)): foreach ($komersil_list as $km): ?>
+                                        <option value="<?= (int)$km->id ?>" data-delineasi='<?= htmlspecialchars($km->delineasi ?? "") ?>' data-nama="<?= htmlspecialchars($km->nama_perumahan) ?>">
+                                            <?= htmlspecialchars($km->nama_perumahan) ?>
+                                        </option>
+                                    <?php endforeach; endif; ?>
+                                </select>
+                            </div>
+
                             <div class="row">
                                 <div class="col-5">
                                     <div class="form-group p-0 mb-2">
@@ -1308,7 +1333,7 @@
                                         </select>
                                     </div>
                                 </div>
-                                <div class="col-7">
+                                <div class="col-7" id="wrapperAlamatSarana">
                                     <div class="form-group p-0 mb-2">
                                         <label class="font-weight-bold small">Alamat <span class="text-danger">*</span></label>
                                         <input type="text" class="form-control form-control-sm" name="nama_sarana" id="sarana_nama_input" placeholder="Contoh: Jl. Jenderal Sudirman" required>
@@ -1316,7 +1341,7 @@
                                 </div>
                             </div>
 
-                            <div class="row">
+                            <div class="row" id="wrapperRtRwSarana">
                                 <div class="col-6">
                                     <div class="form-group p-0 mb-2">
                                         <label class="font-weight-bold small">RT <span class="text-danger">*</span></label>
@@ -1460,6 +1485,17 @@
                                             </select>
                                         </div>
                                     </div>
+                                    <div class="col-12" id="wrapperKlasifikasiSaluran">
+                                        <div class="form-group p-0 mb-2">
+                                            <label class="font-weight-bold small">Klasifikasi Saluran</label>
+                                            <select class="form-control form-control-sm" name="klasifikasi_saluran" id="sarana_klasifikasi_saluran">
+                                                <option value="Tidak Tahu">Tidak Tahu</option>
+                                                <option value="Primer">Primer</option>
+                                                <option value="Sekunder">Sekunder</option>
+                                                <option value="Tersier">Tersier</option>
+                                            </select>
+                                        </div>
+                                    </div>
                                 </div>
                             </div>
 
@@ -1569,6 +1605,15 @@
                                     <button type="button" class="btn btn-xs btn-outline-danger py-0 px-2 ml-1" id="btnResetPolyline" title="Hapus seluruh garis"><i class="la la-trash"></i> Reset</button>
                                 </div>
                             </div>
+                            <div class="input-group input-group-sm mb-2">
+                                <div class="input-group-prepend">
+                                    <span class="input-group-text bg-light font-weight-bold"><i class="la la-map-pin text-danger mr-1"></i> Koordinat Awal</span>
+                                </div>
+                                <input type="text" class="form-control form-control-sm" id="inputKoordinatAwal" placeholder="Contoh: 0.33412, 100.98512 (Lat, Lng)">
+                                <div class="input-group-append">
+                                    <button type="button" class="btn btn-primary btn-sm" id="btnPinKoordinatAwal"><i class="la la-crosshairs"></i> Pin di Peta</button>
+                                </div>
+                            </div>
                             <div id="mapDrawSaranaContainer" style="height: 540px; width: 100%; border: 1px solid #ddd; border-radius: 6px;"></div>
                             <div class="d-flex justify-content-between align-items-center mt-1">
                                 <small class="text-muted">
@@ -1584,7 +1629,7 @@
                 </div>
                 <div class="modal-footer bg-light py-2">
                     <button type="button" class="btn btn-secondary btn-round btn-sm" data-dismiss="modal">Batal</button>
-                    <button type="submit" class="btn btn-primary btn-round btn-sm shadow-sm" id="btnSubmitSarana"><i class="la la-save"></i> Simpan Sarana PSU</button>
+                    <button type="submit" class="btn btn-primary btn-round btn-sm shadow-sm" id="btnSubmitSarana"><i class="la la-save"></i> Simpan</button>
                 </div>
             </form>
         </div>
@@ -1622,7 +1667,7 @@
                                     <option value="">-- Semua Status Aset --</option>
                                     <option value="Aset Pemda">Aset Pemda</option>
                                     <option value="Aset Lainnya">Aset Lainnya</option>
-                                    <option value="Perencanaan">Perencanaan</option>
+                                    <option value="Perencanaan">Rencana</option>
                                 </select>
                             </div>
                         </div>
@@ -1921,7 +1966,7 @@ $(document).ready(function() {
                     fillColor: '#10b981',
                     fillOpacity: 0.10
                 }).addTo(drawSaranaMap);
-                boundaryLayer.bindTooltip('Batas Desa <?= htmlspecialchars($desa->nama_desa) ?>', { sticky: true });
+
                 drawSaranaMap.fitBounds(boundaryLayer.getBounds(), { padding: [30, 30] });
             } catch(e) {
                 console.error("Gagal render batas desa pada peta tambah sarana:", e);
@@ -1946,6 +1991,53 @@ $(document).ready(function() {
                 return div;
             };
             legendDraw.addTo(drawSaranaMap);
+
+            var drawCursorLine = null;
+            var drawCursorTooltip = null;
+
+            drawSaranaMap.on('mousemove', function(e) {
+                if (drawSaranaPoints.length > 0 && !drawPaused) {
+                    var lastPt = drawSaranaPoints[drawSaranaPoints.length - 1];
+                    var segDist = 0;
+                    drawSegments.forEach(function(seg) {
+                        for (var i = 0; i < seg.points.length - 1; i++) {
+                            segDist += seg.points[i].distanceTo(seg.points[i + 1]);
+                        }
+                    });
+                    for (var i = 0; i < drawSaranaPoints.length - 1; i++) {
+                        segDist += drawSaranaPoints[i].distanceTo(drawSaranaPoints[i + 1]);
+                    }
+                    var dist = segDist + lastPt.distanceTo(e.latlng);
+                    if (!drawCursorLine) {
+                        drawCursorLine = L.polyline([lastPt, e.latlng], {
+                            color: '#f59e0b',
+                            weight: 2,
+                            dashArray: '5, 5',
+                            interactive: false
+                        }).addTo(drawSaranaMap);
+                    } else {
+                        drawCursorLine.setLatLngs([lastPt, e.latlng]);
+                    }
+                    if (!drawCursorTooltip) {
+                        drawCursorTooltip = L.tooltip({
+                            permanent: true,
+                            direction: 'right',
+                            offset: [12, 0],
+                            className: 'bg-dark text-white border-0 px-2 py-1 rounded shadow-sm font-weight-bold'
+                        }).setLatLng(e.latlng).setContent(dist.toFixed(1) + ' m').addTo(drawSaranaMap);
+                    } else {
+                        drawCursorTooltip.setLatLng(e.latlng).setContent(dist.toFixed(1) + ' m');
+                    }
+                } else {
+                    if (drawCursorLine) { drawSaranaMap.removeLayer(drawCursorLine); drawCursorLine = null; }
+                    if (drawCursorTooltip) { drawSaranaMap.removeLayer(drawCursorTooltip); drawCursorTooltip = null; }
+                }
+            });
+
+            drawSaranaMap.on('mouseout', function() {
+                if (drawCursorLine) { drawSaranaMap.removeLayer(drawCursorLine); drawCursorLine = null; }
+                if (drawCursorTooltip) { drawSaranaMap.removeLayer(drawCursorTooltip); drawCursorTooltip = null; }
+            });
 
             drawSaranaMap.on('click', function(e) {
                 // Snap ke ujung segmen terdekat jika dalam toleransi
@@ -2094,7 +2186,7 @@ $(document).ready(function() {
             $('#sarana_polyline').val(activeSegCoords.length >= 2 ? JSON.stringify(activeSegCoords) : '');
         }
 
-        // Update status tombol pause
+    // Update status tombol pause
         var hasPts = (drawSaranaPoints.length > 0);
         var hasSegs = (drawSegments.length > 0);
         $('#btnPausePolyline')
@@ -2112,6 +2204,139 @@ $(document).ready(function() {
             $('#badgePauseInfo').hide();
         }
     }
+
+    function trimDrawnPolylineToLength(targetMeters) {
+        if (!targetMeters || targetMeters <= 0) return;
+
+        var allSegs = [];
+        drawSegments.forEach(function(seg) {
+            if (seg.points && seg.points.length >= 2) allSegs.push(seg.points.slice());
+        });
+        if (drawSaranaPoints.length >= 2) {
+            allSegs.push(drawSaranaPoints.slice());
+        }
+        if (allSegs.length === 0) return;
+
+        var totalCurrent = 0;
+        allSegs.forEach(function(pts) {
+            for (var i = 0; i < pts.length - 1; i++) {
+                totalCurrent += pts[i].distanceTo(pts[i + 1]);
+            }
+        });
+        if (targetMeters >= totalCurrent) return;
+
+        var remaining = targetMeters;
+        var newSegs = [];
+        for (var s = 0; s < allSegs.length; s++) {
+            var pts = allSegs[s];
+            var kept = [pts[0]];
+            var done = false;
+            for (var i = 0; i < pts.length - 1; i++) {
+                var p1 = pts[i], p2 = pts[i + 1];
+                var d = p1.distanceTo(p2);
+                if (d <= remaining) {
+                    kept.push(p2);
+                    remaining -= d;
+                } else {
+                    var ratio = d > 0 ? (remaining / d) : 0;
+                    var cutPt = L.latLng(
+                        p1.lat + (p2.lat - p1.lat) * ratio,
+                        p1.lng + (p2.lng - p1.lng) * ratio
+                    );
+                    kept.push(cutPt);
+                    done = true;
+                    break;
+                }
+            }
+            if (kept.length >= 2) newSegs.push(kept);
+            if (done) break;
+        }
+        if (newSegs.length === 0) return;
+
+        drawSegments.forEach(function(seg) {
+            if (seg.poly && drawSaranaMap) drawSaranaMap.removeLayer(seg.poly);
+            if (seg.markers) seg.markers.forEach(function(m) { if (drawSaranaMap) drawSaranaMap.removeLayer(m); });
+        });
+        drawSaranaMarkers.forEach(function(m) { if (drawSaranaMap) drawSaranaMap.removeLayer(m); });
+        drawSegments = [];
+        drawSaranaMarkers = [];
+
+        var style = getActiveDrawStyle();
+        for (var k = 0; k < newSegs.length - 1; k++) {
+            var sPts = newSegs[k];
+            var sPoly = L.polyline(sPts, { color: style.color, weight: style.weight, opacity: 0.9, dashArray: style.dashArray || null }).addTo(drawSaranaMap);
+            var sMarkers = sPts.map(function(pt) {
+                return L.circleMarker(pt, { radius: 4, color: '#ffffff', weight: 1.5, fillColor: style.color, fillOpacity: 1 }).addTo(drawSaranaMap);
+            });
+            drawSegments.push({ points: sPts, markers: sMarkers, poly: sPoly });
+        }
+
+        drawSaranaPoints = newSegs[newSegs.length - 1];
+        drawSaranaPoints.forEach(function(pt) {
+            var m = L.circleMarker(pt, { radius: 5, color: '#ffffff', weight: 1.5, fillColor: style.color, fillOpacity: 1 }).addTo(drawSaranaMap);
+            drawSaranaMarkers.push(m);
+        });
+
+        updateDrawSaranaUI();
+        $('#sarana_panjang_meter').val(targetMeters);
+    }
+
+    var _trimPanjangTimer = null;
+    $(document).on('input change', '#sarana_panjang_meter', function() {
+        var val = parseFloat($(this).val());
+        clearTimeout(_trimPanjangTimer);
+        _trimPanjangTimer = setTimeout(function() {
+            if (!isNaN(val) && val > 0) {
+                trimDrawnPolylineToLength(val);
+            }
+        }, 350);
+    });
+
+    function pinKoordinatAwalFromInput() {
+        var raw = $.trim($('#inputKoordinatAwal').val());
+        if (!raw || !drawSaranaMap) return;
+        var parts = raw.split(/[\s,;]+/).filter(Boolean);
+        if (parts.length < 2) {
+            Swal.fire('Format Salah', 'Masukkan koordinat dengan format: Lat, Lng (contoh: 0.33412, 100.98512)', 'warning');
+            return;
+        }
+        var lat = parseFloat(parts[0]);
+        var lng = parseFloat(parts[1]);
+        if (isNaN(lat) || isNaN(lng) || lat < -90 || lat > 90 || lng < -180 || lng > 180) {
+            Swal.fire('Koordinat Tidak Valid', 'Pastikan nilai Latitude (-90 s/d 90) dan Longitude (-180 s/d 180) benar.', 'warning');
+            return;
+        }
+        var pt = L.latLng(lat, lng);
+        drawPaused = false;
+        drawSaranaPoints.push(pt);
+        var curStyle = getActiveSaranaDrawStyle();
+        var m = L.circleMarker(pt, {
+            radius: 6,
+            color: '#fff',
+            fillColor: curStyle.color,
+            fillOpacity: 1,
+            weight: 2
+        }).addTo(drawSaranaMap);
+        drawSaranaMarkers.push(m);
+        updateSaranaDraw();
+        drawSaranaMap.setView(pt, Math.max(drawSaranaMap.getZoom(), 17));
+    }
+
+    $(document).on('click', '#btnPinKoordinatAwal', function() {
+        pinKoordinatAwalFromInput();
+    });
+    $(document).on('keydown', '#inputKoordinatAwal', function(e) {
+        if (e.key === 'Enter') {
+            e.preventDefault();
+            pinKoordinatAwalFromInput();
+        }
+    });
+    $(document).on('change', '#inputKoordinatAwal', function() {
+        if ($.trim($(this).val())) {
+            pinKoordinatAwalFromInput();
+        }
+    });
+
 
     var jenisPavingList = ["Segi Enam (Segi 6)", "Segi Delapan (Segi 8)", "Bata (Persegi)", "Cacing (Wave)", "Trihex", "Ilusi 3D", "Lainnya"];
     var jenisBetonList  = ["Beton FC 16", "Beton FC 20", "Beton FC 25", "Beton K-225", "Beton K-250", "Beton K-300", "Ready mix dan SITE mix", "Lainnya"];
@@ -2611,7 +2836,7 @@ $(document).ready(function() {
     function resetFormDesaInventaris() {
         $('#sarana_id').val('');
         $('#formTambahSarana')[0].reset();
-        $('#modalTambahSaranaTitle').html('<i class="la la-plus-circle mr-1"></i> Tambah Sarana PSU Permukiman');
+        $('#modalTambahSaranaTitle').html('<i class="la la-plus-circle mr-1"></i> Tambah Sarana PSU ');
         $('#btnSubmitSarana').prop('disabled', false);
         $('#previewExistingFotoContainer').empty().attr('style', 'display: none !important;');
         dtFoto = new DataTransfer();
@@ -2668,6 +2893,52 @@ $(document).ready(function() {
         }
     });
 
+    var perumahanBoundaryLayer = null;
+
+    $(document).on('change', 'input[name="lokasi_psu_tipe"]', function() {
+        var val = $(this).val();
+        if (val === 'perumahan') {
+            $('#wrapperPilihPerumahan').show();
+            $('#wrapperAlamatSarana, #wrapperRtRwSarana').hide();
+            $('#sarana_nama_input, #sarana_rt, #sarana_rw').prop('required', false);
+        } else {
+            $('#wrapperPilihPerumahan').hide();
+            $('#sarana_komersil_id').val('');
+            $('#wrapperAlamatSarana, #wrapperRtRwSarana').show();
+            $('#sarana_nama_input, #sarana_rt, #sarana_rw').prop('required', true);
+            if (perumahanBoundaryLayer && drawSaranaMap) {
+                drawSaranaMap.removeLayer(perumahanBoundaryLayer);
+                perumahanBoundaryLayer = null;
+            }
+        }
+    });
+
+    $(document).on('change', '#sarana_komersil_id', function() {
+        if (perumahanBoundaryLayer && drawSaranaMap) {
+            drawSaranaMap.removeLayer(perumahanBoundaryLayer);
+            perumahanBoundaryLayer = null;
+        }
+        var $opt = $(this).find('option:selected');
+        var rawDel = $opt.attr('data-delineasi');
+        if (rawDel && drawSaranaMap) {
+            try {
+                var coords = JSON.parse(rawDel);
+                if (Array.isArray(coords) && coords.length >= 3) {
+                    var latLngs = coords.map(function(pt) { return [parseFloat(pt[1]), parseFloat(pt[0])]; });
+                    perumahanBoundaryLayer = L.polygon(latLngs, {
+                        color: '#1b10b9',
+                        weight: 2.5,
+                        dashArray: '5, 5',
+                        fillColor: '#1466c5',
+                        fillOpacity: 0.15,
+                        interactive: false
+                    }).addTo(drawSaranaMap);
+                    drawSaranaMap.fitBounds(perumahanBoundaryLayer.getBounds(), { padding: [20, 20] });
+                }
+            } catch (e) {}
+        }
+    });
+
     $('#formTambahSarana').on('submit', function(e) {
         e.preventDefault();
         if ($(this).data('submitting')) return false;
@@ -2677,18 +2948,34 @@ $(document).ready(function() {
             return;
         }
 
-        var rt = $.trim($('input[name="rt"]').val());
-        if (!rt) {
-            Swal.fire('Perhatian', 'RT wajib diisi!', 'warning');
-            $('input[name="rt"]').focus();
-            return;
-        }
+        var isPerumahanMode = ($('input[name="lokasi_psu_tipe"]:checked').val() === 'perumahan');
+        if (isPerumahanMode) {
+            if (!$('#sarana_komersil_id').val()) {
+                Swal.fire('Perhatian', 'Silakan pilih Nama Perumahan terlebih dahulu!', 'warning');
+                $('#sarana_komersil_id').focus();
+                return;
+            }
+        } else {
+            var namaSaranaVal = $.trim($('#sarana_nama_input').val());
+            if (!namaSaranaVal) {
+                Swal.fire('Perhatian', 'Alamat wajib diisi!', 'warning');
+                $('#sarana_nama_input').focus();
+                return;
+            }
 
-        var rw = $.trim($('input[name="rw"]').val());
-        if (!rw) {
-            Swal.fire('Perhatian', 'RW wajib diisi!', 'warning');
-            $('input[name="rw"]').focus();
-            return;
+            var rt = $.trim($('input[name="rt"]').val());
+            if (!rt) {
+                Swal.fire('Perhatian', 'RT wajib diisi!', 'warning');
+                $('input[name="rt"]').focus();
+                return;
+            }
+
+            var rw = $.trim($('input[name="rw"]').val());
+            if (!rw) {
+                Swal.fire('Perhatian', 'RW wajib diisi!', 'warning');
+                $('input[name="rw"]').focus();
+                return;
+            }
         }
 
         if ($('#sarana_jenis_select').val() === 'JALAN') {
