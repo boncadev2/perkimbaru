@@ -1,5 +1,6 @@
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"/>
 
+<script src="<?= base_url('assets/js/perkim-basemaps.js') ?>"></script>
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
 <script src="https://unpkg.com/leaflet-providers@2.0.0/leaflet-providers.js"></script>
 
@@ -899,21 +900,22 @@ function loadMap(lat, lng, kategori, alamat, foto, desa, kec, editmap) {
 
 
     map = L.map('map', {
-        attributionControl: false,
+        attributionControl: true,
         maxZoom: 19
     }).setView([lat, lng], 19);
   
    
-    L.tileLayer.provider('Esri.WorldImagery', {
+    const imagery = L.tileLayer.provider('Esri.WorldImagery', {
         maxNativeZoom: 18,
         maxZoom: 22
-    }).addTo(map);
-
-
-
-    L.tileLayer.provider('CartoDB.VoyagerOnlyLabels', {
+    });
+    const labels = L.tileLayer.provider('CartoDB.VoyagerOnlyLabels', {
+        maxNativeZoom: 20,
+        maxZoom: 22,
         pane: 'overlayPane'
-    }).addTo(map);
+    });
+    const esri = L.layerGroup([imagery, labels]).addTo(map);
+    L.control.layers(PerkimBasemaps.withGoogle({ 'Peta Satelit (Esri)': esri })).addTo(map);
 
     // Marker
     marker = L.marker([lat, lng]).addTo(map);

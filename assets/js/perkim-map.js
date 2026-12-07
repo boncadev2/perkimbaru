@@ -14,11 +14,12 @@
         if (maps.has(element)) maps.get(element).remove();
         const map = L.map(element).setView(center || defaultCenter, zoom);
         maps.set(element, map);
-        L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}', {
+        const esri = L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}', {
             maxNativeZoom: 19,
             maxZoom: 22,
             attribution: 'Tiles &copy; Esri, Maxar, Earthstar Geographics, and the GIS User Community'
         }).addTo(map);
+        L.control.layers(PerkimBasemaps.withGoogle({ 'Peta Satelit (Esri)': esri })).addTo(map);
         if (typeof ResizeObserver !== 'undefined') {
             const observer = new ResizeObserver(() => map.invalidateSize({ pan: false }));
             observer.observe(element);

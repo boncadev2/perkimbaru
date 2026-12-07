@@ -173,3 +173,49 @@ ERROR - 2026-12-07 14:37:01 --> Query error: Incorrect DATETIME value: '' - Inva
             ORDER BY tahun DESC
         
 ERROR - 2026-12-07 14:37:01 --> Severity: error --> Exception: Call to a member function result() on false /var/www/html/application/models/VerifikasiModel.php 296
+ERROR - 2026-12-07 16:15:15 --> 404 Page Not Found: Faviconico/index
+ERROR - 2026-12-07 16:22:56 --> 404 Page Not Found: Faviconico/index
+ERROR - 2026-12-07 16:23:50 --> 404 Page Not Found: Faviconico/index
+ERROR - 2026-12-07 16:24:05 --> 404 Page Not Found: Faviconico/index
+ERROR - 2026-12-07 16:24:38 --> 404 Page Not Found: Faviconico/index
+ERROR - 2026-12-07 16:25:22 --> 404 Page Not Found: Faviconico/index
+ERROR - 2026-12-07 16:25:26 --> Severity: Warning --> Undefined variable $canDelete /var/www/html/application/views/admin/psu/drainase.php 561
+ERROR - 2026-12-07 16:25:28 --> Severity: Warning --> Undefined variable $canDelete /var/www/html/application/views/admin/psu/desa_inventaris.php 752
+ERROR - 2026-12-07 16:27:44 --> Severity: Warning --> Undefined variable $canDelete /var/www/html/application/views/admin/psu/drainase.php 561
+ERROR - 2026-12-07 16:28:27 --> 404 Page Not Found: Assets/js
+ERROR - 2026-12-07 16:28:27 --> 404 Page Not Found: Assets/js
+ERROR - 2026-12-07 16:28:27 --> 404 Page Not Found: Assets/js
+ERROR - 2026-12-07 16:28:27 --> 404 Page Not Found: Assets/js
+ERROR - 2026-12-07 16:28:27 --> 404 Page Not Found: Assets/css
+ERROR - 2026-12-07 16:28:37 --> Severity: Warning --> Undefined variable $canDelete /var/www/html/application/views/admin/psu/drainase.php 561
+ERROR - 2026-12-07 16:28:38 --> 404 Page Not Found: Assets/css
+ERROR - 2026-12-07 16:28:38 --> 404 Page Not Found: Assets/js
+ERROR - 2026-12-07 16:28:38 --> 404 Page Not Found: Assets/js
+ERROR - 2026-12-07 16:28:38 --> 404 Page Not Found: Assets/js
+ERROR - 2026-12-07 16:28:38 --> 404 Page Not Found: Assets/js
+ERROR - 2026-12-07 16:41:24 --> 404 Page Not Found: Assets/js
+ERROR - 2026-12-07 16:41:24 --> 404 Page Not Found: Assets/js
+ERROR - 2026-12-07 16:41:24 --> 404 Page Not Found: Assets/js
+ERROR - 2026-12-07 16:41:24 --> 404 Page Not Found: Assets/js
+ERROR - 2026-12-07 16:41:25 --> 404 Page Not Found: Assets/css
+ERROR - 2026-12-07 16:41:29 --> 404 Page Not Found: Assets/css
+ERROR - 2026-12-07 16:41:29 --> 404 Page Not Found: Assets/js
+ERROR - 2026-12-07 16:41:29 --> 404 Page Not Found: Assets/js
+ERROR - 2026-12-07 16:41:29 --> 404 Page Not Found: Assets/js
+ERROR - 2026-12-07 16:41:29 --> 404 Page Not Found: Assets/js
+ERROR - 2026-12-07 17:42:51 --> 404 Page Not Found: Faviconico/index
+ERROR - 2026-12-07 17:42:51 --> Severity: Warning --> Undefined variable $rumah /var/www/html/application/views/admin/rumahUmumAdd.php 336
+ERROR - 2026-12-07 17:42:51 --> Severity: Warning --> Trying to access array offset on null /var/www/html/application/views/admin/rumahUmumAdd.php 336
+ERROR - 2026-12-07 17:42:51 --> Severity: Warning --> Attempt to read property "id_desa" on null /var/www/html/application/views/admin/rumahUmumAdd.php 336
+ERROR - 2026-12-07 17:42:51 --> Severity: Warning --> Undefined variable $rumah /var/www/html/application/views/admin/rumahUmumAdd.php 336
+ERROR - 2026-12-07 17:42:51 --> Severity: Warning --> Trying to access array offset on null /var/www/html/application/views/admin/rumahUmumAdd.php 336
+ERROR - 2026-12-07 17:42:51 --> Severity: Warning --> Attempt to read property "nama_desa" on null /var/www/html/application/views/admin/rumahUmumAdd.php 336
+ERROR - 2026-12-07 17:43:22 --> Severity: Warning --> Undefined variable $rumah /var/www/html/application/views/admin/rumahUmumAdd.php 336
+ERROR - 2026-12-07 17:43:22 --> Severity: Warning --> Trying to access array offset on null /var/www/html/application/views/admin/rumahUmumAdd.php 336
+ERROR - 2026-12-07 17:43:22 --> Severity: Warning --> Attempt to read property "id_desa" on null /var/www/html/application/views/admin/rumahUmumAdd.php 336
+ERROR - 2026-12-07 17:43:22 --> Severity: Warning --> Undefined variable $rumah /var/www/html/application/views/admin/rumahUmumAdd.php 336
+ERROR - 2026-12-07 17:43:22 --> Severity: Warning --> Trying to access array offset on null /var/www/html/application/views/admin/rumahUmumAdd.php 336
+ERROR - 2026-12-07 17:43:22 --> Severity: Warning --> Attempt to read property "nama_desa" on null /var/www/html/application/views/admin/rumahUmumAdd.php 336
+ERROR - 2026-12-07 17:43:26 --> Severity: Warning --> Undefined variable $canDelete /var/www/html/application/views/admin/psu/drainase.php 562
+ERROR - 2026-12-07 17:43:26 --> 404 Page Not Found: Faviconico/index
+ERROR - 2026-12-07 19:27:36 --> Severity: Warning --> Undefined variable $canDelete /var/www/html/application/views/admin/psu/desa_inventaris.php 753

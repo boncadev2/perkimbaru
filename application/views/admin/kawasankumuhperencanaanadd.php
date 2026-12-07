@@ -1,6 +1,7 @@
 <link rel="stylesheet" href="https://unpkg.com/leaflet/dist/leaflet.css" />
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet.draw/1.0.4/leaflet.draw.css"/>
 
+<script src="<?= base_url('assets/js/perkim-basemaps.js') ?>"></script>
 <script src="https://unpkg.com/leaflet/dist/leaflet.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet.draw/1.0.4/leaflet.draw.js"></script>
 
@@ -542,12 +543,13 @@ function initMapDraw() {
 
     map = L.map('map').setView([ <?= $rumah[0]->lat ?>, <?= $rumah[0]->lng ?>], 18);
 
-    L.tileLayer(
+    const esri = L.tileLayer(
         'https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}',
         {
             attribution: 'Esri'
         }
     ).addTo(map);
+    L.control.layers(PerkimBasemaps.withGoogle({ 'Peta Satelit (Esri)': esri })).addTo(map);
 
     drawnItems = new L.FeatureGroup();
     map.addLayer(drawnItems);
@@ -590,12 +592,13 @@ function initMap(data) {
 
     map = L.map('map').setView([ <?= $rumah[0]->lat ?>, <?= $rumah[0]->lng ?>], 18);
 
-    L.tileLayer(
+    const esri = L.tileLayer(
         'https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}',
         {
             attribution: 'Esri'
         }
     ).addTo(map);
+    L.control.layers(PerkimBasemaps.withGoogle({ 'Peta Satelit (Esri)': esri })).addTo(map);
 
     drawnItems = new L.FeatureGroup();
     map.addLayer(drawnItems);

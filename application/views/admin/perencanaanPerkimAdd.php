@@ -10,6 +10,7 @@ href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"/>
 <link rel="stylesheet"
 href="https://cdnjs.cloudflare.com/ajax/libs/leaflet.draw/1.0.4/leaflet.draw.css"/>
 
+<script src="<?= base_url('assets/js/perkim-basemaps.js') ?>"></script>
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet.draw/1.0.4/leaflet.draw.js"></script>
@@ -393,16 +394,15 @@ function initMap(){
         13
     );
 
-        L.tileLayer(
-        'https://tile.openstreetmap.org/{z}/{x}/{y}.png',
-        {
-            maxZoom:19
-        }
-
-    ).addTo(map);
-
-    satellite.addTo(map);
-    labels.addTo(map);
+    const streets = L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
+        maxZoom: 19,
+        attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a>'
+    });
+    const satelliteWithLabels = L.layerGroup([satellite, labels]).addTo(map);
+    L.control.layers(PerkimBasemaps.withGoogle({
+        'Peta Satelit (Esri)': satelliteWithLabels,
+        'Peta Jalan (OpenStreetMap)': streets
+    })).addTo(map);
 
     drawnItems = new L.FeatureGroup();
 

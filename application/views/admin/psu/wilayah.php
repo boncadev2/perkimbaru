@@ -1,4 +1,5 @@
 <link rel="stylesheet" href="<?= base_url('assets/leaflet/leaflet.css') ?>" />
+<script src="<?= base_url('assets/js/perkim-basemaps.js') ?>"></script>
 <script src="<?= base_url('assets/leaflet/leaflet.js') ?>"></script>
 <script src="<?= base_url('assets/js/psu_map_style.js?v=' . (defined('ENVIRONMENT') && ENVIRONMENT === 'development' ? time() : '2.1')) ?>"></script>
 <style>
@@ -1089,7 +1090,7 @@ $(document).ready(function() {
         var cartoKey = <?= json_encode(defined('CARTO_API_KEY') ? CARTO_API_KEY : '') ?>;
         var cartoUrl = 'https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png' + (cartoKey ? '?key=' + encodeURIComponent(cartoKey) + '&api_key=' + encodeURIComponent(cartoKey) : '');
         var cartoLight = L.tileLayer(cartoUrl, { subdomains: 'abcd', maxZoom: 19, attribution: '&copy; CARTO' });
-        L.control.layers({ "Peta Satelit (Esri)": esriSat, "Peta Standar (OSM)": osm, "Peta Terang (Carto)": cartoLight }, null, { position: 'topright' }).addTo(mapInstance);
+        L.control.layers(PerkimBasemaps.withGoogle({ "Peta Satelit (Esri)": esriSat, "Peta Standar (OSM)": osm, "Peta Terang (Carto)": cartoLight }), null, { position: 'topright' }).addTo(mapInstance);
         return { osm: osm, esri: esriSat, carto: cartoLight };
     }
 
@@ -1803,7 +1804,7 @@ $(document).ready(function() {
             "<span style='color:#06b6d4; font-weight:bold;'>&#9644;</span> Saluran Drainase": layerGroupDrainase
         };
 
-        previewLayerControl = L.control.layers(baseMaps, overlayMaps, { collapsed: false, position: 'topright' }).addTo(previewMap);
+        previewLayerControl = L.control.layers(PerkimBasemaps.withGoogle(baseMaps), overlayMaps, { collapsed: false, position: 'topright' }).addTo(previewMap);
 
         previewMap.on('overlayadd overlayremove', function() {
             syncPreviewFilterButtons();

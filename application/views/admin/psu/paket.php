@@ -1,4 +1,5 @@
 <link rel="stylesheet" href="<?= base_url('assets/leaflet/leaflet.css') ?>" />
+<script src="<?= base_url('assets/js/perkim-basemaps.js') ?>"></script>
 <script src="<?= base_url('assets/leaflet/leaflet.js') ?>"></script>
 <script src="<?= base_url('assets/js/psu_map_style.js?v=' . (defined('ENVIRONMENT') && ENVIRONMENT === 'development' ? time() : '2.1')) ?>"></script>
 
@@ -1134,7 +1135,7 @@ $(document).ready(function() {
                 "OpenStreetMap": osm
             };
 
-            L.control.layers(baseMaps, null, { position: 'topright', collapsed: false }).addTo(paketMap);
+            L.control.layers(PerkimBasemaps.withGoogle(baseMaps), null, { position: 'topright', collapsed: false }).addTo(paketMap);
             paketLayerGroup = L.featureGroup().addTo(paketMap);
         }
     }

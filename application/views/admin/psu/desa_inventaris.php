@@ -1,4 +1,5 @@
     <link rel="stylesheet" href="<?= base_url('assets/leaflet/leaflet.css') ?>" />
+    <script src="<?= base_url('assets/js/perkim-basemaps.js') ?>"></script>
     <script src="<?= base_url('assets/leaflet/leaflet.js') ?>"></script>
     <script src="<?= base_url('assets/js/psu_map_style.js?v=' . (defined('ENVIRONMENT') && ENVIRONMENT === 'development' ? time() : '2.1')) ?>"></script>
 
@@ -1068,7 +1069,8 @@
                                 <div class="form-group p-0 mb-2">
                                     <label class="font-weight-bold small" id="labelRencanaKonstruksi">Rencana Konstruksi <span class="text-danger">*</span></label>
                                     <select class="form-control form-control-sm font-weight-bold" name="kondisi_eksisting" id="riwayat_kondisi_eksisting" required>
-                                        <option value="Aspal" selected>Aspal</option>
+                                        <option value="" selected>-- Pilih --</option>
+                                        <option value="Aspal">Aspal</option>
                                         <option value="Beton">Beton</option>
                                         <option value="Paving blok">Paving blok</option>
                                     </select>
@@ -1947,7 +1949,7 @@
                 var cartoKey = <?= json_encode(defined('CARTO_API_KEY') ? CARTO_API_KEY : '') ?>;
                 var cartoUrl = 'https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png' + (cartoKey ? '?key=' + encodeURIComponent(cartoKey) + '&api_key=' + encodeURIComponent(cartoKey) : '');
                 var cartoLight = L.tileLayer(cartoUrl, { subdomains: 'abcd', maxZoom: 19, attribution: '&copy; CARTO' });
-                L.control.layers({  "Peta Satelit (Esri)": esriSat, "Peta Standar (OSM)": osm, "Peta Terang (Carto)": cartoLight }, null, { position: 'topright' }).addTo(drawSaranaMap);
+                L.control.layers(PerkimBasemaps.withGoogle({  "Peta Satelit (Esri)": esriSat, "Peta Standar (OSM)": osm, "Peta Terang (Carto)": cartoLight }), null, { position: 'topright' }).addTo(drawSaranaMap);
 
                 <?php if (!empty($desa->polygon_coordinates)): ?>
                 try {
@@ -3168,7 +3170,7 @@
                     "<span style='color:#06b6d4; font-weight:bold;'>&#9644; Saluran Drainase</span>": layerGroupDesaDrainase
                 };
 
-                desaLayerControl = L.control.layers(baseMaps, overlayMaps, { collapsed: false, position: 'topright' }).addTo(mapDesa);
+                desaLayerControl = L.control.layers(PerkimBasemaps.withGoogle(baseMaps), overlayMaps, { collapsed: false, position: 'topright' }).addTo(mapDesa);
 
                 mapDesa.on('overlayadd overlayremove', function() {
                     syncDesaFilterButtons();
@@ -3330,8 +3332,9 @@
                         var pctPlan = pjgVal > 0 ? Math.round((pjgPen / pjgVal) * 100) : 100;
                         leftRows += rowItem('Panjang Perencanaan', '<span class="badge badge-warning text-dark border border-warning font-weight-bold"><i class="la la-scissors mr-1"></i>' + pjgPen.toFixed(1) + ' m (' + pctPlan + '%)</span>');
                     }
-                    if (isPerenc && d.active_riwayat) {
-                        var jnsRenc = isJalan ? (d.active_riwayat.jenis_jalan || d.active_riwayat.kondisi_eksisting || '-') : (d.active_riwayat.jenis_saluran || d.active_riwayat.kondisi_eksisting || '-');
+                    var planObj = d.latest_perencanaan || d.active_riwayat;
+                    if (isPerenc && planObj) {
+                        var jnsRenc = isJalan ? (planObj.jenis_jalan || planObj.kondisi_eksisting || '-') : (planObj.jenis_saluran || planObj.kondisi_eksisting || '-');
                         leftRows += rowItem('Jenis Direncanakan', '<span class="badge badge-info text-white font-weight-bold">' + jnsRenc + '</span>');
                     }
                     var lbrVal = parseFloat(d.lebar_meter || 0) || 0;
@@ -3369,6 +3372,7 @@
                         rightRows += rowItem('Sumber Dana', sDanaVal);
                     }
                     var stAsset = d.status_asset || 'Rencana';
+                    if (stAsset === 'Perencanaan') stAsset = 'Rencana';
                     var stBadge = 'badge-secondary';
                     var stIcon = 'la-clock-o';
                     if (stAsset === 'Aset Pemda') {
@@ -3381,7 +3385,7 @@
                         stBadge = 'badge-warning text-dark';
                         stIcon = 'la-building';
                     }
-                    var stRencanaBadge = (parseInt(d.is_perencanaan || 0, 10) === 1) ? ' <span class="badge badge-warning text-dark px-2 py-1 ml-1"><i class="la la-clock-o mr-1"></i>Dalam Rencana</span>' : '';
+                    var stRencanaBadge = (parseInt(d.is_perencanaan || 0, 10) === 1) ? ' <span class="badge badge-warning text-dark px-2 py-1 ml-1"><i class="la la-clock-o mr-1"></i>Perencanaan</span>' : '';
                     rightRows += rowItem('Status Aset', '<span class="badge ' + stBadge + ' px-2 py-1"><i class="la ' + stIcon + ' mr-1"></i>' + stAsset + '</span>' + stRencanaBadge);
                     rightRows += rowItem('Status Validasi', (d.validasi == 1 ? '<span class="badge badge-success px-2 py-1"><i class="la la-check mr-1"></i>Tervalidasi</span>' : '<span class="badge badge-secondary px-2 py-1">Pending</span>'));
 
@@ -3503,7 +3507,7 @@
                                 "Peta Terang (Carto)": cartoLight
                             };
 
-                            L.control.layers(baseMaps, null, { collapsed: false, position: 'topright' }).addTo(saranaMap);
+                            L.control.layers(PerkimBasemaps.withGoogle(baseMaps), null, { collapsed: false, position: 'topright' }).addTo(saranaMap);
                         } else {
                             saranaMap.invalidateSize();
                         }
@@ -4365,12 +4369,12 @@
 
                 var miniRelOsm = L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', { maxZoom: 19 });
                 var miniRelCarto = L.tileLayer('https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png', { subdomains: 'abcd', maxZoom: 19 });
-                L.control.layers({
+                L.control.layers(PerkimBasemaps.withGoogle({
 
                     'Satelit (Esri)': miniRelEsri,
                     'Peta (OSM)': miniRelOsm,
                     'Terang (Carto)': miniRelCarto
-                }, null, { collapsed: true, position: 'topright' }).addTo(newMap);
+                }), null, { collapsed: true, position: 'topright' }).addTo(newMap);
                 var lg = L.layerGroup().addTo(newMap);
                 newMap.on('click', function(e) {
                     handleMiniMapSplitRelClick(numId, e.latlng);
@@ -4780,16 +4784,18 @@
             // Siapkan opsi dropdown konstruksi
             if (isJalan) {
                 $('#riwayat_kondisi_eksisting').html(
-                    '<option value="Aspal" selected>Aspal</option>' +
+                    '<option value="" selected>-- Pilih --</option>' +
+                    '<option value="Aspal">Aspal</option>' +
                     '<option value="Beton">Beton</option>' +
                     '<option value="Paving blok">Paving blok</option>'
-                );
+                ).val('');
                 $('#riwayatColKonstruksi').removeClass('col-md-6 col-md-12').addClass('col-md-4');
                 $('#riwayatWrapperKetebalan').show();
                 $('#riwayatWrapperTypeSaluran').hide();
             } else {
                 $('#riwayat_kondisi_eksisting').html(
-                    '<option value="Pasangan Batu / Mortar" selected>Pasangan Batu / Mortar</option>' +
+                    '<option value="" selected>-- Pilih --</option>' +
+                    '<option value="Pasangan Batu / Mortar">Pasangan Batu / Mortar</option>' +
                     '<option value="Beton Konvensional">Beton Konvensional</option>' +
                     '<option value="U-Ditch / Beton Precast">U-Ditch / Beton Precast</option>' +
                     '<option value="Gorong-gorong (Buis Beton)">Gorong-gorong (Buis Beton)</option>' +
@@ -4922,7 +4928,9 @@
                 $('#labelPanjangAsetAsli').text('Total Ruas: ' + (defPanjang !== '' ? parseFloat(defPanjang).toFixed(1) + ' m' : '-'));
                 $('#labelLebarAsetAsli').text('Lebar Asli: ' + (defLebar !== '' ? parseFloat(defLebar).toFixed(1) + ' m' : '-'));
                 $('#riwayat_panjang_penanganan').trigger('input');
-                if (isJalan) {
+                if (!isTargetRealisasi) {
+                    $('#riwayat_kondisi_eksisting').val('').trigger('change');
+                } else if (isJalan) {
                     $('#riwayat_kondisi_eksisting').val('Aspal').trigger('change');
                 } else {
                     var defKonstDrain = s.jenis_saluran || (s.kondisi_eksisting !== 'Terbangun' ? s.kondisi_eksisting : '') || 'Pasangan Batu / Mortar';
@@ -5301,7 +5309,7 @@
 
             if (!miniMapSplit) {
                 miniMapSplit = L.map('miniMapSplitPreview', {
-                    attributionControl: false,
+                    attributionControl: true,
                     zoomControl: true,
                     maxZoom: 20
                 });
@@ -5316,12 +5324,12 @@
                     subdomains: 'abcd',
                     maxZoom: 19
                 });
-                L.control.layers({
+                L.control.layers(PerkimBasemaps.withGoogle({
 
                     'Satelit (Esri)': miniSplitEsri,
                     'Peta (OSM)': miniSplitOsm,
                     'Terang (Carto)': miniSplitCarto
-                }, null, { collapsed: true, position: 'topright' }).addTo(miniMapSplit);
+                }), null, { collapsed: true, position: 'topright' }).addTo(miniMapSplit);
                 miniSplitLayerGroup = L.layerGroup().addTo(miniMapSplit);
 
                 miniMapSplit.on('click', function(e) {
@@ -6068,6 +6076,18 @@
             $btn.prop('disabled', true).html('<i class="la la-spinner la-spin mr-1"></i> Menyimpan...');
 
             var formData = new FormData(this);
+            if (!$.trim($('#riwayat_kondisi_eksisting').val())) {
+                $btn.prop('disabled', false).html('<i class="la la-save mr-1"></i> Simpan');
+                Swal.fire('Perhatian', 'Rencana Konstruksi Baru wajib dipilih!', 'warning');
+                $('#riwayat_kondisi_eksisting').focus();
+                return;
+            }
+            if (!$.trim($('#riwayat_sumber_dana').val())) {
+                $btn.prop('disabled', false).html('<i class="la la-save mr-1"></i> Simpan');
+                Swal.fire('Perhatian', 'Usulan Sumber Dana wajib dipilih!', 'warning');
+                $('#riwayat_sumber_dana').focus();
+                return;
+            }
             var tahapVal = formData.get('tahap_penanganan');
             if (tahapVal === 'realisasi') {
                 if (!$.trim($('#riwayat_penyedia_jasa').val())) {

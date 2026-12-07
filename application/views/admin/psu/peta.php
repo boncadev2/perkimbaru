@@ -1,4 +1,5 @@
 <link rel="stylesheet" href="<?= base_url('assets/leaflet/leaflet.css') ?>" />
+<script src="<?= base_url('assets/js/perkim-basemaps.js') ?>"></script>
 <script src="<?= base_url('assets/leaflet/leaflet.js') ?>"></script>
 <script src="<?= base_url('assets/js/psu_map_style.js?v=' . (defined('ENVIRONMENT') && ENVIRONMENT === 'development' ? time() : '2.1')) ?>"></script>
 
@@ -201,7 +202,7 @@ $(document).ready(function() {
         "<span style='color:#b45309; font-weight:bold;'>Saluran Drainase</span>": layerDrainase
     };
 
-    L.control.layers(baseMaps, overlayMaps, { collapsed: false, position: 'topright' }).addTo(map);
+    L.control.layers(PerkimBasemaps.withGoogle(baseMaps), overlayMaps, { collapsed: false, position: 'topright' }).addTo(map);
 
     // Legend Control
     var legend = L.control({ position: 'bottomright' });

@@ -1,5 +1,6 @@
 
 <link rel="stylesheet" href="https://unpkg.com/leaflet/dist/leaflet.css"/>
+<script src="<?= base_url('assets/js/perkim-basemaps.js') ?>"></script>
 <script src="https://unpkg.com/leaflet/dist/leaflet.js"></script>
 
 
@@ -350,13 +351,14 @@ function initMap() {
     map = L.map('map').setView([lat, lng], 13);
 
     // Satellite Esri
-    L.tileLayer(
+    const esri = L.tileLayer(
         'https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}',
         {
             maxZoom: 19,
             attribution: '&copy; Esri'
         }
     ).addTo(map);
+    L.control.layers(PerkimBasemaps.withGoogle({ 'Peta Satelit (Esri)': esri })).addTo(map);
 
     // klik peta
     map.on('click', function (e) {
