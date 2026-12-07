@@ -1,12 +1,18 @@
 RewriteEngine On
 RewriteBase /
+# Deny access to configuration, database dumps, diagnostics, and executable uploads.
+RewriteRule ^(?:application|system|vendor|docker|apinew/(?:config|database))(?:/|$) - [F,NC,L]
+RewriteRule (?:^|/)(?:install\.php|koneksi\.php|setup_database\.php|info\.php|error_log|logs?\.txt|composer\.(?:json|lock)|docker-compose\.yml|dockerfile)$ - [F,NC,L]
+RewriteRule (?:^|/)\. - [F,L]
+RewriteRule \.(?:sql|log|env|bak|ini|phph|javascript)$ - [F,NC,L]
+RewriteRule ^(?:apigis/images|apinew/images|apigo/images)/.*\.(?:php[0-9]*|phtml|phar)(?:/|$) - [F,NC,L]
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{DOCUMENT_ROOT}/apinew/images/$1 -f
+RewriteRule ^apigis/images/([a-zA-Z0-9_.-]+\.(?:jpe?g|png|webp|gif))$ apinew/images/$1 [NC,L]
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{DOCUMENT_ROOT}/apigo/images/$1 -f
+RewriteRule ^apigis/images/([a-zA-Z0-9_.-]+\.(?:jpe?g|png|webp|gif))$ apigo/images/$1 [NC,L]
+RewriteRule ^(?:apigis|apinew|apigo)/images(?:/|$) - [L]
 RewriteCond %{REQUEST_FILENAME} !-f
 RewriteCond %{REQUEST_FILENAME} !-d
 RewriteRule ^(.*)$ index.php/$1 [L]
-
-# php -- BEGIN cPanel-generated handler, do not edit
-# Set the “ea-php74” package as the default “PHP” programming language.
-<IfModule mime_module>
-  AddHandler application/x-httpd-ea-php74___lsphp .php .php7 .phtml
-</IfModule>
-# php -- END cPanel-generated handler, do not edit

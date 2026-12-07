@@ -206,7 +206,7 @@ $(function () {
     const table = $('#tabelrumahkomersil').DataTable({
         dom: '<"komersil-rekap-dt-top"Bf>rt<"komersil-rekap-dt-bottom"ilp>',
         buttons: [
-            <?php if (cekAkses(13, 'is_create')) : ?>
+            <?php if (cekAkses(15, 'is_create')) : ?>
             { text: '<i class="la la-plus mr-1"></i> Tambah Data', className: 'button-tambah', action: function () { window.location.href = '<?=base_url('rumahKomersil/addrumahkomersil/')?>'; } },
             <?php endif; ?>
             <?php if ($this->session->userdata('isLogin') == TRUE): ?>

@@ -385,7 +385,7 @@ $(document).ready(()=>{
         dom: "<'rumahtradisional-table-toolbar'<'rumahtradisional-actions'B><'rumahtradisional-search'f>>rt<'rumahtradisional-table-footer'<'rumahtradisional-length'l><'rumahtradisional-pagination'p>>",
         buttons: [
 
-           <?php if (cekAkses(9, 'is_create')) : ?>
+           <?php if (cekAkses([10, 11, 12, 16], 'is_create')) : ?>
 			{
             text: '<i class="la la-plus-circle"></i> Tambah',
             className: 'button-tambah btn  btn-sm ',

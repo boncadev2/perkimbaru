@@ -52,7 +52,7 @@ $(document).ready(()=>{
         dom: 'Bfrtip',
         buttons: [
 
-           <?php if (cekAkses(9, 'is_create')) : ?>
+           <?php if (cekAkses(11, 'is_create')) : ?>
 			{
                 text: '<i class="fa fa-database"></i> Tambah Data',
             className: 'button-tambah btn  btn-sm ',

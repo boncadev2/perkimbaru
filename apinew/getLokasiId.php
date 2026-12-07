@@ -1,45 +1,18 @@
 <?php
-    include "koneksi.php";
+require_once __DIR__ . '/config/database.php';
 
-    $response = array();
-    $id = $_POST['id'];
-    $lokasi = $_POST['lokasi'];
-
-    if($id==1) {
-        $tabel = 'dapil';
-    } else if($id==2) {
-        $tabel = 'kecamatan';
-    } else if($id==3) {
-        $tabel = 'desa';
-    } else if($id==4) {
-        $tabel = 'tps';
+$kind = (int)($_POST['id'] ?? $_GET['id'] ?? 0);
+$parent = (int)($_POST['lokasi'] ?? $_GET['lokasi'] ?? 0);
+try {
+    if ($kind === 2) {
+        $stmt = $pdo->query('SELECT id_kec AS id, nama_kecamatan AS nama FROM kecamatan ORDER BY nama_kecamatan');
+    } elseif ($kind === 3 && $parent > 0) {
+        $stmt = $pdo->prepare('SELECT id_desa AS id, nama_desa AS nama FROM desa WHERE id_kec = ? ORDER BY nama_desa');
+        $stmt->execute([$parent]);
+    } else {
+        sendErrorResponse('Jenis wilayah tidak tersedia', 422);
     }
-
-    $sql = "SELECT * from $tabel  WHERE parent='$lokasi' ";
-        $stmt = mysqli_query($conn,$sql);
-
-        if(mysqli_num_rows($stmt)>0) {
-
-            $response['data'] = array();
-            while($data = mysqli_fetch_array($stmt)){
-                $result = array(
-                    'id' => $data['0'],
-                    'nama' => $data['1']
-                ); 
-                array_push($response['data'],$result); 
-    
-            }
-
-            $response['message'] = "sukses";
-
-        } else {
-            $response['message'] = "tidak ada data";
-        }
-
- 
-
-
-
-        echo json_encode($response); 
-
-    ?>
+    sendJsonResponse('sukses', $stmt->fetchAll());
+} catch (Throwable $e) {
+    mobileServerError($e);
+}

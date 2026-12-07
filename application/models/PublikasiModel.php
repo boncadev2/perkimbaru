@@ -17,7 +17,7 @@ class PublikasiModel extends CI_Model {
 
     function getPublikasiId($id)
     {
-        $query=$this->db->query("SELECT * FROM publikasi WHERE id_publikasi= '$id'");
+        $query = $this->db->get_where('publikasi', ['id_publikasi' => (int)$id]);
         return $query;
     }
 

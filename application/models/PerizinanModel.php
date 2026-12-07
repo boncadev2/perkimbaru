@@ -31,7 +31,7 @@ class PerizinanModel extends CI_Model {
 
     function getperizinanaid($id)
     {
-        $query=$this->db->query("SELECT * FROM perizinan WHERE id_perizinan= '$id'");
+        $query = $this->db->get_where('perizinan', ['id_perizinan' => (int)$id]);
         return $query;
     }
 

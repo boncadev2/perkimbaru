@@ -60,7 +60,7 @@ try {
         ':sinitasi'         => $_POST['sinitasi'] ?? '',
         ':airMinum'         => $_POST['airMinum'] ?? '',
         ':status'           => $_POST['status'] ?? '1',
-        ':userid'           => $_POST['userid'] ?? '1',
+        ':userid'           => $mobileUser['id'],
         ':photo1'           => $p1,
         ':photo2'           => $p2,
         ':photo3'           => $p3,
@@ -86,5 +86,5 @@ try {
 
     sendJsonResponse('sukses', []);
 } catch (Exception $e) {
-    sendJsonResponse('Gagal menyimpan data: ' . $e->getMessage(), []);
+    mobileServerError($e);
 }

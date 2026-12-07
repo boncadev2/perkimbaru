@@ -71,8 +71,9 @@ class PsuModel extends CI_Model {
         return $this->db->query($sql)->result();
     }
 
-    public function getKecamatanById($idKec) {
-        return $this->db->where('id_kec', $idKec)->get('psu_kecamatan')->row();
+    public function getKecamatanById($idKec, $forUpdate = false) {
+        $sql = 'SELECT * FROM psu_kecamatan WHERE id_kec = ?';
+        return $this->db->query($sql . ($forUpdate ? ' FOR UPDATE' : ''), [$idKec])->row();
     }
 
     public function getMasterKecamatanList() {
@@ -104,11 +105,9 @@ class PsuModel extends CI_Model {
     public function saveKecamatan($data) {
         $existing = $this->db->where('id_kec', $data['id_kec'])->get('psu_kecamatan')->row();
         if ($existing) {
-            $this->db->where('id_kec', $data['id_kec'])->update('psu_kecamatan', $data);
-            return $existing->id;
+            return $this->updateKecamatan($data['id_kec'], $data) ? $existing->id : false;
         } else {
-            $this->db->insert('psu_kecamatan', $data);
-            return $this->db->insert_id();
+            return $this->db->insert('psu_kecamatan', $data) ? $this->db->insert_id() : false;
         }
     }
 
@@ -121,11 +120,11 @@ class PsuModel extends CI_Model {
     }
 
     public function deleteKecamatan($idKec) {
-        $desaCount = $this->db->where('id_kec', $idKec)->count_all_results('psu_desa');
-        if ($desaCount > 0) {
+        $desa = $this->db->query('SELECT id FROM psu_desa WHERE id_kec = ? LIMIT 1 FOR UPDATE', [$idKec])->row();
+        if ($desa) {
             return false;
         }
-        return $this->db->where('id_kec', $idKec)->delete('psu_kecamatan');
+        return $this->db->where('id_kec', $idKec)->delete('psu_kecamatan') && $this->db->affected_rows() === 1;
     }
 
     // =========================================================================
@@ -148,28 +147,28 @@ class PsuModel extends CI_Model {
     }
 
     public function getKomersilWithDelineasi($desaId = null) {
-        $this->db->select('id, nama_perumahan, alamat, id_desa, id_kec, delineasi');
-        $this->db->from('komersil');
-        $this->db->where('delineasi IS NOT NULL');
-        $this->db->where("delineasi != ''");
-        $this->db->order_by('nama_perumahan', 'ASC');
+        $this->db->select('k.id, k.nama_perumahan, k.alamat, k.id_desa, k.id_kec, k.delineasi')
+            ->from('komersil k')
+            ->join('psu_desa d', 'd.id_desa = k.id_desa')
+            ->where("TRIM(k.delineasi) != ''", null, false)
+            ->order_by('k.nama_perumahan', 'ASC');
+        if ($desaId !== null) {
+            $this->db->where('d.id_desa', (int)$desaId);
+        }
         return $this->db->get()->result();
     }
 
-    public function getDesaById($id) {
-        $row = $this->db->where('id_desa', $id)->get('psu_desa')->row();
-        if ($row) return $row;
-        return $this->db->where('id', $id)->get('psu_desa')->row();
+    public function getDesaById($idDesa, $forUpdate = false) {
+        $sql = 'SELECT * FROM psu_desa WHERE id_desa = ?';
+        return $this->db->query($sql . ($forUpdate ? ' FOR UPDATE' : ''), [$idDesa])->row();
     }
 
     public function saveDesa($data) {
         $existing = $this->db->where('id_desa', $data['id_desa'])->get('psu_desa')->row();
         if ($existing) {
-            $this->db->where('id_desa', $data['id_desa'])->update('psu_desa', $data);
-            return $existing->id;
+            return $this->updateDesa($data['id_desa'], $data) ? $existing->id : false;
         } else {
-            $this->db->insert('psu_desa', $data);
-            return $this->db->insert_id();
+            return $this->db->insert('psu_desa', $data) ? $this->db->insert_id() : false;
         }
     }
 
@@ -178,15 +177,15 @@ class PsuModel extends CI_Model {
     }
 
     public function updateDesa($id, $data) {
-        return $this->db->where('id', $id)->or_where('id_desa', $id)->update('psu_desa', $data);
+        return $this->db->where('id_desa', $id)->update('psu_desa', $data);
     }
 
     public function deleteDesa($id) {
-        $saranaCount = $this->db->where('desa_id', $id)->count_all_results('psu_sarana');
-        if ($saranaCount > 0) {
+        $sarana = $this->db->query('SELECT id FROM psu_sarana WHERE desa_id = ? LIMIT 1 FOR UPDATE', [$id])->row();
+        if ($sarana) {
             return false;
         }
-        return $this->db->where('id', $id)->or_where('id_desa', $id)->delete('psu_desa');
+        return $this->db->where('id_desa', $id)->delete('psu_desa') && $this->db->affected_rows() === 1;
     }
 
     // =========================================================================
@@ -197,10 +196,12 @@ class PsuModel extends CI_Model {
         $this->db->select("s.*, 
                            COALESCE(d.nama_desa, '-') AS nama_desa, 
                            COALESCE(d.id_kec, 0) AS id_kec,
-                           COALESCE(k.nama_kecamatan, d.nama_kecamatan, '-') AS nama_kecamatan");
+                           COALESCE(k.nama_kecamatan, d.nama_kecamatan, '-') AS nama_kecamatan,
+                           km.nama_perumahan");
         $this->db->from('psu_sarana s');
         $this->db->join('psu_desa d', 's.desa_id = d.id_desa', 'left');
         $this->db->join('psu_kecamatan k', 'd.id_kec = k.id_kec', 'left');
+        $this->db->join('komersil km', 's.komersil_id = km.id', 'left');
 
         if (!empty($jenis)) {
             $this->db->where('s.jenis_sarana', strtoupper($jenis));
@@ -211,10 +212,7 @@ class PsuModel extends CI_Model {
         }
 
         if (!empty($idDesa)) {
-            $this->db->group_start();
-            $this->db->where('d.id', (int)$idDesa);
-            $this->db->or_where('d.id_desa', (int)$idDesa);
-            $this->db->group_end();
+            $this->db->where('d.id_desa', (int)$idDesa);
         }
 
         if (!empty($kondisi)) {
@@ -230,23 +228,34 @@ class PsuModel extends CI_Model {
         $this->db->select("s.*, 
                            COALESCE(d.nama_desa, '-') AS nama_desa, 
                            COALESCE(d.id_kec, 0) AS id_kec,
-                           COALESCE(k.nama_kecamatan, d.nama_kecamatan, '-') AS nama_kecamatan");
+                           COALESCE(k.nama_kecamatan, d.nama_kecamatan, '-') AS nama_kecamatan,
+                           km.nama_perumahan");
         $this->db->from('psu_sarana s');
         $this->db->join('psu_desa d', 's.desa_id = d.id_desa', 'left');
         $this->db->join('psu_kecamatan k', 'd.id_kec = k.id_kec', 'left');
+        $this->db->join('komersil km', 's.komersil_id = km.id', 'left');
         $this->db->where('s.id', $id);
         return $this->db->get()->row();
+    }
+
+    public function lockSarana($ids) {
+        $result = $this->db->query(
+            'SELECT * FROM psu_sarana WHERE id IN ? ORDER BY id FOR UPDATE',
+            [array_values($ids)]
+        );
+        if (!$result) {
+            throw new RuntimeException('Gagal mengunci data sarana.');
+        }
+        return array_column($result->result(), null, 'id');
     }
 
     public function saveSarana($data) {
         if (!empty($data['id'])) {
             $id = $data['id'];
             unset($data['id']);
-            $this->db->where('id', $id)->update('psu_sarana', $data);
-            return $id;
+            return $this->updateSarana($id, $data) ? $id : false;
         } else {
-            $this->db->insert('psu_sarana', $data);
-            return $this->db->insert_id();
+            return $this->db->insert('psu_sarana', $data) ? $this->db->insert_id() : false;
         }
     }
 
@@ -259,8 +268,9 @@ class PsuModel extends CI_Model {
     }
 
     public function deleteSarana($id) {
-        $this->db->where('sarana_id', $id)->delete('psu_sarana_riwayat');
-        return $this->db->where('id', $id)->delete('psu_sarana');
+        return $this->db->where('sarana_id', $id)->delete('psu_sarana_riwayat')
+            && $this->db->where('id', $id)->delete('psu_sarana')
+            && $this->db->affected_rows() === 1;
     }
 
     public function validateSarana($id, $validasi = 1) {
@@ -307,7 +317,6 @@ class PsuModel extends CI_Model {
      * Mengambil seluruh riwayat penanganan untuk sarana tertentu
      */
     public function getRiwayatBySarana($saranaId) {
-        $this->autoSeedInitialRiwayat($saranaId);
         $riwayatList = $this->db->select("r.*, 
                                           COALESCE(p.kode_paket, r.kode_paket) as kode_paket,
                                           COALESCE(p.nama_paket, r.nama_paket) as nama_paket,
@@ -584,7 +593,7 @@ class PsuModel extends CI_Model {
             }
         }
 
-        $this->db->select("s.id, s.nama_sarana, s.jenis_sarana, s.rt, s.rw, s.panjang_meter, s.lebar_meter, s.panjang_penanganan, s.lebar_penanganan, s.luas_m2, s.kondisi_eksisting, s.kondisi, s.status_asset, s.kode_paket, s.nama_paket, s.desa_id, s.koordinat_polyline, COALESCE(d.nama_desa, '-') as nama_desa")
+        $this->db->select("s.id, s.nama_sarana, s.jenis_sarana, s.rt, s.rw, s.panjang_meter, s.lebar_meter, s.panjang_penanganan, s.lebar_penanganan, s.luas_m2, s.kondisi_eksisting, s.kondisi, s.status_asset, s.kode_paket, s.nama_paket, s.desa_id, s.validasi, s.user_id, s.koordinat_polyline, COALESCE(d.nama_desa, '-') as nama_desa")
                  ->from('psu_sarana s')
                  ->join('psu_desa d', 's.desa_id = d.id_desa', 'left')
                  ->where('s.id !=', (int)$saranaId);
@@ -593,11 +602,7 @@ class PsuModel extends CI_Model {
         if ($idKec > 0) {
             $this->db->where('d.id_kec', $idKec);
         } elseif ($desaId > 0) {
-            $this->db->group_start();
-            $this->db->where('d.id', $desaId);
-            $this->db->or_where('d.id_desa', $desaId);
-            $this->db->or_where('s.desa_id', $desaId);
-            $this->db->group_end();
+            $this->db->where('s.desa_id', $desaId);
         }
 
         $this->db->order_by('d.nama_desa', 'ASC');
@@ -622,11 +627,46 @@ class PsuModel extends CI_Model {
                         ->result();
     }
 
+    public function lockPaket($paketId = null, $kodePaket = null) {
+        if ($paketId) {
+            $paket = $this->db->query('SELECT * FROM psu_paket WHERE id = ? FOR UPDATE', [$paketId])->row();
+            if ($paket) {
+                return $paket;
+            }
+        }
+        return $kodePaket
+            ? $this->db->query('SELECT * FROM psu_paket WHERE kode_paket = ? FOR UPDATE', [$kodePaket])->row()
+            : null;
+    }
+
+    public function getPaketMembersForUpdate($paket) {
+        return $this->db->query(
+            'SELECT * FROM psu_sarana_riwayat
+             WHERE paket_id = ? OR ((paket_id IS NULL OR paket_id = 0) AND kode_paket = ?)
+             ORDER BY id DESC FOR UPDATE',
+            [$paket->id, $paket->kode_paket]
+        )->result();
+    }
+
+    public function getCurrentPaketForSarana($saranaId) {
+        return $this->db->query(
+            'SELECT r.*, p.id AS current_paket_id, p.kode_paket AS current_kode_paket,
+                    p.nama_paket AS current_nama_paket, p.status_tahap AS current_tahap
+             FROM psu_sarana_riwayat r
+             LEFT JOIN psu_paket p ON p.id = r.paket_id
+                OR ((r.paket_id IS NULL OR r.paket_id = 0) AND p.kode_paket = r.kode_paket)
+             WHERE r.sarana_id = ?
+             ORDER BY (p.id IS NOT NULL) DESC, r.id DESC LIMIT 1 FOR UPDATE',
+            [$saranaId]
+        )->row();
+    }
+
     /**
      * Mengambil 1 data riwayat penanganan berdasarkan id riwayat
      */
-    public function getRiwayatById($id) {
-        return $this->db->where('id', $id)->get('psu_sarana_riwayat')->row();
+    public function getRiwayatById($id, $forUpdate = false) {
+        $sql = 'SELECT * FROM psu_sarana_riwayat WHERE id = ?';
+        return $this->db->query($sql . ($forUpdate ? ' FOR UPDATE' : ''), [$id])->row();
     }
 
     /**
@@ -634,8 +674,7 @@ class PsuModel extends CI_Model {
      */
     public function addRiwayat($data) {
         $this->autoSeedInitialRiwayat($data['sarana_id']);
-        $this->db->insert('psu_sarana_riwayat', $data);
-        return $this->db->insert_id();
+        return $this->db->insert('psu_sarana_riwayat', $data) ? $this->db->insert_id() : false;
     }
 
     /**
@@ -653,8 +692,6 @@ class PsuModel extends CI_Model {
      *  - Jika tidak ada riwayat → return null
      */
     public function getActiveRiwayat($saranaId) {
-        $this->autoSeedInitialRiwayat($saranaId);
-
         // Cek apakah ada riwayat realisasi (bukan perencanaan)
         $realisasi = $this->db->select('id')
                               ->from('psu_sarana_riwayat')
@@ -714,17 +751,19 @@ class PsuModel extends CI_Model {
      * Menghapus 1 data riwayat penanganan
      */
     public function deleteRiwayat($id) {
-        return $this->db->where('id', $id)->delete('psu_sarana_riwayat');
+        return $this->db->where('id', $id)->delete('psu_sarana_riwayat') && $this->db->affected_rows() === 1;
     }
 
     public function getSaranaByDesa($desaId, $jenis = null) {
         $this->db->select("s.*, 
                            COALESCE(d.nama_desa, '-') AS nama_desa, 
                            COALESCE(d.id_kec, 0) AS id_kec,
-                           COALESCE(k.nama_kecamatan, d.nama_kecamatan, '-') AS nama_kecamatan");
+                           COALESCE(k.nama_kecamatan, d.nama_kecamatan, '-') AS nama_kecamatan,
+                           km.nama_perumahan");
         $this->db->from('psu_sarana s');
         $this->db->join('psu_desa d', 's.desa_id = d.id_desa', 'left');
         $this->db->join('psu_kecamatan k', 'd.id_kec = k.id_kec', 'left');
+        $this->db->join('komersil km', 's.komersil_id = km.id', 'left');
 
         $this->db->where('s.desa_id', (int)$desaId);
 
@@ -784,6 +823,16 @@ class PsuModel extends CI_Model {
     // GEOJSON FOR LEAFLET / WEBGIS
     // =========================================================================
 
+    public static function validPsuPolygon($points) {
+        require_once __DIR__ . '/../helpers/psu_geometry_helper.php';
+        return psuValidPolygon($points);
+    }
+
+    public static function psuPolylineType($coords) {
+        require_once __DIR__ . '/../helpers/psu_geometry_helper.php';
+        return psuPolylineType($coords);
+    }
+
     public function getMapData($idKec = null, $idDesa = null, $jenis = null) {
         // 1. Ambil polygon Kecamatan
         $this->db->select('id_kec, nama_kecamatan, polygon_coordinates, luas_m2')
@@ -802,10 +851,7 @@ class PsuModel extends CI_Model {
             $this->db->where('d.id_kec', (int)$idKec);
         }
         if (!empty($idDesa)) {
-            $this->db->group_start();
-            $this->db->where('d.id', (int)$idDesa);
-            $this->db->or_where('d.id_desa', (int)$idDesa);
-            $this->db->group_end();
+            $this->db->where('d.id_desa', (int)$idDesa);
         }
         $desaQuery = $this->db->get('psu_desa d')->result();
 
@@ -813,10 +859,12 @@ class PsuModel extends CI_Model {
         $this->db->select("s.*, 
                            COALESCE(d.nama_desa, '-') AS nama_desa, 
                            COALESCE(d.id_kec, 0) AS id_kec,
-                           COALESCE(k.nama_kecamatan, d.nama_kecamatan, '-') AS nama_kecamatan");
+                           COALESCE(k.nama_kecamatan, d.nama_kecamatan, '-') AS nama_kecamatan,
+                           km.nama_perumahan");
         $this->db->from('psu_sarana s');
         $this->db->join('psu_desa d', 's.desa_id = d.id_desa', 'left');
         $this->db->join('psu_kecamatan k', 'd.id_kec = k.id_kec', 'left');
+        $this->db->join('komersil km', 's.komersil_id = km.id', 'left');
         $this->db->where('s.koordinat_polyline IS NOT NULL', null, false);
         $this->db->where('s.koordinat_polyline !=', '');
 
@@ -827,19 +875,15 @@ class PsuModel extends CI_Model {
             $this->db->where('d.id_kec', (int)$idKec);
         }
         if (!empty($idDesa)) {
-            $this->db->group_start();
-            $this->db->where('d.id', (int)$idDesa);
-            $this->db->or_where('d.id_desa', (int)$idDesa);
-            $this->db->or_where('s.desa_id', (int)$idDesa);
-            $this->db->group_end();
+            $this->db->where('s.desa_id', (int)$idDesa);
         }
         $saranaQuery = $this->db->get()->result();
 
         // Parse coordinates and format as GeoJSON Feature Collections
         $kecFeatures = [];
         foreach ($kecQuery as $k) {
-            $coords = json_decode($k->polygon_coordinates);
-            if (is_array($coords) && count($coords) >= 3) {
+            $coords = json_decode($k->polygon_coordinates, true);
+            if (self::validPsuPolygon($coords)) {
                 // Ensure polygon ring is closed
                 if ($coords[0] !== end($coords)) {
                     $coords[] = $coords[0];
@@ -862,8 +906,8 @@ class PsuModel extends CI_Model {
 
         $desaFeatures = [];
         foreach ($desaQuery as $d) {
-            $coords = json_decode($d->polygon_coordinates);
-            if (is_array($coords) && count($coords) >= 3) {
+            $coords = json_decode($d->polygon_coordinates, true);
+            if (self::validPsuPolygon($coords)) {
                 if ($coords[0] !== end($coords)) {
                     $coords[] = $coords[0];
                 }
@@ -888,11 +932,9 @@ class PsuModel extends CI_Model {
 
         $saranaFeatures = [];
         foreach ($saranaQuery as $s) {
-            $coords = json_decode($s->koordinat_polyline);
-            if (is_array($coords) && count($coords) >= 1) {
-                // Deteksi LineString vs MultiLineString
-                $isMulti = (count($coords) > 0 && is_array($coords[0]) && count($coords[0]) > 0 && is_array($coords[0][0]));
-                $geomType = $isMulti ? 'MultiLineString' : 'LineString';
+            $coords = json_decode($s->koordinat_polyline, true);
+            $geomType = self::psuPolylineType($coords);
+            if ($geomType) {
 
                 $fotoList = [];
                 if (!empty($s->foto)) {
@@ -914,6 +956,7 @@ class PsuModel extends CI_Model {
                     ],
                     'properties' => [
                         'id'               => (int)$s->id,
+                        'desa_id'          => (int)$s->desa_id,
                         'jenis_sarana'     => $s->jenis_sarana,
                         'nama_sarana'      => $s->nama_sarana,
                         'rt'               => $s->rt,
@@ -1011,7 +1054,7 @@ class PsuModel extends CI_Model {
             $this->db->where('d.id_kec', (int)$filters['id_kec']);
         }
         if (!empty($filters['id_desa'])) {
-            $this->db->where('(s.desa_id = ' . (int)$filters['id_desa'] . ' OR d.id_desa = ' . (int)$filters['id_desa'] . ')', null, false);
+            $this->db->where('s.desa_id', (int)$filters['id_desa']);
         }
 
         $this->db->order_by('p.tahun', 'DESC');
@@ -1150,41 +1193,16 @@ class PsuModel extends CI_Model {
         //  2. Data pagu & informasi perencanaan awal disematkan ke dalam paket realisasinya.
         // =========================================================================
 
-        // A. Peta kode paket realisasi (PKT-xxxx -> RENC-xxxx)
-        $realizedPktRows = $this->db->select('id, kode_paket, nama_paket, tahun, sumber_dana, pagu_anggaran, nilai_kontrak, kegiatan')
-                                    ->from('psu_paket')
-                                    ->where('status_tahap', 'realisasi')
-                                    ->get()
-                                    ->result();
-        $realizedPairsMap = [];
-        $realizedPktByRenc = [];
-        foreach ($realizedPktRows as $rPkt) {
-            if (!empty($rPkt->kode_paket) && str_starts_with($rPkt->kode_paket, 'PKT-')) {
-                $rencKey = 'RENC-' . substr($rPkt->kode_paket, 4);
-                $realizedPairsMap[$rencKey] = true;
-                $realizedPktByRenc[$rencKey] = $rPkt;
-            }
-        }
-
-        // B. Peta sarana_id yang sudah benar-benar terealisasi — kriteria GANDA:
-        //    1. Punya riwayat realisasi (non-perencanaan) di psu_sarana_riwayat.
-        //    2. Status SAAT INI di psu_sarana juga sudah bukan 'Perencanaan'/'Rencana'.
-        //
-        //    Ini mencegah dua kasus salah:
-        //    (a) Sarana baru diusulkan lagi (status kembali ke Perencanaan) → TIDAK dianggap realized.
-        //    (b) Sarana yang benar-benar sudah selesai → TETAP ter-filter / disembunyikan.
-        $realizedSaranaRows = $this->db->select('DISTINCT(r.sarana_id) as sid')
-                                       ->from('psu_sarana_riwayat r')
-                                       ->join('psu_sarana s', 's.id = r.sarana_id', 'inner')
-                                       ->where('r.status_asset !=', 'Perencanaan')
-                                       ->where("(r.kegiatan NOT LIKE '%[PERENCANAAN]%' OR r.kegiatan IS NULL)", null, false)
-                                       ->where('s.status_asset !=', 'Perencanaan')
-                                       ->where('s.status_asset !=', 'Rencana')
-                                       ->get()
-                                       ->result();
-        $realizedSaranaMap = [];
-        foreach ($realizedSaranaRows as $rSid) {
-            $realizedSaranaMap[(int)$rSid->sid] = true;
+        // Perencanaan dan realisasi menggunakan bagian kode yang sama.
+        $realizedRows = $this->db->select('p.kode_paket, r.sarana_id')
+            ->from('psu_paket p')
+            ->join('psu_sarana_riwayat r', '(r.paket_id = p.id OR r.kode_paket = p.kode_paket)')
+            ->where('p.status_tahap', 'realisasi')
+            ->like('p.kode_paket', 'PKT-', 'after')
+            ->get()->result();
+        $realizedAssetsByPlan = [];
+        foreach ($realizedRows as $row) {
+            $realizedAssetsByPlan['RENC-' . strtoupper(substr($row->kode_paket, 4))][(int)$row->sarana_id] = true;
         }
 
         // C. Cari data perencanaan awal untuk paket realisasi di $grouped
@@ -1197,7 +1215,8 @@ class PsuModel extends CI_Model {
                     $rencKey = 'RENC-' . substr($pkg->kode_paket, 4);
                     // Cek jika ada di $grouped
                     foreach ($grouped as $otherPkg) {
-                        if ($otherPkg->kode_paket === $rencKey) {
+                        if ($otherPkg->kode_paket === $rencKey && $otherPkg->status_tahap === 'perencanaan'
+                            && array_intersect(array_column($otherPkg->items, 'sarana_id'), array_column($pkg->items, 'sarana_id'))) {
                             $planObj = (object)[
                                 'kode_paket'    => $otherPkg->kode_paket,
                                 'nama_paket'    => $otherPkg->nama_paket,
@@ -1212,7 +1231,12 @@ class PsuModel extends CI_Model {
                         }
                     }
                     if (!$planObj) {
-                        $rencDb = $this->db->where('kode_paket', $rencKey)->get('psu_paket')->row();
+                        $rencDb = $pkg->items ? $this->db->select('p.*')->from('psu_paket p')
+                            ->join('psu_sarana_riwayat r', '(r.paket_id = p.id OR r.kode_paket = p.kode_paket)')
+                            ->where('p.kode_paket', $rencKey)
+                            ->where('p.status_tahap', 'perencanaan')
+                            ->where_in('r.sarana_id', array_unique(array_column($pkg->items, 'sarana_id')))
+                            ->limit(1)->get()->row() : null;
                         if ($rencDb) {
                             $planObj = (object)[
                                 'kode_paket'    => $rencDb->kode_paket,
@@ -1228,81 +1252,19 @@ class PsuModel extends CI_Model {
                     }
                 }
 
-                // Jika belum ditemukan, cari dari riwayat sarana yang terikat
-                if (!$planObj && !empty($pkg->items)) {
-                    $sIds = array_filter(array_unique(array_map(function($it) { return (int)$it->sarana_id; }, $pkg->items)));
-                    if (!empty($sIds)) {
-                        $riwPlan = $this->db->select('r.*')
-                                            ->from('psu_sarana_riwayat r')
-                                            ->where_in('r.sarana_id', $sIds)
-                                            ->group_start()
-                                                ->where('r.status_asset', 'Perencanaan')
-                                                ->or_like('r.kegiatan', '[PERENCANAAN]')
-                                            ->group_end()
-                                            ->order_by('r.id', 'DESC')
-                                            ->limit(1)
-                                            ->get()
-                                            ->row();
-                        if ($riwPlan) {
-                            $paguPlan = (float)($riwPlan->total_dana_paket > 0 ? $riwPlan->total_dana_paket : $riwPlan->jumlah_dana);
-                            if ($paguPlan > 0) {
-                                $planObj = (object)[
-                                    'kode_paket'    => $riwPlan->kode_paket ?: '-',
-                                    'nama_paket'    => $riwPlan->nama_paket ?: 'Usulan Perencanaan',
-                                    'tahun'         => $riwPlan->tahun,
-                                    'pagu_anggaran' => $paguPlan,
-                                    'kegiatan'      => $riwPlan->kegiatan,
-                                    'sumber_dana'   => $riwPlan->sumber_dana,
-                                    'total_panjang' => (float)$riwPlan->panjang_penanganan,
-                                    'total_luas'    => (float)($riwPlan->panjang_penanganan * ($riwPlan->lebar_penanganan ?: 0)),
-                                ];
-                            }
-                        }
-                    }
-                }
-
                 $pkg->perencanaan_awal = $planObj;
             }
         }
 
-        // D. Saring paket: Paket perencanaan yang SUDAH realisasi TIDAK ditampilkan
         $finalGrouped = [];
-        foreach ($grouped as $pId => $pkg) {
-            if ($pkg->status_tahap === 'perencanaan') {
-                $isRealized = false;
-
-                // 1. Cek jika kode pasangannya PKT- ada
-                if (!empty($pkg->kode_paket) && isset($realizedPairsMap[$pkg->kode_paket])) {
-                    $isRealized = true;
-                }
-
-                // 2. Cek jika SEMUA sarana dalam paket ini sudah berstatus realisasi
-                //    di tabel psu_sarana (status_asset != Perencanaan).
-                //    Jika ada minimal 1 sarana yang masih Perencanaan → baris ini TETAP tampil.
-                if (!$isRealized && !empty($pkg->items)) {
-                    $hasAnySarana   = false;
-                    $allSaranaRealized = true;
-                    foreach ($pkg->items as $it) {
-                        if (empty($it->sarana_id)) continue;
-                        $hasAnySarana = true;
-                        if (!isset($realizedSaranaMap[(int)$it->sarana_id])) {
-                            // Sarana ini masih status Perencanaan → belum selesai
-                            $allSaranaRealized = false;
-                            break;
-                        }
-                    }
-                    // Hanya tandai "realized" jika ada sarana DAN semuanya sudah realisasi
-                    if ($hasAnySarana && $allSaranaRealized) {
-                        $isRealized = true;
-                    }
-                }
-
-                // Jika sudah terealisasi, lewati baris perencanaan ini!
-                if ($isRealized) {
+        foreach ($grouped as $pkg) {
+            $realizedAssets = $realizedAssetsByPlan[strtoupper($pkg->kode_paket)] ?? [];
+            if ($pkg->status_tahap === 'perencanaan' && $pkg->items && $realizedAssets) {
+                $assetIds = array_column($pkg->items, 'sarana_id');
+                if (!array_diff($assetIds, array_keys($realizedAssets))) {
                     continue;
                 }
             }
-
             $finalGrouped[] = $pkg;
         }
 
@@ -1390,9 +1352,14 @@ class PsuModel extends CI_Model {
         }
 
         $pairedExists = false;
-        if ($pairedCode) {
-            $pairedExists = ($this->db->where('kode_paket', $pairedCode)->count_all_results('psu_paket') > 0)
-                         || ($this->db->where('kode_paket', $pairedCode)->count_all_results('psu_sarana_riwayat') > 0);
+        if ($pairedCode && $items) {
+            $pairedStage = $paket->status_tahap === 'perencanaan' ? 'realisasi' : 'perencanaan';
+            $pairedExists = $this->db->from('psu_paket p')
+                ->join('psu_sarana_riwayat r', '(r.paket_id = p.id OR r.kode_paket = p.kode_paket)')
+                ->where('p.kode_paket', $pairedCode)
+                ->where('p.status_tahap', $pairedStage)
+                ->where_in('r.sarana_id', array_unique(array_column($items, 'sarana_id')))
+                ->count_all_results() > 0;
         }
 
         $totalP = 0;
@@ -1423,7 +1390,7 @@ class PsuModel extends CI_Model {
         // Cari data perencanaan awal jika paket ini adalah Realisasi
         $planObj = null;
         if ($paket->status_tahap === 'realisasi') {
-            if ($pairedCode && str_starts_with($pairedCode, 'RENC-')) {
+            if ($pairedExists && str_starts_with($pairedCode, 'RENC-')) {
                 $rencDb = $this->db->where('kode_paket', $pairedCode)->get('psu_paket')->row();
                 if ($rencDb) {
                     $planObj = (object)[
@@ -1437,62 +1404,6 @@ class PsuModel extends CI_Model {
                 }
             }
 
-            if (!$planObj && !empty($items)) {
-                $sIds = array_filter(array_unique(array_map(function($it) { return (int)$it->sarana_id; }, $items)));
-                if (!empty($sIds)) {
-                    $riwPlan = $this->db->select('r.*')
-                                        ->from('psu_sarana_riwayat r')
-                                        ->where_in('r.sarana_id', $sIds)
-                                        ->group_start()
-                                            ->where('r.status_asset', 'Perencanaan')
-                                            ->or_like('r.kegiatan', '[PERENCANAAN]')
-                                        ->group_end()
-                                        ->order_by('r.id', 'DESC')
-                                        ->limit(1)
-                                        ->get()
-                                        ->row();
-                    if ($riwPlan) {
-                        $paguPlan = (float)($riwPlan->total_dana_paket > 0 ? $riwPlan->total_dana_paket : $riwPlan->jumlah_dana);
-                        if ($paguPlan > 0) {
-                            $planObj = (object)[
-                                'kode_paket'    => $riwPlan->kode_paket ?: '-',
-                                'nama_paket'    => $riwPlan->nama_paket ?: 'Usulan Perencanaan',
-                                'tahun'         => $riwPlan->tahun,
-                                'pagu_anggaran' => $paguPlan,
-                                'kegiatan'      => $riwPlan->kegiatan,
-                                'sumber_dana'   => $riwPlan->sumber_dana,
-                            ];
-                        }
-                    }
-                }
-            }
-
-            if ($planObj && !empty($planObj->kode_paket) && $planObj->kode_paket !== '-') {
-                if (!$pairedCode || !$pairedExists) {
-                    $pairedCode = $planObj->kode_paket;
-                    $pairedExists = true;
-                }
-            }
-        } elseif ($paket->status_tahap === 'perencanaan') {
-            // Jika paket ini adalah perencanaan dan belum terdeteksi pasangannya, cari realisasi di sarana terkait
-            if (!$pairedExists && !empty($items)) {
-                $sIds = array_filter(array_unique(array_map(function($it) { return (int)$it->sarana_id; }, $items)));
-                if (!empty($sIds)) {
-                    $riwReal = $this->db->select('r.*')
-                                        ->from('psu_sarana_riwayat r')
-                                        ->where_in('r.sarana_id', $sIds)
-                                        ->where('r.status_asset !=', 'Perencanaan')
-                                        ->where("(r.kegiatan NOT LIKE '%[PERENCANAAN]%' OR r.kegiatan IS NULL)", null, false)
-                                        ->order_by('r.id', 'DESC')
-                                        ->limit(1)
-                                        ->get()
-                                        ->row();
-                    if ($riwReal && !empty($riwReal->kode_paket)) {
-                        $pairedCode = $riwReal->kode_paket;
-                        $pairedExists = true;
-                    }
-                }
-            }
         }
 
         $jsList = [];

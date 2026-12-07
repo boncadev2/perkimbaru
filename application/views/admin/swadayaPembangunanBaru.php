@@ -1,4 +1,4 @@
-<script src="http://maps.googleapis.com/maps/api/js"></script>  
+
 
 	<div class="main-panel">
 		<div class="content">
@@ -52,7 +52,7 @@ $(document).ready(()=>{
     var long;
 
 	//Datatable user
-    <?php if (cekAkses(17, 'is_create')) : ?>
+    <?php if (cekAkses(20, 'is_create')) : ?>
     var domLayout = 'Bfrtip';
     var buttonsConfig = [
         {

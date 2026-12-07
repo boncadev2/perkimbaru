@@ -324,9 +324,10 @@
 							</div>
 
 
-                        <?php if (cekAkses(30, 'is_update')) : ?>
+                        <?php if (cekAkses(32, 'is_create')): ?><button type="button" class="btn-modern button-penanganan btn btn-danger btn-sm mb-2  mr-4" id="btnPenangan" ><i class="fa fa-check"></i> Penanganan</button><?php endif; ?>
+                                    <?php if (cekAkses(31, 'is_update')) : ?>
                             <div class="action-area">
-                                    <button type="button" class="btn-modern button-penanganan btn btn-danger btn-sm mb-2  mr-4" id="btnPenangan" ><i class="fa fa-check"></i> Penanganan</button>  
+
                                     <button type="button" class="btn-modern button-hapus btn btn-secondary btn-sm  mb-2 ml-4 " id="btnHapus" data-id="<?=$rumah[0]->id?>" ><i class="fa fa-trash"></i> Hapus</button> 
                                     <button type="button" class="btn-modern button-cetak btn btn-light btn-sm mb-2" id="btnCetak" data-id="<?=$rumah[0]->id?>" ><i class="fa fa-print"></i> Cetak</button>  
                                     <button type="button" class="btn-modern button-edit btn btn-primary btn-sm mb-2  " id="btnEdit" data-id="0" ><i class="fa fa-edit"></i> Edit</button>  
@@ -1115,18 +1116,6 @@ function savePolygon(layer){
 
     console.log(polygon);
 }
-
-
-
-function overlayClickListener(overlay) {
-google.maps.event.addListener(overlay, "mouseup", function(event) {
-    $('#vertices').val(overlay.getPath().getArray());
-
-
-});
-
-}
-
 
 $(document).on("click","#btnHapus",function(e){
     var id = $(this).data('id');

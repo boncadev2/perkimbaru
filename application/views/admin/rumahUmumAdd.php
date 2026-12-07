@@ -1,4 +1,4 @@
-<script src="https://maps.googleapis.com/maps/api/js"></script>  
+<?php $this->load->view('_partials/map_assets'); ?>
 
 <style>
     .rumah-add-page {
@@ -711,7 +711,6 @@
 <!-- end modal -->
 
 <script>
-    var marker;
     $(document).ready(()=>{
         initMap();
 
@@ -814,55 +813,9 @@
     }
    
     function initMap() {
-        var myLatlng = new google.maps.LatLng(0.34175354960496535, 101.02739911929599);
-        let myStyles = [
-            {
-                featureType: "road",
-                elementType: "labels",
-                stylers: [
-                    { visibility: "off" }
-                ]
-            }
-        ];
-
-        let mapOptions = {
-            center:myLatlng,
-            mapTypeControl: false,
-            navigationControl: true,
-            scrollwheel: true,
-            zoom: 13,
-            streetViewControl: false,
-            styles: myStyles,
-            mapTypeId: "satellite"
-        }
-        map = new google.maps.Map(document.getElementById("map"), mapOptions);
-    
-        google.maps.event.addListener(map, 'click', function(event) {
-        
-            placeMarker(map, event.latLng);
-        });
-
+        const map = PerkimMap.satellite('map');
+        PerkimMap.bindLocation(map, null, { editable: true });
     }
-
-    function placeMarker(map, location) {
-
-        if( marker ){
-        // pindahkan marker
-        marker.setPosition(location);
-        } else {
-        // buat marker baru
-        marker = new google.maps.Marker({
-            position: location,
-            map: map
-        });
-        }
-
-        $('#lat').val(location.lat());
-        $('#lng').val(location.lng());
-
-    //ghaisan
-
-    }  
 
     $('#idAtap').change(function(){
     kondisi = $('.kondisiAtap');

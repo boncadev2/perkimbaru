@@ -5,25 +5,20 @@ require_once __DIR__ . '/../config/response.php';
 $desaId = $_GET['desa_id'] ?? $_POST['desa_id'] ?? $_GET['kawasan_id'] ?? $_POST['kawasan_id'] ?? 0;
 
 try {
-    if (!empty($desaId) && is_numeric($desaId) && (int)$desaId > 0) {
-        $stmt = $pdo->prepare("SELECT id, desa_id, jenis_sarana, nama_sarana, rt, rw,
-                                      panjang_meter, lebar_meter, luas_m2, koordinat_polyline,
-                                      kondisi_eksisting, tahun_bangun, sumber_dana, jumlah_dana,
-                                      jenis_saluran, tipe_saluran, jenis_jalan, ketebalan, kondisi, keterangan, foto,
-                                      validasi, user_id, created_at
-                               FROM psu_sarana
-                               WHERE desa_id = :did
-                               ORDER BY id ASC");
-        $stmt->execute([':did' => (int)$desaId]);
-    } else {
-        $stmt = $pdo->query("SELECT id, desa_id, jenis_sarana, nama_sarana, rt, rw,
-                                    panjang_meter, lebar_meter, luas_m2, koordinat_polyline,
-                                    kondisi_eksisting, tahun_bangun, sumber_dana, jumlah_dana,
-                                    jenis_saluran, tipe_saluran, jenis_jalan, ketebalan, kondisi, keterangan, foto,
-                                    validasi, user_id, created_at
-                             FROM psu_sarana
-                             ORDER BY desa_id ASC, id ASC");
+    $kinds = [];
+    foreach ([45 => 'JALAN', 46 => 'DRAINASE'] as $menu => $kind) {
+        if (mobileHasAccess($mobileUser, [$menu], 'view')) {
+            $kinds[] = $kind;
+        }
     }
+    $placeholders = implode(', ', array_fill(0, count($kinds), '?'));
+    $where = " WHERE jenis_sarana IN ($placeholders)";
+    if ((int)$desaId > 0) {
+        $where .= ' AND desa_id = ?';
+        $kinds[] = (int)$desaId;
+    }
+    $stmt = $pdo->prepare('SELECT * FROM psu_sarana' . $where . ' ORDER BY desa_id, id');
+    $stmt->execute($kinds);
     $list = $stmt->fetchAll();
 
     foreach ($list as &$item) {
@@ -42,5 +37,5 @@ try {
 
     sendPsuResponse('sukses', $list, 0, count($list));
 } catch (Exception $e) {
-    sendPsuResponse('Gagal mengambil sarana: ' . $e->getMessage(), [], 1);
+    mobileServerError($e);
 }

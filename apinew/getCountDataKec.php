@@ -12,5 +12,5 @@ try {
 
     sendJsonResponse('sukses', $list);
 } catch (Exception $e) {
-    sendJsonResponse('Gagal mengambil count kecamatan: ' . $e->getMessage(), []);
+    mobileServerError($e);
 }

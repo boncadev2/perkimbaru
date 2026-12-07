@@ -141,11 +141,13 @@ $(document).ready(()=>{
 
 
 
+    <?php if (cekAkses(33, 'is_view')): ?>
     $('#tablepisew  tbody').on( 'click', 'tr', function () {
         console.log( listData.row(this).data().id);
         id = listData.row(this).data().id;
         window.location.href = '<?=base_url('permukiman/getpisewid/')?>'+id;
     } );
+    <?php endif; ?>
 
     $(document).on("click",".button-tambah",function(){
             window.location.href = '<?=base_url('permukiman/pisewadd/')?>';

@@ -12,6 +12,8 @@ if ($id <= 0) {
     exit;
 }
 
+requireMobileDelineasiOwner($pdo, $mobileUser, $id);
+
 $sql = "SELECT id, delineasi_id, urutan, latitude, longitude, accuracy, altitude, timestamp_gps, created_at 
         FROM delineasi_points 
         WHERE delineasi_id = ? 

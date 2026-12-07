@@ -1,4 +1,4 @@
-<script src="http://maps.googleapis.com/maps/api/js"></script>  
+
 
 
 
@@ -112,7 +112,7 @@ $(document).ready(()=>{
 
     $(document).on("click",".button-tambah",function(){
 
-        <?php if($this->session->userdata('role') == 1 || $this->session->userdata('role') == 6 || $this->session->userdata('role') == 0){ ?>
+        <?php if(cekAkses(31, 'is_create')){ ?>
             window.location.href = '<?=base_url('permukiman/addPerencanaan/').$id?>';
             <?php } else { ?>
             alert('anda tidak memiliki akses');

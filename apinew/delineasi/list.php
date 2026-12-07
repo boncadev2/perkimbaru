@@ -1,7 +1,7 @@
 <?php
 include "koneksi.php";
 
-$userId = isset($_GET['user_id']) ? $_GET['user_id'] : ($_POST['user_id'] ?? null);
+$userId = $mobileUser['id'];
 
 if (!empty($userId) && is_numeric($userId)) {
     $sql = "SELECT id, user_id, nama, lokasi, deskripsi, jenis_geometri, status, total_titik, panjang_meter, created_at, finished_at 

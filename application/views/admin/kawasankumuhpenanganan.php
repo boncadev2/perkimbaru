@@ -19,7 +19,6 @@
                            
                             <!-- <h3 class="p pull-right mr-2 " id="btnUpgrade" value="0" > <?=$th["tahun"]?></h3>   -->
                          
-                            <!-- <?=var_dump($th["data"][0])?> -->
                         <table id="tabelmasterrumah" class="table table-bordered  dt-responsive"  cellspacing="0" width="100%">
                                 <thead>
                                     <tr bgcolor="#4BACC6">

@@ -87,6 +87,22 @@ class RumahKomersil extends CI_Controller {
         $postData = $this->input->post();
         // Get data
         $response = $this->rumahKomersilModel->getDataRumahKomersil($postData);
+        if (!$this->session->userdata('isLogin')) {
+            $columns = [
+                'nama_perumahan', 'alamat', 'nama_develover', 'tahun_dibangaun', 'luas_lahan', 'jumlah_kavling_keseluruhan',
+                'jumlah_rumah_keseluruhan', 'type36', 'type45', 'type54', 'type48', 'type38',
+                'jumlah_jiwa', 'ibadah', 'tk_paud', 'sd', 'smp', 'smu',
+                'sekolah_lain', 'pos_kamling', 'posyandu', 'fasos_lain', 'taman', 'sanggar',
+                'balai_gedung', 'lap_olah_raga', 'fasum_lain', 'toko', 'ruko', 'pergudangan',
+                'sumur_gali', 'sumur_bor', 'pdam', 'airlainya', 'limbah_septiktenk', 'limbah_ipal',
+                'limbah_lainnya', 'bak_sampah', 'tps3', 'sampah_lain', 'aspal', 'beton',
+                'paving_blok', 'tanah', 'drainase_beton', 'drainase_alami', 'wilayah_tergenang', 'id',
+            ];
+            $public = array_fill_keys($columns, null);
+            $response['aaData'] = array_map(static function ($row) use ($public) {
+                return array_intersect_key((array)$row, $public) + $public;
+            }, $response['aaData']);
+        }
         echo json_encode($response);	
 	}
     public function getDataRumahKomersilRekap()
@@ -108,6 +124,26 @@ class RumahKomersil extends CI_Controller {
         $data['rumah'] = $this->rumahKomersilModel->getRumahKomersilId($id)->result();
 
         if($data['rumah']!=null) {
+            $psuJalanRows = $this->db->select('kondisi_eksisting, panjang_meter')
+                                     ->from('psu_sarana')
+                                     ->where('komersil_id', (int)$id)
+                                     ->where('komersil_id IS NOT NULL')
+                                     ->where('jenis_sarana', 'JALAN')
+                                     ->get()
+                                     ->result();
+            if (!empty($psuJalanRows)) {
+                $sumAspal = 0; $sumBeton = 0; $sumPaving = 0;
+                foreach ($psuJalanRows as $pj) {
+                    $ke = strtolower((string)($pj->kondisi_eksisting ?? ''));
+                    $len = (float)($pj->panjang_meter ?? 0);
+                    if (strpos($ke, 'aspal') !== false) $sumAspal += $len;
+                    elseif (strpos($ke, 'beton') !== false) $sumBeton += $len;
+                    elseif (strpos($ke, 'paving') !== false) $sumPaving += $len;
+                }
+                $data['rumah'][0]->aspal = round($sumAspal);
+                $data['rumah'][0]->beton = round($sumBeton);
+                $data['rumah'][0]->paving_blok = round($sumPaving);
+            }
             $this->load->view('_partials/header');
             $this->load->view('_partials/navbar',$data);
             $this->load->view('_partials/sidebar',$data);

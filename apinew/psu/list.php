@@ -56,5 +56,5 @@ try {
 
     sendPsuResponse('sukses', $list, 0, count($list));
 } catch (Exception $e) {
-    sendPsuResponse('Gagal mengambil data PSU: ' . $e->getMessage(), [], 1, 0);
+    mobileServerError($e);
 }

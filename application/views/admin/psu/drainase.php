@@ -319,7 +319,7 @@
                                         <option value="">Semua Status</option>
                                         <option value="Aset Pemda">Aset Pemda</option>
                                         <option value="Aset Lainnya">Aset Lainnya</option>
-                                        <option value="Perencanaan">Rencana</option>
+                                        <option value="Rencana">Rencana</option>
                                     </select>
                                 </div>
                             </div>
@@ -329,8 +329,7 @@
                                     <thead class="bg-info text-white">
                                         <tr>
                                             <th width="3%" class="text-center">No</th>
-                                            <th width="14%">Alamat</th>
-                                            <th width="12%">Wilayah</th>
+                                            <th width="26%">Alamat</th>
                                             <th width="10%">Dimensi</th>
                                             <th width="14%">Koordinat</th>
                                             <th width="11%">Kondisi Eksistensi</th>
@@ -351,18 +350,11 @@
                                             elseif (stripos($s->kondisi, 'belum') !== false) $kondisiClass = 'badge-secondary';
                                             $canEdit = false;
                                             $canDelete = false;
-                                            if ((int)$s->validasi === 1) {
-                                                if (!empty($is_admin)) {
-                                                    $canEdit = true;
-                                                    $canDelete = true;
-                                                }
-                                            } else {
-                                                if (!empty($is_admin) || (!empty($s->user_id) && (string)$s->user_id === (string)$current_user_id)) {
-                                                    $canEdit = true;
-                                                    $canDelete = true;
-                                                }
-                                            }
-                                            $canValidate = !empty($is_admin) || !empty($is_verifikator);
+                                            $saranaMenu = $s->jenis_sarana === 'JALAN' ? 45 : 46;
+                                            $canUpdateMenu = cekAkses($saranaMenu, 'is_update');
+                                            $canEdit = $canUpdateMenu && ((int)$s->validasi === 0 || !empty($is_admin));
+                                            $canDelete = $canEdit;
+                                            $canValidate = $canUpdateMenu && (!empty($is_admin) || !empty($is_verifikator));
 
                                             $fotos = [];
                                             if (!empty($s->foto)) {
@@ -393,13 +385,12 @@
                                                 <td class="text-center align-middle"><?= $no++ ?></td>
                                                 <td class="align-middle">
                                                     <div class="font-weight-bold text-dark"><?= $s->nama_sarana ?></div>
-                                                    <small class="text-muted">
-                                                        <?= (!empty($s->rt) || !empty($s->rw)) ? 'RT ' . ($s->rt ?: '-') . ' / RW ' . ($s->rw ?: '-') : 'RT/RW -' ?>
+                                                    <small class="text-muted d-block">
+                                                        <?= (!empty($s->rt) || !empty($s->rw)) ? 'RT ' . ($s->rt ?: '-') . ' / RW ' . ($s->rw ?: '-') : (!empty($s->nama_perumahan) ? 'Perumahan ' . htmlspecialchars($s->nama_perumahan) : 'RT/RW -') ?>
                                                     </small>
-                                                </td>
-                                                <td class="align-middle">
-                                                    <div class="font-weight-bold text-dark"><?= $s->nama_desa ?></div>
-                                                    <small class="text-muted">Kec. <?= $s->nama_kecamatan ?></small>
+                                                    <small class="text-primary font-weight-bold d-block">
+                                                        <?= $s->nama_desa ?>, Kec. <?= $s->nama_kecamatan ?>
+                                                    </small>
                                                 </td>
                                                 <td class="align-middle">
                                                     <div><strong>P:</strong> <?= number_format($s->panjang_meter, 1) ?> m</div>
@@ -860,7 +851,7 @@
                                     <span><i class="la la-cubes mr-1 text-primary"></i> Pilih Aset Pasangan (Dikerjakan Bersama dalam 1 Paket) <span class="text-danger">*</span>:</span>
                                     <small class="text-muted" id="labelCountAsetPasangan">Pilih minimal 1 aset</small>
                                 </label>
-                                <select class="form-control form-control-sm select2-multi-aset" name="related_sarana_ids[]" id="riwayat_related_sarana_ids" multiple style="width: 100%;">
+                                <select class="form-control form-control-sm select2-multi-aset" id="riwayat_related_sarana_ids" multiple style="width: 100%;">
                                 </select>
                                 <small class="text-muted d-block mt-1" style="font-size: 11px;">
                                     <i class="la la-lightbulb-o text-warning font-weight-bold"></i> Aset yang dipilih otomatis memiliki riwayat yang sama dan saling terhubung di peta maupun timeline.
@@ -1013,7 +1004,7 @@
                                         <label class="font-weight-bold small text-dark">Nilai Kontrak (Rp)</label>
                                         <div class="input-group input-group-sm">
                                             <div class="input-group-prepend"><span class="input-group-text bg-white">Rp</span></div>
-                                            <input type="text" class="form-control form-control-sm" name="nilai_kontrak" id="riwayat_nilai_kontrak" placeholder="Kosongkan jika sama dgn pagu">
+                                            <input type="text" class="form-control form-control-sm" name="nilai_kontrak" id="riwayat_nilai_kontrak" placeholder="Masukkan nilai kontrak">
                                         </div>
                                     </div>
                                 </div>
@@ -1136,7 +1127,7 @@
                                 <select class="form-control form-control-sm" name="komersil_id" id="sarana_komersil_id">
                                     <option value="">-- Pilih Perumahan --</option>
                                     <?php if (!empty($komersil_list)): foreach ($komersil_list as $km): ?>
-                                        <option value="<?= (int)$km->id ?>" data-delineasi='<?= htmlspecialchars($km->delineasi ?? "") ?>' data-nama="<?= htmlspecialchars($km->nama_perumahan) ?>">
+                                        <option value="<?= (int)$km->id ?>" data-desa-id="<?= (int)$km->id_desa ?>" data-delineasi='<?= htmlspecialchars($km->delineasi ?? "") ?>' data-nama="<?= htmlspecialchars($km->nama_perumahan) ?>">
                                             <?= htmlspecialchars($km->nama_perumahan) ?>
                                         </option>
                                     <?php endforeach; endif; ?>
@@ -1400,12 +1391,12 @@ $(document).ready(function() {
 
     // Tambahkan Tombol Tambah di Samping Kolom Pencarian
     $('#tableDrainase_filter').addClass('d-flex align-items-center justify-content-end flex-nowrap').removeClass('flex-wrap')
-        .append('<button type="button" class="btn btn-info btn-round btn-sm ml-2 text-white shadow-sm" data-toggle="modal" data-target="#modalTambahSarana"><i class="la la-plus"></i> Tambah Drainase</button>');
+        .append(<?= cekAkses(46, 'is_create') ? 'true' : 'false' ?> ? '<button type="button" class="btn btn-info btn-round btn-sm ml-2 text-white shadow-sm" data-toggle="modal" data-target="#modalTambahSarana"><i class="la la-plus"></i> Tambah Drainase</button>' : '');
 
     // Filter Status Aset
     $('#selectFilterStatusAsset').on('change', function() {
         var val = $(this).val();
-        table.column(8).search(val ? val : '', true, false).draw();
+        table.column(7).search(val ? val : '', true, false).draw();
     });
 
     // ==========================================
@@ -1498,11 +1489,11 @@ $(document).ready(function() {
         if (!drawSaranaMap) {
             drawSaranaMap = L.map('mapDrawSaranaContainer').setView([0.334, 100.985], 14);
             var osm = L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', { maxZoom: 19, attribution: '&copy; OpenStreetMap' });
-            var esriSat = L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}', { maxZoom: 18, attribution: 'Tiles &copy; Esri' }).addTo(drawSaranaMap);
+            var esriSat = L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}', { maxNativeZoom: 19, maxZoom: 22, attribution: 'Tiles &copy; Esri' }).addTo(drawSaranaMap);
             var cartoKey = <?= json_encode(defined('CARTO_API_KEY') ? CARTO_API_KEY : '') ?>;
             var cartoUrl = 'https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png' + (cartoKey ? '?key=' + encodeURIComponent(cartoKey) + '&api_key=' + encodeURIComponent(cartoKey) : '');
             var cartoLight = L.tileLayer(cartoUrl, { subdomains: 'abcd', maxZoom: 19, attribution: '&copy; CARTO' });
-            L.control.layers({ "Peta Satelit (Esri)": esriSat, "Peta Standar (OSM)": osm, "Peta Terang (Carto)": cartoLight }, null, { position: 'topright' }).addTo(drawSaranaMap);
+            L.control.layers({  "Peta Satelit (Esri)": esriSat, "Peta Standar (OSM)": osm, "Peta Terang (Carto)": cartoLight }, null, { position: 'topright' }).addTo(drawSaranaMap);
 
             // Custom Legend
             var legendDraw = L.control({ position: 'bottomleft' });
@@ -2205,6 +2196,10 @@ $(document).ready(function() {
             perumahanBoundaryLayer = null;
         }
         var $opt = $(this).find('option:selected');
+        var komDesaId = $opt.attr('data-desa-id');
+        if (komDesaId && typeof syncExistingDrainaseByDesa === 'function') {
+            syncExistingDrainaseByDesa(komDesaId);
+        }
         var rawDel = $opt.attr('data-delineasi');
         if (rawDel && drawSaranaMap) {
             try {
@@ -2392,9 +2387,14 @@ $(document).ready(function() {
                 var pjgVal = parseFloat(d.panjang_meter || 0) || 0;
                 leftRows += rowItem('Panjang Ruas', pjgVal.toFixed(1) + ' meter');
                 var pjgPen = parseFloat(d.panjang_penanganan || 0) || 0;
-                if (d.status_asset === 'Perencanaan' && pjgPen > 0 && pjgPen < pjgVal) {
-                    var pctPlan = Math.round((pjgPen / pjgVal) * 100);
-                    leftRows += rowItem('Target Rencana', '<span class="badge badge-warning text-dark border border-warning font-weight-bold"><i class="la la-scissors mr-1"></i>Parsial ' + pjgPen.toFixed(1) + ' m (' + pctPlan + '%)</span>');
+                var isPerenc = (parseInt(d.is_perencanaan || 0, 10) === 1 || d.status_asset === 'Perencanaan');
+                if (isPerenc && pjgPen > 0) {
+                    var pctPlan = pjgVal > 0 ? Math.round((pjgPen / pjgVal) * 100) : 100;
+                    leftRows += rowItem('Panjang Perencanaan', '<span class="badge badge-warning text-dark border border-warning font-weight-bold"><i class="la la-scissors mr-1"></i>' + pjgPen.toFixed(1) + ' m (' + pctPlan + '%)</span>');
+                }
+                if (isPerenc && d.active_riwayat) {
+                    var jnsRenc = d.active_riwayat.jenis_saluran || d.active_riwayat.kondisi_eksisting || '-';
+                    leftRows += rowItem('Jenis Direncanakan', '<span class="badge badge-info text-white font-weight-bold">' + jnsRenc + '</span>');
                 }
                 var lbrVal = parseFloat(d.lebar_meter || 0) || 0;
                 var lbrPen = parseFloat(d.lebar_penanganan || 0) || 0;
@@ -2416,6 +2416,9 @@ $(document).ready(function() {
                 if (!isJalan && (d.jenis_saluran || d.tipe_saluran)) {
                     var displaySaluran = ((d.jenis_saluran && d.tipe_saluran && d.jenis_saluran !== d.tipe_saluran) ? (d.jenis_saluran + ' (' + d.tipe_saluran + ')') : (d.jenis_saluran || d.tipe_saluran));
                     rightRows += rowItem('Jenis Saluran', displaySaluran);
+                if (d.klasifikasi_saluran) {
+                    rightRows += rowItem('Klasifikasi Saluran', d.klasifikasi_saluran);
+                }
                 }
                 if (d.kondisi && d.kondisi !== 'Belum Ada') {
                     rightRows += rowItem('Kondisi Fisik', '<span class="badge badge-info px-2 py-1">' + d.kondisi + '</span>');
@@ -2441,11 +2444,12 @@ $(document).ready(function() {
                     stBadge = 'badge-warning text-dark';
                     stIcon = 'la-building';
                 }
-                rightRows += rowItem('Status Aset', '<span class="badge ' + stBadge + ' px-2 py-1"><i class="la ' + stIcon + ' mr-1"></i>' + stAsset + '</span>');
+                var stRencanaBadge = (parseInt(d.is_perencanaan || 0, 10) === 1) ? ' <span class="badge badge-warning text-dark px-2 py-1 ml-1"><i class="la la-clock-o mr-1"></i>Dalam Rencana</span>' : '';
+                rightRows += rowItem('Status Aset', '<span class="badge ' + stBadge + ' px-2 py-1"><i class="la ' + stIcon + ' mr-1"></i>' + stAsset + '</span>' + stRencanaBadge);
                 rightRows += rowItem('Status Validasi', (d.validasi == 1 ? '<span class="badge badge-success px-2 py-1"><i class="la la-check mr-1"></i>Tervalidasi</span>' : '<span class="badge badge-secondary px-2 py-1">Pending</span>'));
 
                 var perencanaanAlert = '';
-                if (d.status_asset === 'Perencanaan') {
+                if (parseInt(d.is_perencanaan || 0, 10) === 1 || d.status_asset === 'Perencanaan') {
                     perencanaanAlert = '<div class="alert alert-warning border border-warning py-2 px-3 mb-3 rounded d-flex justify-content-between align-items-center flex-wrap" style="font-size: 13px; gap: 8px;">' +
                         '<div>' +
                             '<strong class="text-dark"><i class="la la-calendar-check-o mr-1 text-warning"></i> STATUS ASET: DALAM PERENCANAAN</strong>' +
@@ -2510,15 +2514,8 @@ $(document).ready(function() {
 
                 var isValidated = (parseInt(d.validasi, 10) === 1);
 
-                if (d.can_edit) {
-                    $('#btnEditFromDetailSarana').show().data('id', d.id);
-                    $('#btnBukaRiwayatModal').show().data('id', d.id);
-                    $('#btnTambahRiwayatFromDetail').show();
-                } else {
-                    $('#btnEditFromDetailSarana').hide();
-                    $('#btnBukaRiwayatModal').hide();
-                    $('#btnTambahRiwayatFromDetail').hide();
-                }
+                $('#btnEditFromDetailSarana').toggle(Boolean(d.can_edit)).data('id', d.id);
+                $('#btnBukaRiwayatModal, #btnTambahRiwayatFromDetail').toggle(Boolean(d.can_create_history)).data('id', d.id);
 
                 // Button Catat Perbaikan hanya bisa diklik jika aset sudah tervalidasi
                 if (isValidated) {
@@ -2549,7 +2546,7 @@ $(document).ready(function() {
                         });
 
                         var esriSat = L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}', {
-                            maxZoom: 18,
+                            maxNativeZoom: 19, maxZoom: 22,
                             attribution: 'Tiles &copy; Esri'
                         }).addTo(saranaMap);
 
@@ -2562,6 +2559,7 @@ $(document).ready(function() {
                         });
 
                         var baseMaps = {
+
                             "Peta Standar (OSM)": osm,
                             "Peta Satelit (Esri)": esriSat,
                             "Peta Terang (Carto)": cartoLight
@@ -2708,6 +2706,13 @@ $(document).ready(function() {
 
             // Set Form Mode to EDIT
             $('#sarana_id').val(d.id);
+            if (d.komersil_id && parseInt(d.komersil_id, 10) > 0) {
+                $('input[name="lokasi_psu_tipe"][value="perumahan"]').prop('checked', true).trigger('change').closest('label').addClass('active').siblings().removeClass('active');
+                $('#sarana_komersil_id').val(d.komersil_id).trigger('change');
+            } else {
+                $('input[name="lokasi_psu_tipe"][value="permukiman"]').prop('checked', true).trigger('change').closest('label').addClass('active').siblings().removeClass('active');
+                $('#sarana_komersil_id').val('');
+            }
             $('#modalTambahSaranaTitle').html('<i class="la la-edit mr-1"></i> Edit Sarana Saluran Drainase');
             $('#btnSubmitSarana').html('<i class="la la-save"></i> Perbarui Saluran Drainase');
 
@@ -2723,6 +2728,7 @@ $(document).ready(function() {
             $('#sarana_kondisi_eksisting').val(d.kondisi_eksisting || 'Terbangun');
             if (d.jenis_saluran) {
                 $('#sarana_jenis_saluran').val(d.jenis_saluran);
+                $('#sarana_klasifikasi_saluran').val(d.klasifikasi_saluran || 'Tidak Tahu');
             }
             handleTypeSaluranVisibility();
 
@@ -2930,7 +2936,7 @@ $(document).ready(function() {
 
                 if (list.length === 0) {
                     var btnFirstHtml = '';
-                    if (isValidated) {
+                    if (resp.sarana.can_create_history) {
                         btnFirstHtml = '<button type="button" class="btn btn-primary btn-sm btn-round text-white font-weight-bold" onclick="bukaModalCatatRiwayat()">' +
                             '<i class="la la-plus-circle mr-1"></i> Catat Penanganan Pertama' +
                         '</button>';
@@ -3396,19 +3402,16 @@ $(document).ready(function() {
             var mapEl = document.getElementById('miniMapSplitRel_' + numId);
             if (!mapEl) return;
             var newMap = L.map('miniMapSplitRel_' + numId, {
-                attributionControl: false,
+                attributionControl: true,
                 zoomControl: true,
                 maxZoom: 20
             });
-            var miniRelGoogle = L.tileLayer('https://{s}.google.com/vt/lyrs=s,h&x={x}&y={y}&z={z}', {
-                maxZoom: 20,
-                subdomains: ['mt0', 'mt1', 'mt2', 'mt3']
-            }).addTo(newMap);
-            var miniRelEsri = L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}', { maxZoom: 18 });
+            var miniRelEsri = L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}', { maxNativeZoom: 19, maxZoom: 22, attribution: 'Tiles &copy; Esri, Maxar, Earthstar Geographics, and the GIS User Community' }).addTo(newMap);
+
             var miniRelOsm = L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', { maxZoom: 19 });
             var miniRelCarto = L.tileLayer('https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png', { subdomains: 'abcd', maxZoom: 19 });
             L.control.layers({
-                'Satelit (Google)': miniRelGoogle,
+
                 'Satelit (Esri)': miniRelEsri,
                 'Peta (OSM)': miniRelOsm,
                 'Terang (Carto)': miniRelCarto
@@ -3676,8 +3679,9 @@ $(document).ready(function() {
         $.getJSON('<?= base_url("psu/get_candidate_sarana_relation/") ?>' + saranaId, function(resp) {
             $select.empty();
             cachedCandidatesMap = {};
+            var selArray = [];
             if (resp.success && resp.candidates && resp.candidates.length > 0) {
-                var selArray = selectedIds ? selectedIds.map(function(x) { return parseInt(x); }) : [];
+                selArray = selectedIds && $('#riwayat_is_multi_aset').is(':checked') ? selectedIds.map(function(id) { return parseInt(id, 10); }) : [];
                 resp.candidates.forEach(function(c) {
                     cachedCandidatesMap[parseInt(c.id)] = c;
                     var jns = (c.jenis_sarana === 'JALAN' ? '🛣️ JALAN' : '🌊 DRAINASE');
@@ -3724,6 +3728,11 @@ $(document).ready(function() {
             return;
         }
 
+        if (!s.can_create_history) {
+            Swal.fire('Akses ditolak', 'Mencatat penanganan memerlukan izin Create dan sarana yang telah divalidasi.', 'warning');
+            return;
+        }
+
         if (parseInt(s.validasi, 10) !== 1) {
             Swal.fire({
                 icon: 'warning',
@@ -3760,7 +3769,7 @@ $(document).ready(function() {
             if (!preKodePaket && plan.kode_paket) preKodePaket = plan.kode_paket;
             if (!preNamaPaket && plan.nama_paket) preNamaPaket = plan.nama_paket;
             if ((!preRelatedIds || preRelatedIds.length === 0) && plan.related_sarana_id) {
-                try { preRelatedIds = JSON.parse(plan.related_sarana_id); }
+                try { preRelatedIds = [].concat(JSON.parse(plan.related_sarana_id)); }
                 catch(e) { preRelatedIds = ('' + plan.related_sarana_id).split(',').map(function(x){ return parseInt(x); }); }
             }
         }
@@ -3811,7 +3820,7 @@ $(document).ready(function() {
         var curYear = new Date().getFullYear();
         $('#riwayat_tahun').val(curYear);
         $('#riwayat_kondisi').val('Baik');
-        $('#riwayat_update_sarana_utama').prop('checked', true);
+        $('#riwayat_update_sarana_utama').prop('checked', Boolean(s && s.can_edit)).prop('disabled', !(s && s.can_edit));
 
         // Siapkan opsi dropdown konstruksi
         if (isJalan) {
@@ -4341,12 +4350,9 @@ $(document).ready(function() {
                 zoomControl: true,
                 maxZoom: 20
             });
-            var miniSplitGoogle = L.tileLayer('https://{s}.google.com/vt/lyrs=s,h&x={x}&y={y}&z={z}', {
-                maxZoom: 20,
-                subdomains: ['mt0', 'mt1', 'mt2', 'mt3']
-            }).addTo(miniMapSplit);
+            var miniSplitEsri = L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}', { maxNativeZoom: 19, maxZoom: 22, attribution: 'Tiles &copy; Esri, Maxar, Earthstar Geographics, and the GIS User Community' }).addTo(miniMapSplit);
             var miniSplitEsri = L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}', {
-                maxZoom: 18
+                maxNativeZoom: 19, maxZoom: 22
             });
             var miniSplitOsm = L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
                 maxZoom: 19
@@ -4356,7 +4362,7 @@ $(document).ready(function() {
                 maxZoom: 19
             });
             L.control.layers({
-                'Satelit (Google)': miniSplitGoogle,
+
                 'Satelit (Esri)': miniSplitEsri,
                 'Peta (OSM)': miniSplitOsm,
                 'Terang (Carto)': miniSplitCarto
@@ -4613,6 +4619,9 @@ $(document).ready(function() {
             $('#containerMultiAsetForm').removeClass('d-none');
         } else {
             $('#containerMultiAsetForm').addClass('d-none');
+            $('#riwayat_related_sarana_ids').val(null).trigger('change.select2');
+            renderRelatedSaranaVolumeCards([]);
+            refreshPembagianDanaDpa(false);
         }
     });
 
@@ -4717,7 +4726,7 @@ $(document).ready(function() {
                 var plan = s.latest_perencanaan || null;
                 var relIds = [];
                 if (plan && plan.related_sarana_id) {
-                    try { relIds = JSON.parse(plan.related_sarana_id); }
+                    try { relIds = [].concat(JSON.parse(plan.related_sarana_id)); }
                     catch(ex) { relIds = ('' + plan.related_sarana_id).split(',').map(function(x){ return parseInt(x); }); }
                 }
                 var kd = plan ? plan.kode_paket : (s.kode_paket || '');
@@ -4811,9 +4820,10 @@ $(document).ready(function() {
         var curTotalLebar = s && s.lebar_meter ? parseFloat(s.lebar_meter) : 0;
         $('#labelLebarAsetAsli').text('Lebar Asli: ' + (curTotalLebar ? curTotalLebar.toFixed(1) + ' m' : '-'));
         $('#riwayat_panjang_penanganan').trigger('input');
-        $('#riwayat_jumlah_dana').val(item.jumlah_dana > 0 ? formatRupiah(item.jumlah_dana) : '');
+        var danaPaket = item.is_multi_aset == 1 ? (item.total_dana_paket ?? item.jumlah_dana) : item.jumlah_dana;
+        $('#riwayat_jumlah_dana').val(danaPaket > 0 ? formatRupiah(danaPaket) : '');
         $('#riwayat_keterangan').val(item.keterangan || '');
-        $('#riwayat_update_sarana_utama').prop('checked', true);
+        $('#riwayat_update_sarana_utama').prop('checked', Boolean(s && s.can_edit)).prop('disabled', !(s && s.can_edit));
 
         // Pre-fill data Nama Usulan & Kode Paket (untuk semua paket)
         $('#riwayat_kode_paket').val(item.kode_paket || '');
@@ -4836,7 +4846,7 @@ $(document).ready(function() {
         var relIds = [];
         if (item.related_sarana_id) {
             try {
-                relIds = JSON.parse(item.related_sarana_id);
+                relIds = [].concat(JSON.parse(item.related_sarana_id));
             } catch(e) {
                 relIds = ('' + item.related_sarana_id).split(',').map(function(x) { return x.trim(); });
             }
@@ -5024,7 +5034,7 @@ $(document).ready(function() {
         var roundedTotal = Math.round(totalPersen * 100) / 100;
         var $badge = $('#badgeTotalPersenDpa');
         $badge.text(roundedTotal + '%');
-        if (Math.abs(roundedTotal - 100) <= 0.05) {
+        if (roundedTotal === 100) {
             $badge.removeClass('badge-danger').addClass('badge-success');
         } else {
             $badge.removeClass('badge-success').addClass('badge-danger');
@@ -5160,6 +5170,33 @@ $(document).ready(function() {
         $btn.prop('disabled', true).html('<i class="la la-spinner la-spin mr-1"></i> Menyimpan...');
 
         var formData = new FormData(this);
+        var tahapVal = formData.get('tahap_penanganan');
+        if (tahapVal === 'realisasi') {
+            if (!$.trim($('#riwayat_penyedia_jasa').val())) {
+                $btn.prop('disabled', false).html('<i class="la la-check-circle mr-1"></i> Simpan Realisasi Fisik (Kondisi Resmi Berubah)');
+                Swal.fire('Perhatian', 'Penyedia Jasa / Pelaksana wajib diisi!', 'warning');
+                $('#riwayat_penyedia_jasa').focus();
+                return;
+            }
+            if (!$.trim($('#riwayat_nomor_kontrak').val())) {
+                $btn.prop('disabled', false).html('<i class="la la-check-circle mr-1"></i> Simpan Realisasi Fisik (Kondisi Resmi Berubah)');
+                Swal.fire('Perhatian', 'Nomor Kontrak (SPK) wajib diisi!', 'warning');
+                $('#riwayat_nomor_kontrak').focus();
+                return;
+            }
+            if (!$.trim($('#riwayat_tanggal_kontrak').val())) {
+                $btn.prop('disabled', false).html('<i class="la la-check-circle mr-1"></i> Simpan Realisasi Fisik (Kondisi Resmi Berubah)');
+                Swal.fire('Perhatian', 'Tanggal Kontrak wajib diisi!', 'warning');
+                $('#riwayat_tanggal_kontrak').focus();
+                return;
+            }
+            if (!$.trim($('#riwayat_nilai_kontrak').val())) {
+                $btn.prop('disabled', false).html('<i class="la la-check-circle mr-1"></i> Simpan Realisasi Fisik (Kondisi Resmi Berubah)');
+                Swal.fire('Perhatian', 'Nilai Kontrak (Rp) wajib diisi!', 'warning');
+                $('#riwayat_nilai_kontrak').focus();
+                return;
+            }
+        }
         var isJalan = (currentSaranaDetail && currentSaranaDetail.jenis_sarana === 'JALAN');
         if (!isJalan) {
             var chosenJenisSaluran = $('#riwayat_kondisi_eksisting').val();
@@ -5222,7 +5259,7 @@ $(document).ready(function() {
             cancelButtonText: 'Batal'
         }).then((result) => {
             if (result.isConfirmed) {
-                $.getJSON('<?= base_url("psu/hapus_riwayat/") ?>' + rId, function(resp) {
+                $.post('<?= base_url("psu/hapus_riwayat/") ?>' + rId, {}, function(resp) {
                     if (resp.success) {
                         Swal.fire({
                             title: 'Terhapus!',
@@ -5238,7 +5275,7 @@ $(document).ready(function() {
                     } else {
                         Swal.fire('Gagal', resp.message, 'error');
                     }
-                }).fail(function() {
+                }, 'json').fail(function() {
                     Swal.fire('Error', 'Gagal menghapus data riwayat dari server', 'error');
                 });
             }

@@ -144,7 +144,7 @@ $(document).ready(()=>{
     });
 
     //notifikasi
-    <?php if($this->session->userdata('isLogin') == TRUE): ?>
+    <?php if (cekAkses(1, 'is_view') && cekAkses(6, 'is_view')): ?>
    //notifikasi
     $.ajax({
             url: '<?= base_url('dashboard/getNotifikasi') ?>',

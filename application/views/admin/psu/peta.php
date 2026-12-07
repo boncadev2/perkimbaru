@@ -63,14 +63,20 @@
                             Visualisasi spasial batas wilayah delineasi dan sebaran sarana jalan & drainase permukiman Kabupaten Kampar
                         </p>
                     </div>
+                    <?php if (cekAkses([45, 46], 'is_view')): ?>
                     <div class="d-flex gap-2">
+                        <?php if (cekAkses(45, 'is_view')): ?>
                         <a href="<?= base_url('psu/jalan') ?>" class="btn btn-warning btn-sm btn-round text-white font-weight-bold">
                             <i class="la la-road mr-1"></i> Data Jalan
                         </a>
+                        <?php endif; ?>
+                        <?php if (cekAkses(46, 'is_view')): ?>
                         <a href="<?= base_url('psu/drainase') ?>" class="btn btn-info btn-sm btn-round text-white font-weight-bold ml-1">
                             <i class="la la-tint mr-1"></i> Data Drainase
                         </a>
+                        <?php endif; ?>
                     </div>
+                    <?php endif; ?>
                 </div>
             </div>
 
@@ -83,7 +89,7 @@
                             <select id="filterKecamatan" class="form-control form-control-sm">
                                 <option value="">-- Semua Kecamatan --</option>
                                 <?php foreach ($kecamatan_list as $k): ?>
-                                    <option value="<?= $k->id_kec ?>"><?= $k->nama_kecamatan ?></option>
+                                    <option value="<?= (int)$k->id_kec ?>" <?= (int)$k->id_kec === (int)$map_kec_id ? 'selected' : '' ?>><?= html_escape($k->nama_kecamatan) ?></option>
                                 <?php endforeach; ?>
                             </select>
                         </div>
@@ -92,6 +98,9 @@
                             <label class="small text-muted font-weight-bold mb-1">Filter Desa / Kelurahan:</label>
                             <select id="filterDesa" class="form-control form-control-sm">
                                 <option value="">-- Semua Desa --</option>
+                                <?php foreach ($map_desa_list as $desa): ?>
+                                    <option value="<?= (int)$desa->id_desa ?>" <?= (int)$desa->id_desa === (int)$map_desa_id ? 'selected' : '' ?>><?= html_escape($desa->nama_desa) ?></option>
+                                <?php endforeach; ?>
                             </select>
                         </div>
 
@@ -115,6 +124,8 @@
                     </form>
                 </div>
             </div>
+
+            <div id="psuMapStatus" class="alert d-none mb-3" role="status" aria-live="polite"></div>
 
             <!-- MAP CONTAINER -->
             <div class="row">
@@ -157,7 +168,7 @@ $(document).ready(function() {
     });
 
     var esriSat = L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}', {
-        maxZoom: 18,
+        maxNativeZoom: 19, maxZoom: 22,
         attribution: 'Tiles &copy; Esri'
     }).addTo(map);
 
@@ -177,6 +188,7 @@ $(document).ready(function() {
 
     // Layer Control
     var baseMaps = {
+
         "Peta Standar (OSM)": osm,
         "Peta Satelit (Esri)": esriSat,
         "Peta Terang (Carto)": cartoLight
@@ -219,177 +231,239 @@ $(document).ready(function() {
     };
     legend.addTo(map);
 
-    // Fungsi memuat data layer GeoJSON
+    var mapRequest = null;
+    var desaRequest = null;
+    var $mapStatus = $('#psuMapStatus');
+
+    function showMapStatus(message, tone) {
+        $mapStatus.text(message).removeClass('alert-info alert-danger alert-warning')
+            .toggleClass('d-none', !message).addClass(tone ? 'alert-' + tone : '');
+    }
+
+    function escapePopupText(value) {
+        return $('<span>').text(String(value ?? '')).html().replace(/"/g, '&quot;');
+    }
+
     function loadGisData() {
-        var idKec  = $('#filterKecamatan').val();
+        if (mapRequest) {
+            mapRequest.abort();
+        }
         var idDesa = $('#filterDesa').val();
-        var jenis  = $('#filterJenis').val();
-
-        // Clear existing layers
-        layerKecamatan.clearLayers();
-        layerDesa.clearLayers();
-        layerJalan.clearLayers();
-        layerDrainase.clearLayers();
-
-        $.getJSON('<?= base_url("psu/getMapData") ?>', {
-            id_kec: idKec,
+        showMapStatus('Memuat data peta…', 'info');
+        mapRequest = $.getJSON('<?= base_url("psu/getMapData") ?>', {
+            id_kec: $('#filterKecamatan').val(),
             id_desa: idDesa,
-            jenis: jenis
-        }, function(resp) {
-            if (!resp.success || !resp.data) return;
-
-            var allBounds = L.latLngBounds([]);
-
-            // 1. Render Kecamatan Polygon
-            if (resp.data.kecamatan && resp.data.kecamatan.features) {
-                L.geoJSON(resp.data.kecamatan, {
-                    style: {
-                        color: '#2563eb',
-                        weight: 2,
-                        opacity: 0.8,
-                        fillColor: '#3b82f6',
-                        fillOpacity: 0.1,
-                        dashArray: '5, 5'
-                    },
-                    onEachFeature: function(feature, layer) {
-                        var p = feature.properties;
-                        var popup = '<div style="min-width:180px;">' +
-                            '<h6 class="font-weight-bold text-primary mb-1">Kecamatan ' + p.nama_kecamatan + '</h6>' +
-                            '<small class="text-muted">Luas Wilayah: ' + (p.luas_m2 > 0 ? (p.luas_m2 / 10000).toFixed(2) + ' Ha' : '-') + '</small>' +
-                        '</div>';
-                        layer.bindPopup(popup);
-                        allBounds.extend(layer.getBounds());
-                    }
-                }).addTo(layerKecamatan);
+            jenis: $('#filterJenis').val()
+        }).done(function(resp) {
+            if (!resp || !resp.success || !resp.data) {
+                showMapStatus(resp && resp.message ? resp.message : 'Data peta gagal dimuat. Silakan coba lagi.', 'danger');
+                return;
             }
-
-            // 2. Render Desa Polygon
-            if (resp.data.desa && resp.data.desa.features) {
-                L.geoJSON(resp.data.desa, {
-                    style: {
-                        color: '#059669',
-                        weight: 2,
-                        opacity: 0.9,
-                        fillColor: '#10b981',
-                        fillOpacity: 0.18
-                    },
-                    onEachFeature: function(feature, layer) {
-                        var p = feature.properties;
-                        var popup = '<div style="min-width:200px;">' +
-                            '<h6 class="font-weight-bold text-success mb-1">Desa ' + p.nama_desa + '</h6>' +
-                            '<p class="mb-1 small">Kecamatan: <strong>' + p.nama_kecamatan + '</strong></p>' +
-                            '<p class="mb-0 small">Luas Delineasi: <strong>' + (p.luas_m2 > 0 ? (p.luas_m2 / 10000).toFixed(2) + ' Ha' : '-') + '</strong></p>' +
-                        '</div>';
-                        layer.bindPopup(popup);
-                        allBounds.extend(layer.getBounds());
-                    }
-                }).addTo(layerDesa);
+            try {
+                renderGisData(resp.data, Boolean(idDesa));
+            } catch (error) {
+                showMapStatus('Data peta tidak dapat ditampilkan. Silakan coba lagi.', 'danger');
             }
-
-            // 3. Render Sarana (Jalan & Drainase Polyline)
-            if (resp.data.sarana && resp.data.sarana.features) {
-                L.geoJSON(resp.data.sarana, {
-                    style: function(feature) {
-                        var p = feature.properties || {};
-                        var subJenis = (typeof getPsuSubJenis === 'function') ? getPsuSubJenis(p) : (p.jenis_jalan || p.jenis_saluran || p.tipe_saluran || '');
-                        return (typeof getPsuLineStyle === 'function') ? getPsuLineStyle(p.jenis_sarana, p.kondisi_eksisting, subJenis, p.kondisi) : { color: '#047857', weight: 4, opacity: 0.9 };
-                    },
-                    onEachFeature: function(feature, layer) {
-                        var p = feature.properties || {};
-                        var isJalan = String(p.jenis_sarana || '').toUpperCase() === 'JALAN';
-                        var subJenis = (typeof getPsuSubJenis === 'function') ? getPsuSubJenis(p) : (p.jenis_jalan || p.jenis_saluran || p.tipe_saluran || '');
-                        var lineStyle = (typeof getPsuLineStyle === 'function') ? getPsuLineStyle(p.jenis_sarana, p.kondisi_eksisting, subJenis, p.kondisi) : { color: (isJalan ? '#1d4ed8' : '#047857'), weight: 4, opacity: 0.9 };
-                        var badgeStyle = (typeof getPsuBadgeStyle === 'function') ? getPsuBadgeStyle(p.kondisi_eksisting, p.kondisi) : { bg: '#DCFCE7', text: '#16A34A', label: (p.kondisi || 'Baik') };
-                        var colorDesc = (typeof getPsuColorDescription === 'function') ? getPsuColorDescription(p.jenis_sarana, p.kondisi_eksisting, subJenis, p.kondisi) : (subJenis || p.jenis_sarana);
-                        var icon = isJalan ? 'la-road' : 'la-tint';
-
-                        // Explicitly apply stroke styling to ensure SVG path renders correctly
-                        if (layer.setStyle) {
-                            layer.setStyle(lineStyle);
-                        }
-
-                        // Tooltip saat mouse hover
-                        var tooltipContent = '<strong>' + (p.nama_sarana || 'Sarana') + '</strong><br>' +
-                                             '<span class="badge ' + (isJalan ? 'badge-warning' : 'badge-info') + ' text-white">' + p.jenis_sarana + '</span> ' +
-                                             '<small>' + colorDesc + '</small>';
-                        layer.bindTooltip(tooltipContent, { sticky: true });
-
-                        var pjg = parseFloat(p.panjang_meter) || 0;
-                        var lbr = parseFloat(p.lebar_meter) || 0;
-
-                        var popup = '<div style="min-width:240px; max-width:280px;">' +
-                            '<div class="d-flex justify-content-between align-items-center mb-1">' +
-                                '<span class="badge ' + (isJalan ? 'badge-warning' : 'badge-info') + ' text-white px-2 py-1"><i class="la ' + icon + '"></i> ' + p.jenis_sarana + '</span>' +
-                                '<span class="badge border" style="background:' + badgeStyle.bg + '; color:' + badgeStyle.text + '; font-weight:600;">' + badgeStyle.label + '</span>' +
-                            '</div>' +
-                            '<h6 class="font-weight-bold text-dark mb-1">' + p.nama_sarana + '</h6>' +
-                            '<small class="text-muted d-block mb-1">Desa ' + (p.nama_desa || '-') + ', Kec. ' + (p.nama_kecamatan || '-') + '</small>' +
-                            '<hr class="my-1">' +
-                            '<div class="small">' +
-                                '<div><strong>Panjang:</strong> ' + pjg.toFixed(1) + ' m' + (lbr > 0 ? ' | <strong>Lebar:</strong> ' + lbr.toFixed(1) + ' m' : '') + '</div>' +
-                                '<div><strong>Eksisting / Jenis:</strong> ' + (p.kondisi_eksisting || subJenis || '-') + (subJenis && subJenis !== p.kondisi_eksisting ? ' (' + subJenis + ')' : '') + '</div>' +
-                                '<div class="mt-1 d-flex align-items-center"><span style="display:inline-block; width:14px; height:14px; border-radius:3px; background:' + lineStyle.color + '; margin-right:6px; border:1px solid #ccc; flex-shrink:0;"></span><span class="text-muted" style="font-size:11px;">' + colorDesc + '</span></div>' +
-                                (p.sumber_dana ? '<div class="mt-1"><strong>Dana:</strong> ' + p.sumber_dana + (p.tahun_bangun ? ' (' + p.tahun_bangun + ')' : '') + '</div>' : '') +
-                            '</div>';
-
-                        if (p.fotos && p.fotos.length > 0) {
-                            popup += '<img src="' + p.fotos[0] + '" class="custom-popup-img" onclick="showPopupPhoto(\'' + p.fotos[0] + '\', \'' + p.nama_sarana + '\')" title="Klik untuk memperbesar" style="cursor:pointer;">';
-                            if (p.fotos.length > 1) {
-                                popup += '<small class="text-primary d-block text-right mt-1" style="cursor:pointer;" onclick="showPopupPhoto(\'' + p.fotos[0] + '\', \'' + p.nama_sarana + '\')">+' + (p.fotos.length - 1) + ' foto lainnya</small>';
-                            }
-                        }
-
-                        if (p.desa_id) {
-                            popup += '<a href="<?= base_url('psu/desa/') ?>' + p.desa_id + '" class="btn btn-xs btn-outline-primary btn-round mt-2 d-block text-center" style="font-size:11px;"><i class="la la-edit"></i> Edit Sarana di Desa</a>';
-                        }
-
-                        popup += '</div>';
-
-                        layer.bindPopup(popup);
-
-                        if (isJalan) {
-                            layerJalan.addLayer(layer);
-                        } else {
-                            layerDrainase.addLayer(layer);
-                        }
-
-                        if (layer.getBounds) {
-                            allBounds.extend(layer.getBounds());
-                        }
-                    }
-                });
+        }).fail(function(xhr, status) {
+            if (status !== 'abort') {
+                showMapStatus('Data peta gagal dimuat. Silakan coba lagi.', 'danger');
             }
-
-            // Fit peta ke seluruh layer yang ada
-            if (allBounds.isValid()) {
-                map.fitBounds(allBounds, { padding: [30, 30] });
-            }
+        }).always(function() {
+            mapRequest = null;
         });
+    }
+
+    function renderGisData(data, focusDesa) {
+        var nextKecamatan = L.layerGroup();
+        var nextDesa = L.layerGroup();
+        var nextJalan = L.layerGroup();
+        var nextDrainase = L.layerGroup();
+
+        var allBounds = L.latLngBounds([]);
+
+        // 1. Render Kecamatan Polygon
+        if (data.kecamatan && data.kecamatan.features) {
+            L.geoJSON(data.kecamatan, {
+                style: {
+                    color: '#2563eb',
+                    weight: 2,
+                    opacity: 0.8,
+                    fillColor: '#3b82f6',
+                    fillOpacity: 0.1,
+                    dashArray: '5, 5'
+                },
+                onEachFeature: function(feature, layer) {
+                    var p = feature.properties;
+                    var popup = '<div style="min-width:180px;">' +
+                        '<h6 class="font-weight-bold text-primary mb-1">Kecamatan ' + escapePopupText(p.nama_kecamatan) + '</h6>' +
+                        '<small class="text-muted">Luas Wilayah: ' + (p.luas_m2 > 0 ? (p.luas_m2 / 10000).toFixed(2) + ' Ha' : '-') + '</small>' +
+                    '</div>';
+                    layer.bindPopup(popup);
+                    if (!focusDesa) {
+                        allBounds.extend(layer.getBounds());
+                    }
+                }
+            }).addTo(nextKecamatan);
+        }
+
+        // 2. Render Desa Polygon
+        if (data.desa && data.desa.features) {
+            L.geoJSON(data.desa, {
+                style: {
+                    color: '#059669',
+                    weight: 2,
+                    opacity: 0.9,
+                    fillColor: '#10b981',
+                    fillOpacity: 0.18
+                },
+                onEachFeature: function(feature, layer) {
+                    var p = feature.properties;
+                    var popup = '<div style="min-width:200px;">' +
+                        '<h6 class="font-weight-bold text-success mb-1">Desa ' + escapePopupText(p.nama_desa) + '</h6>' +
+                        '<p class="mb-1 small">Kecamatan: <strong>' + escapePopupText(p.nama_kecamatan) + '</strong></p>' +
+                        '<p class="mb-0 small">Luas Delineasi: <strong>' + (p.luas_m2 > 0 ? (p.luas_m2 / 10000).toFixed(2) + ' Ha' : '-') + '</strong></p>' +
+                    '</div>';
+                    layer.bindPopup(popup);
+                    allBounds.extend(layer.getBounds());
+                }
+            }).addTo(nextDesa);
+        }
+
+        // 3. Render Sarana (Jalan & Drainase Polyline)
+        if (data.sarana && data.sarana.features) {
+            L.geoJSON(data.sarana, {
+                style: function(feature) {
+                    var p = feature.properties || {};
+                    var subJenis = (typeof getPsuSubJenis === 'function') ? getPsuSubJenis(p) : (p.jenis_jalan || p.jenis_saluran || p.tipe_saluran || '');
+                    return (typeof getPsuLineStyle === 'function') ? getPsuLineStyle(p.jenis_sarana, p.kondisi_eksisting, subJenis, p.kondisi) : { color: '#047857', weight: 4, opacity: 0.9 };
+                },
+                onEachFeature: function(feature, layer) {
+                    var p = feature.properties || {};
+                    var isJalan = String(p.jenis_sarana || '').toUpperCase() === 'JALAN';
+                    var subJenis = (typeof getPsuSubJenis === 'function') ? getPsuSubJenis(p) : (p.jenis_jalan || p.jenis_saluran || p.tipe_saluran || '');
+                    var lineStyle = (typeof getPsuLineStyle === 'function') ? getPsuLineStyle(p.jenis_sarana, p.kondisi_eksisting, subJenis, p.kondisi) : { color: (isJalan ? '#1d4ed8' : '#047857'), weight: 4, opacity: 0.9 };
+                    var badgeStyle = (typeof getPsuBadgeStyle === 'function') ? getPsuBadgeStyle(p.kondisi_eksisting, p.kondisi) : { bg: '#DCFCE7', text: '#16A34A', label: (p.kondisi || 'Baik') };
+                    var colorDesc = (typeof getPsuColorDescription === 'function') ? getPsuColorDescription(p.jenis_sarana, p.kondisi_eksisting, subJenis, p.kondisi) : (subJenis || p.jenis_sarana);
+                    var icon = isJalan ? 'la-road' : 'la-tint';
+
+                    // Explicitly apply stroke styling to ensure SVG path renders correctly
+                    if (layer.setStyle) {
+                        layer.setStyle(lineStyle);
+                    }
+
+                    // Tooltip saat mouse hover
+                    var tooltipContent = '<strong>' + escapePopupText(p.nama_sarana || 'Sarana') + '</strong><br>' +
+                                         '<span class="badge ' + (isJalan ? 'badge-warning' : 'badge-info') + ' text-white">' + escapePopupText(p.jenis_sarana) + '</span> ' +
+                                         '<small>' + escapePopupText(colorDesc) + '</small>';
+                    layer.bindTooltip(tooltipContent, { sticky: true });
+
+                    var pjg = parseFloat(p.panjang_meter) || 0;
+                    var lbr = parseFloat(p.lebar_meter) || 0;
+
+                    var popup = '<div style="min-width:240px; max-width:280px;">' +
+                        '<div class="d-flex justify-content-between align-items-center mb-1">' +
+                            '<span class="badge ' + (isJalan ? 'badge-warning' : 'badge-info') + ' text-white px-2 py-1"><i class="la ' + icon + '"></i> ' + escapePopupText(p.jenis_sarana) + '</span>' +
+                            '<span class="badge border" style="background:' + badgeStyle.bg + '; color:' + badgeStyle.text + '; font-weight:600;">' + escapePopupText(badgeStyle.label) + '</span>' +
+                        '</div>' +
+                        '<h6 class="font-weight-bold text-dark mb-1">' + escapePopupText(p.nama_sarana) + '</h6>' +
+                        '<small class="text-muted d-block mb-1">Desa ' + escapePopupText(p.nama_desa || '-') + ', Kec. ' + escapePopupText(p.nama_kecamatan || '-') + '</small>' +
+                        '<hr class="my-1">' +
+                        '<div class="small">' +
+                            '<div><strong>Panjang:</strong> ' + pjg.toFixed(1) + ' m' + (lbr > 0 ? ' | <strong>Lebar:</strong> ' + lbr.toFixed(1) + ' m' : '') + '</div>' +
+                            '<div><strong>Eksisting / Jenis:</strong> ' + escapePopupText(p.kondisi_eksisting || subJenis || '-') + (subJenis && subJenis !== p.kondisi_eksisting ? ' (' + escapePopupText(subJenis) + ')' : '') + '</div>' +
+                            '<div class="mt-1 d-flex align-items-center"><span style="display:inline-block; width:14px; height:14px; border-radius:3px; background:' + lineStyle.color + '; margin-right:6px; border:1px solid #ccc; flex-shrink:0;"></span><span class="text-muted" style="font-size:11px;">' + escapePopupText(colorDesc) + '</span></div>' +
+                            (p.sumber_dana ? '<div class="mt-1"><strong>Dana:</strong> ' + escapePopupText(p.sumber_dana) + (p.tahun_bangun ? ' (' + escapePopupText(p.tahun_bangun) + ')' : '') + '</div>' : '') +
+                        '</div>';
+
+                    if (p.fotos && p.fotos.length > 0) {
+                        popup += '<img src="' + escapePopupText(p.fotos[0]) + '" class="custom-popup-img js-gis-photo" alt="Foto dokumentasi" title="Klik untuk memperbesar" style="cursor:pointer;">';
+                        if (p.fotos.length > 1) {
+                            popup += '<small class="text-primary d-block text-right mt-1">+' + (p.fotos.length - 1) + ' foto lainnya</small>';
+                        }
+                    }
+
+                    <?php if (cekAkses(44, 'is_view')): ?>
+                    if (p.desa_id) {
+                        popup += '<a href="<?= base_url('psu/desa/') ?>' + p.desa_id + '" class="btn btn-xs btn-outline-primary btn-round mt-2 d-block text-center"><i class="la la-list"></i> Buka Inventarisasi Desa</a>';
+                    }
+                    <?php endif; ?>
+
+                    layer.bindPopup(popup + '</div>');
+                    layer.on('popupopen', function(event) {
+                        $(event.popup.getElement()).find('.js-gis-photo').on('click', function() {
+                            showPopupPhoto(p.fotos[0], p.nama_sarana);
+                        });
+                    });
+
+                    if (isJalan) {
+                        nextJalan.addLayer(layer);
+                    } else {
+                        nextDrainase.addLayer(layer);
+                    }
+
+                    if (layer.getBounds) {
+                        allBounds.extend(layer.getBounds());
+                    }
+                }
+            });
+        }
+
+        [
+            [layerKecamatan, nextKecamatan],
+            [layerDesa, nextDesa],
+            [layerJalan, nextJalan],
+            [layerDrainase, nextDrainase]
+        ].forEach(function(pair) {
+            pair[0].clearLayers().addLayer(pair[1]);
+        });
+
+        if (allBounds.isValid()) {
+            map.fitBounds(allBounds, { padding: [30, 30] });
+            showMapStatus('');
+        } else {
+            showMapStatus('Tidak ada data peta untuk filter ini.', 'warning');
+        }
     }
 
     // Load awal
     loadGisData();
 
-    // Dinamis update Desa saat Kecamatan dipilih
     $('#filterKecamatan').on('change', function() {
         var idKec = $(this).val();
         var $desa = $('#filterDesa');
-        $desa.html('<option value="">-- Semua Desa --</option>');
-
-        if (idKec) {
-            $.getJSON('<?= base_url("psu/getDesaByKecamatan/") ?>' + idKec, function(resp) {
-                if (resp.success && resp.data) {
-                    $.each(resp.data, function(idx, item) {
-                        $desa.append('<option value="' + item.id + '">' + item.nama_desa + '</option>');
-                    });
-                }
-            });
+        if (desaRequest) {
+            desaRequest.abort();
         }
+        $desa.empty().append($('<option>', { value: '', text: '-- Semua Desa --' }));
+        if (!idKec) {
+            return;
+        }
+
+        $desa.prop('disabled', true);
+        desaRequest = $.getJSON('<?= base_url("psu/getDesaByKecamatan/") ?>' + idKec)
+            .done(function(resp) {
+                if (!resp || !resp.success || !Array.isArray(resp.data)) {
+                    showMapStatus('Daftar desa gagal dimuat. Silakan pilih kembali kecamatan.', 'danger');
+                    return;
+                }
+                resp.data.forEach(function(item) {
+                    $desa.append($('<option>', { value: item.id_desa, text: item.nama_desa }));
+                });
+            }).fail(function(xhr, status) {
+                if (status !== 'abort') {
+                    showMapStatus('Daftar desa gagal dimuat. Silakan pilih kembali kecamatan.', 'danger');
+                }
+            }).always(function() {
+                $desa.prop('disabled', false);
+                desaRequest = null;
+            });
     });
 
-    $('#btnApplyFilter').on('click', function() {
+    $('#formFilterMap').on('submit', function(event) {
+        event.preventDefault();
         loadGisData();
     });
+    $('#btnApplyFilter').on('click', loadGisData);
 
     $('#btnResetFilter').on('click', function() {
         $('#filterKecamatan').val('').trigger('change');

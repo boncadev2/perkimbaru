@@ -15,6 +15,10 @@ class Web extends CI_Controller {
 	{
 		$userId=  $this->session->userdata('userid');
 		$data['user'] = $this->userModel->getDataSession($userId)->result();
+		if ($this->session->userdata('isLogin') && $userId) {
+			$this->load->model('menuModel');
+			$data['menus'] = $this->menuModel->getMenuByUser($userId);
+		}
 
 		
 		$this->load->view('_partials/header');
@@ -47,10 +51,9 @@ class Web extends CI_Controller {
 
 	public function getNotifikasi()
 	{
-		$role=  $this->session->userdata('role');
 		$userId=  $this->session->userdata('userid');
 
-		if($role==3) {
+		if (!cekAkses(6, 'is_view')) {
 			$response = array(
                 'success'     => false
             );

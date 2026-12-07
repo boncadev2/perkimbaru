@@ -19,40 +19,13 @@ if ($id <= 0) {
     sendPsuResponse('ID sarana tidak valid', null, 1);
 }
 
-$requestUserId = trim($input['user_id'] ?? '');
+$requestUserId = $mobileUser['id'];
 
 try {
-    // 1. Cek keberadaan sarana
-    $checkStmt = $pdo->prepare("SELECT * FROM psu_sarana WHERE id = :id LIMIT 1");
-    $checkStmt->execute([':id' => $id]);
-    $existing = $checkStmt->fetch();
-
-    if (!$existing) {
-        sendPsuResponse('Data sarana tidak ditemukan', null, 1);
-    }
-
-    // Cek apakah requestUserId adalah admin
-    $isAdmin = false;
-    if (!empty($requestUserId)) {
-        $roleStmt = $pdo->prepare("SELECT role_id FROM user_roles WHERE user_id = :uid AND role_id = 1 LIMIT 1");
-        $roleStmt->execute([':uid' => $requestUserId]);
-        if ($roleStmt->fetch()) {
-            $isAdmin = true;
-        }
-    }
-
-    // 2. Cek validasi: jika validasi = 1, hanya admin yang bisa edit
-    if ((int)($existing['validasi'] ?? 0) === 1) {
-        if (!$isAdmin) {
-            sendPsuResponse('Data sarana telah divalidasi. Hanya Administrator yang dapat mengedit/mengubah data ini', null, 1);
-        }
-    } else {
-        // 3. Cek user_id: jika validasi = 0, admin dan user yang menginput yang bisa edit
-        $existingUserId = trim($existing['user_id'] ?? '');
-        if (!$isAdmin && !empty($existingUserId) && !empty($requestUserId) && $existingUserId !== $requestUserId) {
-            sendPsuResponse('Data ini hanya dapat diedit oleh user yang menginput atau Administrator', null, 1);
-        }
-    }
+    $pdo->beginTransaction();
+    $existing = mobileSaranaRecord($pdo, $id);
+    requireMobileSaranaAccess($mobileUser, $existing);
+    $existingUserId = (string)$existing['user_id'];
 
     // Field-field yang dapat diperbarui
     $namaSarana       = isset($input['nama_sarana']) ? trim($input['nama_sarana']) : $existing['nama_sarana'];
@@ -128,7 +101,7 @@ try {
         }
         $foto = json_encode($currentPhotos);
     } else if (isset($input['foto'])) {
-        $foto = $input['foto'];
+        $foto = mobilePsuPhotoList($input['foto']);
     }
 
     $finalUserId = !empty($existingUserId) ? $existingUserId : $requestUserId;
@@ -173,7 +146,9 @@ try {
                 ]);
             }
         }
-    } catch (Exception $e) {}
+    } catch (Exception $e) {
+        throw $e;
+    }
 
     $stmt = $pdo->prepare("UPDATE psu_sarana SET
         nama_sarana = :nama_sarana,
@@ -208,7 +183,7 @@ try {
         ':tahun_bangun'      => $tahunBangun,
         ':sumber_dana'       => $sumberDana,
         ':status_asset'      => $statusAsset,
-        ':jumlah_dana'       => $jumlahDana,
+        ':jumlah_dana'       => mobilePsuAmount($jumlahDana),
         ':jenis_saluran'     => $jenisSaluran,
         ':tipe_saluran'      => $tipeSaluran,
         ':jenis_jalan'       => $jenisJalan,
@@ -234,7 +209,8 @@ try {
         $saved['user_id']       = (string)($saved['user_id'] ?? '');
     }
 
+    $pdo->commit();
     sendPsuResponse('sukses', $saved, 0);
 } catch (Exception $e) {
-    sendPsuResponse('Gagal memperbarui sarana: ' . $e->getMessage(), null, 1);
+    mobileServerError($e);
 }

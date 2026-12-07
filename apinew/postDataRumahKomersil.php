@@ -59,7 +59,7 @@ try {
         ':luasLahan'                => $_POST['luasLahan'] ?? '0',
         ':jumlahKavling'            => $_POST['jumlahKavling'] ?? '0',
         ':jumlahJiwa'               => $_POST['jumlahJiwa'] ?? '0',
-        ':userid'                   => $_POST['userid'] ?? '1',
+        ':userid'                   => $mobileUser['id'],
         ':photo1'                   => $p1,
         ':photo2'                   => $p2,
         ':photo3'                   => $p3,
@@ -137,5 +137,5 @@ try {
     $stmt->execute($params);
     sendJsonResponse('sukses', []);
 } catch (Exception $e) {
-    sendJsonResponse('Gagal: ' . $e->getMessage(), []);
+    mobileServerError($e);
 }

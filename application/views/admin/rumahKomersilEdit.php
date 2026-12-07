@@ -1,4 +1,4 @@
-<script src="http://maps.googleapis.com/maps/api/js"></script>  
+<?php $this->load->view('_partials/map_assets'); ?>
 <style>
 
     .form-control {
@@ -210,7 +210,7 @@
                                 </div>
                     
                             </form> 
-                            <?php if($this->session->userdata('role') == 1 ): ?>
+                            <?php if(cekAkses(15, 'is_update') ): ?>
                                     <button type="button" class="button-edit btn btn-sm btn-danger  pull-right mr-2 " id="btnEdit" value="0" >Simpan</button>  
                                     <button type="button" class="button-cetak btn btn-sm btn-light pull-right mr-3 " id="btnCetak" >Cetak</button>  
                                    <?php endif?>
@@ -233,76 +233,19 @@
 <script>
 
 var marker;
-function loadMap(lat,lng,editmap,kategori,alamat,foto,desa,kec,editmap) {
-
-    let myStyles = [
-        {
-            featureType: "road",
-            elementType: "labels",
-            stylers: [
-                { visibility: "off" }
-            ]
-        }
-    ];
-    let mapOptions = {
-        center:new google.maps.LatLng(lat, lng),
-        mapTypeControl: false,
-        navigationControl: true,
-        scrollwheel: true,
-        zoom: 21,
-        streetViewControl: false,
-        styles: myStyles,
-        mapTypeId: "satellite"
-    }
-
-
-    var infowindow = new google.maps.InfoWindow();
-
-
-    let map = new google.maps.Map(document.getElementById("map"),mapOptions);
-        marker = new google.maps.Marker({
-        position: new google.maps.LatLng(lat, lng),
-        icon: new google.maps.MarkerImage("https://maps.google.com/mapfiles/ms/icons/orange-dot.png"),
-        map: map,
+function loadMap(lat, lng, kategori, alamat, foto, desa, kec, editmap) {
+    const point = PerkimMap.coordinates(lat, lng);
+    const map = PerkimMap.satellite('map', point, point ? 21 : 13);
+    PerkimMap.bindLocation(map, point, {
+        photo: foto ? <?= json_encode(base_url('apigis/images/')) ?> + encodeURIComponent(foto) : null,
+        labels: [kategori, alamat, [desa, kec].filter(Boolean).join(', ')],
+        editable: Number(editmap) === 1
     });
-
-    marker.addListener('click', function() {
-        infowindow.setContent("<div style='float:left'><img src='http://localhost/apigis/images/"+foto+"'  width='54' height='54'></div><div style='float:right; padding: 10px; color:red;'><b>"+kategori+"</b><br/>"+alamat+"<br/>"+desa+","+kec+"</div>");
-        infowindow.open(map, marker);
-    });
-
-    if(editmap==1) {
-    google.maps.event.addListener(map, 'click', function(event) {
-    
-            placeMarker(map, event.latLng);
-
-        
-        });
-
-    }
 }
 
 
 
-function placeMarker(map, location) {
 
-    if( marker ){
-    // pindahkan marker
-    marker.setPosition(location);
-    } else {
-    // buat marker baru
-    marker = new google.maps.Marker({
-        position: location,
-        map: map
-    });
-    }
-
-    $('#lat').val(location.lat());
-    $('#lng').val(location.lng());
-
-    //ghaisan
-
-}  
 
 function showError() {
         Swal.fire({
@@ -323,7 +266,7 @@ $(document).ready(()=>{
     var lat = document.getElementById("lat").value;
     var lng = document.getElementById("lng").value;
     $("#idDataRumah :input").prop("disabled", false);
-    loadMap(lat,lng,editmap,kategori,alamat,foto,desa,kec,editmap);
+    loadMap(lat,lng,kategori,alamat,foto,desa,kec,editmap);
 
 
 

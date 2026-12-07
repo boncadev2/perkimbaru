@@ -4,23 +4,29 @@ class VerifikasiModel extends CI_Model {
 
 function getProgresSurveyor($postData) {
 
-$response = array();
-    $tanggal_hari_ini = date('Y-m-d');
-    ## Read value
-    $draw = $postData['draw'];
-    $start = $postData['start'];
-    $rowperpage = $postData['length']; // Rows display per page
-    $columnIndex = $postData['order'][0]['column']; // Column index
-    $columnName = $postData['columns'][$columnIndex]['data']; // Column name
-    $columnSortOrder = $postData['order'][0]['dir']; // asc or desc
-    $searchValue = $postData['search']['value']; // Search value
-    $startDate = $postData['startDate'] ?? null;
-$endDate = $postData['endDate'] ?? null;
+    $draw = (int)($postData['draw'] ?? 0);
+    $start = max(0, (int)($postData['start'] ?? 0));
+    $rowperpage = max(1, min(500, (int)($postData['length'] ?? 25)));
+    $search = $postData['search']['value'] ?? '';
+    $search = is_string($search) ? trim($search) : '';
+    $searchSql = '';
+    $searchParams = [];
+    if ($search !== '') {
+        $searchSql = " WHERE (nama LIKE ? ESCAPE '!' OR nama_kecamatan LIKE ? ESCAPE '!' OR nama_desa LIKE ? ESCAPE '!')";
+        $searchParams = array_fill(0, 3, '%' . $this->db->escape_like_str($search) . '%');
+    }
 
-    ## Search 
-    $searchQuery = "";
-    if ($searchValue != '') {
-        $searchQuery = " (nama LIKE '%" . $searchValue . "%' OR nama_kecamatan LIKE '%" . $searchValue . "%' OR nama_desa LIKE '%" . $searchValue . "%') ";
+    $startDate = $postData['startDate'] ?? date('Y-m-d');
+    $endDate = $postData['endDate'] ?? date('Y-m-d');
+    foreach ([$startDate, $endDate] as $date) {
+        if (!is_string($date) || !preg_match('/^\d{4}-\d{2}-\d{2}$/D', $date)) {
+            return ['draw' => $draw, 'iTotalRecords' => 0, 'iTotalDisplayRecords' => 0, 'aaData' => []];
+        }
+    }
+    $dates = [];
+    for ($i = 0; $i < 5; $i++) {
+        $dates[] = $startDate;
+        $dates[] = $endDate;
     }
 
     ## UNION query (tanpa limit dan order)
@@ -31,7 +37,7 @@ $endDate = $postData['endDate'] ?? null;
             FROM rumah
             JOIN kecamatan ON kecamatan.id_kec = rumah.id_kec
             JOIN desa ON desa.id_desa = rumah.id_desa
-            WHERE  DATE(date_create) BETWEEN '$startDate' AND '$endDate'
+            WHERE  DATE(date_create) BETWEEN ? AND ?
         )
         UNION ALL
         (
@@ -40,7 +46,7 @@ $endDate = $postData['endDate'] ?? null;
             FROM tradisional
             JOIN kecamatan ON kecamatan.id_kec = tradisional.id_kec
             JOIN desa ON desa.id_desa = tradisional.id_desa
-            WHERE  DATE(date_create) BETWEEN '$startDate' AND '$endDate'
+            WHERE  DATE(date_create) BETWEEN ? AND ?
         )
         UNION ALL
         (
@@ -49,7 +55,7 @@ $endDate = $postData['endDate'] ?? null;
             FROM susun
             JOIN kecamatan ON kecamatan.id_kec = susun.id_kec
             JOIN desa ON desa.id_desa = susun.id_desa
-            WHERE   DATE(date_create) BETWEEN '$startDate' AND '$endDate'
+            WHERE   DATE(date_create) BETWEEN ? AND ?
         )
         UNION ALL
         (
@@ -58,7 +64,7 @@ $endDate = $postData['endDate'] ?? null;
             FROM khusus
             JOIN kecamatan ON kecamatan.id_kec = khusus.id_kec
             JOIN desa ON desa.id_desa = khusus.id_desa
-            WHERE DATE(date_create) BETWEEN '$startDate' AND '$endDate'
+            WHERE DATE(date_create) BETWEEN ? AND ?
         )
         UNION ALL
         (
@@ -67,31 +73,20 @@ $endDate = $postData['endDate'] ?? null;
             FROM komersil
             JOIN kecamatan ON kecamatan.id_kec = komersil.id_kec
             JOIN desa ON desa.id_desa = komersil.id_desa
-            WHERE  DATE(date_create) BETWEEN '$startDate' AND '$endDate'
+            WHERE  DATE(date_create) BETWEEN ? AND ?
         )
     ";
 
-    // Total records tanpa filter
-    $queryAll = "SELECT surveyor,COUNT(*) AS total FROM ($unionQueryBase) AS all_data GROUP BY surveyor";
-    $totalRecords = $this->db->query($queryAll)->row()->total;
-
-    // Total records dengan filter
-    if ($searchQuery != '') {
-        $queryFiltered = "SELECT surveyor, COUNT(*) AS total FROM ($unionQueryBase) AS filtered_data WHERE $searchQuery GROUP BY surveyor ";
-        $totalRecordwithFilter = $this->db->query($queryFiltered)->row()->total;
-
-        // Tambah WHERE ke union query utama
-        $unionQuery = "SELECT *,count(*) AS jumlah,Date(date_create) AS tanggal  FROM ($unionQueryBase) AS data WHERE $searchQuery GROUP BY surveyor,nama_desa ";
-    } else {
-        $totalRecordwithFilter = $totalRecords;
-        $unionQuery = "SELECT *,count(*) AS jumlah,Date(date_create) AS tanggal  FROM ($unionQueryBase) AS data GROUP BY surveyor,nama_desa";
-    }
-
-    // Tambah ORDER dan LIMIT
-    $unionQuery .= " ORDER BY date_create DESC ";
-
-    // Eksekusi query
-    $records = $this->db->query($unionQuery)->result();
+    $group = " GROUP BY surveyor, user_id, id_desa, nama_desa, nama_kecamatan";
+    $all = "SELECT 1 FROM ($unionQueryBase) AS records" . $group;
+    $filtered = "SELECT 1 FROM ($unionQueryBase) AS records" . $searchSql . $group;
+    $params = array_merge($dates, $searchParams);
+    $totalRecords = $this->db->query("SELECT COUNT(*) AS total FROM ($all) AS counted", $dates)->row()->total;
+    $totalRecordwithFilter = $this->db->query("SELECT COUNT(*) AS total FROM ($filtered) AS counted", $params)->row()->total;
+    $sql = "SELECT surveyor, user_id, id_desa, nama_desa, nama_kecamatan, GROUP_CONCAT(DISTINCT kategori ORDER BY kategori) AS kategori,
+        COUNT(*) AS jumlah, MAX(date_create) AS tanggal FROM ($unionQueryBase) AS records"
+        . $searchSql . $group . " ORDER BY tanggal DESC, surveyor, id_desa LIMIT $rowperpage OFFSET $start";
+    $records = $this->db->query($sql, $params)->result();
 
     // Proses data
     $data = array();
@@ -127,21 +122,16 @@ $endDate = $postData['endDate'] ?? null;
 
 function getDataVerifikasi($postData)
 {
-    $response = array();
-
-    ## Read value
-    $draw = $postData['draw'];
-    $start = $postData['start'];
-    $rowperpage = $postData['length']; // Rows display per page
-    $columnIndex = $postData['order'][0]['column']; // Column index
-    $columnName = $postData['columns'][$columnIndex]['data']; // Column name
-    $columnSortOrder = $postData['order'][0]['dir']; // asc or desc
-    $searchValue = $postData['search']['value']; // Search value
-
-    ## Search 
-    $searchQuery = "";
-    if ($searchValue != '') {
-        $searchQuery = " (nama LIKE '%" . $searchValue . "%' OR nama_kecamatan LIKE '%" . $searchValue . "%' OR nama_desa LIKE '%" . $searchValue . "%') ";
+    $draw = (int)($postData['draw'] ?? 0);
+    $start = max(0, (int)($postData['start'] ?? 0));
+    $rowperpage = max(1, min(500, (int)($postData['length'] ?? 25)));
+    $search = $postData['search']['value'] ?? '';
+    $search = is_string($search) ? trim($search) : '';
+    $searchSql = '';
+    $searchParams = [];
+    if ($search !== '') {
+        $searchSql = " WHERE (nama LIKE ? ESCAPE '!' OR nama_kecamatan LIKE ? ESCAPE '!' OR nama_desa LIKE ? ESCAPE '!')";
+        $searchParams = array_fill(0, 3, '%' . $this->db->escape_like_str($search) . '%');
     }
 
     ## UNION query (tanpa limit dan order)
@@ -192,27 +182,13 @@ function getDataVerifikasi($postData)
         )
     ";
 
-    // Total records tanpa filter
-    $queryAll = "SELECT COUNT(*) AS total FROM ($unionQueryBase) AS all_data";
-    $totalRecords = $this->db->query($queryAll)->row()->total;
-
-    // Total records dengan filter
-    if ($searchQuery != '') {
-        $queryFiltered = "SELECT COUNT(*) AS total FROM ($unionQueryBase) AS filtered_data WHERE $searchQuery";
-        $totalRecordwithFilter = $this->db->query($queryFiltered)->row()->total;
-
-        // Tambah WHERE ke union query utama
-        $unionQuery = "SELECT * FROM ($unionQueryBase) AS data WHERE $searchQuery";
-    } else {
-        $totalRecordwithFilter = $totalRecords;
-        $unionQuery = "SELECT * FROM ($unionQueryBase) AS data";
-    }
-
-    // Tambah ORDER dan LIMIT
-    $unionQuery .= " ORDER BY date_create DESC LIMIT $rowperpage OFFSET $start";
-
-    // Eksekusi query
-    $records = $this->db->query($unionQuery)->result();
+    $totalRecords = $this->db->query("SELECT COUNT(*) AS total FROM ($unionQueryBase) AS records")->row()->total;
+    $totalRecordwithFilter = $this->db->query(
+        "SELECT COUNT(*) AS total FROM ($unionQueryBase) AS records" . $searchSql, $searchParams
+    )->row()->total;
+    $sql = "SELECT * FROM ($unionQueryBase) AS records" . $searchSql
+        . " ORDER BY date_create DESC, kategori, id LIMIT $rowperpage OFFSET $start";
+    $records = $this->db->query($sql, $searchParams)->result();
 
     // Proses data
     $data = array();
@@ -250,23 +226,23 @@ color:#0369a1">'.$record->kategori.'</span>',
         
 
         if($kategori=='rumahumum') {
-            $query=$this->db->query("SELECT rumah.*,kecamatan.nama_kecamatan,desa.nama_desa,(SELECT username FROM user u WHEre u.user_id=rumah.user_id) as surveyor FROM rumah,kecamatan,desa WHERE kecamatan.id_kec=rumah.id_kec AND desa.id_desa=rumah.id_desa AND id='$id'");
+            $query=$this->db->query("SELECT rumah.*,kecamatan.nama_kecamatan,desa.nama_desa,(SELECT username FROM user u WHEre u.user_id=rumah.user_id) as surveyor FROM rumah,kecamatan,desa WHERE kecamatan.id_kec=rumah.id_kec AND desa.id_desa=rumah.id_desa AND id=?", [$id]);
             return $query;
 
         } else  if($kategori=='rumahtradisional') {
-            $query=$this->db->query("SELECT tradisional.*,kecamatan.nama_kecamatan,desa.nama_desa,(SELECT username FROM user u WHEre u.user_id=tradisional.user_id) as surveyor FROM tradisional,kecamatan,desa WHERE  kecamatan.id_kec=tradisional.id_kec AND desa.id_desa=tradisional.id_desa AND id='$id'");
+            $query=$this->db->query("SELECT tradisional.*,kecamatan.nama_kecamatan,desa.nama_desa,(SELECT username FROM user u WHEre u.user_id=tradisional.user_id) as surveyor FROM tradisional,kecamatan,desa WHERE  kecamatan.id_kec=tradisional.id_kec AND desa.id_desa=tradisional.id_desa AND id=?", [$id]);
             return $query;
         
         } else  if($kategori=='rumahsusun') {
-            $query=$this->db->query("SELECT  susun.*,kecamatan.nama_kecamatan,desa.nama_desa,(SELECT username FROM user u WHEre u.user_id=susun.user_id) as surveyor FROM susun,kecamatan,desa WHERE   kecamatan.id_kec=susun.id_kec AND desa.id_desa=susun.id_desa AND id='$id'");
+            $query=$this->db->query("SELECT  susun.*,kecamatan.nama_kecamatan,desa.nama_desa,(SELECT username FROM user u WHEre u.user_id=susun.user_id) as surveyor FROM susun,kecamatan,desa WHERE   kecamatan.id_kec=susun.id_kec AND desa.id_desa=susun.id_desa AND id=?", [$id]);
             return $query;
 
         } else  if($kategori=='rumahkhusus') {
-            $query=$this->db->query("SELECT khusus.*,kecamatan.nama_kecamatan,desa.nama_desa,(SELECT username FROM user u WHEre u.user_id=khusus.user_id) as surveyor FROM khusus,kecamatan,desa WHERE   kecamatan.id_kec=khusus.id_kec AND desa.id_desa=khusus.id_desa AND id='$id'");
+            $query=$this->db->query("SELECT khusus.*,kecamatan.nama_kecamatan,desa.nama_desa,(SELECT username FROM user u WHEre u.user_id=khusus.user_id) as surveyor FROM khusus,kecamatan,desa WHERE   kecamatan.id_kec=khusus.id_kec AND desa.id_desa=khusus.id_desa AND id=?", [$id]);
             return $query;
 
         } else  if($kategori=='rumahkomersil') {
-            $query=$this->db->query("SELECT komersil.*,kecamatan.nama_kecamatan,desa.nama_desa,(SELECT username FROM user u WHEre u.user_id=komersil.user_id) as surveyor FROM komersil,kecamatan,desa WHERE  kecamatan.id_kec=komersil.id_kec AND desa.id_desa=komersil.id_desa AND id='$id'");
+            $query=$this->db->query("SELECT komersil.*,kecamatan.nama_kecamatan,desa.nama_desa,(SELECT username FROM user u WHEre u.user_id=komersil.user_id) as surveyor FROM komersil,kecamatan,desa WHERE  kecamatan.id_kec=komersil.id_kec AND desa.id_desa=komersil.id_desa AND id=?", [$id]);
             return $query;
 
         }
@@ -278,23 +254,23 @@ color:#0369a1">'.$record->kategori.'</span>',
         $tanggal = date("Y-m-d h:i:s");
         
         if($kategori=='rumahumum') {
-            $query=$this->db->query("UPDATE rumah SET verif=1, verifikator_id='$userId',date_update='$tanggal' WHERE id='$id'");
+            $query=$this->db->query("UPDATE rumah SET verif=1, verifikator_id=?,date_update=? WHERE id=?", [$userId, $tanggal, $id]);
             return $query;
 
         } else  if($kategori=='rumahtradisional') {
-            $query=$this->db->query("UPDATE tradisional SET verif=1, verifikator_id='$userId',date_update='$tanggal' WHERE id='$id'");
+            $query=$this->db->query("UPDATE tradisional SET verif=1, verifikator_id=?,date_update=? WHERE id=?", [$userId, $tanggal, $id]);
             return $query;
         
         } else  if($kategori=='rumahsusun') {
-            $query=$this->db->query("UPDATE susun SET verif=1, verifikator_id='$userId',date_update='$tanggal' WHERE id='$id'");
+            $query=$this->db->query("UPDATE susun SET verif=1, verifikator_id=?,date_update=? WHERE id=?", [$userId, $tanggal, $id]);
             return $query;
 
         } else  if($kategori=='rumahkhusus') {
-            $query=$this->db->query("UPDATE khusus SET verif=1, verifikator_id='$userId',date_update='$tanggal' WHERE id='$id'");
+            $query=$this->db->query("UPDATE khusus SET verif=1, verifikator_id=?,date_update=? WHERE id=?", [$userId, $tanggal, $id]);
             return $query;
 
         } else  if($kategori=='rumahkomersil') {
-            $query=$this->db->query("UPDATE komersil SET verif=1, verifikator_id='$userId',date_update='$tanggal' WHERE id='$id'");
+            $query=$this->db->query("UPDATE komersil SET verif=1, verifikator_id=?,date_update=? WHERE id=?", [$userId, $tanggal, $id]);
             return $query;
 
         }
@@ -304,20 +280,21 @@ color:#0369a1">'.$record->kategori.'</span>',
     {
         $sql = "
             SELECT DISTINCT tahun FROM (
-                SELECT YEAR(date_create) AS tahun FROM rumah WHERE date_create IS NOT NULL AND date_create != '' AND date_create != '0000-00-00 00:00:00'
+                SELECT YEAR(date_create) AS tahun FROM rumah WHERE date_create IS NOT NULL
                 UNION
-                SELECT YEAR(date_create) AS tahun FROM tradisional WHERE date_create IS NOT NULL AND date_create != '' AND date_create != '0000-00-00 00:00:00'
+                SELECT YEAR(date_create) AS tahun FROM tradisional WHERE date_create IS NOT NULL
                 UNION
-                SELECT YEAR(date_create) AS tahun FROM susun WHERE date_create IS NOT NULL AND date_create != '' AND date_create != '0000-00-00 00:00:00'
+                SELECT YEAR(date_create) AS tahun FROM susun WHERE date_create IS NOT NULL
                 UNION
-                SELECT YEAR(date_create) AS tahun FROM khusus WHERE date_create IS NOT NULL AND date_create != '' AND date_create != '0000-00-00 00:00:00'
+                SELECT YEAR(date_create) AS tahun FROM khusus WHERE date_create IS NOT NULL
                 UNION
-                SELECT YEAR(date_create) AS tahun FROM komersil WHERE date_create IS NOT NULL AND date_create != '' AND date_create != '0000-00-00 00:00:00'
+                SELECT YEAR(date_create) AS tahun FROM komersil WHERE date_create IS NOT NULL
             ) AS t 
             WHERE tahun IS NOT NULL AND tahun >= 2024 
             ORDER BY tahun DESC
         ";
-        $records = $this->db->query($sql)->result();
+        $q = $this->db->query($sql);
+        $records = $q ? $q->result() : array();
 
         $years = array();
         if (!empty($records)) {

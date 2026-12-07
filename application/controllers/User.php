@@ -11,6 +11,86 @@ class User extends CI_Controller {
 
     }
 
+    private function actorRoles()
+    {
+        return array_map('intval', array_column(roleAkun($this->session->userdata('userid')), 'id'));
+    }
+
+    private function requireRoleAdministrator()
+    {
+        if (!in_array(1, $this->actorRoles(), true)) {
+            show_error('Pengaturan hak akses hanya dapat diubah oleh Administrator.', 403);
+        }
+    }
+
+    private function requireManageUser($id)
+    {
+        if (!is_scalar($id) || trim((string)$id) === '') {
+            show_error('ID pengguna wajib diisi.', 400);
+        }
+        $actorRoles = $this->actorRoles();
+        if (!in_array(1, $actorRoles, true)
+            && array_diff(array_column(roleAkun($id), 'id'), $actorRoles)) {
+            show_error('Anda tidak dapat mengelola pengguna dengan hak akses di luar kewenangan Anda.', 403);
+        }
+    }
+
+    private function assignableRoles($roles)
+    {
+        if ($roles === null) {
+            return [];
+        }
+        if (!is_array($roles)) {
+            show_error('Daftar role tidak valid.', 400);
+        }
+        $selected = [];
+        foreach ($roles as $role) {
+            if (!is_scalar($role) || !ctype_digit((string)$role) || (int)$role < 1) {
+                show_error('Role tidak valid.', 400);
+            }
+            $selected[(int)$role] = (int)$role;
+        }
+        if (!$selected) {
+            return [];
+        }
+        $known = $this->db->where_in('id', $selected)->count_all_results('roles');
+        if ($known !== count($selected)) {
+            show_error('Salah satu role tidak ditemukan.', 400);
+        }
+        $actorRoles = $this->actorRoles();
+        if (!in_array(1, $actorRoles, true) && array_diff($selected, $actorRoles)) {
+            show_error('Anda hanya dapat memberikan role yang Anda miliki.', 403);
+        }
+        return array_values($selected);
+    }
+
+    private function saveRoleMenus($roleId, $menus)
+    {
+        $selected = [];
+        foreach ((array)$menus as $menu) {
+            if (!is_scalar($menu) || !ctype_digit((string)$menu) || (int)$menu < 1) {
+                show_error('Menu tidak valid.', 400);
+            }
+            $selected[(int)$menu] = (int)$menu;
+        }
+        if ($selected && $this->db->where_in('id', $selected)->count_all_results('menus') !== count($selected)) {
+            show_error('Salah satu menu tidak ditemukan.', 400);
+        }
+
+        $current = array_column($this->db->select('menu_id')->where('role_id', $roleId)
+            ->get('menu_access')->result_array(), 'menu_id');
+        $removed = array_diff($current, $selected);
+        if ($removed) {
+            $this->db->where('role_id', $roleId)->where_in('menu_id', $removed)->delete('menu_access');
+        }
+        foreach (array_diff($selected, $current) as $menuId) {
+            $this->db->insert('menu_access', [
+                'role_id' => $roleId, 'menu_id' => $menuId,
+                'is_view' => 1, 'is_create' => 0, 'is_update' => 0
+            ]);
+        }
+    }
+
 	public function index()
 	{
 		$userId=  $this->session->userdata('userid');
@@ -20,6 +100,11 @@ class User extends CI_Controller {
 		
 		$data['roles'] = $this->db->get('roles')->result();
         $data['pilihMenu'] = $this->db->get('menus')->result();
+
+        $isRoleAdministrator = in_array(1, $this->actorRoles(), true);
+        $data['canViewRoleSettings'] = $isRoleAdministrator;
+        $data['canCreateRole'] = $isRoleAdministrator && cekAkses(4, 'is_create');
+        $data['canUpdateRole'] = $isRoleAdministrator && cekAkses(4, 'is_update');
 
         $data['menuAkses'] = $this->db
             ->select('r.id, r.role_name, GROUP_CONCAT(m.menu_name ORDER BY m.menu_name SEPARATOR ", ") AS menu_names')
@@ -55,11 +140,7 @@ class User extends CI_Controller {
 
     public function simpanUser()
         {
-            if (!$this->session->userdata('isLogin') || $this->session->userdata('role') != '1') {
-                show_error('Akses ditolak', 403);
-                return;
-            }
-        
+            $akses = $this->assignableRoles($this->input->post('akses'));
             $this->db->trans_start(); // 🔒 TRANSACTION
         
             $dataUser = [
@@ -67,6 +148,7 @@ class User extends CI_Controller {
                 'email'    => $this->input->post('email'),
                 'username' => $this->input->post('username'),
                 'password' => password_hash($this->input->post('password'), PASSWORD_DEFAULT),
+                'reset_token' => '',
                 'foto'     => $this->input->post('foto64')
             ];
         
@@ -74,7 +156,6 @@ class User extends CI_Controller {
             $user_id = $this->db->insert_id();
         
             // insert role
-            $akses = $this->input->post('akses');
             if ($akses) {
                 foreach ($akses as $role_id) {
                     $this->db->insert('user_roles', [
@@ -93,15 +174,6 @@ class User extends CI_Controller {
 
         public function editUser()
         {
-            // Proteksi akses
-            if (!$this->session->userdata('isLogin') || !cekAkses(4, 'is_update')) 
-            
-            {
-                show_error('Akses ditolak', 403);
-                return;
-            }
-        
-            // Ambil ID user
             $id = $this->input->post('idUser');
         
             if (!$id) {
@@ -112,6 +184,8 @@ class User extends CI_Controller {
                 return;
             }
         
+            $this->requireManageUser($id);
+            $akses = $this->assignableRoles($this->input->post('akses'));
             $this->db->trans_start(); // 🔒 TRANSACTION
         
             // Data user
@@ -128,6 +202,7 @@ class User extends CI_Controller {
                     $this->input->post('password'),
                     PASSWORD_DEFAULT
                 );
+                $data['reset_token'] = '';
             }
         
             // Update tabel user
@@ -137,7 +212,6 @@ class User extends CI_Controller {
             $this->db->where('user_id', $id)->delete('user_roles');
         
             // Insert role baru
-            $akses = $this->input->post('akses'); // array
             if ($akses) {
                 foreach ($akses as $role_id) {
                     $this->db->insert('user_roles', [
@@ -168,6 +242,7 @@ class User extends CI_Controller {
 	public function delUserId(){
 
         $userid = $this->input->post('userid');
+        $this->requireManageUser($userid);
         $status = $this->input->post('status');
         $delUser = $this->userModel->delUserId($userid,$status);
 
@@ -192,7 +267,11 @@ class User extends CI_Controller {
     {
         $userid = $this->input->post('userid');
     
+        $this->requireManageUser($userid);
         $user = $this->userModel->getUserId($userid);
+        if ($user) {
+            unset($user['password'], $user['reset_token'], $user['reset_expires'], $user['role']);
+        }
         
         echo json_encode([
             'success' => $user ? true : false,
@@ -310,36 +389,16 @@ class User extends CI_Controller {
 
     //tambah menu
 
-      public function simpanMenu()
-        {
-        
-            $this->db->trans_start(); // 🔒 TRANSACTION
-        
-            $dataRole = [
-                'role_name'     => $this->input->post('namaAkses'),
-
-            ];
-        
-            $this->db->insert('roles', $dataRole);
-            $role_id = $this->db->insert_id();
-        
-            // insert role
-            $aksesMenu = $this->input->post('aksesMenu');
-            if ($aksesMenu) {
-                foreach ($aksesMenu as $menu_id) {
-                    $this->db->insert('menu_access', [
-                        'role_id' => $role_id,
-                        'menu_id' => $menu_id
-                    ]);
-                }
-            }
-        
-            $this->db->trans_complete(); // 🔒 END TRANSACTION
-        
-            echo json_encode([
-                'success' => $this->db->trans_status()
-            ]);
+    public function simpanMenu()
+    {
+        $this->requireRoleAdministrator();
+        $this->db->trans_start();
+        if ($this->db->insert('roles', ['role_name' => $this->input->post('namaAkses')])) {
+            $this->saveRoleMenus($this->db->insert_id(), $this->input->post('aksesMenu'));
         }
+        $this->db->trans_complete();
+        echo json_encode(['success' => $this->db->trans_status()]);
+    }
 
     public function getMenuByRole()
         {
@@ -355,47 +414,35 @@ class User extends CI_Controller {
 
     public function updateMenu()
     {
-        // Proteksi akses
-        if (
-            !$this->session->userdata('isLogin') 
-
-        ) {
-            show_error('Akses ditolak', 403);
-            return;
+        $this->requireRoleAdministrator();
+        $roleId = $this->input->post('idRole');
+        if (!is_scalar($roleId) || !ctype_digit((string)$roleId)
+            || !$this->db->where('id', $roleId)->count_all_results('roles')) {
+            show_error('Role tidak ditemukan.', 404);
         }
-    
-        // Ambil ID role
-        $role_id = $this->input->post('idRole');
-        $aksesMenu = $this->input->post('aksesMenu'); // array
 
-        $this->db->query(
-        "DELETE FROM menu_access WHERE role_id = ?",
-        [$role_id]  
-        );
-
-        if ($role_id) {
-            foreach ($aksesMenu as $menu_id) {
-                $this->db->insert('menu_access', [
-                    'role_id' => $role_id,
-                    'menu_id' => $menu_id
-                ]);
-            }
+        $this->db->trans_start();
+        $namaAkses = trim((string)$this->input->post('namaAkses'));
+        if ($namaAkses !== '') {
+            $this->db->where('id', $roleId)->update('roles', ['role_name' => $namaAkses]);
         }
-        echo json_encode([
-            'success' => true,
-            'message' => 'Akses berhasil diupdate'
-        ]);
-        
+        $this->saveRoleMenus($roleId, $this->input->post('aksesMenu'));
+        $this->db->trans_complete();
+        echo json_encode(['success' => $this->db->trans_status()]);
     }
 
     public function hapusMenuAkses($roleId)
     {
-        
-        $this->db->query("DELETE FROM roles WHERE id = ?", [$roleId]);
-        echo json_encode([
-            'success' => true,
-            'message' => 'Akses berhasil dihapus'
-        ]);
+        $this->requireRoleAdministrator();
+        if ((int)$roleId === 1) {
+            show_error('Role Administrator tidak dapat dihapus.', 403);
+        }
+        $this->db->trans_start();
+        $this->db->where('role_id', $roleId)->delete('menu_access');
+        $this->db->where('role_id', $roleId)->delete('user_roles');
+        $this->db->where('id', $roleId)->delete('roles');
+        $this->db->trans_complete();
+        echo json_encode(['success' => $this->db->trans_status()]);
     }
 
     public function getDataRoles() {
@@ -434,31 +481,41 @@ class User extends CI_Controller {
 
     public function updateMenuAccessSingle()
 {
+    $this->requireRoleAdministrator();
     $roleId = $this->input->post('role_id');
     $menuId = $this->input->post('menu_id');
     $field  = $this->input->post('field');
     $value  = $this->input->post('value');
 
-    if (!in_array($field, [
-        'is_view',
-        'is_create',
-        'is_update'
-    ])) {
-        echo json_encode([
-            'success' => false
-        ]);
-        return;
+    if (!in_array($field, ['is_view', 'is_create', 'is_update', 'is_delete'], true)
+        || !is_scalar($value) || !in_array((string)$value, ['0', '1'], true)
+        || !is_scalar($roleId) || !is_scalar($menuId)) {
+        show_error('Izin menu tidak valid.', 400);
     }
 
-    $this->db
+    $exists = $this->db
         ->where('role_id', $roleId)
         ->where('menu_id', $menuId)
-        ->update('menu_access', [
-            $field => $value
+        ->get('menu_access')
+        ->row();
+
+    if ($exists) {
+        $saved = $this->db
+            ->where('role_id', $roleId)
+            ->where('menu_id', $menuId)
+            ->update('menu_access', [
+                $field => (int)$value
+            ]);
+    } else {
+        $saved = $this->db->insert('menu_access', [
+            'role_id' => (int)$roleId,
+            'menu_id' => (int)$menuId,
+            $field    => (int)$value
         ]);
+    }
 
     echo json_encode([
-        'success' => true
+        'success' => $saved
     ]);
 }
         

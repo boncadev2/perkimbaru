@@ -3,8 +3,8 @@ require_once __DIR__ . '/config/database.php';
 require_once __DIR__ . '/config/response.php';
 
 $jenis = $_POST['jenis'] ?? $_GET['jenis'] ?? 'umum';
-$page = isset($_POST['page']) ? max(1, (int)$POST['page']) : 1;
-$limit = isset($_POST['limit']) ? max(1, (int)$POST['limit']) : 50;
+$page = isset($_POST['page']) ? max(1, (int)$_POST['page']) : 1;
+$limit = isset($_POST['limit']) ? max(1, min(100, (int)$_POST['limit'])) : 50;
 $keyword = trim($_POST['keyword'] ?? $_GET['keyword'] ?? '');
 $offset = ($page - 1) * $limit;
 
@@ -15,7 +15,7 @@ $tableMap = [
     'susun'       => 'rumah_susun',
     'khusus'      => 'rumah_khusus',
     'komersil'    => 'rumah_komersil',
-    'bencana'     => 'rumah_bencana'
+    'bencana'     => 'mobile_rumah_bencana'
 ];
 
 $table = $tableMap[strtolower($jenis)] ?? 'rumah_umum';
@@ -33,6 +33,9 @@ try {
             $whereClause = " WHERE namaPerumahan LIKE :kw OR namaDevelover LIKE :kw2 ";
             $params[':kw'] = "%$keyword%";
             $params[':kw2'] = "%$keyword%";
+        } elseif ($table === 'mobile_rumah_bencana') {
+            $whereClause = ' WHERE nik LIKE :kw';
+            $params[':kw'] = "%$keyword%";
         } else {
             $whereClause = " WHERE nama LIKE :kw OR nik LIKE :kw2 OR alamat LIKE :kw3 ";
             $params[':kw'] = "%$keyword%";
@@ -67,5 +70,5 @@ try {
 
     sendJsonResponse('sukses', $result);
 } catch (Exception $e) {
-    sendJsonResponse('Gagal: ' . $e->getMessage(), []);
+    mobileServerError($e);
 }

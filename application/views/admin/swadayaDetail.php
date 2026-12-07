@@ -1,4 +1,4 @@
-<script src="https://maps.googleapis.com/maps/api/js"></script>  
+<?php $this->load->view('_partials/map_assets'); ?>
 <link rel="stylesheet" href="https://code.jquery.com/ui/1.9.1/themes/base/jquery-ui.css" />
 <script src="https://code.jquery.com/ui/1.9.1/jquery-ui.js"></script>
 <style>
@@ -548,7 +548,7 @@ if($this->session->userdata('isLogin') != TRUE ) {
                                         </div>
                     
                             </form> 
-                                    <?php if (cekAkses(17, 'is_update')) : ?>
+                                    <?php if (cekAkses(22, 'is_update')) : ?>
                                     <button type="button" class=" btn-modern btn btn-sm text-white  pull-right mr-2 mb-2 mt-2 " id="btnUpgrade" value="0" ><i class="fa fa-edit"></i> Buat Bantuan</button>  
                                     <?php endif?>
                                     </div>
@@ -739,44 +739,13 @@ $('#idProgram').change(function(){
     jenisswadaya.append('<option value="Pembangunan Baru"  > Pembangunan Baru </option>');
 })
 
-    function loadMap(lat,lng) {
-                console.log(lat);
-                let myStyles = [
-                    {
-                        featureType: "road",
-                        elementType: "labels",
-                        stylers: [
-                            { visibility: "off" }
-                        ]
-                    }
-                ];
-                let mapOptions = {
-                    center:new google.maps.LatLng(lat, lng),
-                    mapTypeControl: false,
-                    navigationControl: true,
-                    scrollwheel: true,
-                    zoom: 21,
-                    streetViewControl: false,
-                    styles: myStyles,
-                    mapTypeId: "satellite"
-                }
-
-
-                var infowindow = new google.maps.InfoWindow();
-
-
-                let map = new google.maps.Map(document.getElementById("map"),mapOptions);
-                let marker = new google.maps.Marker({
-                    position: new google.maps.LatLng(lat, lng),
-                    icon: new google.maps.MarkerImage("https://maps.google.com/mapfiles/ms/icons/orange-dot.png"),
-                    map: map,
-                });
-
-                marker.addListener('click', function() {
-                    infowindow.setContent("<div style='float:left'><img src='<?=base_url('apigis/images/').$rumah[0]->foto1?>'  width='54' height='54'></div><div style='float:right; padding: 10px; color:red;'><b>Title</b><br/>123 Address<br/> City,Country</div>");
-                    infowindow.open(map, marker);
-                });
-    }
+function loadMap(lat, lng) {
+    const point = PerkimMap.coordinates(lat, lng);
+    const map = PerkimMap.satellite('map', point, point ? 21 : 13);
+    PerkimMap.bindLocation(map, point, {
+        photo: <?= json_encode(base_url('apigis/images/') . rawurlencode((string)$rumah[0]->foto1)) ?>
+    });
+}
 
     var tanpa_rupiah = document.getElementById('jumlahDana');
     tanpa_rupiah.addEventListener('keyup', function(e)

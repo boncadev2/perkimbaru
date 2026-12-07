@@ -1,35 +1,16 @@
 <?php
 require_once __DIR__ . '/config/database.php';
-require_once __DIR__ . '/config/response.php';
+require_once __DIR__ . '/config/upload.php';
 
-$userid = $_POST['userid'] ?? $_GET['userid'] ?? '';
+$stmt = $pdo->prepare('SELECT foto FROM user WHERE user_id = ?');
+$stmt->execute([$mobileUser['id']]);
+$photo = $stmt->fetchColumn() ?: '';
 
-try {
-    $table = 'user';
-    try {
-        $check = $pdo->query("SHOW TABLES LIKE 'user'")->fetch();
-        if (!$check) {
-            $table = 'users';
-        }
-    } catch (Exception $e) {
-        $table = 'user';
-    }
-
-    $col = 'user_id';
-    try {
-        $checkCol = $pdo->query("SHOW COLUMNS FROM `{$table}` LIKE 'user_id'")->fetch();
-        if (!$checkCol) {
-            $col = 'id';
-        }
-    } catch (Exception $e) {
-        $col = 'user_id';
-    }
-
-    $stmt = $pdo->prepare("SELECT foto FROM {$table} WHERE {$col} = :u LIMIT 1");
-    $stmt->execute([':u' => $userid]);
-    $foto = $stmt->fetchColumn() ?: '';
-
-    sendJsonResponse('sukses', [['nama' => 'Foto Profil', 'jumlah' => $foto]]);
-} catch (Exception $e) {
-    sendJsonResponse('Gagal: ' . $e->getMessage(), [['nama' => 'Foto Profil', 'jumlah' => '']]);
+// Older Android releases expect a data URL for their profile bitmap.
+if (preg_match('~^/apigis/images/(profil_[a-f0-9]{32}\.(?:jpg|png|webp))$~D', $photo, $match)) {
+    $path = mobilePhotoDirectory('') . $match[1];
+    $bytes = is_file($path) ? file_get_contents($path) : false;
+    $type = pathinfo($path, PATHINFO_EXTENSION);
+    $photo = $bytes === false ? '' : 'data:image/' . ($type === 'jpg' ? 'jpeg' : $type) . ';base64,' . base64_encode($bytes);
 }
+sendJsonResponse('sukses', [['nama' => 'Foto Profil', 'jumlah' => $photo]]);

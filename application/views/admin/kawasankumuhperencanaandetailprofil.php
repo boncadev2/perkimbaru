@@ -1,4 +1,4 @@
-<script src="https://maps.googleapis.com/maps/api/js"></script>  
+<?php $this->load->view('_partials/map_assets'); ?>
 
 <style>
 
@@ -509,7 +509,7 @@ td .input-group img{
 											</tbody>
 										</table>
                                     </form>
-                                     <?php if (cekAkses(30, 'is_update')) : ?>    
+                                     <?php if (cekAkses(31, 'is_update')) : ?>    
 
                                      <div class="text-right mt-4">
                                          <button type="button"
@@ -647,69 +647,8 @@ function getData(){
 }
 
 function initMap(data) {
-
-    console.log(data[0].polygon);
-    var koordinat = data[0].polygon;
-
-    
-    let myStyles = [
-        {
-            featureType: "road",
-            elementType: "labels",
-            stylers: [
-                { visibility: "off" }
-            ]
-        }
-    ];
-    
-    let mapOptions = {
-        center: new google.maps.LatLng(0.34175354960496535, 101.02739911929599),
-        mapTypeControl: false,
-        navigationControl: true,
-        scrollwheel: true,
-        zoom: 21,
-        streetViewControl: false,
-        styles: myStyles,
-        mapTypeId: "satellite"
-    }
-
-    map = new google.maps.Map(document.getElementById("map"), mapOptions);
-
-    //getData
-    for (j = 0; j < data.length; j++) {  
-    var polygon_coords_str = data[j].polygon;
-    polygon_coords_str = polygon_coords_str.substring(1, polygon_coords_str.length - 1);
-    polygon_coords_str = polygon_coords_str.split("),(");
-    // console.log(polygon_coords_str);
-    var polygon_coords = [];
-    for (var i = 0; i < polygon_coords_str.length; i++) {
-        polygon_coords.push({
-        lat: parseFloat(polygon_coords_str[i].split(',')[0]),
-        lng: parseFloat(polygon_coords_str[i].split(',')[1])
-        })
-    }
-    console.log("polygon_coords.length=" + polygon_coords.length);
-    for (var i = 0; i < polygon_coords.length; i++) {
-        console.log(polygon_coords[i]);
-    }
-    var coords = new google.maps.Polygon({
-        paths: polygon_coords,
-        strokeColor: "#FF0000",
-        strokeOpacity: 0.8,
-        strokeWeight: 1,
-        // fillColor: "#FF0000",
-        fillOpacity: 0.35,
-        editable: false
-    });
-    var bounds = new google.maps.LatLngBounds();
-    for (var i = 0; i < coords.getPath().getLength(); i++)
-        bounds.extend(coords.getPath().getAt(i));
-    map.fitBounds(bounds);
-    coords.setMap(map);
-
-    }
-
-
+    const map = PerkimMap.satellite('map');
+    PerkimMap.showBoundaries(map, data);
 }
 
 

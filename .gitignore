@@ -1,0 +1,5 @@
+
+# Local configuration and uploaded legacy media
+.env
+apigis/images/*
+!apigis/images/.gitkeep

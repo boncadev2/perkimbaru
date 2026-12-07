@@ -1,4 +1,4 @@
-<script src="https://maps.googleapis.com/maps/api/js"></script>  
+
 <link rel="stylesheet" href="https://code.jquery.com/ui/1.9.1/themes/base/jquery-ui.css" />
 <script src="https://code.jquery.com/ui/1.9.1/jquery-ui.js"></script>
 <style>
@@ -482,7 +482,7 @@ if($this->session->userdata('isLogin') != TRUE ) {
 
                     
                                      </form> 
-                                        <?php if (cekAkses(17, 'is_update')) : ?>
+                                        <?php if (cekAkses(20, 'is_update')) : ?>
                                             <div class="action-area">
                                                 <button type="button" class="btn-modern button-edit btn btn-primary btn-sm  " id="btnEdit" value="0" ><i class="fa fa-edit"></i> Edit</button>  
                                             </div>

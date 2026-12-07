@@ -5,8 +5,9 @@ echo json_encode([
     'service'     => 'SIPKP PERKIM KABUPATEN KAMPAR - REST API',
     'status'      => 'ONLINE',
     'version'     => '2.0.0',
-    'base_url'    => 'http://10.0.2.2:8030/apinew/',
-    'image_url'   => 'http://10.0.2.2:8030/apinew/images/',
+    'base_url'    => '/apinew/',
+    'image_url'   => '/apigis/images/',
+    'psu_image_url' => '/apinew/images/psu/',
     'modules'     => [
         'auth'       => ['loginUser.php', 'getPhotoProfil.php', 'setPhotoProfil.php'],
         'wilayah'    => ['getDataKec.php', 'getDataDesa.php', 'getCountDataKec.php', 'getCountDataDesa.php'],

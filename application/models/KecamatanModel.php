@@ -1,17 +1,15 @@
 <?php
-class KecamatanModel extends CI_Model {
-
-
-    function getKecamatan($keyword)
+class KecamatanModel extends CI_Model
+{
+    public function getKecamatan($keyword)
     {
-        $query = $this->db->query("SELECT  id_kec,nama_kecamatan FROM kecamatan WHERE nama_kecamatan LIKE '%$keyword%' ");
-        return $query;
+        return $this->db->select('id_kec, nama_kecamatan')
+            ->like('nama_kecamatan', is_string($keyword) ? $keyword : '')->get('kecamatan');
     }
 
-    function getDesa($keyword,$idKec)
+    public function getDesa($keyword, $idKec)
     {
-        $query = $this->db->query("SELECT  id_desa,nama_desa FROM desa WHERE nama_desa LIKE '%$keyword%' AND id_kec='$idKec'");
-        return $query;
+        return $this->db->select('id_desa, nama_desa')->where('id_kec', (int)$idKec)
+            ->like('nama_desa', is_string($keyword) ? $keyword : '')->get('desa');
     }
-
 }

@@ -1,4 +1,4 @@
-<script src="https://maps.googleapis.com/maps/api/js"></script>  
+<?php $this->load->view('_partials/map_assets'); ?>
 
 
 <style>
@@ -453,44 +453,14 @@ if($this->session->userdata('isLogin') != TRUE ) {
 
 <script>
 
-    function loadMap(lat,lng,kategori,alamat,foto,desa,kec) {
-                console.log(lat);
-                let myStyles = [
-                    {
-                        featureType: "road",
-                        elementType: "labels",
-                        stylers: [
-                            { visibility: "off" }
-                        ]
-                    }
-                ];
-                let mapOptions = {
-                    center:new google.maps.LatLng(lat, lng),
-                    mapTypeControl: false,
-                    navigationControl: true,
-                    scrollwheel: true,
-                    zoom: 21,
-                    streetViewControl: false,
-                    // styles: myStyles,
-                    mapTypeId: "hybrid"
-                }
-
-
-                var infowindow = new google.maps.InfoWindow();
-
-
-                let map = new google.maps.Map(document.getElementById("map"),mapOptions);
-                let marker = new google.maps.Marker({
-                    position: new google.maps.LatLng(lat, lng),
-                    icon: new google.maps.MarkerImage("<?=base_url('assets/img/location-no.png')?>"),
-                    map: map,
-                });
-
-                marker.addListener('click', function() {
-                    infowindow.setContent("<div style='float:left'><img src='<?=base_url('apigis/images/')?>"+foto+"'  width='54' height='54'></div><div style='float:right; padding: 10px; color:red;'><b>"+kategori+"</b><br/>"+alamat+"<br/>"+desa+","+kec+"</div>");
-                    infowindow.open(map, marker);
-                });
-    }
+function loadMap(lat, lng, kategori, alamat, foto, desa, kec) {
+    const point = PerkimMap.coordinates(lat, lng);
+    const map = PerkimMap.satellite('map', point, point ? 21 : 13);
+    PerkimMap.bindLocation(map, point, {
+        photo: foto ? <?= json_encode(base_url('apigis/images/')) ?> + encodeURIComponent(foto) : null,
+        labels: [kategori, alamat, [desa, kec].filter(Boolean).join(', ')]
+    });
+}
 
 
 $(document).ready(()=>{

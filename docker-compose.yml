@@ -15,8 +15,23 @@ services:
   php:
     build:
       context: .
-      dockerfile: Dockerfile
+      dockerfile: dockerfile
     container_name: perkim_php
+    environment:
+      CI_ENV: ${CI_ENV:-production}
+      PERKIM_DB_HOST: mysql
+      PERKIM_DB_NAME: ${MYSQL_DATABASE}
+      PERKIM_DB_USER: ${MYSQL_USER}
+      PERKIM_DB_PASSWORD: ${MYSQL_PASSWORD}
+      PERKIM_ENCRYPTION_KEY: ${PERKIM_ENCRYPTION_KEY:?Isi PERKIM_ENCRYPTION_KEY di .env}
+      PERKIM_API_KEY: ${PERKIM_API_KEY:?Isi PERKIM_API_KEY di .env}
+      PERKIM_PUBLIC_URL: ${PERKIM_PUBLIC_URL:-http://localhost:8030/}
+      PERKIM_SMTP_HOST: ${PERKIM_SMTP_HOST:-}
+      PERKIM_SMTP_PORT: ${PERKIM_SMTP_PORT:-}
+      PERKIM_SMTP_USER: ${PERKIM_SMTP_USER:-}
+      PERKIM_SMTP_PASS: ${PERKIM_SMTP_PASS:-}
+      PERKIM_SMTP_CRYPTO: ${PERKIM_SMTP_CRYPTO:-}
+      PERKIM_MOBILE_DB_NAME: ${PERKIM_MOBILE_DB_NAME:-}
     volumes:
       - ./:/var/www/html
     depends_on:
@@ -28,16 +43,16 @@ services:
     image: mysql:8.4
     container_name: perkim_mysql
     ports:
-      - "3307:3306"
+      - "127.0.0.1:3307:3306"
     environment:
-      MYSQL_DATABASE: sipz1328_gis
-      MYSQL_USER: perkim
-      MYSQL_PASSWORD: perkim_password
-      MYSQL_ROOT_PASSWORD: root_password
+      MYSQL_DATABASE: ${MYSQL_DATABASE:?Isi MYSQL_DATABASE di .env}
+      MYSQL_USER: ${MYSQL_USER:?Isi MYSQL_USER di .env}
+      MYSQL_PASSWORD: ${MYSQL_PASSWORD:?Isi MYSQL_PASSWORD di .env}
+      MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD:?Isi MYSQL_ROOT_PASSWORD di .env}
     volumes:
       - mysql_data:/var/lib/mysql
     healthcheck:
-      test: ["CMD", "mysqladmin", "ping", "-h", "localhost", "-uroot", "-proot_password"]
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost"]
       interval: 10s
       timeout: 5s
       retries: 10

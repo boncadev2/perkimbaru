@@ -49,10 +49,9 @@ class Dashboard extends CI_Controller {
 
 	public function getNotifikasi()
 	{
-		$role=  $this->session->userdata('role');
 		$userId=  $this->session->userdata('userid');
 
-		if($role==3) {
+		if (!cekAkses(6, 'is_view')) {
 			$response = array(
                 'success'     => false
             );

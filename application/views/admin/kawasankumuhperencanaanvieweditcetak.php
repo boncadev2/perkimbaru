@@ -4,12 +4,6 @@
 <title>Page Title</title>
 <meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1" />
 	<title>Ocu RahMan</title>
-        <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
-     integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY="
-     crossorigin=""/>
-     <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
-     integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo="
-     crossorigin=""></script>
      <link rel="stylesheet" href="<?=base_url('assets/css/bootstrap.min.css')?>">
 	<style>
         table {
@@ -17,7 +11,7 @@
         }
 	</style>
         <script src="<?=base_url('assets/jquery/jquery.min.js')?>"></script>
-    <script src="http://maps.googleapis.com/maps/api/js"></script>  
+    <?php $this->load->view('_partials/map_assets'); ?>
 </head>
 <body>
 <div class="col-12">
@@ -272,67 +266,8 @@ function getData(){
 
 
 function initMap(data) {
-
-   console.log(data[0].polygon);
-   var koordinat = data[0].polygon;
-   var myLatlng = new google.maps.LatLng(0.34175354960496535, 101.02739911929599);
-   let myStyles = [
-           {
-               featureType: "road",
-               elementType: "labels",
-               stylers: [
-                   { visibility: "off" }
-               ]
-           }
-       ];
-
-       let mapOptions = {
-           center:myLatlng,
-           mapTypeControl: false,
-           navigationControl: true,
-           scrollwheel: true,
-           zoom: 13,
-           streetViewControl: false,
-           styles: myStyles,
-           mapTypeId: "satellite"
-       }
-   map = new google.maps.Map(document.getElementById("map"), mapOptions);
-
-   //getData
-   for (j = 0; j < data.length; j++) {  
-   var polygon_coords_str = data[j].polygon;
-   polygon_coords_str = polygon_coords_str.substring(1, polygon_coords_str.length - 1);
-   polygon_coords_str = polygon_coords_str.split("),(");
-   // console.log(polygon_coords_str);
-   var polygon_coords = [];
-       for (var i = 0; i < polygon_coords_str.length; i++) {
-           polygon_coords.push({
-           lat: parseFloat(polygon_coords_str[i].split(',')[0]),
-           lng: parseFloat(polygon_coords_str[i].split(',')[1])
-           })
-       }
-       console.log("polygon_coords.length=" + polygon_coords.length);
-       for (var i = 0; i < polygon_coords.length; i++) {
-           console.log(polygon_coords[i]);
-       }
-       var coords = new google.maps.Polygon({
-           paths: polygon_coords,
-           strokeColor: "#FF0000",
-           strokeOpacity: 1,
-           strokeWeight: 4,
-           fillColor: "#FFFF00",
-           fillOpacity: 0.35,
-           editable: false
-       });
-       var bounds = new google.maps.LatLngBounds();
-       for (var i = 0; i < coords.getPath().getLength(); i++)
-           bounds.extend(coords.getPath().getAt(i));
-           map.fitBounds(bounds);
-           coords.setMap(map);
-
-   }
-
-
+    const map = PerkimMap.satellite('map');
+    PerkimMap.showBoundaries(map, data);
 }
 
 // function loadMap(lat,lng) {
@@ -341,20 +276,16 @@ function initMap(data) {
 
 // var map = L.map('map').setView(curLocation, 17);
 
-// var googleStreets =
-//         L.tileLayer('https://{s}.google.com/vt/lyrs=m&x={x}&y={y}&z={z}',{
-//         maxZoom: 21,
-//         subdomains:['mt0','mt1','mt2','mt3']});
-//     var googleHybrid  =
-//         L.tileLayer('https://{s}.google.com/vt/lyrs=s,h&x={x}&y={y}&z={z}',{
-//         maxZoom: 21,
-//         subdomains:['mt0','mt1','mt2','mt3']});
+// var streetTiles =
+//         L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', { maxNativeZoom: 19, maxZoom: 21, attribution: '&copy; OpenStreetMap contributors' });
+//     var satelliteTiles  =
+//         L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}', { maxNativeZoom: 19, maxZoom: 21, attribution: 'Tiles &copy; Esri, Maxar, Earthstar Geographics, and the GIS User Community' });
 
 // map.attributionControl.setPrefix(false);
 
 // var base_url = '<?=base_url()?>';
 
-// map.addLayer(googleHybrid);
+// map.addLayer(satelliteTiles);
 
 // var MarkerIcon = L.icon({
 //         iconUrl: base_url + 'assets/img/location-no.png',
@@ -376,8 +307,8 @@ function initMap(data) {
   
         
 // var baseMaps = {
-//     'Google Hybrid Maps': googleHybrid,
-//     'Google Streets Maps': googleStreets
+//     'Satelit (Esri)': satelliteTiles,
+//     'Peta Jalan (OpenStreetMap)': streetTiles
 // };
 
 // var layerControl = L.control.layers(baseMaps).addTo(map);

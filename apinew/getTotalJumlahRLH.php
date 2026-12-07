@@ -7,5 +7,5 @@ try {
     $count = $pdo->query("SELECT COUNT(*) FROM rumah_umum WHERE kondisiRumah LIKE '%Layak%' OR totalNilai >= 30")->fetchColumn();
     sendJsonResponse('sukses', [['nama' => 'Rumah Layak Huni (RLH)', 'jumlah' => (string)$count]]);
 } catch (Exception $e) {
-    sendJsonResponse('Gagal: ' . $e->getMessage(), [['nama' => 'RLH', 'jumlah' => '0']]);
+    mobileServerError($e);
 }

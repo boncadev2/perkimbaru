@@ -186,9 +186,7 @@
                         <p>Informasi kegiatan dan publikasi perumahan Kabupaten Kampar.</p>
                      </div>
                      <div class="action-area">
-                         <?php if (cekAkses(42, 'is_update')) : ?>
-                         <button type="button" class="btn btn-add-serba" id="btnTambah" >  <i class="la la-plus mr-1"></i> Tambah Kegiatan</button>
-                         <?php endif?>
+                         <?php if (cekAkses(42, 'is_create')): ?><button type="button" class="btn btn-add-serba" id="btnTambah" >  <i class="la la-plus mr-1"></i> Tambah Kegiatan</button><?php endif; ?>
 
                      </div>
                  </div>

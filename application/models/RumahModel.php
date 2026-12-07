@@ -6,21 +6,19 @@ class rumahModel extends CI_Model {
         $response = array();
 
         ## Read value
-        $draw = $postData['draw'];
-        $start = $postData['start'];
-        $rowperpage = $postData['length']; // Rows display per page
-        $columnIndex = $postData['order'][0]['column']; // Column index
-        $columnName = $postData['columns'][$columnIndex]['data']; // Column name
-        $columnSortOrder = $postData['order'][0]['dir']; // asc or desc
-        $searchValue = $postData['search']['value']; // Search value
+        $draw = (int)($postData['draw'] ?? 0);
+        $start = max(0, (int)($postData['start'] ?? 0));
+        $rowperpage = max(1, min(500, (int)($postData['length'] ?? 25)));
+        $columnIndex = (int)($postData['order'][0]['column'] ?? 0);
+        $sortable = ['nama' => 'nama', 'alamat' => 'alamat', 'kelurahan' => 'kelurahan', 'kecamatan' => 'kecamatan'];
+        $requested = $postData['columns'][$columnIndex]['data'] ?? '';
+        $columnName = is_string($requested) ? ($sortable[$requested] ?? 'nama') : 'nama';
+        $columnSortOrder = ($postData['order'][0]['dir'] ?? '') === 'desc' ? 'DESC' : 'ASC';
+        $searchValue = $postData['search']['value'] ?? '';
+        $searchValue = is_string($searchValue) ? trim($searchValue) : '';
 
         ## Search 
-        $searchQuery = "";
-        if($searchValue != ''){
-            $searchQuery = " (nama like '%".$searchValue."%')";
 
-
-        }
 
 
         ## Total number of records without filtering
@@ -30,16 +28,18 @@ class rumahModel extends CI_Model {
 
         ## Total number of record with filtering
         $this->db->select('count(*) as allcount');
-        if($searchQuery != '')
-        $this->db->where($searchQuery);
+        if ($searchValue !== '') {
+            $this->db->like('nama', $searchValue);
+        }
         $records = $this->db->get('rumah')->result();
         $totalRecordwithFilter = $records[0]->allcount;
 
         
         ## Fetch records
         $this->db->select('*');
-        if($searchQuery != '')
-        $this->db->where($searchQuery);
+        if ($searchValue !== '') {
+            $this->db->like('nama', $searchValue);
+        }
         $this->db->order_by($columnName, $columnSortOrder);
         $this->db->limit($rowperpage, $start);
         $records = $this->db->get('rumah')->result();
@@ -75,7 +75,7 @@ class rumahModel extends CI_Model {
 
     function getRumahId($id)
     {
-        $query=$this->db->query("SELECT * FROM rumah LEFT JOIN user ON (user.user_id=rumah.user_id) WHERE id='$id'");
+        $query=$this->db->query("SELECT * FROM rumah LEFT JOIN user ON (user.user_id=rumah.user_id) WHERE id=?", [$id]);
         return $query->row_array();
     }
 
@@ -246,7 +246,7 @@ class rumahModel extends CI_Model {
 
     function getWilayahId($id) 
     {
-        $query=$this->db->query("SELECT * FROM wilayah WHERE id='$id'");
+        $query=$this->db->query("SELECT * FROM wilayah WHERE id=?", [$id]);
         return $query->row_array();
     }
 
@@ -412,21 +412,19 @@ class rumahModel extends CI_Model {
         $response = array();
 
         ## Read value
-        $draw = $postData['draw'];
-        $start = $postData['start'];
-        $rowperpage = $postData['length']; // Rows display per page
-        $columnIndex = $postData['order'][0]['column']; // Column index
-        $columnName = $postData['columns'][$columnIndex]['data']; // Column name
-        $columnSortOrder = $postData['order'][0]['dir']; // asc or desc
-        $searchValue = $postData['search']['value']; // Search value
+        $draw = (int)($postData['draw'] ?? 0);
+        $start = max(0, (int)($postData['start'] ?? 0));
+        $rowperpage = max(1, min(500, (int)($postData['length'] ?? 25)));
+        $columnIndex = (int)($postData['order'][0]['column'] ?? 0);
+        $sortable = ['nama' => 'nama', 'alamat' => 'alamat', 'kelurahan' => 'kelurahan', 'kecamatan' => 'kecamatan', 'surveyor' => 'username'];
+        $requested = $postData['columns'][$columnIndex]['data'] ?? '';
+        $columnName = is_string($requested) ? ($sortable[$requested] ?? 'nama') : 'nama';
+        $columnSortOrder = ($postData['order'][0]['dir'] ?? '') === 'desc' ? 'DESC' : 'ASC';
+        $searchValue = $postData['search']['value'] ?? '';
+        $searchValue = is_string($searchValue) ? trim($searchValue) : '';
 
         ## Search 
-        $searchQuery = "";
-        if($searchValue != ''){
-            $searchQuery = " (nama like '%".$searchValue."%')";
 
-
-        }
         $tt = "verif=0";
 
         ## Total number of records without filtering
@@ -436,16 +434,18 @@ class rumahModel extends CI_Model {
 
         ## Total number of record with filtering
         $this->db->select('count(*) as allcount');
-        if($searchQuery != '')
-        $this->db->where($searchQuery);
+        if ($searchValue !== '') {
+            $this->db->like('nama', $searchValue);
+        }
         $records = $this->db->get('rumah')->result();
         $totalRecordwithFilter = $records[0]->allcount;
 
         
         ## Fetch records
         $this->db->select('rumah.nama,alamat,kelurahan,kecamatan,rumah.user_id,id,user.username');
-        if($searchQuery != '')
-        $this->db->where($searchQuery);
+        if ($searchValue !== '') {
+            $this->db->like('nama', $searchValue);
+        }
         $this->db->where($tt);
         $this->db->order_by($columnName, $columnSortOrder);
         $this->db->limit($rowperpage, $start);

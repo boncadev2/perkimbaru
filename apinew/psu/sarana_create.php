@@ -23,7 +23,11 @@ if ($desaId <= 0 || empty($jenisSarana) || empty($polyline)) {
     sendPsuResponse('desa_id, jenis_sarana, dan koordinat_polyline wajib diisi', null, 1);
 }
 
+requireMobilePsuPolyline($polyline);
+
 try {
+    $pdo->beginTransaction();
+    requireMobilePsuVillage($pdo, $desaId);
     $rt               = $input['rt'] ?? '';
     $rw               = $input['rw'] ?? '';
     $panjangMeter     = isset($input['panjang_meter']) ? (float)$input['panjang_meter'] : 0.0;
@@ -69,7 +73,7 @@ try {
     if (!empty($multipleUploaded)) {
         $foto = json_encode($multipleUploaded);
     } else if (!empty($input['foto'])) {
-        $foto = $input['foto'];
+        $foto = mobilePsuPhotoList($input['foto']);
     } else {
         $foto = '';
     }
@@ -93,22 +97,14 @@ try {
     }
 
     $id = isset($input['id']) ? (int)$input['id'] : 0;
-    $userId = trim($input['user_id'] ?? '');
-    $validasi = isset($input['validasi']) ? (int)$input['validasi'] : 0;
+    $userId = $mobileUser['id'];
+    $validasi = 0;
 
     if ($id > 0) {
-        // Cek validasi: jika validasi = 1, tidak bisa diedit
-        $checkStmt = $pdo->prepare("SELECT validasi, user_id FROM psu_sarana WHERE id = :id LIMIT 1");
-        $checkStmt->execute([':id' => $id]);
-        $existing = $checkStmt->fetch();
-
-        if ($existing && (int)($existing['validasi'] ?? 0) === 1) {
-            sendPsuResponse('Data sarana telah divalidasi dan tidak dapat diedit/diubah', null, 1);
-        }
-
-        $existingUserId = trim($existing['user_id'] ?? '');
-        if (!empty($existingUserId) && !empty($userId) && $existingUserId !== $userId) {
-            sendPsuResponse('Data ini hanya dapat diedit oleh user yang menginput (User #' . $existingUserId . ')', null, 1);
+        $existing = mobileSaranaRecord($pdo, $id);
+        requireMobileSaranaAccess($mobileUser, $existing);
+        if ($existing['jenis_sarana'] !== $jenisSarana) {
+            sendErrorResponse('Jenis sarana tidak dapat diubah', 422);
         }
 
         $stmt = $pdo->prepare("UPDATE psu_sarana SET
@@ -149,7 +145,7 @@ try {
             ':tahun_bangun'      => $tahunBangun,
             ':sumber_dana'       => $sumberDana,
             ':status_asset'      => $statusAsset,
-            ':jumlah_dana'       => $jumlahDana,
+            ':jumlah_dana'       => mobilePsuAmount($jumlahDana),
             ':jenis_saluran'     => $jenisSaluran,
             ':tipe_saluran'      => $tipeSaluran,
             ':jenis_jalan'       => $jenisJalan,
@@ -190,7 +186,7 @@ try {
             ':tahun_bangun'      => $tahunBangun,
             ':sumber_dana'       => $sumberDana,
             ':status_asset'      => $statusAsset,
-            ':jumlah_dana'       => $jumlahDana,
+            ':jumlah_dana'       => mobilePsuAmount($jumlahDana),
             ':jenis_saluran'     => $jenisSaluran,
             ':tipe_saluran'      => $tipeSaluran,
             ':jenis_jalan'       => $jenisJalan,
@@ -218,7 +214,8 @@ try {
         $saved['user_id']       = (string)($saved['user_id'] ?? '');
     }
 
+    $pdo->commit();
     sendPsuResponse('sukses', $saved, 0);
 } catch (Exception $e) {
-    sendPsuResponse('Gagal menyimpan sarana: ' . $e->getMessage(), null, 1);
+    mobileServerError($e);
 }

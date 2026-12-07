@@ -8,7 +8,7 @@ if ($method === 'GET') {
     try {
         $stmt = $pdo->query("SELECT k.id, k.id_kec, k.nama_kecamatan, k.polygon_coordinates, k.luas_m2, k.deskripsi, k.created_at,
                                     (SELECT COUNT(*) FROM psu_desa d WHERE d.id_kec = k.id_kec) AS total_desa,
-                                    (SELECT COUNT(*) FROM psu_sarana s INNER JOIN psu_desa d ON (s.desa_id = d.id OR s.desa_id = d.id_desa) WHERE d.id_kec = k.id_kec) AS total_sarana
+                                    (SELECT COUNT(*) FROM psu_sarana s INNER JOIN psu_desa d ON (s.desa_id = d.id_desa) WHERE d.id_kec = k.id_kec) AS total_sarana
                              FROM psu_kecamatan k
                              ORDER BY k.id_kec ASC");
         $list = $stmt->fetchAll();
@@ -25,7 +25,7 @@ if ($method === 'GET') {
 
         sendPsuResponse('sukses', $list, 0, count($list));
     } catch (Exception $e) {
-        sendPsuResponse('Gagal mengambil data psu kecamatan: ' . $e->getMessage(), [], 1);
+        mobileServerError($e);
     }
 } else if ($method === 'POST') {
     $input = $_POST;
@@ -39,6 +39,7 @@ if ($method === 'GET') {
 
     $action = $input['action'] ?? $_GET['action'] ?? '';
     if ($action === 'delete') {
+        requireMobileAccess($mobileUser, [44], 'update');
         $idKec = isset($input['id_kec']) ? (int)$input['id_kec'] : 0;
         if ($idKec <= 0) {
             sendPsuResponse('id_kec tidak valid untuk dihapus', null, 1);
@@ -56,7 +57,7 @@ if ($method === 'GET') {
             $stmt->execute([':id_kec' => $idKec]);
             sendPsuResponse('sukses', null, 0);
         } catch (Exception $e) {
-            sendPsuResponse('Gagal menghapus kecamatan: ' . $e->getMessage(), null, 1);
+            mobileServerError($e);
         }
     }
 
@@ -71,6 +72,10 @@ if ($method === 'GET') {
     }
 
     try {
+        $pdo->beginTransaction();
+        $existing = $pdo->prepare('SELECT id FROM psu_kecamatan WHERE id_kec = ? FOR UPDATE');
+        $existing->execute([$idKec]);
+        requireMobileAccess($mobileUser, [44], $existing->fetchColumn() ? 'update' : 'create');
         $stmt = $pdo->prepare("INSERT INTO psu_kecamatan (id_kec, nama_kecamatan, polygon_coordinates, luas_m2, deskripsi)
             VALUES (:id_kec, :nama, :polygon, :luas, :deskripsi)
             ON DUPLICATE KEY UPDATE
@@ -97,8 +102,9 @@ if ($method === 'GET') {
             $row['luas_m2'] = (float)$row['luas_m2'];
         }
 
+        $pdo->commit();
         sendPsuResponse('sukses', $row, 0);
     } catch (Exception $e) {
-        sendPsuResponse('Gagal menyimpan psu kecamatan: ' . $e->getMessage(), null, 1);
+        mobileServerError($e);
     }
 }

@@ -8,65 +8,67 @@ class PermukimanModel extends CI_Model {
     {
         return $this->db->insert_batch('profile_images',$image);
      }
-    function getperencanaan($postData)
+    function getperencanaan($postData, $public = false)
     {
         $response = array();
 
         ## Read value
-        $draw = $postData['draw'];
-        $start = $postData['start'];
-        $rowperpage = $postData['length']; // Rows display per page
-        $columnIndex = $postData['order'][0]['column']; // Column index
-        $columnName = $postData['columns'][$columnIndex]['data']; // Column name
-        $columnSortOrder = $postData['order'][0]['dir']; // asc or desc
-        $searchValue = $postData['search']['value']; // Search value
+        $draw = (int)($postData['draw'] ?? 0);
+        $start = max(0, (int)($postData['start'] ?? 0));
+        $rowperpage = max(1, min(500, (int)($postData['length'] ?? 25)));
+        $columnIndex = (int)($postData['order'][0]['column'] ?? 0);
+        $sortable = ['nama_kawasan' => 'nama_kawasan', 'nama_kecamatan' => 'nama_kecamatan', 'nama_desa' => 'nama_desa', 'jumlahrt' => 'jumlahrt', 'luas_kelurahan' => 'luas_kelurahan', 'total_luas' => 'total_luas', 'kategori_kumuh' => 'kategori_kumuh', 'id' => 'id_kawasan'];
+        $requested = $postData['columns'][$columnIndex]['data'] ?? '';
+        $columnName = is_string($requested) ? ($sortable[$requested] ?? 'nama_kawasan') : 'nama_kawasan';
+        $columnSortOrder = ($postData['order'][0]['dir'] ?? '') === 'desc' ? 'DESC' : 'ASC';
+        $searchValue = $postData['search']['value'] ?? '';
+        $searchValue = is_string($searchValue) ? trim($searchValue) : '';
 
         ## Search 
-        $searchQuery = "";
-        if($searchValue != ''){
-            $searchQuery = " ( deliniasi_kumuh '%".$searchValue."%')";
 
-
-        }
 
 
         ## Total number of records without filtering
-        $this->db->select('count(*) as allcount');
-        $records = $this->db->get('kawasan_kumuh')->result();
-        $totalRecords = $records[0]->allcount;
-
-        ## Total number of record with filtering
-        $this->db->select('count(*) as allcount');
-        if($searchQuery != '')
-        $this->db->where($searchQuery);
-        $records = $this->db->get('kawasan_kumuh')->result();
-        $totalRecordwithFilter = $records[0]->allcount;
+        $applyRegion = function () {
+            $this->db->from('kawasan_kumuh_profil');
+            $this->db->join('kecamatan', 'kawasan_kumuh_profil.id_kec = kecamatan.id_kec');
+            $this->db->join('desa', 'kawasan_kumuh_profil.id_desa = desa.id_desa');
+        };
+        $totalRecords = $this->db->count_all('kawasan_kumuh_profil');
+        $this->db->select('COUNT(*) AS allcount');
+        $applyRegion();
+        if ($searchValue !== '') {
+            $this->db->group_start();
+            $this->db->like('nama_kecamatan', $searchValue);
+            $this->db->or_like('nama_desa', $searchValue);
+            $this->db->group_end();
+        }
+        $totalRecordwithFilter = $this->db->get()->row()->allcount;
 
         $base = base_url('permukiman/viewPerencanaan/'); // contoh
 
-        $this->db->select("*, (
-            SELECT GROUP_CONCAT(
-                CONCAT(
-                    '<a href=\"{$base}',
-                    kk.id,
-                    '\" target=\"_blank\">',
-                    kk.deliniasi_kumuh,
-                    '</a>'
-                )
-                SEPARATOR '<br>'
-            )
+        $applyRegion();
+        $subareas = $public
+            ? 'COUNT(*)'
+            : "GROUP_CONCAT(CONCAT('<a href=\"{$base}', kk.id, '\" target=\"_blank\">', kk.deliniasi_kumuh, '</a>') SEPARATOR '<br>')";
+        $this->db->select("kawasan_kumuh_profil.*, nama_kecamatan, nama_desa, (
+            SELECT {$subareas}
             FROM kawasan_kumuh kk
             WHERE kk.id_kawasan = kawasan_kumuh_profil.id_kawasan
         ) AS jumlahrt, (
             SELECT SUM(luas)
             FROM kawasan_kumuh
             WHERE kawasan_kumuh.id_kawasan = kawasan_kumuh_profil.id_kawasan
-        ) AS total_luas");
-        if($searchQuery != '')
-        $this->db->where($searchQuery);
+        ) AS total_luas", false);
+        if ($searchValue !== '') {
+            $this->db->group_start();
+            $this->db->like('nama_kecamatan', $searchValue);
+            $this->db->or_like('nama_desa', $searchValue);
+            $this->db->group_end();
+        }
         $this->db->order_by($columnName, $columnSortOrder);
         $this->db->limit($rowperpage, $start);
-        $records = $this->db->get('kawasan_kumuh_profil JOIN kecamatan ON(kawasan_kumuh_profil.id_kec=kecamatan.id_kec) JOIN desa ON (kawasan_kumuh_profil.id_desa=desa.id_desa)')->result();
+        $records = $this->db->get()->result();
 
         $data = array();
         $statusnya;
@@ -80,7 +82,7 @@ class PermukimanModel extends CI_Model {
                 "luas_kelurahan"=>$record->luas_kelurahan,
                 "total_luas"=>$record->total_luas,
                 "kategori_kumuh"=>$record->kategori_kumuh,
-                "aksi" =>'<a class="btn btn-outline-secondary btn-xs viewRumah" title="Detail" id="'.$record->id_kawasan.'">
+                "aksi" => $public ? '' : '<a class="btn btn-outline-secondary btn-xs viewRumah" title="Detail" id="'.$record->id_kawasan.'">
                 <i class="la la-eye"></i>
                 </a>',
                 "id"=>$record->id_kawasan,
@@ -104,45 +106,43 @@ class PermukimanModel extends CI_Model {
         $response = array();
 
         ## Read value
-        $draw = $postData['draw'];
-        $start = $postData['start'];
-        $rowperpage = $postData['length']; // Rows display per page
-        $columnIndex = $postData['order'][0]['column']; // Column index
-        $columnName = $postData['columns'][$columnIndex]['data']; // Column name
-        $columnSortOrder = $postData['order'][0]['dir']; // asc or desc
-        $searchValue = $postData['search']['value']; // Search value
+        $draw = (int)($postData['draw'] ?? 0);
+        $start = max(0, (int)($postData['start'] ?? 0));
+        $rowperpage = max(1, min(500, (int)($postData['length'] ?? 25)));
+        $columnIndex = (int)($postData['order'][0]['column'] ?? 0);
+        $sortable = ['deliniasi_kumuh' => 'deliniasi_kumuh', 'luas' => 'luas', 'jumlah_jiwa' => 'jumlah_jiwa', 'jumlah_kk' => 'jumlah_kk', 'jumlah_mbr' => 'jumlah_mbr'];
+        $requested = $postData['columns'][$columnIndex]['data'] ?? '';
+        $columnName = is_string($requested) ? ($sortable[$requested] ?? 'deliniasi_kumuh') : 'deliniasi_kumuh';
+        $columnSortOrder = ($postData['order'][0]['dir'] ?? '') === 'desc' ? 'DESC' : 'ASC';
+        $searchValue = $postData['search']['value'] ?? '';
+        $searchValue = is_string($searchValue) ? trim($searchValue) : '';
 
         ## Search 
-        $searchQuery = "";
-        if($searchValue != ''){
-            $searchQuery = " (deliniasi_kumuh like '%".$searchValue."%')";
 
-
-        }
 
 
         ## Total number of records without filtering
         $this->db->select("count(*) as allcount ");
-        $records = $this->db->get("kawasan_kumuh WHERE id_kawasan='$id'")->result();
+        $records = $this->db->get_where('kawasan_kumuh', ['id_kawasan' => $id])->result();
         $totalRecords = $records[0]->allcount;
 
         ## Total number of record with filtering
         $this->db->select('count(*) as allcount');
-        if($searchQuery != '')
-        $this->db->where($searchQuery);
-        $records = $this->db->get("kawasan_kumuh WHERE id_kawasan='$id'")->result();
+        if ($searchValue !== '') {
+            $this->db->like('deliniasi_kumuh', $searchValue);
+        }
+        $records = $this->db->get_where('kawasan_kumuh', ['id_kawasan' => $id])->result();
         $totalRecordwithFilter = $records[0]->allcount;
 
         
         ## Fetch records
         $this->db->select('*');
-        if($searchQuery != '')
-        $this->db->where($searchQuery);
+        if ($searchValue !== '') {
+            $this->db->like('deliniasi_kumuh', $searchValue);
+        }
         $this->db->order_by($columnName, $columnSortOrder);
         $this->db->limit($rowperpage, $start);
-        $records = $this->db->query("SELECT * FROM kawasan_kumuh kk,kawasan_kumuh_profil kkp,kecamatan kec, desa d WHERE kk.id_kawasan=kkp.id_kawasan AND
-        kkp.id_kec=kec.id_kec AND kkp.id_desa=d.id_desa AND kk.id_kawasan='$id'
-        ")->result();
+        $records = $this->db->get_where('kawasan_kumuh', ['id_kawasan' => $id])->result();
 
         $data = array();
         $statusnya;
@@ -179,13 +179,13 @@ class PermukimanModel extends CI_Model {
     }
     function getWilayahId($id)
     {
-        $query=$this->db->query("SELECT * FROM kawasan_kumuh WHERE id_kawasan='$id'");
+        $query=$this->db->query("SELECT * FROM kawasan_kumuh WHERE id_kawasan=?", [$id]);
         return $query->result();
     }
 
     function getWilayahidDetail($id)
     {
-        $query=$this->db->query("SELECT * FROM kawasan_kumuh WHERE id='$id'");
+        $query=$this->db->query("SELECT * FROM kawasan_kumuh WHERE id=?", [$id]);
         return $query->result();
     }
 
@@ -212,18 +212,18 @@ class PermukimanModel extends CI_Model {
 
     function getkawasankumuhid($id)
     {
-        $query=$this->db->query("SELECT * FROM kawasan_kumuh,kecamatan,desa WHERE  kecamatan.id_kec=kawasan_kumuh.id_kec AND desa.id_desa=kawasan_kumuh.id_desa AND id='$id'");
+        $query=$this->db->query("SELECT * FROM kawasan_kumuh,kecamatan,desa WHERE  kecamatan.id_kec=kawasan_kumuh.id_kec AND desa.id_desa=kawasan_kumuh.id_desa AND id=?", [$id]);
         return $query;
     }
 
     function getkawasankumuhdetail($id)
     {
-        $query=$this->db->query("SELECT * FROM kawasan_kumuh_profil,kecamatan,desa,kawasan_kumuh WHERE kawasan_kumuh.id_kawasan=kawasan_kumuh_profil.id_kawasan AND kecamatan.id_kec=kawasan_kumuh_profil.id_kec AND desa.id_desa=kawasan_kumuh_profil.id_desa AND kawasan_kumuh_profil.id_kawasan='$id'");
+        $query=$this->db->query("SELECT * FROM kawasan_kumuh_profil,kecamatan,desa,kawasan_kumuh WHERE kawasan_kumuh.id_kawasan=kawasan_kumuh_profil.id_kawasan AND kecamatan.id_kec=kawasan_kumuh_profil.id_kec AND desa.id_desa=kawasan_kumuh_profil.id_desa AND kawasan_kumuh_profil.id_kawasan=?", [$id]);
         return $query;
     }
     function getkawasankumuhdetailkosong($id)
     {
-        $query=$this->db->query("SELECT * FROM kawasan_kumuh_profil,kecamatan,desa WHERE kecamatan.id_kec=kawasan_kumuh_profil.id_kec AND desa.id_desa=kawasan_kumuh_profil.id_desa AND kawasan_kumuh_profil.id_kawasan='$id'");
+        $query=$this->db->query("SELECT * FROM kawasan_kumuh_profil,kecamatan,desa WHERE kecamatan.id_kec=kawasan_kumuh_profil.id_kec AND desa.id_desa=kawasan_kumuh_profil.id_desa AND kawasan_kumuh_profil.id_kawasan=?", [$id]);
         return $query;
     }
 
@@ -237,7 +237,7 @@ class PermukimanModel extends CI_Model {
         (SELECT SUM(realisasi) FROM kawasan_kumuh_penanganan pk,kawasan_kumuh kk WHERE pk.id_kawasan_kumuh=kk.id AND kk.id_kawasan=kawasan_kumuh.id_kawasan AND pk.jenis_kegiatan in ( 'Pamsimas','Spam Perkotaan','Sumur')) as airminum,
         (SELECT SUM(realisasi) FROM kawasan_kumuh_penanganan pk,kawasan_kumuh kk WHERE pk.id_kawasan_kumuh=kk.id AND kk.id_kawasan=kawasan_kumuh.id_kawasan AND pk.jenis_kegiatan in ( 'Bak Sampah','Tps 3R')) as sampah,
                  (SELECT SUM(realisasi) FROM kawasan_kumuh_penanganan pk,kawasan_kumuh kk WHERE pk.id_kawasan_kumuh=kk.id AND kk.id_kawasan=kawasan_kumuh.id_kawasan AND pk.jenis_kegiatan in ( '⁠Proteksi Kebakaran Prasarana','⁠Proteksi Kebakaran Sarana')) as kebakaran
-        FROM kawasan_kumuh_profil,kecamatan,desa,kawasan_kumuh WHERE kawasan_kumuh.id_kawasan=kawasan_kumuh_profil.id_kawasan AND kecamatan.id_kec=kawasan_kumuh_profil.id_kec AND desa.id_desa=kawasan_kumuh_profil.id_desa AND kawasan_kumuh.id='$id'");
+        FROM kawasan_kumuh_profil,kecamatan,desa,kawasan_kumuh WHERE kawasan_kumuh.id_kawasan=kawasan_kumuh_profil.id_kawasan AND kecamatan.id_kec=kawasan_kumuh_profil.id_kec AND desa.id_desa=kawasan_kumuh_profil.id_desa AND kawasan_kumuh.id=?", [$id]);
         return $query;
     }
 
@@ -273,7 +273,7 @@ class PermukimanModel extends CI_Model {
         (SELECT SUM(sapras_air_limbah_tidak_sesai) from kawasan_kumuh k where k.id_kawasan=kkp.id_kawasan) as sapras_air_limbah_tidak_sesai,
         (SELECT SUM(sarana_proteksi_kebakaran) from kawasan_kumuh k where k.id_kawasan=kkp.id_kawasan) as sarana_proteksi_kebakaran,
         (SELECT SUM(prasarana_proteksi_kebakaran) from kawasan_kumuh k where k.id_kawasan=kkp.id_kawasan) as prasarana_proteksi_kebakaran
-         FROM kawasan_kumuh_profil kkp,kecamatan k,desa d WHERE k.id_kec=kkp.id_kec AND d.id_desa=kkp.id_desa AND kkp.id_kawasan='$id'");
+         FROM kawasan_kumuh_profil kkp,kecamatan k,desa d WHERE k.id_kec=kkp.id_kec AND d.id_desa=kkp.id_desa AND kkp.id_kawasan=?", [$id]);
         return $query;
     }
 
@@ -292,13 +292,13 @@ class PermukimanModel extends CI_Model {
 
     function getsebarandetail($id)
     {
-        $query=$this->db->query("SELECT * FROM kawasan_kumuh WHERE id_kawasan='$id'");
+        $query=$this->db->query("SELECT * FROM kawasan_kumuh WHERE id_kawasan=?", [$id]);
         return $query;
     }
 
     function getsebaranGambar($id)
     {
-        // $query=$this->db->query("SELECT GROUP_CONCAT( foto1, ',', foto2,',', foto3,',', foto4 ) AS fotosebaran FROM kawasan_kumuh WHERE id_kawasan='$id' ");
+        // $query=$this->db->query("SELECT GROUP_CONCAT( foto1, ',', foto2,',', foto3,',', foto4 ) AS fotosebaran FROM kawasan_kumuh WHERE id_kawasan=? ", [$id]);
         // return $query;
 
         $this->db->select('foto1, foto2, foto3, foto4');
@@ -339,22 +339,22 @@ class PermukimanModel extends CI_Model {
         (select SUM(biaya_pembangunan) from kawasan_kumuh_penanganan k WHERE k.id_penanganan=kawasan_kumuh_penanganan.id_penanganan AND sumber_dana in ('APBD Prov') ) as apbdprov, 
         (select SUM(biaya_pembangunan) from kawasan_kumuh_penanganan k WHERE k.id_penanganan=kawasan_kumuh_penanganan.id_penanganan AND sumber_dana in ('APBN') ) as apbn, 
         (select SUM(biaya_pembangunan) from kawasan_kumuh_penanganan k WHERE k.id_penanganan=kawasan_kumuh_penanganan.id_penanganan AND sumber_dana in ('LOAN') ) as loan 
-        FROM kawasan_kumuh_penanganan,kawasan_kumuh_profil,kecamatan,desa,kawasan_kumuh WHERE kawasan_kumuh_penanganan.id_kawasan_kumuh=kawasan_kumuh.id AND kawasan_kumuh.id_kawasan=kawasan_kumuh_profil.id_kawasan AND kecamatan.id_kec=kawasan_kumuh_profil.id_kec AND desa.id_desa=kawasan_kumuh_profil.id_desa  AND tahun_bangun='$x' 
-        ORDER BY tahun_bangun ASC) AS TOTAL  GROUP BY nama_kecamatan,nama_desa,luas_kelurahan,luas,id_desa");
+        FROM kawasan_kumuh_penanganan,kawasan_kumuh_profil,kecamatan,desa,kawasan_kumuh WHERE kawasan_kumuh_penanganan.id_kawasan_kumuh=kawasan_kumuh.id AND kawasan_kumuh.id_kawasan=kawasan_kumuh_profil.id_kawasan AND kecamatan.id_kec=kawasan_kumuh_profil.id_kec AND desa.id_desa=kawasan_kumuh_profil.id_desa  AND tahun_bangun=?
+        ORDER BY tahun_bangun ASC) AS TOTAL  GROUP BY nama_kecamatan,nama_desa,luas_kelurahan,luas,id_desa", [$x]);
         return $query;
     }
 
 
     function penanganandetail($id)
     {
-        $query=$this->db->query("SELECT * FROM kawasan_kumuh_penanganan,kawasan_kumuh,kawasan_kumuh_profil,kecamatan,desa WHERE kawasan_kumuh_penanganan.id_kawasan_kumuh=kawasan_kumuh.id AND kawasan_kumuh_profil.id_kawasan=kawasan_kumuh.id_kawasan AND kecamatan.id_kec=kawasan_kumuh_profil.id_kec AND desa.id_desa=kawasan_kumuh_profil.id_desa AND id_penanganan='$id'");
+        $query=$this->db->query("SELECT * FROM kawasan_kumuh_penanganan,kawasan_kumuh,kawasan_kumuh_profil,kecamatan,desa WHERE kawasan_kumuh_penanganan.id_kawasan_kumuh=kawasan_kumuh.id AND kawasan_kumuh_profil.id_kawasan=kawasan_kumuh.id_kawasan AND kecamatan.id_kec=kawasan_kumuh_profil.id_kec AND desa.id_desa=kawasan_kumuh_profil.id_desa AND id_penanganan=?", [$id]);
         return $query;
     }
 
     function penanganandetailrekap($desa,$tahun) {
         $query = $this->db->query(" SELECT * 
-        FROM kawasan_kumuh_penanganan,kawasan_kumuh_profil,kecamatan,desa,kawasan_kumuh WHERE kawasan_kumuh_penanganan.id_kawasan_kumuh=kawasan_kumuh.id AND kawasan_kumuh.id_kawasan=kawasan_kumuh_profil.id_kawasan AND kecamatan.id_kec=kawasan_kumuh_profil.id_kec AND desa.id_desa=kawasan_kumuh_profil.id_desa  AND tahun_bangun='$tahun' AND desa.id_desa='$desa' 
-        ORDER BY tahun_bangun ASC");
+        FROM kawasan_kumuh_penanganan,kawasan_kumuh_profil,kecamatan,desa,kawasan_kumuh WHERE kawasan_kumuh_penanganan.id_kawasan_kumuh=kawasan_kumuh.id AND kawasan_kumuh.id_kawasan=kawasan_kumuh_profil.id_kawasan AND kecamatan.id_kec=kawasan_kumuh_profil.id_kec AND desa.id_desa=kawasan_kumuh_profil.id_desa  AND tahun_bangun=? AND desa.id_desa=?
+        ORDER BY tahun_bangun ASC", [$tahun, $desa]);
         return $query;
     }
 
@@ -391,13 +391,13 @@ class PermukimanModel extends CI_Model {
     function getPerencanaanExportDetail($id)
     {
         $query=$this->db->query("SELECT * FROM kawasan_kumuh kk,kawasan_kumuh_profil kkp,kecamatan kec, desa d WHERE kk.id_kawasan=kkp.id_kawasan AND
-        kkp.id_kec=kec.id_kec AND kkp.id_desa=d.id_desa AND kk.id_kawasan='$id'");
+        kkp.id_kec=kec.id_kec AND kkp.id_desa=d.id_desa AND kk.id_kawasan=?", [$id]);
         return $query;
     }
 
     function getPenangananExportDetail($id)
     {
-        $query=$this->db->query("SELECT * FROM kawasan_kumuh_penanganan,kawasan_kumuh_profil,kecamatan,desa,kawasan_kumuh WHERE kawasan_kumuh_penanganan.id_kawasan_kumuh=kawasan_kumuh.id AND kawasan_kumuh.id_kawasan=kawasan_kumuh_profil.id_kawasan AND kecamatan.id_kec=kawasan_kumuh_profil.id_kec AND desa.id_desa=kawasan_kumuh_profil.id_desa  AND kawasan_kumuh_profil.id_kawasan='$id'");
+        $query=$this->db->query("SELECT * FROM kawasan_kumuh_penanganan,kawasan_kumuh_profil,kecamatan,desa,kawasan_kumuh WHERE kawasan_kumuh_penanganan.id_kawasan_kumuh=kawasan_kumuh.id AND kawasan_kumuh.id_kawasan=kawasan_kumuh_profil.id_kawasan AND kecamatan.id_kec=kawasan_kumuh_profil.id_kec AND desa.id_desa=kawasan_kumuh_profil.id_desa  AND kawasan_kumuh_profil.id_kawasan=?", [$id]);
         return $query;
     }
 
@@ -408,21 +408,19 @@ class PermukimanModel extends CI_Model {
         $response = array();
 
         ## Read value
-        $draw = $postData['draw'];
-        $start = $postData['start'];
-        $rowperpage = $postData['length']; // Rows display per page
-        $columnIndex = $postData['order'][0]['column']; // Column index
-        $columnName = $postData['columns'][$columnIndex]['data']; // Column name
-        $columnSortOrder = $postData['order'][0]['dir']; // asc or desc
-        $searchValue = $postData['search']['value']; // Search value
+        $draw = (int)($postData['draw'] ?? 0);
+        $start = max(0, (int)($postData['start'] ?? 0));
+        $rowperpage = max(1, min(500, (int)($postData['length'] ?? 25)));
+        $columnIndex = (int)($postData['order'][0]['column'] ?? 0);
+        $sortable = ['nama_kecamatan' => 'nama_kecamatan', 'nama_desa' => 'nama_desa', 'jenis_kegiatan' => 'jenis_kegiatan', 'alamat' => 'alamat', 'serah_terima' => 'serah_terima', 'tahun_bangun' => 'tahun_bangun', 'id' => 'id_pisew'];
+        $requested = $postData['columns'][$columnIndex]['data'] ?? '';
+        $columnName = is_string($requested) ? ($sortable[$requested] ?? 'nama_kecamatan') : 'nama_kecamatan';
+        $columnSortOrder = ($postData['order'][0]['dir'] ?? '') === 'desc' ? 'DESC' : 'ASC';
+        $searchValue = $postData['search']['value'] ?? '';
+        $searchValue = is_string($searchValue) ? trim($searchValue) : '';
 
         ## Search 
-        $searchQuery = "";
-        if($searchValue != ''){
-            $searchQuery = " (nama like '%".$searchValue."%')";
 
-
-        }
 
 
         ## Total number of records without filtering
@@ -432,16 +430,18 @@ class PermukimanModel extends CI_Model {
 
         ## Total number of record with filtering
         $this->db->select('count(*) as allcount');
-        if($searchQuery != '')
-        $this->db->where($searchQuery);
+        if ($searchValue !== '') {
+            $this->db->like('jenis_kegiatan', $searchValue);
+        }
         $records = $this->db->get('pisew')->result();
         $totalRecordwithFilter = $records[0]->allcount;
 
         
         ## Fetch records
         $this->db->select('*');
-        if($searchQuery != '')
-        $this->db->where($searchQuery);
+        if ($searchValue !== '') {
+            $this->db->like('jenis_kegiatan', $searchValue);
+        }
         $this->db->order_by($columnName, $columnSortOrder);
         $this->db->limit($rowperpage, $start);
         $records = $this->db->get('pisew JOIN kecamatan ON(pisew.id_kec=kecamatan.id_kec) JOIN desa ON (pisew.id_desa=desa.id_desa)')->result();
@@ -480,7 +480,7 @@ class PermukimanModel extends CI_Model {
 
     function getPisewId($id)
     {
-        $query=$this->db->query("SELECT * FROM pisew,kecamatan,desa WHERE kecamatan.id_kec=pisew.id_kec AND desa.id_desa=pisew.id_desa AND id_pisew='$id'");
+        $query=$this->db->query("SELECT * FROM pisew,kecamatan,desa WHERE kecamatan.id_kec=pisew.id_kec AND desa.id_desa=pisew.id_desa AND id_pisew=?", [$id]);
         return $query;
     }
     function insertPisew($data)
@@ -523,40 +523,40 @@ class PermukimanModel extends CI_Model {
         $response = array();
 
         ## Read value
-        $draw = $postData['draw'];
-        $start = $postData['start'];
-        $rowperpage = $postData['length']; // Rows display per page
-        $columnIndex = $postData['order'][0]['column']; // Column index
-        $columnName = $postData['columns'][$columnIndex]['data']; // Column name
-        $columnSortOrder = $postData['order'][0]['dir']; // asc or desc
-        $searchValue = $postData['search']['value']; // Search value
+        $draw = (int)($postData['draw'] ?? 0);
+        $start = max(0, (int)($postData['start'] ?? 0));
+        $rowperpage = max(1, min(500, (int)($postData['length'] ?? 25)));
+        $columnIndex = (int)($postData['order'][0]['column'] ?? 0);
+        $sortable = ['nama_kecamatan' => 'nama_kecamatan', 'nama_desa' => 'nama_desa', 'program' => 'program', 'jenis_kegiatan' => 'jenis_kegiatan', 'id' => 'id_sanitasi', 'nama' => 'nama', 'nik' => 'nik', 'alamat' => 'alamat', 'tahun_bangun' => 'tahun_bangun', 'sumber_dana' => 'sumber_dana'];
+        $requested = $postData['columns'][$columnIndex]['data'] ?? '';
+        $columnName = is_string($requested) ? ($sortable[$requested] ?? 'nama_kecamatan') : 'nama_kecamatan';
+        $columnSortOrder = ($postData['order'][0]['dir'] ?? '') === 'desc' ? 'DESC' : 'ASC';
+        $searchValue = $postData['search']['value'] ?? '';
+        $searchValue = is_string($searchValue) ? trim($searchValue) : '';
 
         ## Search 
-        $searchQuery = "";
-        if($searchValue != ''){
-            $searchQuery = " (nama like '%".$searchValue."%')";
 
-
-        }
 
 
         ## Total number of records without filtering
         $this->db->select('count(*) as allcount');
-        $records = $this->db->get('pisew')->result();
+        $records = $this->db->get('sanitasi')->result();
         $totalRecords = $records[0]->allcount;
 
         ## Total number of record with filtering
         $this->db->select('count(*) as allcount');
-        if($searchQuery != '')
-        $this->db->where($searchQuery);
-        $records = $this->db->get('pisew')->result();
+        if ($searchValue !== '') {
+            $this->db->like('nama', $searchValue);
+        }
+        $records = $this->db->get('sanitasi')->result();
         $totalRecordwithFilter = $records[0]->allcount;
 
         
         ## Fetch records
         $this->db->select('*');
-        if($searchQuery != '')
-        $this->db->where($searchQuery);
+        if ($searchValue !== '') {
+            $this->db->like('nama', $searchValue);
+        }
         $this->db->order_by($columnName, $columnSortOrder);
         $this->db->limit($rowperpage, $start);
         $records = $this->db->get('sanitasi JOIN kecamatan ON(sanitasi.id_kec=kecamatan.id_kec) JOIN desa ON (sanitasi.id_desa=desa.id_desa)')->result();
@@ -603,7 +603,7 @@ class PermukimanModel extends CI_Model {
 
     public function getSanitasiManfaatId($id)
     {
-        $query=$this->db->query("SELECT * FROM sanitasi,kecamatan,desa WHERE kecamatan.id_kec=sanitasi.id_kec AND desa.id_desa=sanitasi.id_desa AND id_sanitasi='$id'");
+        $query=$this->db->query("SELECT * FROM sanitasi,kecamatan,desa WHERE kecamatan.id_kec=sanitasi.id_kec AND desa.id_desa=sanitasi.id_desa AND id_sanitasi=?", [$id]);
         return $query;
     }
 
@@ -620,11 +620,15 @@ class PermukimanModel extends CI_Model {
     }
     
     function getTahunDataSanitasi($x) {
-        $query = $this->db->query("SELECT sanitasi.id_sanitasi,nama_kecamatan,nama_desa,jenis_kegiatan,tahun_bangun,sumber_dana,CONVERT(biaya, INT) as biaya ,
-        (SELECT COUNT(*) FROM sanitasi s WHERE s.tahun_bangun=sanitasi.tahun_bangun AND s.jenis_kegiatan=sanitasi.jenis_kegiatan) AS volume,
-        (SELECT SUM(jumlah_jiwa) FROM sanitasi s WHERE s.tahun_bangun=sanitasi.tahun_bangun AND s.jenis_kegiatan=sanitasi.jenis_kegiatan) AS jumlah_pengguna
-        FROM sanitasi,kecamatan,desa WHERE kecamatan.id_kec=sanitasi.id_kec AND desa.id_desa=sanitasi.id_desa  AND tahun_bangun='$x'  
-        GROUP BY sanitasi.id_kec,sanitasi.id_desa,jenis_kegiatan ORDER BY tahun_bangun ASC");
+        $query = $this->db->query("SELECT k.nama_kecamatan, d.nama_desa, s.jenis_kegiatan,
+            s.tahun_bangun, s.sumber_dana, SUM(CAST(s.biaya AS UNSIGNED)) AS biaya,
+            COUNT(*) AS volume, SUM(s.jumlah_jiwa) AS jumlah_pengguna
+            FROM sanitasi s
+            JOIN kecamatan k ON k.id_kec = s.id_kec
+            JOIN desa d ON d.id_desa = s.id_desa
+            WHERE s.tahun_bangun = ?
+            GROUP BY s.id_kec, s.id_desa, k.nama_kecamatan, d.nama_desa, s.jenis_kegiatan, s.tahun_bangun, s.sumber_dana
+            ORDER BY k.nama_kecamatan, d.nama_desa, s.jenis_kegiatan", [$x]);
         return $query;
     }
 

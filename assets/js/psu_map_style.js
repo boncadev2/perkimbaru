@@ -230,7 +230,8 @@
             }
         }
 
-        var isPerencanaan = (String(statusAsset || '').toLowerCase().trim() === 'perencanaan');
+        var stLower = String(statusAsset || '').toLowerCase().trim();
+        var isPerencanaan = (stLower === 'perencanaan' || stLower === 'rencana');
         var dashPattern = isDashed ? '8, 8' : (isPerencanaan ? '6, 6' : null);
 
         return {
@@ -324,7 +325,8 @@
             }
         }
 
-        var isPerencanaan = (String(statusAsset || '').toLowerCase().trim() === 'perencanaan');
+        var stLower = String(statusAsset || '').toLowerCase().trim();
+        var isPerencanaan = (stLower === 'perencanaan' || stLower === 'rencana');
         return res + (isPerencanaan ? ' [Tahap Perencanaan]' : '');
     }
 
@@ -537,6 +539,16 @@
     if (typeof L !== 'undefined' && L.Map && L.Control) {
         L.Map.addInitHook(function() {
             var map = this;
+            map.setMaxZoom(22);
+            map.on('layeradd', function(ev) {
+                var lyr = ev.layer;
+                if (lyr && typeof L.TileLayer !== 'undefined' && lyr instanceof L.TileLayer) {
+                    if (!lyr.options.maxNativeZoom && lyr.options.maxZoom && lyr.options.maxZoom < 22) {
+                        lyr.options.maxNativeZoom = lyr.options.maxZoom;
+                    }
+                    lyr.options.maxZoom = 22;
+                }
+            });
             if (map._psuFullscreenAdded) return;
             map._psuFullscreenAdded = true;
             var FullscreenCtrl = L.Control.extend({

@@ -3,15 +3,16 @@ class rumahKomersilModel extends CI_Model {
 
    public function getDataRumahKomersil($postData)
     {
-        $draw        = $postData['draw'];
-        $start       = $postData['start'];
-        $rowperpage  = $postData['length'];
-        $searchValue = $postData['search']['value'];
+        $draw        = (int)($postData['draw'] ?? 0);
+        $start       = max(0, (int)($postData['start'] ?? 0));
+        $rowperpage  = max(1, min(500, (int)($postData['length'] ?? 25)));
+        $searchValue = $postData['search']['value'] ?? '';
+        $searchValue = is_string($searchValue) ? trim($searchValue) : '';
         $filterKec   = $postData['filter_kec'] ?? null;
         $filterDesa  = $postData['filter_desa'] ?? null;
 
-        $columnIndex = $postData['order'][0]['column'];
-        $columnSortOrder = $postData['order'][0]['dir'];
+        $columnIndex = (int)($postData['order'][0]['column'] ?? 0);
+        $columnSortOrder = ($postData['order'][0]['dir'] ?? '') === 'desc' ? 'DESC' : 'ASC';
 
         // Mapping kolom untuk sorting
         $columns = [
@@ -50,8 +51,7 @@ class rumahKomersilModel extends CI_Model {
             kecamatan.nama_kecamatan,
             desa.nama_desa,
             (masjid + mushalla + gareja) as ibadah,
-            (tk+paud) as tk_paud,
-
+            (tk+paud) as tk_paud
         ");
 
         $this->db->from('komersil');
@@ -122,13 +122,16 @@ class rumahKomersilModel extends CI_Model {
 
 public function getDataRumahKomersilRekap($postData)
 {
-    $draw            = $postData['draw'];
-    $start           = $postData['start'];
-    $rowperpage      = $postData['length'];
-    $columnIndex     = $postData['order'][0]['column'];
-    $columnName      = $postData['columns'][$columnIndex]['data'];
-    $columnSortOrder = $postData['order'][0]['dir'];
-    $searchValue     = $postData['search']['value'];
+    $draw = (int)($postData['draw'] ?? 0);
+    $start = max(0, (int)($postData['start'] ?? 0));
+    $rowperpage = max(1, min(500, (int)($postData['length'] ?? 25)));
+    $columnIndex = (int)($postData['order'][0]['column'] ?? 0);
+    $sortable = ['nama_kecamatan' => 'nama_kecamatan', 'nama_desa' => 'nama_desa'];
+    $requested = $postData['columns'][$columnIndex]['data'] ?? '';
+    $columnName = is_string($requested) ? ($sortable[$requested] ?? 'nama_kecamatan') : 'nama_kecamatan';
+    $columnSortOrder = ($postData['order'][0]['dir'] ?? '') === 'desc' ? 'DESC' : 'ASC';
+    $searchValue = $postData['search']['value'] ?? '';
+    $searchValue = is_string($searchValue) ? trim($searchValue) : '';
 
     /*
     |--------------------------------------------------------------------------
@@ -346,7 +349,7 @@ $totalRecordwithFilter = $this->db
 
     function getRumahKomersilId($id)
     {
-        $query=$this->db->query("SELECT * FROM komersil,user,kecamatan,desa WHERE  user.user_id=komersil.user_id AND user.user_id=komersil.verifikator_id AND kecamatan.id_kec=komersil.id_kec AND desa.id_desa=komersil.id_desa AND id='$id'");
+        $query=$this->db->query("SELECT * FROM komersil,user,kecamatan,desa WHERE  user.user_id=komersil.user_id AND user.user_id=komersil.verifikator_id AND kecamatan.id_kec=komersil.id_kec AND desa.id_desa=komersil.id_desa AND id=?", [$id]);
         return $query;
     }
     

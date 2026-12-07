@@ -20,13 +20,15 @@ $idKec         = isset($input['id_kec']) ? (int)$input['id_kec'] : 0;
 $namaKecamatan = trim($input['nama_kecamatan'] ?? '');
 $idDesa        = isset($input['id_desa']) ? (int)$input['id_desa'] : 0;
 $namaDesa      = trim($input['nama_desa'] ?? '');
-$userId        = trim($input['user_id'] ?? '1');
+$userId        = $mobileUser['id'];
 
 if (empty($namaKawasan)) {
     sendPsuResponse('Nama kawasan wajib diisi', null, 1);
 }
 
 try {
+    $pdo->beginTransaction();
+    requireMobilePsuVillage($pdo, $idDesa);
     $latitude           = isset($input['latitude']) ? (float)$input['latitude'] : 0.0;
     $longitude          = isset($input['longitude']) ? (float)$input['longitude'] : 0.0;
     $polygonCoordinates = $input['polygon_coordinates'] ?? '';
@@ -37,14 +39,16 @@ try {
     $status             = $input['status'] ?? 'AKTIF';
     
     // Upload foto jika ada
-    $foto = handleUploadPhoto('foto', 'psu_kawasan');
+    $foto = handleUploadPhoto('foto', 'psu_kawasan', 'psu');
     if (empty($foto) && !empty($input['foto'])) {
-        $foto = $input['foto'];
+        $foto = mobilePsuPhotoName($input['foto']);
     }
 
     $id = isset($input['id']) ? (int)$input['id'] : 0;
 
     if ($id > 0) {
+        $record = mobileKawasanRecord($pdo, $mobileUser, $id);
+        $userId = $record['user_id'];
         // Mode Update
         $stmt = $pdo->prepare("UPDATE psu_kawasan SET
             user_id = :user_id,
@@ -131,7 +135,8 @@ try {
         $savedData['jumlah_unit'] = (int)$savedData['jumlah_unit'];
     }
 
+    $pdo->commit();
     sendPsuResponse('sukses', $savedData, 0);
 } catch (Exception $e) {
-    sendPsuResponse('Gagal menyimpan kawasan: ' . $e->getMessage(), null, 1);
+    mobileServerError($e);
 }

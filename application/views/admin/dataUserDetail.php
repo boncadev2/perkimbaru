@@ -1,4 +1,4 @@
-<script type="text/javascript"  src="http://maps.google.com/maps/api/js?sensor=false&libraries=drawing"></script>
+
 <link rel="stylesheet" href="http://code.jquery.com/ui/1.9.1/themes/base/jquery-ui.css" />
 <script src="http://code.jquery.com/ui/1.9.1/jquery-ui.js"></script>
 <style>
@@ -59,17 +59,9 @@ if($this->session->userdata('isLogin') != TRUE ) {
                                         <tr>
                                             <td  style="width: 20%;">jabatan </td>
                                             <td>
-                                            <?php 
-                                            if($rumah[0]->role=='1') {
-                                                echo 'Admin';
-                                            }else if($rumah[0]->role=='2') {
-                                                echo 'Verifikator';
-                                            }else if($rumah[0]->role=='3') {
-                                                echo 'Surveyor';
-                                            }else {
-                                                echo 'Superior';
-                                            }
-                                            
+                                            <?php
+                                            $profileRoles = roleAkun($rumah[0]->user_id);
+                                            echo html_escape($profileRoles ? implode(', ', array_column($profileRoles, 'role_name')) : '-');
                                             ?>
                                         </tr>
 

@@ -66,14 +66,14 @@ if($this->session->userdata('isLogin') != TRUE ) {
                                         
                                                         <div class="action-area mb-4">
 
-                                                    <button
+                                                    <?php if (cekAkses(42, 'is_update')): ?><button
                                                         type="button"
                                                         class="button-cetak btn btn-light"
                                                         id="btnHapus" value="<?=$serba[0]->id_serba?>">
 
                                                         <i class="fa fa-trash"></i>
                                                         hapus
-                                                    </button>
+                                                    </button><?php endif; ?>
 
                                                     <button
                                                         type="submit"

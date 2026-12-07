@@ -21,5 +21,5 @@ try {
 
     sendJsonResponse('sukses', $list);
 } catch (Exception $e) {
-    sendJsonResponse('Gagal mengambil data desa: ' . $e->getMessage(), []);
+    mobileServerError($e);
 }

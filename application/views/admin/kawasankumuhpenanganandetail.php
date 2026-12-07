@@ -364,7 +364,7 @@
                                 
 							</div>
                                  <div class="action-area"> 
-                                    <?php if (cekAkses(30, 'is_update')) : ?>
+                                    <?php if (cekAkses(32, 'is_update')) : ?>
                                         <button type="button" class="btn-modern button-hapus btn btn-danger btn-sm  " id="btnHapus" value="<?=$rumah[0]->id_penanganan?>" ><i class="fa fa-trash"></i> Hapus</button> 
                                         <button type="button" class="btn-modern button-edit btn btn-primary btn-sm  " id="btnEdit" value="0" ><i class="fa fa-edit"></i> Edit</button>  
                                     <?php endif?>

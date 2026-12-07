@@ -43,7 +43,7 @@
 $(document).ready(()=>{
 
 	//Datatable user
-    <?php if (cekAkses(30, 'is_create')) : ?>
+    <?php if (cekAkses(31, 'is_create')) : ?>
     var domLayout = 'Bfrtip';
     var buttonsConfig = [
         {

@@ -332,7 +332,7 @@
                                         <option value="">Semua Desa</option>
                                         <?php if (!empty($desa_list)): ?>
                                             <?php foreach ($desa_list as $ds): ?>
-                                                <option value="<?= $ds->id ?? $ds->id_desa ?>" <?= ($filters['id_desa'] == ($ds->id ?? $ds->id_desa)) ? 'selected' : '' ?>>
+                                                <option value="<?= $ds->id_desa ?>" <?= ($filters['id_desa'] == ($ds->id_desa)) ? 'selected' : '' ?>>
                                                     <?= htmlspecialchars($ds->nama_desa) ?>
                                                 </option>
                                             <?php endforeach; ?>
@@ -1088,7 +1088,7 @@ $(document).ready(function() {
                 var opts = '<option value="">Semua Desa</option>';
                 if (res.success && res.data && res.data.length > 0) {
                     $.each(res.data, function(i, d) {
-                        var did = d.id || d.id_desa;
+                        var did = d.id_desa;
                         opts += '<option value="' + did + '">' + (d.nama_desa || '-') + '</option>';
                     });
                 }
@@ -1119,22 +1119,17 @@ $(document).ready(function() {
                 attribution: '&copy; OpenStreetMap'
             });
 
-            var googleSat = L.tileLayer('https://{s}.google.com/vt/lyrs=s,h&x={x}&y={y}&z={z}', {
-                maxZoom: 20,
-                subdomains: ['mt0', 'mt1', 'mt2', 'mt3'],
-                attribution: '&copy; Google Satellite'
-            });
 
             var esriSat = L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}', {
-                maxZoom: 18,
+                maxNativeZoom: 19, maxZoom: 22,
                 attribution: 'Tiles &copy; Esri'
             });
 
-            // Default: Google Satelit Hybrid (paling tajam dan informatif untuk jalan Kampar)
-            googleSat.addTo(paketMap);
+            // Default: Esri World Imagery
+            esriSat.addTo(paketMap);
 
             var baseMaps = {
-                "Google Satelit (Hybrid)": googleSat,
+
                 "Esri World Imagery": esriSat,
                 "OpenStreetMap": osm
             };

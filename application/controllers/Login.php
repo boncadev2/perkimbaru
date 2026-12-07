@@ -20,79 +20,64 @@ class Login extends CI_Controller {
 		
 	}
 	
-	public function forgotPassword() {
-	    $email = $this->input->post('email_forgot');
-	    $user = $this->userModel->get_user_by_email($email);
-	    
-	    if ($user) {
-                $token = bin2hex(random_bytes(16));
-                $this->userModel->save_token($email, $token);
-
-                $reset_link = base_url('login/reset_password?email=' . urlencode($email) . '&token=' . $token);
-
-                // Konfigurasi Email
-                $this->email->from('bonca.dev2@gmail.com', 'Ocu Rahman');
-                $this->email->to($email);
-                $this->email->subject('Reset Password');
-                $this->email->message("Klik link untuk reset password: <a href='$reset_link'>$reset_link</a>");
-
-                if ($this->email->send()) {
-                    	    
-            	    echo json_encode([
-                			'success' => true,
-                			'message' => 'Link reset password telah dikirim ke email.',
-                		]);
-                } else {
-                   echo json_encode([
-                			'success' => false,
-                			'message' => 'gagal mengirimkan email.',
-                		]);
-                		show_error($this->email->print_debugger());
+    public function forgotPassword()
+    {
+        $email = $this->input->post('email_forgot');
+        $publicUrl = getenv('PERKIM_PUBLIC_URL');
+        $sender = getenv('PERKIM_SMTP_USER');
+        if ($publicUrl && $sender && is_string($email) && filter_var(trim($email), FILTER_VALIDATE_EMAIL)) {
+            $user = $this->userModel->getResetAccount(trim($email));
+            if ($user) {
+                $token = bin2hex(random_bytes(32));
+                if ($this->userModel->saveResetToken($user->user_id, $token)) {
+                    $url = rtrim($publicUrl, '/') . '/login/reset_password' . '?' . http_build_query([
+                        'user_id' => $user->user_id, 'token' => $token
+                    ]);
+                    $this->email->from($sender, 'PERKIM');
+                    $this->email->to($user->email);
+                    $this->email->subject('Reset kata sandi');
+                    $this->email->message('Buka <a href="' . html_escape($url) . '">tautan reset kata sandi</a>. Tautan berlaku 30 menit.');
+                    if (!$this->email->send()) {
+                        log_message('error', 'Pengiriman email reset kata sandi gagal.');
+                    }
                 }
-            } else {
-                    echo json_encode([
-                    			'success' => false,
-                    			'message' => 'Email tidak ditemukan.',
-                    		]);
             }
-            
+        }
+        $this->resetResponse(true, 'Jika email terdaftar untuk satu akun aktif, tautan reset akan dikirim.');
+    }
 
-	}
-	
-	public function reset_password() {
-	    
-        $email = $this->input->get('email');
+    public function reset_password()
+    {
+        $userId = $this->input->get('user_id');
         $token = $this->input->get('token');
-
-        $user = $this->userModel->get_user_by_token($email, $token);
-        if ($user) {
-            $this->load->view('web/lupa_password.php', ['email' => $email]);
-        } else {
-            echo "Link reset tidak valid atau sudah digunakan.";
+        $this->output->set_header('Referrer-Policy: no-referrer')
+            ->set_header('Cache-Control: no-store');
+        if (!$this->userModel->getValidResetToken($userId, $token)) {
+            show_error('Tautan reset tidak valid atau sudah kedaluwarsa.', 400);
         }
+        $this->load->view('web/lupa_password.php', ['userId' => $userId, 'token' => $token]);
     }
-    
-    public function change_password() {
-    	$email = $this->input->post('email');
-        $password = password_hash($this->input->post('password_baru'), PASSWORD_DEFAULT);
 
-        $upd = $this->userModel->update_password($email, $password);
-        if ($upd) {
-             echo json_encode([
-                'success' => true,
-                'message' => 'Password berhasil diubah. Silakan login kembali'
-            ]);
-        } else {
-             echo json_encode([
-                'success' => false,
-                'message' => 'Password Gagal diubah. Silakan hubungi administrator'
-             ]);
+    public function change_password()
+    {
+        $password = $this->input->post('password_baru');
+        if (!is_string($password) || strlen($password) < 8 || strlen($password) > 72
+            || strpos($password, "\0") !== false) {
+            $this->resetResponse(false, 'Kata sandi harus berisi 8–72 byte.');
+            return;
         }
-      
+        $saved = $this->userModel->resetPassword(
+            $this->input->post('user_id'), $this->input->post('token'), $password
+        );
+        $this->resetResponse($saved, $saved ? 'Kata sandi diperbarui. Silakan masuk kembali.'
+            : 'Tautan reset tidak valid atau sudah kedaluwarsa.');
     }
-    
-    
-    
+
+    private function resetResponse($success, $message)
+    {
+        $this->output->set_content_type('application/json')
+            ->set_output(json_encode(['success' => $success, 'message' => $message]));
+    }
 
     public function auth()
     {
@@ -118,14 +103,14 @@ class Login extends CI_Controller {
 
     
     	$username = $this->input->post('username', true); // TRUE = XSS Filtering
-    	$password = $this->input->post('password', true);
+        $password = $this->input->post('password');
     
     	$user = $this->userModel->getByUsername($username); // ganti auth() jadi ambil user berdasarkan username
 
-    	if ($user && password_verify($password, $user['password'])) {
+        if ($user && is_string($password) && password_verify($password, $user['password'])) {
 
 
-		$role = $this->db->select('role_id')->where('user_id', $user['user_id'])->get('user_roles')->row();
+		$roles = array_map('intval', array_column(roleAkun($user['user_id']), 'id'));
 
 
     		if ($user['is_active'] != 1) {
@@ -138,18 +123,33 @@ class Login extends CI_Controller {
     		
     		$this->userModel->clearFailedAttempts($ip);
     
+            $this->session->sess_regenerate(true);
     		$this->session->set_userdata([
     			'username' => $user['username'],
-    			'role' => $user['role'],
     			'userid' => $user['user_id'],
     			'isLogin' => true,
-				'role_id' => isset($role->role_id) ? $role->role_id : null,
+                    'role_ids' => $roles,
     		]);
     
+            $this->session->unset_userdata(['role', 'role_id']);
+            $target = '';
+            if (cekAkses(1, 'is_view')) {
+                $target = 'dashboard';
+            } else {
+                $this->load->model('menuModel');
+                foreach ($this->menuModel->getMenuByUser($user['user_id']) as $menu) {
+                    if (preg_match('~^[a-zA-Z0-9_-]+(?:/[a-zA-Z0-9_-]+)*$~D', (string)$menu->url)
+                        && cekAkses($menu->id, 'is_view')) {
+                        $target = $menu->url;
+                        break;
+                    }
+                }
+            }
+
     		echo json_encode([
     			'success' => true,
     			'message' => 'Login berhasil',
-    			'redirect' => base_url('dashboard'),
+                'redirect' => base_url($target),
     			'username' => $user['username'],
     		]);
     	} else {

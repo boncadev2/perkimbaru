@@ -13,5 +13,5 @@ try {
 
     sendJsonResponse('sukses', $list);
 } catch (Exception $e) {
-    sendJsonResponse('Gagal mengambil count desa: ' . $e->getMessage(), []);
+    mobileServerError($e);
 }

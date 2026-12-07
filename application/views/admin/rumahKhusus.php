@@ -150,7 +150,7 @@ $(document).ready(()=>{
 
     $(document).on("click",".button-tambah",function(){
         
-        <?php if($this->session->userdata('role') == 1 ){ ?>
+        <?php if(cekAkses(24, 'is_create') ){ ?>
             window.location.href = '<?=base_url('rumahKhusus/addrumahkhusus/')?>';
 
             <?php } else { ?>

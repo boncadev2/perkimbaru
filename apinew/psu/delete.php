@@ -9,10 +9,13 @@ if (empty($id) || !is_numeric($id)) {
 }
 
 try {
+    $pdo->beginTransaction();
+    mobileKawasanRecord($pdo, $mobileUser, (int)$id);
     $stmt = $pdo->prepare("DELETE FROM psu_kawasan WHERE id = :id");
     $stmt->execute([':id' => (int)$id]);
 
+    $pdo->commit();
     sendPsuResponse('sukses', null, 0);
 } catch (Exception $e) {
-    sendPsuResponse('Gagal menghapus kawasan: ' . $e->getMessage(), null, 1);
+    mobileServerError($e);
 }

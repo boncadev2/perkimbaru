@@ -1,4 +1,4 @@
-<script src="https://maps.googleapis.com/maps/api/js"></script>  
+<?php $this->load->view('_partials/map_assets'); ?>
 
 
 <?php 
@@ -114,8 +114,8 @@ if($this->session->userdata('isLogin') != TRUE ) {
                                             <div class="col-sm-8">
                                             <select data-width="92%" class="akses form-control form-control-sm" id="idJenisRumah" name="idJenisRumah" >
                                                 <option value="" disabled selected >- Pilih Jenis Rumah -</option> 
-                                                <option value="Lontiok">Lontiok</option> 
-                                                <option value="Pabung 5">Pabung 5</option> 
+                                                <?php if (cekAkses(11, 'is_create')): ?><option value="Lontiok">Lontiok</option><?php endif; ?> 
+                                                <?php if (cekAkses([12, 16], 'is_create')): ?><option value="Pabung 5">Pabung 5</option><?php endif; ?> 
                                             </select>
                                             </div>
                                         </div>
@@ -414,54 +414,11 @@ if($this->session->userdata('isLogin') != TRUE ) {
 
 
     function initMap() {
-            var myLatlng = new google.maps.LatLng(0.34175354960496535, 101.02739911929599);
-            let myStyles = [
-                {
-                    featureType: "road",
-                    elementType: "labels",
-                    stylers: [
-                        { visibility: "off" }
-                    ]
-                }
-            ];
-
-            let mapOptions = {
-                center:myLatlng,
-                mapTypeControl: false,
-                navigationControl: true,
-                scrollwheel: true,
-                zoom: 13,
-                streetViewControl: false,
-                styles: myStyles,
-                mapTypeId: "satellite"
-            }
-            map = new google.maps.Map(document.getElementById("map"), mapOptions);
-        
-            google.maps.event.addListener(map, 'click', function(event) {
-            
-                placeMarker(map, event.latLng);
-            });
-
-        }
-
-    function placeMarker(map, location) {
-
-            if( marker ){
-            // pindahkan marker
-            marker.setPosition(location);
-            } else {
-            // buat marker baru
-            marker = new google.maps.Marker({
-                position: location,
-                map: map
-            });
-            }
-
-            $('#lat').val(location.lat());
-            $('#lng').val(location.lng());
+        const map = PerkimMap.satellite('map');
+        PerkimMap.bindLocation(map, null, { editable: true, longitude: 'lng' });
+    }
 
 
-        }  
 
     $(document).ready(()=>{
 

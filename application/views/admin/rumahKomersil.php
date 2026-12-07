@@ -206,7 +206,7 @@ $(document).ready(()=>{
         dom: 'Bfrtip',
        buttons: [
 
-           <?php if (cekAkses(13, 'is_create')) : ?>
+           <?php if (cekAkses(15, 'is_create')) : ?>
 			{
             text: '<i class="fa fa-database"></i> Tambah Data',
             className: 'button-tambah btn  btn-sm ',
@@ -327,10 +327,12 @@ $(document).ready(()=>{
     });
 
 
+    <?php if (cekAkses(15, 'is_view')): ?>
     $('#tabelrumahkomersil  tbody').on( 'click', 'tr', function () {
         id = listData.row(this).data().id;
         window.location.href = '<?=base_url('rumahKomersil/getrumahkomersilid/')?>'+id;
     } );
+    <?php endif; ?>
 
     $(document).on("click",".button-tambah",function(){
             window.location.href = '<?=base_url('rumahKomersil/addrumahkomersil/')?>';

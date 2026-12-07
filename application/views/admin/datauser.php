@@ -236,6 +236,7 @@ if($this->session->userdata('isLogin') != TRUE ) {
 <!-- end modal -->
 
 <!-- Modal Akses-->
+<?php if ($canViewRoleSettings): ?>
 <div class="modal fade" id="modalAkses"  role="dialog" aria-labelledby="exampleModalScrollableTitle" aria-hidden="true">
     <div class="modal-dialog modal-lg modal-dialog-scrollable">
         <div class="modal-content">
@@ -253,7 +254,7 @@ if($this->session->userdata('isLogin') != TRUE ) {
 
                     <div id="isiModaluser">
                         <div class="card-body">
-                                <form  id="formAkses">
+                                <form id="formAkses"<?= $canCreateRole ? '' : ' style="display:none"' ?>>
                                 <div class="row mb-2">
                                     <label for="horizontal-namaakses-input" class="col-sm-2 col-form-label ">Akses</label>
                                     <div class="col-sm-10">
@@ -298,12 +299,14 @@ if($this->session->userdata('isLogin') != TRUE ) {
                         <button type="button" class="btn btn-sm btn-light" data-dismiss="modal" id="btnBatalAkses">
                             Batal
                         </button>
+                        <?php if ($canCreateRole || $canUpdateRole): ?>
                         <button type="button" class="btn btn-sm btn-primary" id="btnTambahAkses"  value='tambah'> Tambah Akses  
                         </button>
+                        <?php endif; ?>
                     </div>
 <br>
                     <div class="modal-footer justify-content-center ">
-                       List Data Akses
+                        <?= $canCreateRole || $canUpdateRole ? 'Izin Update mencakup ubah dan hapus.' : 'Anda memiliki akses untuk melihat pengaturan role.' ?>
                     </div>
             </form>
         </div><!-- /.modal-content -->
@@ -328,20 +331,24 @@ if($this->session->userdata('isLogin') != TRUE ) {
                                             <a href="javascript:void(0)"
                                             class="detailMenu"
                                             data-role="<?= $ma->id ?>">
-                                                <?= $ma->menu_names ?>
+                                                <?= html_escape($ma->menu_names ?: 'Lihat detail') ?>
                                             </a>
                                         </td>
 
                                         <td>
+                                            <?php if ($canUpdateRole): ?>
                                             <button class="btn btn-xs btn-rounded editMenu"
                                                     data-role="<?= $ma->id ?>">
                                                 <i class="la la-pencil-square-o"></i>
                                             </button>
 
+                                            <?php if ((int)$ma->id !== 1): ?>
                                             <button class="btn btn-xs btn-rounded hapusMenu"
                                                     data-role="<?= $ma->id ?>">
                                                 <i class="la la-ban text-danger"></i>
                                             </button>
+                                            <?php endif; ?>
+                                            <?php endif; ?>
                                         </td>
                                     </tr>
                                 <?php endforeach; ?>
@@ -374,7 +381,7 @@ if($this->session->userdata('isLogin') != TRUE ) {
 
             <div class="modal-header">
                 <h5 class="modal-title">
-                    Edit Hak Akses Menu
+                    <?= $canUpdateRole ? 'Edit Hak Akses Menu' : 'Hak Akses Menu' ?>
                 </h5>
 
                 <button type="button"
@@ -422,6 +429,7 @@ if($this->session->userdata('isLogin') != TRUE ) {
         </div>
     </div>
 </div>
+<?php endif; ?>
     
 
 
@@ -488,6 +496,8 @@ $(document).ready(function () {
             },
             
 
+            <?php endif; ?>
+            <?php if ($canViewRoleSettings): ?>
             {
                 text: '<i class="fa fa-cog" aria-hidden="true"></i> Setting Akses',
                 className: ' button-setting btn btn-rounded btn-danger btn-sm ',
@@ -769,17 +779,7 @@ $(document).ready(function () {
                     timer: 1500
                 });
 
-                // Reset form
-                $('#formAkses')[0].reset();
-                $('#aksesMenu').val([]).trigger('change');
-                $('#idRole').val('');
-
-                // Kembalikan tombol ke mode tambah
-                $('#btnTambahAkses')
-                    .val('tambah')
-                    .text('Simpan')
-                    .removeClass('btn-warning')
-                    .addClass('btn-primary');
+                clearFormAkses();
 
                 // Reload tabel
                 $('#tabelAkses').load(location.href + ' #tabelAkses>*');
@@ -817,7 +817,7 @@ $(document).ready(function () {
             cancelButtonText: 'Batal'
         }).then((result) => {
             if (result.isConfirmed) {
-                fetch(`<?= base_url('user/hapusMenuAkses') ?>/${roleId}`)
+                fetch(`<?= base_url('user/hapusMenuAkses') ?>/${roleId}`, { method: 'POST' })
             .then(res => res.json())
             .then(res => {
                 if(res.success) {
@@ -862,6 +862,7 @@ $(document).ready(function () {
             var data = resp.data;
 
             // isi form
+            $('#formAkses').show();
             $('#namaAkses').val(data.role_name);
             $('#idRole').val(data.id);
 
@@ -895,6 +896,8 @@ $(document).ready(function () {
 
     function clearFormAkses() {
         $('#formAkses')[0].reset();
+        $('#idRole').val('');
+        $('#formAkses').toggle(<?= $canCreateRole ? 'true' : 'false' ?>);
         $('#aksesMenu').val([]).trigger('change');
         $('#btnTambahAkses')
             .text('Tambah Akses')
@@ -928,6 +931,7 @@ $(document).ready(function () {
 
             var data = resp.data;
 
+            $('#formAkses').show();
             $('#namaAkses').val(data.role_name);
             $('#idRole').val(data.id);
 
@@ -972,18 +976,16 @@ $(document).ready(function () {
 
         html += `
                 <tr>
-                    <td>${row.menu_name}</td>
+                    <td>${$('<span>').text(row.menu_name).html()}</td>
 
                     <td class="text-center">
-                        <span class=""
-                            data-field="is_view"
-                            style="cursor:pointer;font-size:18px;">
-                            <span style="color:green;">&#10004;</span>
-                        </span>
+                        ${parseInt(row.is_view)
+                            ? '<span style="color:green;">&#10004;</span>'
+                            : '<span style="color:red;">&#10008;</span>'}
                     </td>
 
                     <td class="text-center">
-                        <span class="toggle-akses"
+                        <span class="<?= $canUpdateRole ? 'toggle-akses' : '' ?>"
                             data-menu="${row.menu_id}"
                             data-field="is_create"
                             data-value="${row.is_create}"
@@ -995,7 +997,7 @@ $(document).ready(function () {
                     </td>
 
                     <td class="text-center">
-                        <span class="toggle-akses"
+                        <span class="<?= $canUpdateRole ? 'toggle-akses' : '' ?>"
                             data-menu="${row.menu_id}"
                             data-field="is_update"
                             data-value="${row.is_update}"

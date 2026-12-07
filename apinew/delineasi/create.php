@@ -4,7 +4,7 @@ include "koneksi.php";
 $rawInput = file_get_contents('php://input');
 $data = json_decode($rawInput, true);
 
-$userId = isset($_POST['user_id']) ? $_POST['user_id'] : ($data['user_id'] ?? null);
+$userId = $mobileUser['id'];
 $nama = isset($_POST['nama']) ? trim($_POST['nama']) : trim($data['nama'] ?? '');
 $lokasi = isset($_POST['lokasi']) ? trim($_POST['lokasi']) : trim($data['lokasi'] ?? '');
 $deskripsi = isset($_POST['deskripsi']) ? trim($_POST['deskripsi']) : trim($data['deskripsi'] ?? '');
@@ -29,7 +29,7 @@ $stmt = mysqli_prepare($conn, $sql);
 if (!$stmt) {
     http_response_code(500);
     echo json_encode([
-        'message' => 'Gagal menyiapkan query: ' . mysqli_error($conn),
+        'message' => 'Gagal menyiapkan query',
         'error' => 1
     ]);
     exit;
@@ -57,7 +57,7 @@ if (mysqli_stmt_execute($stmt)) {
 } else {
     http_response_code(500);
     echo json_encode([
-        'message' => 'Gagal menyimpan kegiatan delineasi: ' . mysqli_stmt_error($stmt),
+        'message' => 'Gagal menyimpan kegiatan delineasi',
         'error' => 1
     ]);
     mysqli_stmt_close($stmt);

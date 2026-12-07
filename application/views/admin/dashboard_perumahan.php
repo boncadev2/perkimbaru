@@ -1,4 +1,4 @@
-<script src="https://maps.google.com/maps/api/js?key=AIzaSyBNU9R4FrEkrR1RfeGZ3tHHMA36ABYyVTI"></script>
+
 <script src="https://code.highcharts.com/highcharts.js"></script>
 <script src="https://code.highcharts.com/modules/exporting.js"></script>
 <script src="https://code.highcharts.com/modules/accessibility.js"></script>

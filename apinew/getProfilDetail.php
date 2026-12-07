@@ -2,7 +2,7 @@
 require_once __DIR__ . '/config/database.php';
 require_once __DIR__ . '/config/response.php';
 
-$userid = $_POST['userid'] ?? $_GET['userid'] ?? '';
+$userid = $mobileUser['id'];
 $jenis = $_POST['jenis'] ?? $_GET['jenis'] ?? 'umum';
 
 $tableMap = [
@@ -11,13 +11,13 @@ $tableMap = [
     'susun'       => 'rumah_susun',
     'khusus'      => 'rumah_khusus',
     'komersil'    => 'rumah_komersil',
-    'bencana'     => 'rumah_bencana'
+    'bencana'     => 'mobile_rumah_bencana'
 ];
 
 $table = $tableMap[strtolower($jenis)] ?? 'rumah_umum';
 
 try {
-    if (!empty($userid) && $userid !== 'admin') {
+    if (!empty($userid)) {
         $stmt = $pdo->prepare("SELECT * FROM {$table} WHERE userid = :u ORDER BY id DESC");
         $stmt->execute([':u' => $userid]);
     } else {
@@ -45,5 +45,5 @@ try {
 
     sendJsonResponse('sukses', $result);
 } catch (Exception $e) {
-    sendJsonResponse('Gagal: ' . $e->getMessage(), []);
+    mobileServerError($e);
 }

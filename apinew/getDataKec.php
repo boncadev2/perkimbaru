@@ -13,5 +13,5 @@ try {
 
     sendJsonResponse('sukses', $list);
 } catch (Exception $e) {
-    sendJsonResponse('Gagal mengambil data kecamatan: ' . $e->getMessage(), []);
+    mobileServerError($e);
 }

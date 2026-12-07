@@ -1,4 +1,4 @@
-<script src="http://maps.googleapis.com/maps/api/js"></script>  
+<?php $this->load->view('_partials/map_assets'); ?>
 <style>
 
     div.dt-buttons {
@@ -202,44 +202,11 @@ if($this->session->userdata('isLogin') != TRUE ) {
 
 <script>
 
-function loadMap(lat,lng) {
-            console.log(lat);
-            let myStyles = [
-                {
-                    featureType: "road",
-                    elementType: "labels",
-                    stylers: [
-                        { visibility: "off" }
-                    ]
-                }
-            ];
-            let mapOptions = {
-                center:new google.maps.LatLng(lat, lng),
-                mapTypeControl: false,
-                navigationControl: true,
-                scrollwheel: true,
-                zoom: 21,
-                streetViewControl: false,
-                styles: myStyles,
-                mapTypeId: "satellite"
-            }
-
-
-            var infowindow = new google.maps.InfoWindow();
-
-
-            let map = new google.maps.Map(document.getElementById("map"),mapOptions);
-            let marker = new google.maps.Marker({
-                position: new google.maps.LatLng(lat, lng),
-                icon: new google.maps.MarkerImage("https://maps.google.com/mapfiles/ms/icons/orange-dot.png"),
-                map: map,
-            });
-
-            marker.addListener('click', function() {
-                infowindow.setContent("<div style='float:left'><img src='https://upload.wikimedia.org/wikipedia/commons/thumb/3/3a/Cat03.jpg/600px-Cat03.jpg '  width='54' height='54'></div><div style='float:right; padding: 10px; color:red;'><b>Title</b><br/>123 Address<br/> City,Country</div>");
-                infowindow.open(map, marker);
-            });
-        }
+function loadMap(lat, lng) {
+    const point = PerkimMap.coordinates(lat, lng);
+    const map = PerkimMap.satellite('map', point, point ? 21 : 13);
+    PerkimMap.bindLocation(map, point);
+}
 
 $(document).ready(()=>{
     

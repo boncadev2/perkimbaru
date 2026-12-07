@@ -189,11 +189,13 @@ $(document).ready(()=>{
 
     });
 
+    <?php if (cekAkses(23, 'is_view')): ?>
     $('#tabelrumahsusun  tbody').on( 'click', 'tr', function () {
 
         id = listData.row(this).data().id;
         window.location.href = '<?=base_url('rumahSusun/getrumahsusunid/')?>'+id;
     } );
+    <?php endif; ?>
     
     $(document).on("click",".button-export",function(){
 

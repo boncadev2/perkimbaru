@@ -169,7 +169,7 @@ class rumahUmumModel extends CI_Model {
     //                                           (SELECT COUNT(*) FROM swadaya r1 WHERE r1.id_rumah=rumah.id AND r1.sumber_dana='APBN' AND jenis='Peningkatan Kualitas' AND program='LOAN BSPS' ) as APBNPPK,
     //                                            (SELECT COUNT(*) FROM swadaya r1 WHERE r1.id_rumah=rumah.id AND r1.sumber_dana='APBN' AND jenis='Pembangunan Baru' AND program='LOAN BPPS' ) as APBNSPB,
     //                                             (SELECT COUNT(*) FROM swadaya r1 WHERE r1.id_rumah=rumah.id AND r1.sumber_dana='APBN' AND jenis='Peningkatan Kualitas' AND program='LOAN BPPS' ) as APBNSPK
-    //                                 FROM  rumah, kecamatan,desa,swadaya WHERE  (rumah.id_kec=kecamatan.id_kec) AND rumah.id_desa=desa.id_desa AND swadaya.id_rumah=rumah.id AND  swadaya.tahun='$x'");
+    //                                 FROM  rumah, kecamatan,desa,swadaya WHERE  (rumah.id_kec=kecamatan.id_kec) AND rumah.id_desa=desa.id_desa AND swadaya.id_rumah=rumah.id AND  swadaya.tahun=?", [$x]);
     //     return $query;
     // }
     
@@ -274,21 +274,19 @@ class rumahUmumModel extends CI_Model {
         $response = array();
 
         ## Read value
-        $draw = $postData['draw'];
-        $start = $postData['start'];
-        $rowperpage = $postData['length']; // Rows display per page
-        $columnIndex = $postData['order'][0]['column']; // Column index
-        $columnName = $postData['columns'][$columnIndex]['data']; // Column name
-        $columnSortOrder = $postData['order'][0]['dir']; // asc or desc
-        $searchValue = $postData['search']['value']; // Search value
+        $draw = (int)($postData['draw'] ?? 0);
+        $start = max(0, (int)($postData['start'] ?? 0));
+        $rowperpage = max(1, min(500, (int)($postData['length'] ?? 25)));
+        $columnIndex = (int)($postData['order'][0]['column'] ?? 0);
+        $sortable = ['nama_kecamatan' => 'nama_kecamatan', 'nama_desa' => 'nama_desa', 'id_rumah' => 'id_rumah', 'nama' => 'nama', 'nik' => 'nik', 'alamat' => 'alamat'];
+        $requested = $postData['columns'][$columnIndex]['data'] ?? '';
+        $columnName = is_string($requested) ? ($sortable[$requested] ?? 'nama_kecamatan') : 'nama_kecamatan';
+        $columnSortOrder = ($postData['order'][0]['dir'] ?? '') === 'desc' ? 'DESC' : 'ASC';
+        $searchValue = $postData['search']['value'] ?? '';
+        $searchValue = is_string($searchValue) ? trim($searchValue) : '';
 
         ## Search 
-        $searchQuery = "";
-        if($searchValue != ''){
-            $searchQuery = " (nama like '%".$searchValue."%')";
 
-
-        }
 
 
         ## Total number of records without filtering
@@ -298,16 +296,18 @@ class rumahUmumModel extends CI_Model {
 
         ## Total number of record with filtering
         $this->db->select('count(*) as allcount');
-        if($searchQuery != '')
-        $this->db->where($searchQuery);
+        if ($searchValue !== '') {
+            $this->db->like('nama', $searchValue);
+        }
         $records = $this->db->get('rumah  JOIN kecamatan ON(rumah.id_kec=kecamatan.id_kec)  JOIN desa ON (rumah.id_desa=desa.id_desa) AND rumah.status=0 AND verif=1')->result();
         $totalRecordwithFilter = $records[0]->allcount;
 
         
         ## Fetch records
         $this->db->select('*');
-        if($searchQuery != '')
-        $this->db->where($searchQuery);
+        if ($searchValue !== '') {
+            $this->db->like('nama', $searchValue);
+        }
         $this->db->order_by($columnName, $columnSortOrder);
         $this->db->limit($rowperpage, $start);
         $records = $this->db->get('rumah  JOIN kecamatan ON(rumah.id_kec=kecamatan.id_kec)  JOIN desa ON (rumah.id_desa=desa.id_desa) AND rumah.status=0 AND verif=1')->result();
@@ -344,14 +344,14 @@ class rumahUmumModel extends CI_Model {
 
     function getrtlhid($id)
     {
-        $query=$this->db->query("SELECT * FROM rumah,kecamatan,desa WHERE  kecamatan.id_kec=rumah.id_kec AND desa.id_desa=rumah.id_desa AND id='$id' AND status=0 ");
+        $query=$this->db->query("SELECT * FROM rumah,kecamatan,desa WHERE  kecamatan.id_kec=rumah.id_kec AND desa.id_desa=rumah.id_desa AND id=? AND status=0 ", [$id]);
         return $query;
     }
     
     function updateSwadaya($idRumah)
     {
 
-        $query = $this->db->query("UPDATE rumah SET status=1,swadaya=1 WHERE id='$idRumah'");
+        $query = $this->db->query("UPDATE rumah SET status=1,swadaya=1 WHERE id=?", [$idRumah]);
         return $query;
     }
 
@@ -549,21 +549,19 @@ class rumahUmumModel extends CI_Model {
         $response = array();
 
         ## Read value
-        $draw = $postData['draw'];
-        $start = $postData['start'];
-        $rowperpage = $postData['length']; // Rows display per page
-        $columnIndex = $postData['order'][0]['column']; // Column index
-        $columnName = $postData['columns'][$columnIndex]['data']; // Column name
-        $columnSortOrder = $postData['order'][0]['dir']; // asc or desc
-        $searchValue = $postData['search']['value']; // Search value
+        $draw = (int)($postData['draw'] ?? 0);
+        $start = max(0, (int)($postData['start'] ?? 0));
+        $rowperpage = max(1, min(500, (int)($postData['length'] ?? 25)));
+        $columnIndex = (int)($postData['order'][0]['column'] ?? 0);
+        $sortable = ['nama_kecamatan' => 'nama_kecamatan', 'nama_desa' => 'nama_desa', 'id_rumah' => 'id_rumah', 'nama' => 'nama', 'nik' => 'nik', 'alamat' => 'alamat', 'tahun' => 'tahun', 'sumber_dana' => 'sumber_dana'];
+        $requested = $postData['columns'][$columnIndex]['data'] ?? '';
+        $columnName = is_string($requested) ? ($sortable[$requested] ?? 'nama_kecamatan') : 'nama_kecamatan';
+        $columnSortOrder = ($postData['order'][0]['dir'] ?? '') === 'desc' ? 'DESC' : 'ASC';
+        $searchValue = $postData['search']['value'] ?? '';
+        $searchValue = is_string($searchValue) ? trim($searchValue) : '';
 
         ## Search 
-        $searchQuery = "";
-        if($searchValue != ''){
-            $searchQuery = " (nama like '%".$searchValue."%')";
 
-
-        }
 
 
         ## Total number of records without filtering
@@ -573,16 +571,18 @@ class rumahUmumModel extends CI_Model {
 
         ## Total number of record with filtering
         $this->db->select('count(*) as allcount');
-        if($searchQuery != '')
-        $this->db->where($searchQuery);
+        if ($searchValue !== '') {
+            $this->db->like('nama', $searchValue);
+        }
         $records = $this->db->get('rumah  JOIN kecamatan ON(rumah.id_kec=kecamatan.id_kec)  JOIN desa ON (rumah.id_desa=desa.id_desa) JOIN swadaya ON (rumah.id=swadaya.id_rumah) AND rumah.swadaya=1 AND swadaya.jenis Like "%Pembangunan%"')->result();
         $totalRecordwithFilter = $records[0]->allcount;
 
         
         ## Fetch records
         $this->db->select('*');
-        if($searchQuery != '')
-        $this->db->where($searchQuery);
+        if ($searchValue !== '') {
+            $this->db->like('nama', $searchValue);
+        }
         $this->db->order_by($columnName, $columnSortOrder);
         $this->db->limit($rowperpage, $start);
         $records = $this->db->get('rumah  JOIN kecamatan ON(rumah.id_kec=kecamatan.id_kec)  JOIN desa ON (rumah.id_desa=desa.id_desa) JOIN swadaya ON (rumah.id=swadaya.id_rumah) AND rumah.swadaya=1 AND swadaya.jenis Like "%Pembangunan%"')->result();
@@ -627,7 +627,7 @@ class rumahUmumModel extends CI_Model {
     }
     function getPembangunanBaruId($id)
     {
-        $query=$this->db->query("SELECT rumah.*,swadaya.id_detail,swadaya.jenis,swadaya.jumlah_dana,swadaya.tahun,swadaya.sumber_dana,swadaya.program,swadaya.fotobaru1, swadaya.fotobaru2, swadaya.fotobaru3, swadaya.fotobaru4,swadaya.status_swadaya,desa.nama_desa,kecamatan.nama_kecamatan FROM rumah,kecamatan,desa,swadaya WHERE  kecamatan.id_kec=rumah.id_kec AND desa.id_desa=rumah.id_desa AND swadaya.id_rumah=rumah.id AND id='$id' ");
+        $query=$this->db->query("SELECT rumah.*,swadaya.id_detail,swadaya.jenis,swadaya.jumlah_dana,swadaya.tahun,swadaya.sumber_dana,swadaya.program,swadaya.fotobaru1, swadaya.fotobaru2, swadaya.fotobaru3, swadaya.fotobaru4,swadaya.status_swadaya,desa.nama_desa,kecamatan.nama_kecamatan FROM rumah,kecamatan,desa,swadaya WHERE  kecamatan.id_kec=rumah.id_kec AND desa.id_desa=rumah.id_desa AND swadaya.id_rumah=rumah.id AND rumah.id = ? AND LOWER(TRIM(swadaya.jenis)) = LOWER(?)", [$id, "Pembangunan Baru"]);
         return $query;
     }
 
@@ -645,21 +645,19 @@ class rumahUmumModel extends CI_Model {
         $response = array();
 
         ## Read value
-        $draw = $postData['draw'];
-        $start = $postData['start'];
-        $rowperpage = $postData['length']; // Rows display per page
-        $columnIndex = $postData['order'][0]['column']; // Column index
-        $columnName = $postData['columns'][$columnIndex]['data']; // Column name
-        $columnSortOrder = $postData['order'][0]['dir']; // asc or desc
-        $searchValue = $postData['search']['value']; // Search value
+        $draw = (int)($postData['draw'] ?? 0);
+        $start = max(0, (int)($postData['start'] ?? 0));
+        $rowperpage = max(1, min(500, (int)($postData['length'] ?? 25)));
+        $columnIndex = (int)($postData['order'][0]['column'] ?? 0);
+        $sortable = ['nama_kecamatan' => 'nama_kecamatan', 'nama_desa' => 'nama_desa', 'id_rumah' => 'id_rumah', 'nama' => 'nama', 'nik' => 'nik', 'alamat' => 'alamat', 'tahun' => 'tahun', 'sumber_dana' => 'sumber_dana'];
+        $requested = $postData['columns'][$columnIndex]['data'] ?? '';
+        $columnName = is_string($requested) ? ($sortable[$requested] ?? 'nama_kecamatan') : 'nama_kecamatan';
+        $columnSortOrder = ($postData['order'][0]['dir'] ?? '') === 'desc' ? 'DESC' : 'ASC';
+        $searchValue = $postData['search']['value'] ?? '';
+        $searchValue = is_string($searchValue) ? trim($searchValue) : '';
 
         ## Search 
-        $searchQuery = "";
-        if($searchValue != ''){
-            $searchQuery = " (nama like '%".$searchValue."%')";
 
-
-        }
 
 
         ## Total number of records without filtering
@@ -669,16 +667,18 @@ class rumahUmumModel extends CI_Model {
 
         ## Total number of record with filtering
         $this->db->select('count(*) as allcount');
-        if($searchQuery != '')
-        $this->db->where($searchQuery);
+        if ($searchValue !== '') {
+            $this->db->like('nama', $searchValue);
+        }
         $records = $this->db->get('rumah  JOIN kecamatan ON(rumah.id_kec=kecamatan.id_kec)  JOIN desa ON (rumah.id_desa=desa.id_desa) JOIN swadaya ON (rumah.id=swadaya.id_rumah) AND rumah.swadaya=1 AND swadaya.jenis LIKE "%Peningkatan%"')->result();
         $totalRecordwithFilter = $records[0]->allcount;
 
         
         ## Fetch records
         $this->db->select('*');
-        if($searchQuery != '')
-        $this->db->where($searchQuery);
+        if ($searchValue !== '') {
+            $this->db->like('nama', $searchValue);
+        }
         $this->db->order_by($columnName, $columnSortOrder);
         $this->db->limit($rowperpage, $start);
         $records = $this->db->get('rumah  JOIN kecamatan ON(rumah.id_kec=kecamatan.id_kec)  JOIN desa ON (rumah.id_desa=desa.id_desa) JOIN swadaya ON (rumah.id=swadaya.id_rumah) AND rumah.swadaya=1 AND swadaya.jenis LIKE "%Peningkatan%"')->result();
@@ -723,7 +723,7 @@ class rumahUmumModel extends CI_Model {
     }
     function getPeningkatanKualitasId($id)
     {
-        $query=$this->db->query("SELECT rumah.*,swadaya.id_detail,swadaya.jenis,swadaya.jumlah_dana,swadaya.tahun,swadaya.sumber_dana,swadaya.program,swadaya.fotobaru1, swadaya.fotobaru2, swadaya.fotobaru3, swadaya.fotobaru4,swadaya.status_swadaya,desa.nama_desa,kecamatan.nama_kecamatan FROM rumah,kecamatan,desa,swadaya WHERE  kecamatan.id_kec=rumah.id_kec AND desa.id_desa=rumah.id_desa AND swadaya.id_rumah=rumah.id AND id='$id' ");
+        $query=$this->db->query("SELECT rumah.*,swadaya.id_detail,swadaya.jenis,swadaya.jumlah_dana,swadaya.tahun,swadaya.sumber_dana,swadaya.program,swadaya.fotobaru1, swadaya.fotobaru2, swadaya.fotobaru3, swadaya.fotobaru4,swadaya.status_swadaya,desa.nama_desa,kecamatan.nama_kecamatan FROM rumah,kecamatan,desa,swadaya WHERE  kecamatan.id_kec=rumah.id_kec AND desa.id_desa=rumah.id_desa AND swadaya.id_rumah=rumah.id AND rumah.id = ? AND LOWER(TRIM(swadaya.jenis)) = LOWER(?)", [$id, "Peningkatan Kualitas"]);
         return $query;
     }
 
@@ -733,44 +733,47 @@ class rumahUmumModel extends CI_Model {
         $response = array();
 
         ## Read value
-        $draw = $postData['draw'];
-        $start = $postData['start'];
-        $rowperpage = $postData['length']; // Rows display per page
-        $columnIndex = $postData['order'][0]['column']; // Column index
-        $columnName = $postData['columns'][$columnIndex]['data']; // Column name
-        $columnSortOrder = $postData['order'][0]['dir']; // asc or desc
-        $searchValue = $postData['search']['value']; // Search value
+        $draw = (int)($postData['draw'] ?? 0);
+        $start = max(0, (int)($postData['start'] ?? 0));
+        $rowperpage = max(1, min(500, (int)($postData['length'] ?? 25)));
+        $columnIndex = (int)($postData['order'][0]['column'] ?? 0);
+        $sortable = ['jenis_bencana' => 'jenis_bencana', 'tahun_kejadian' => 'tahun_kejadian', 'nama_kecamatan' => 'nama_kecamatan', 'nama_desa' => 'nama_desa', 'rw' => 'rw', 'rt' => 'rt', 'alamat' => 'alamat', 'nama' => 'nama', 'nik' => 'nik', 'aksi' => 'id_bencana'];
+        $requested = $postData['columns'][$columnIndex]['data'] ?? '';
+        $columnName = is_string($requested) ? ($sortable[$requested] ?? 'jenis_bencana') : 'jenis_bencana';
+        $columnSortOrder = ($postData['order'][0]['dir'] ?? '') === 'desc' ? 'DESC' : 'ASC';
+        $searchValue = $postData['search']['value'] ?? '';
+        $searchValue = is_string($searchValue) ? trim($searchValue) : '';
 
         ## Search 
-        $searchQuery = "";
-        if($searchValue != ''){
-            $searchQuery = " (nama like '%".$searchValue."%')";
 
-
-        }
 
 
         ## Total number of records without filtering
         $this->db->select('count(*) as allcount');
-        // $this->db->where($searchQuery);
-        $records = $this->db->get('rumah,rumah_bencana, kecamatan,desa WHERE (rumah.id=rumah_bencana.id_rumah) AND rumah.id_kec=kecamatan.id_kec AND rumah.id_desa=desa.id_desa AND verif=1')->result();
+
+        $this->db->where('(rumah.id=rumah_bencana.id_rumah) AND rumah.id_kec=kecamatan.id_kec AND rumah.id_desa=desa.id_desa AND verif=1', null, false);
+        $records = $this->db->get('rumah,rumah_bencana, kecamatan,desa')->result();
         $totalRecords = $records[0]->allcount;
 
         ## Total number of record with filtering
         $this->db->select('count(*) as allcount');
-        if($searchQuery != '')
-        $this->db->where($searchQuery);
-        $records = $this->db->get('rumah,rumah_bencana, kecamatan,desa WHERE (rumah.id=rumah_bencana.id_rumah) AND rumah.id_kec=kecamatan.id_kec AND rumah.id_desa=desa.id_desa AND verif=1')->result();
+        if ($searchValue !== '') {
+            $this->db->like('nama', $searchValue);
+        }
+        $this->db->where('(rumah.id=rumah_bencana.id_rumah) AND rumah.id_kec=kecamatan.id_kec AND rumah.id_desa=desa.id_desa AND verif=1', null, false);
+        $records = $this->db->get('rumah,rumah_bencana, kecamatan,desa')->result();
         $totalRecordwithFilter = $records[0]->allcount;
 
         
         ## Fetch records
         $this->db->select('*');
-        if($searchQuery != '')
-        $this->db->where($searchQuery);
+        if ($searchValue !== '') {
+            $this->db->like('nama', $searchValue);
+        }
         $this->db->order_by($columnName, $columnSortOrder);
         $this->db->limit($rowperpage, $start);
-        $records = $this->db->get("rumah,rumah_bencana, kecamatan,desa WHERE (rumah.id=rumah_bencana.id_rumah) AND rumah.id_kec=kecamatan.id_kec AND rumah.id_desa=desa.id_desa AND verif=1 ")->result();
+        $this->db->where("(rumah.id=rumah_bencana.id_rumah) AND rumah.id_kec=kecamatan.id_kec AND rumah.id_desa=desa.id_desa AND verif=1", null, false);
+        $records = $this->db->get("rumah,rumah_bencana, kecamatan,desa")->result();
 
         $data = array();
         $mbr='-';
@@ -858,67 +861,50 @@ class rumahUmumModel extends CI_Model {
         $response = array();
 
         ## Read value
-        $draw = $postData['draw'];
-        $start = $postData['start'];
-        $rowperpage = $postData['length']; // Rows display per page
-        $columnIndex = $postData['order'][0]['column']; // Column index
-        $columnName = $postData['columns'][$columnIndex]['data']; // Column name
-        $columnSortOrder = $postData['order'][0]['dir']; // asc or desc
-        $searchValue = $postData['search']['value']; // Search value
+        $draw = (int)($postData['draw'] ?? 0);
+        $start = max(0, (int)($postData['start'] ?? 0));
+        $rowperpage = max(1, min(500, (int)($postData['length'] ?? 25)));
+        $columnIndex = (int)($postData['order'][0]['column'] ?? 0);
+        $sortable = ['nama_kecamatan' => 'nama_kecamatan', 'nama_desa' => 'nama_desa', 'jenis_bencana' => 'jenis_bencana', 'tahun_kejadian' => 'tahun_kejadian', 'rusak_sedang' => 'rusak_sedang', 'rusak_ringan' => 'rusak_ringan', 'rusak_berat' => 'rusak_berat', 'rencana_penanganan' => 'pelayanan_diberikan'];
+        $requested = $postData['columns'][$columnIndex]['data'] ?? '';
+        $columnName = is_string($requested) ? ($sortable[$requested] ?? 'nama_kecamatan') : 'nama_kecamatan';
+        $columnSortOrder = ($postData['order'][0]['dir'] ?? '') === 'desc' ? 'DESC' : 'ASC';
+        $searchValue = $postData['search']['value'] ?? '';
+        $searchValue = is_string($searchValue) ? trim($searchValue) : '';
 
-        ## Search 
-        $searchQuery = "";
-        if($searchValue != ''){
-            $searchQuery = " (nama like '%".$searchValue."%')";
+        $grouped = function () {
+            $this->db->select("k.nama_kecamatan, d.nama_desa, b.jenis_bencana, b.tahun_kejadian, b.pelayanan_diberikan,
+                SUM(CASE WHEN b.tingkat_kerusakan = 'Rusak Berat' THEN 1 ELSE 0 END) AS rusak_berat,
+                SUM(CASE WHEN b.tingkat_kerusakan = 'Rusak Sedang' THEN 1 ELSE 0 END) AS rusak_sedang,
+                SUM(CASE WHEN b.tingkat_kerusakan = 'Rusak Ringan' THEN 1 ELSE 0 END) AS rusak_ringan", false);
+            $this->db->from('rumah r');
+            $this->db->join('kecamatan k', 'r.id_kec = k.id_kec');
+            $this->db->join('desa d', 'r.id_desa = d.id_desa');
+            $this->db->join('rumah_bencana b', 'b.id_rumah = r.id');
+            $this->db->where('r.verif', 1);
+            $this->db->group_by(['k.id_kec', 'd.id_desa', 'k.nama_kecamatan', 'd.nama_desa',
+                'b.jenis_bencana', 'b.tahun_kejadian', 'b.pelayanan_diberikan']);
+            return $this->db->get_compiled_select();
+        };
+        $sql = $grouped();
+        $from = '(' . $sql . ') AS rekap';
+        $totalRecords = $this->db->count_all_results($from);
 
-
-        }
-
-
-        
-        $this->db->select('count(*) as allcount');
-        $this->db->from('rumah');
-        $this->db->join('kecamatan', 'rumah.id_kec = kecamatan.id_kec');
-        $this->db->join('desa', 'rumah.id_desa = desa.id_desa');
-        $this->db->join('rumah_bencana', 'rumah_bencana.id_rumah = rumah.id');
-        $this->db->where('verif', 1);
-        $records = $this->db->get()->result();
-        $totalRecords = $records[0]->allcount;
-
-
-        ## Total number of record with filtering
-        $this->db->select('count(*) as allcount');
-        $this->db->from('rumah');
-        $this->db->join('kecamatan', 'rumah.id_kec = kecamatan.id_kec');
-        $this->db->join('desa', 'rumah.id_desa = desa.id_desa');
-        $this->db->join('rumah_bencana', 'rumah_bencana.id_rumah = rumah.id');
-        $this->db->where('verif', 1);
-        if($searchQuery != '')
-        $this->db->where($searchQuery);
-        $records = $this->db->get()->result();
-        $totalRecordwithFilter = $records[0]->allcount;
-        
-        
-        
-
-        
-        ## Fetch records
-        $this->db->select('*');
-        if($searchQuery != '')
-        $this->db->where($searchQuery);
-        $this->db->order_by($columnName, $columnSortOrder);
-        $this->db->limit($rowperpage, $start);
-        $records = $this->db->query("SELECT rumah.id_desa,rumah.id_kec,nama_kecamatan,
-                                    nama_desa, 
-                                   jenis_bencana, 
-                                    tahun_kejadian, 
-                                    (SELECT COUNT(*) FROM rumah r10, rumah_bencana s WHERE  s.id_rumah= r10.id AND r10.id_kec=kecamatan.id_kec AND r10.id_desa=desa.id_desa AND r10.verif=1 AND s.jenis_bencana=rumah_bencana.jenis_bencana AND s.pelayanan_diberikan=rumah_bencana.pelayanan_diberikan and s.tahun_kejadian=rumah_bencana.tahun_kejadian AND tingkat_kerusakan='Rusak Berat' )   AS rusak_berat, 
-                                    (SELECT COUNT(*) FROM rumah r10, rumah_bencana s WHERE  s.id_rumah= r10.id AND r10.id_kec=kecamatan.id_kec AND r10.id_desa=desa.id_desa AND r10.verif=1 AND s.jenis_bencana=rumah_bencana.jenis_bencana AND s.pelayanan_diberikan=rumah_bencana.pelayanan_diberikan and s.tahun_kejadian=rumah_bencana.tahun_kejadian AND tingkat_kerusakan='Rusak Ringan' ) AS rusak_ringan,
-                                    (SELECT COUNT(*) FROM rumah r10, rumah_bencana s WHERE  s.id_rumah= r10.id AND r10.id_kec=kecamatan.id_kec AND r10.id_desa=desa.id_desa AND r10.verif=1 AND s.jenis_bencana=rumah_bencana.jenis_bencana AND s.pelayanan_diberikan=rumah_bencana.pelayanan_diberikan and s.tahun_kejadian=rumah_bencana.tahun_kejadian AND tingkat_kerusakan='Rusak Sedang' )  AS rusak_sedang, 
-                                    pelayanan_diberikan
-                                    FROM  rumah, kecamatan,desa,rumah_bencana WHERE  (rumah.id_kec=kecamatan.id_kec) AND rumah.id_desa=desa.id_desa AND rumah_bencana.id_rumah=rumah.id AND verif=1
-                                    GROUP BY nama_kecamatan, nama_desa,jenis_bencana,tahun_kejadian,pelayanan_diberikan"
-                                    )->result();
+        $filter = function () use ($searchValue) {
+            if ($searchValue !== '') {
+                $this->db->group_start();
+                $this->db->like('nama_kecamatan', $searchValue);
+                $this->db->or_like('nama_desa', $searchValue);
+                $this->db->or_like('jenis_bencana', $searchValue);
+                $this->db->or_like('pelayanan_diberikan', $searchValue);
+                $this->db->group_end();
+            }
+        };
+        $filter();
+        $totalRecordwithFilter = $this->db->count_all_results($from);
+        $filter();
+        $records = $this->db->order_by($columnName, $columnSortOrder)
+            ->limit($rowperpage, $start)->get($from)->result();
 
         $data = array();
 
@@ -957,21 +943,19 @@ class rumahUmumModel extends CI_Model {
         $response = array();
 
         ## Read value
-        $draw = $postData['draw'];
-        $start = $postData['start'];
-        $rowperpage = $postData['length']; // Rows display per page
-        $columnIndex = $postData['order'][0]['column']; // Column index
-        $columnName = $postData['columns'][$columnIndex]['data']; // Column name
-        $columnSortOrder = $postData['order'][0]['dir']; // asc or desc
-        $searchValue = $postData['search']['value']; // Search value
+        $draw = (int)($postData['draw'] ?? 0);
+        $start = max(0, (int)($postData['start'] ?? 0));
+        $rowperpage = max(1, min(500, (int)($postData['length'] ?? 25)));
+        $columnIndex = (int)($postData['order'][0]['column'] ?? 0);
+        $sortable = ['nama_kecamatan' => 'nama_kecamatan', 'nama_desa' => 'nama_desa', 'id_rumah' => 'id_rumah', 'nama' => 'nama', 'nik' => 'nik', 'alamat' => 'alamat', 'tahun_terlayani' => 'tahun_terlayani', 'jumlah_dana' => 'jumlah_dana', 'sumber_dana' => 'sumber_dana', 'id_bencana' => 'id_bencana'];
+        $requested = $postData['columns'][$columnIndex]['data'] ?? '';
+        $columnName = is_string($requested) ? ($sortable[$requested] ?? 'nama_kecamatan') : 'nama_kecamatan';
+        $columnSortOrder = ($postData['order'][0]['dir'] ?? '') === 'desc' ? 'DESC' : 'ASC';
+        $searchValue = $postData['search']['value'] ?? '';
+        $searchValue = is_string($searchValue) ? trim($searchValue) : '';
 
         ## Search 
-        $searchQuery = "";
-        if($searchValue != ''){
-            $searchQuery = " (nama like '%".$searchValue."%')";
 
-
-        }
 
 
         ## Total number of records without filtering
@@ -981,19 +965,22 @@ class rumahUmumModel extends CI_Model {
 
         ## Total number of record with filtering
         $this->db->select('count(*) as allcount');
-        if($searchQuery != '')
-        $this->db->where($searchQuery);
+        if ($searchValue !== '') {
+            $this->db->like('nama', $searchValue);
+        }
         $records = $this->db->get('rumah')->result();
         $totalRecordwithFilter = $records[0]->allcount;
 
         
         ## Fetch records
         $this->db->select('*');
-        if($searchQuery != '')
-        $this->db->where($searchQuery);
+        if ($searchValue !== '') {
+            $this->db->like('nama', $searchValue);
+        }
         $this->db->order_by($columnName, $columnSortOrder);
         $this->db->limit($rowperpage, $start);
-        $records = $this->db->get("rumah,rumah_bencana, kecamatan,desa WHERE (rumah.id=rumah_bencana.id_rumah) AND rumah.id_kec=kecamatan.id_kec AND rumah.id_desa=desa.id_desa AND verif=1 AND status_pelayanan='Terlayani'")->result();
+        $this->db->where("(rumah.id=rumah_bencana.id_rumah) AND rumah.id_kec=kecamatan.id_kec AND rumah.id_desa=desa.id_desa AND verif=1 AND status_pelayanan='Terlayani'", null, false);
+        $records = $this->db->get("rumah,rumah_bencana, kecamatan,desa")->result();
 
         $data = array();
         $mbr='';
@@ -1042,7 +1029,7 @@ class rumahUmumModel extends CI_Model {
 
     function getrumahterdampakbencanaid($id)
     {
-        $query=$this->db->query("SELECT * FROM rumah,rumah_bencana,kecamatan,desa WHERE  kecamatan.id_kec=rumah.id_kec AND desa.id_desa=rumah.id_desa AND rumah_bencana.id_rumah=rumah.id AND id_bencana='$id' AND verif=1");
+        $query=$this->db->query("SELECT * FROM rumah,rumah_bencana,kecamatan,desa WHERE  kecamatan.id_kec=rumah.id_kec AND desa.id_desa=rumah.id_desa AND rumah_bencana.id_rumah=rumah.id AND id_bencana=? AND verif=1", [$id]);
         return $query;
     }
 
@@ -1319,21 +1306,19 @@ class rumahUmumModel extends CI_Model {
         $response = array();
 
         ## Read value
-        $draw = $postData['draw'];
-        $start = $postData['start'];
-        $rowperpage = $postData['length']; // Rows display per page
-        $columnIndex = $postData['order'][0]['column']; // Column index
-        $columnName = $postData['columns'][$columnIndex]['data']; // Column name
-        $columnSortOrder = $postData['order'][0]['dir']; // asc or desc
-        $searchValue = $postData['search']['value']; // Search value
+        $draw = (int)($postData['draw'] ?? 0);
+        $start = max(0, (int)($postData['start'] ?? 0));
+        $rowperpage = max(1, min(500, (int)($postData['length'] ?? 25)));
+        $columnIndex = (int)($postData['order'][0]['column'] ?? 0);
+        $sortable = ['nama_kecamatan' => 'nama_kecamatan', 'nama_desa' => 'nama_desa', 'id_rumah' => 'id_rumah', 'nama' => 'nama', 'alamat' => 'alamat'];
+        $requested = $postData['columns'][$columnIndex]['data'] ?? '';
+        $columnName = is_string($requested) ? ($sortable[$requested] ?? 'nama_kecamatan') : 'nama_kecamatan';
+        $columnSortOrder = ($postData['order'][0]['dir'] ?? '') === 'desc' ? 'DESC' : 'ASC';
+        $searchValue = $postData['search']['value'] ?? '';
+        $searchValue = is_string($searchValue) ? trim($searchValue) : '';
 
         ## Search 
-        $searchQuery = "";
-        if($searchValue != ''){
-            $searchQuery = " (nama like '%".$searchValue."%')";
 
-
-        }
 
 
         ## Total number of records without filtering
@@ -1343,19 +1328,24 @@ class rumahUmumModel extends CI_Model {
 
         ## Total number of record with filtering
         $this->db->select('count(*) as allcount');
-        if($searchQuery != '')
-        $this->db->where($searchQuery);
+        if ($searchValue !== '') {
+            $this->db->like('nama', $searchValue);
+        }
         $records = $this->db->get('rumah')->result();
         $totalRecordwithFilter = $records[0]->allcount;
 
         
         ## Fetch records
         $this->db->select('*');
-        if($searchQuery != '')
-        $this->db->where($searchQuery);
+        if ($searchValue !== '') {
+            $this->db->like('nama', $searchValue);
+        }
         $this->db->order_by($columnName, $columnSortOrder);
         $this->db->limit($rowperpage, $start);
-        $records = $this->db->get("rumah JOIN kecamatan ON(rumah.id_kec=kecamatan.id_kec) JOIN desa ON (rumah.id_desa=desa.id_desa) AND verif=1 AND status='$kat' AND rumah.id_desa='$desa' AND rumah.id_kec='$kec'")->result();
+        $this->db->where('status', $kat);
+        $this->db->where('rumah.id_desa', $desa);
+        $this->db->where('rumah.id_kec', $kec);
+        $records = $this->db->get("rumah JOIN kecamatan ON(rumah.id_kec=kecamatan.id_kec) JOIN desa ON (rumah.id_desa=desa.id_desa) AND verif=1")->result();
 
         $data = array();
         $statusnya;
@@ -1400,21 +1390,19 @@ class rumahUmumModel extends CI_Model {
         $response = array();
 
         ## Read value
-        $draw = $postData['draw'];
-        $start = $postData['start'];
-        $rowperpage = $postData['length']; // Rows display per page
-        $columnIndex = $postData['order'][0]['column']; // Column index
-        $columnName = $postData['columns'][$columnIndex]['data']; // Column name
-        $columnSortOrder = $postData['order'][0]['dir']; // asc or desc
-        $searchValue = $postData['search']['value']; // Search value
+        $draw = (int)($postData['draw'] ?? 0);
+        $start = max(0, (int)($postData['start'] ?? 0));
+        $rowperpage = max(1, min(500, (int)($postData['length'] ?? 25)));
+        $columnIndex = (int)($postData['order'][0]['column'] ?? 0);
+        $sortable = ['nama_kecamatan' => 'nama_kecamatan', 'nama_desa' => 'nama_desa', 'id_rumah' => 'id_rumah', 'nama' => 'nama', 'alamat' => 'alamat'];
+        $requested = $postData['columns'][$columnIndex]['data'] ?? '';
+        $columnName = is_string($requested) ? ($sortable[$requested] ?? 'nama_kecamatan') : 'nama_kecamatan';
+        $columnSortOrder = ($postData['order'][0]['dir'] ?? '') === 'desc' ? 'DESC' : 'ASC';
+        $searchValue = $postData['search']['value'] ?? '';
+        $searchValue = is_string($searchValue) ? trim($searchValue) : '';
 
         ## Search 
-        $searchQuery = "";
-        if($searchValue != ''){
-            $searchQuery = " (nama like '%".$searchValue."%')";
 
-
-        }
 
 
         ## Total number of records without filtering
@@ -1424,19 +1412,23 @@ class rumahUmumModel extends CI_Model {
 
         ## Total number of record with filtering
         $this->db->select('count(*) as allcount');
-        if($searchQuery != '')
-        $this->db->where($searchQuery);
+        if ($searchValue !== '') {
+            $this->db->like('nama', $searchValue);
+        }
         $records = $this->db->get('rumah')->result();
         $totalRecordwithFilter = $records[0]->allcount;
 
         
         ## Fetch records
         $this->db->select('*');
-        if($searchQuery != '')
-        $this->db->where($searchQuery);
+        if ($searchValue !== '') {
+            $this->db->like('nama', $searchValue);
+        }
         $this->db->order_by($columnName, $columnSortOrder);
         $this->db->limit($rowperpage, $start);
-        $records = $this->db->get("rumah JOIN kecamatan ON(rumah.id_kec=kecamatan.id_kec) JOIN desa ON (rumah.id_desa=desa.id_desa) AND verif=1 AND rumah.id_desa='$desa' AND rumah.id_kec='$kec'")->result();
+        $this->db->where('rumah.id_desa', $desa);
+        $this->db->where('rumah.id_kec', $kec);
+        $records = $this->db->get("rumah JOIN kecamatan ON(rumah.id_kec=kecamatan.id_kec) JOIN desa ON (rumah.id_desa=desa.id_desa) AND verif=1")->result();
 
         $data = array();
         $statusnya;
@@ -1481,21 +1473,19 @@ class rumahUmumModel extends CI_Model {
         $response = array();
 
         ## Read value
-        $draw = $postData['draw'];
-        $start = $postData['start'];
-        $rowperpage = $postData['length']; // Rows display per page
-        $columnIndex = $postData['order'][0]['column']; // Column index
-        $columnName = $postData['columns'][$columnIndex]['data']; // Column name
-        $columnSortOrder = $postData['order'][0]['dir']; // asc or desc
-        $searchValue = $postData['search']['value']; // Search value
+        $draw = (int)($postData['draw'] ?? 0);
+        $start = max(0, (int)($postData['start'] ?? 0));
+        $rowperpage = max(1, min(500, (int)($postData['length'] ?? 25)));
+        $columnIndex = (int)($postData['order'][0]['column'] ?? 0);
+        $sortable = ['nama_kecamatan' => 'nama_kecamatan', 'nama_desa' => 'nama_desa', 'id_rumah' => 'id_rumah', 'nama' => 'nama', 'alamat' => 'alamat'];
+        $requested = $postData['columns'][$columnIndex]['data'] ?? '';
+        $columnName = is_string($requested) ? ($sortable[$requested] ?? 'nama_kecamatan') : 'nama_kecamatan';
+        $columnSortOrder = ($postData['order'][0]['dir'] ?? '') === 'desc' ? 'DESC' : 'ASC';
+        $searchValue = $postData['search']['value'] ?? '';
+        $searchValue = is_string($searchValue) ? trim($searchValue) : '';
 
         ## Search 
-        $searchQuery = "";
-        if($searchValue != ''){
-            $searchQuery = " (nama like '%".$searchValue."%')";
 
-
-        }
 
 
         ## Total number of records without filtering
@@ -1505,19 +1495,24 @@ class rumahUmumModel extends CI_Model {
 
         ## Total number of record with filtering
         $this->db->select('count(*) as allcount');
-        if($searchQuery != '')
-        $this->db->where($searchQuery);
+        if ($searchValue !== '') {
+            $this->db->like('nama', $searchValue);
+        }
         $records = $this->db->get('rumah')->result();
         $totalRecordwithFilter = $records[0]->allcount;
 
         
         ## Fetch records
         $this->db->select('*');
-        if($searchQuery != '')
-        $this->db->where($searchQuery);
+        if ($searchValue !== '') {
+            $this->db->like('nama', $searchValue);
+        }
         $this->db->order_by($columnName, $columnSortOrder);
         $this->db->limit($rowperpage, $start);
-        $records = $this->db->get("tradisional JOIN kecamatan ON(tradisional.id_kec=kecamatan.id_kec) JOIN desa ON (tradisional.id_desa=desa.id_desa) AND verif=1 AND jenis LIKE '%$kat%' AND tradisional.id_desa='$desa' AND tradisional.id_kec='$kec'")->result();
+        $this->db->where('tradisional.id_desa', $desa);
+        $this->db->where('tradisional.id_kec', $kec);
+        $this->db->like('tradisional.jenis', $kat);
+        $records = $this->db->get('tradisional JOIN kecamatan ON(tradisional.id_kec=kecamatan.id_kec) JOIN desa ON (tradisional.id_desa=desa.id_desa) AND verif=1')->result();
 
         $data = array();
         $statusnya;

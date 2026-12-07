@@ -1,79 +1,23 @@
 <?php
-    include "koneksi.php";
+require_once __DIR__ . '/config/database.php';
 
-    if($_POST['username'] && $_POST['password']) {
-        
-        $username = $_POST['username'];
-        $password = $_POST['password'];
+$username = $_POST['username'] ?? '';
+$password = $_POST['password'] ?? '';
+if (!is_string($username) || !is_string($password) || trim($username) === '' || strlen($password) < 8 || strlen($password) > 72) {
+    sendErrorResponse('Username dan password minimal delapan karakter wajib diisi', 422);
+}
 
-        $password = password_hash($password,PASSWORD_DEFAULT);
-
-        $response = array();
-  
-        $sql = "INSERT INTO user (username,password) VALUES ('$username','$password')";
-        $stmt = mysqli_query($conn,$sql);
-        
-        if($stmt){
-            // if the script is executed successfully we are
-            // passing data to our response object
-            // with a success message.
-            $response['status'] = 200;
-            $response['message'] = "success";
-        } else{
-            // if we get any error we are passing error to our object.
-            $response['status'] = 200;
-            $response['message'] = "g";
-        }
-    } else{
-        // this method is called when user
-        // donot enter sufficient parameters.
-        $response['status'] = 200;
-        $response['message'] = "h";
+try {
+    $pdo->beginTransaction();
+    $check = $pdo->prepare('SELECT user_id FROM user WHERE username = ? FOR UPDATE');
+    $check->execute([trim($username)]);
+    if ($check->fetch()) {
+        sendErrorResponse('Username sudah terdaftar', 409);
     }
-    // at last we are printing our response which we get.
-    echo json_encode($response); 
-    
-
-?>
-
-<!-- 
-    include "koneksi.php";
-
-
-
-    $json = json_decode(file_get_contents('php://input'),true);
-    
-    $username = $json['username'];
-    $password = $json['password'];
-
-    $response = array();
-
-    
-
-    if($json) {
-
-        // $password = password_hash($password,PASSWORD_DEFAULT);
-
-
-        $sql = "INSERT INTO user (username,password) VALUES ('$username','$password')";
-        $stmt = mysqli_query($conn,$sql);
-        
-        if($stmt){
-            $response['status'] = 200;
-            $response['message'] = "success";
-        
-        } else{
-
-            $response['status'] = 400 ;
-            $response['message'] = "failed";
-        }
-    } else{
-
-        $response['error'] = 400 ;
-        $response['message'] = "input parameters";
-    }
-
-    echo json_encode($response,true); 
-    
- -->
-
+    $stmt = $pdo->prepare('INSERT INTO user (username, password, is_active, reset_token) VALUES (?, ?, 1, ?)');
+    $stmt->execute([trim($username), password_hash($password, PASSWORD_DEFAULT), '']);
+    $pdo->commit();
+    sendJsonResponse('success', [], ['status' => 200]);
+} catch (Throwable $e) {
+    mobileServerError($e);
+}

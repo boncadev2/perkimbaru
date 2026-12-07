@@ -54,6 +54,12 @@ class Swadaya extends CI_Controller {
 
     public function rtlh()
 	{
+        if (!$this->session->userdata('isLogin')) {
+            $this->load->helper('public_housing');
+            render_public_housing_summary('Rekap Rumah Tidak Layak Huni', 'rumah', ['r.status' => 0]);
+            return;
+        }
+
 		$userId=  $this->session->userdata('userid');
 		$data['user'] = $this->userModel->getDataSession($userId)->result();
         $data['menus'] = $this->menuModel->getMenuByUser($userId);
@@ -101,7 +107,7 @@ class Swadaya extends CI_Controller {
 			'id_rumah'     => $this->input->post('idRumah'),
             'kategori'   => $this->input->post('idKategori'),
             'jenis' => $this->input->post('idJenisSwadaya'),
-            'jumlah_dana' => str_replace('.', '', $this->input->post('jumlahDana')),
+            'jumlah_dana' => str_replace('.', '', (string)$this->input->post('jumlahDana')),
             'tahun' => $this->input->post('idTahun'),
             'sumber_dana' => $this->input->post('idSumberDana'),
             'program' => $this->input->post('idProgram'),
@@ -109,64 +115,39 @@ class Swadaya extends CI_Controller {
 
         );
 
-        $result = $this->rumahUmumModel->updateSwadaya($idRumah);
-        $result2 = $this->rumahUmumModel->insertSwadaya($data);
-
-        if($result2) {
-            $response = array(
-                'success'     => true,
-                'data' =>$data,
-                'redirect'  => base_url('swadaya/rtlh'),
-            );
-
-        } else {
-
-            $response = array(
-                'success'     => false
-            );
-                   
-        }
-
+        $response = $this->saveSwadaya(function () use ($idRumah, $data) {
+            $rumah = $this->db->query('SELECT id FROM rumah WHERE id = ? AND status = 0 FOR UPDATE', [$idRumah])->row();
+            if (!$rumah) {
+                throw new DomainException('Data RTLH tidak ditemukan atau sudah diproses.');
+            }
+            if (!$this->rumahUmumModel->updateSwadaya($idRumah) || !$this->rumahUmumModel->insertSwadaya($data)) {
+                throw new RuntimeException('Kesalahan penyimpanan peningkatan kualitas.');
+            }
+            return ['success' => true, 'data' => $data, 'redirect' => base_url('swadaya/rtlh')];
+        });
         echo json_encode($response);	
     }
     
 	public function postSwadayaPB() {
 
-        //idterakhir
-        $idRumahTerakhir = $this->rumahUmumModel->idRumahTerkahir()->result(); 
-
-        if($idRumahTerakhir!=null) {
-            $idnya=$idRumahTerakhir[0]->id+1;
-        } else {
-            $idnya=1;
-        }
-
- 
-         //litlang
-         $lat     = $this->input->post('lat');
-         $longi     = $this->input->post('lng');
-         $litlang = $lat.",".$longi;
-         
-        //tbambahan
-        $no_kk   = $this->input->post('no_kk');
-        $dtks   = $this->input->post('dtks');
-
-
+        $lat = $this->input->post('lat');
+        $longi = $this->input->post('lng');
+        $litlang = $lat . ',' . $longi;
+        $no_kk = $this->input->post('no_kk');
+        $dtks = $this->input->post('dtks');
 
         //format idrumah
         $id_kec = $this->input->post('idKec');
         $rt     = $this->input->post('idRt');
         $rw     = $this->input->post('idRw');
         $id_desa = $this->input->post('idDesa');
-        $idRumah = $id_kec.".".$id_desa.".".$rt.".".$rw.".".$idnya;
+        $prefix = $id_kec . '.' . $id_desa . '.' . $rt . '.' . $rw . '.';
 
-      
-		
-        try {
+        $response = $this->saveSwadaya(function (&$newFiles) use ($prefix, $litlang, $no_kk, $dtks) {
 			$data = array(
 
 				'kategori' =>'rumah umum',
-				'id_rumah'     => $idRumah,
+				'id_rumah' => $prefix . bin2hex(random_bytes(6)),
 				'nama'   => $this->input->post('idNamaPemilik'),
 				'nik' => $this->input->post('idNik'),
 				'alamat' => $this->input->post('idAlamat'),
@@ -223,85 +204,88 @@ class Swadaya extends CI_Controller {
 
 
 				
-			$result = $this->rumahUmumModel->insertRumahUmum($data);
-			$idRumahBaru = $this->db->insert_id();
-		
-			if($result) {
+            if (!$this->rumahUmumModel->insertRumahUmum($data)) {
+                throw new RuntimeException('Gagal menyimpan data rumah.');
+            }
+            $id = $this->db->insert_id();
+            if (!$this->db->where('id', $id)->update('rumah', ['id_rumah' => $prefix . $id])) {
+                throw new RuntimeException('Gagal menetapkan nomor rumah.');
+            }
 
-				$data2 = array(
-			
-					//swadaya
-					'id_rumah' => $idRumahBaru,
-					'kategori' =>'rumah umum',
-					'jenis' => $this->input->post('idJenisSwadaya'),
-					'jumlah_dana' => str_replace('.', '', $this->input->post('jumlahDana')),
-					'tahun' => $this->input->post('idTahun'),
-					'sumber_dana' => $this->input->post('idSumberDana'),
-					'program' => $this->input->post('idProgram'),
-					'status_swadaya'=>1
+            $detail = [
+                'id_rumah' => $id,
+                'kategori' => 'rumah umum',
+                'jenis' => $this->input->post('idJenisSwadaya'),
+                'jumlah_dana' => str_replace('.', '', (string)$this->input->post('jumlahDana')),
+                'tahun' => $this->input->post('idTahun'),
+                'sumber_dana' => $this->input->post('idSumberDana'),
+                'program' => $this->input->post('idProgram'),
+                'status_swadaya' => 1,
+            ];
+            for ($i = 1; $i <= 4; $i++) {
+                $photo = $this->uploadSwadayaPhoto('foto' . $i, $newFiles);
+                if ($photo !== '') {
+                    $detail['fotobaru' . $i] = $photo;
+                }
+            }
+            if (!$this->rumahUmumModel->insertSwadaya($detail)) {
+                throw new RuntimeException('Gagal menyimpan detail Swadaya.');
+            }
+            return ['success' => true, 'message' => 'Data berhasil disimpan'];
+        });
+        echo json_encode($response);
+    }
 
-				);
+    private function uploadSwadayaPhoto($field, array &$newFiles)
+    {
+        if (empty($_FILES[$field]['name'])) {
+            return '';
+        }
+        $config = [
+            'upload_path' => FCPATH . 'apigis/images/',
+            'allowed_types' => 'jpg|jpeg|png|webp',
+            'encrypt_name' => true,
+            'max_size' => 5120,
+        ];
+        $this->load->library('upload');
+        $this->upload->initialize($config);
+        if (!$this->upload->do_upload($field)) {
+            throw new DomainException($this->upload->display_errors('', ''));
+        }
+        $photo = $this->upload->data();
+        $newFiles[] = $photo['full_path'];
+        return $photo['file_name'];
+    }
 
-				 for ($i = 1; $i <= 4; $i++) {
-
-					$postField = 'foto'.$i;
-    				$dbField   = 'fotobaru'.$i;
-
-
-					if (!empty($_FILES[$postField]['name'])) {
-					 	$config['upload_path'] = './apigis/images/';
-						$config['allowed_types'] = 'jpg|jpeg|png|webp';
-						$config['encrypt_name'] = true;
-						$config['max_size'] = 5120;
-
-						 $this->load->library('upload', $config);
-
-						 if ($this->upload->do_upload($postField)) {
-							$upload = $this->upload->data();
-							$data2[$dbField] = $upload['file_name'];
-
-						} else {
-
-							echo json_encode([
-								'success' => false,
-								'message' => $this->upload->display_errors('', '')
-							]);
-							return;
-						}
-					}
-				 
-				 }
-
-				 $this->db->insert('swadaya', $data2);
-
-				echo json_encode([
-					'success' => true,
-					'message' => 'Data berhasil disimpan'
-				]);
-
-			} else {
-
-				echo json_encode([
-						'success' => false,
-						'message' => 'Gagal memperbarui data.'
-					]);
-			}
-
-		}catch(Exception $e) {
-
-			echo json_encode([
-                'success' => false,
-                'message' => $e->getMessage()
-            ]);
-		}	
-    
-     	
-        
-                
-        
-        
-        
-        
+    private function saveSwadaya(callable $write)
+    {
+        $newFiles = [];
+        $debug = $this->db->db_debug;
+        $this->db->db_debug = false;
+        try {
+            if (!$this->db->trans_begin()) {
+                throw new RuntimeException('Gagal memulai transaksi Swadaya.');
+            }
+            $response = $write($newFiles);
+            if (!$this->db->trans_status() || !$this->db->trans_commit()) {
+                throw new RuntimeException('Gagal menyimpan transaksi Swadaya.');
+            }
+            return $response;
+        } catch (Throwable $e) {
+            $this->db->trans_rollback();
+            foreach ($newFiles as $path) {
+                if (is_file($path)) {
+                    unlink($path);
+                }
+            }
+            if (!($e instanceof DomainException)) {
+                log_message('error', $e->getMessage());
+            }
+            return ['success' => false, 'message' => $e instanceof DomainException
+                ? $e->getMessage() : 'Gagal menyimpan data Swadaya.'];
+        } finally {
+            $this->db->db_debug = $debug;
+        }
     }
 
 
@@ -388,68 +372,36 @@ class Swadaya extends CI_Controller {
             );
 
 
-			try {
-
-				$lama = $this->db
-				->where('id_detail ', $id)
-				->get('swadaya')
-				->row();
-
-				for($i=1;$i <=4; $i++) {
-					$field = 'fotobaru'.$i;
-
-					if(!empty($_FILES[$field]['name'])) {
-						$config['upload_path'] = './apigis/images/';
-						$config['allowed_types'] = 'jpg|jpeg|png|webp';
-						$config['encrypt_name'] = true;
-						$config['max_size'] = 5120;
-
-						$this->load->library("upload",$config);
-
-						if($this->upload->do_upload($field)) {
-							$path = FCPATH.'apigis/images/'.$lama->$field;
-							if (file_exists($path) && $lama->$field != 'noimage.jpeg') {
-								unlink($path);
-							}
-
-							$upload = $this->upload->data();
-							$data[$field] = $upload['file_name'];
-						} else {
-							echo json_encode([
-								'success' => false,
-								'message' => $this->upload->display_errors('', '')
-							]);
-							return;
-						}
-
-					}
-				}
-
-				$this->db->where('id_detail',$id);
-
-				$update = $this->db->update('swadaya',$data);
-
-				if($update) {
-					echo json_encode([
-						'success' => true,
-						'message' => 'Data berhasil diperbarui.'
-					]);
-				} else {
-					echo json_encode([
-								'success' => false,
-								'message' => 'gagal memperbarui data'
-							]);
-				}
-
-			}catch(Exception $e) {
-				echo json_encode([
-                'success' => false,
-                'message' => $e->getMessage()
-            ]);
-			}
-
-
-
+            $oldFiles = [];
+            $response = $this->saveSwadaya(function (&$newFiles) use ($id, $data, &$oldFiles) {
+                $row = $this->db->query('SELECT * FROM swadaya WHERE id_detail = ? FOR UPDATE', [$id])->row();
+                if (!$row) {
+                    throw new DomainException('Data Swadaya tidak ditemukan.');
+                }
+                for ($i = 1; $i <= 4; $i++) {
+                    $field = 'fotobaru' . $i;
+                    $photo = $this->uploadSwadayaPhoto($field, $newFiles);
+                    if ($photo !== '') {
+                        $data[$field] = $photo;
+                        $oldFiles[] = (string)$row->$field;
+                    }
+                }
+                if (!$this->db->where('id_detail', $id)->update('swadaya', $data)) {
+                    throw new RuntimeException('Gagal memperbarui detail Swadaya.');
+                }
+                return ['success' => true, 'message' => 'Data berhasil diperbarui.'];
+            });
+            if ($response['success']) {
+                foreach ($oldFiles as $file) {
+                    if ($file !== '' && $file === basename($file) && $file !== 'noimage.jpeg') {
+                        $path = FCPATH . 'apigis/images/' . $file;
+                        if (is_file($path)) {
+                            unlink($path);
+                        }
+                    }
+                }
+            }
+            echo json_encode($response);
     }
 
 

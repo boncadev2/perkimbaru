@@ -1,4 +1,4 @@
-<script src="https://maps.googleapis.com/maps/api/js"></script>  
+
 <link rel="stylesheet" href="https://code.jquery.com/ui/1.9.1/themes/base/jquery-ui.css" />
 <script src="https://code.jquery.com/ui/1.9.1/jquery-ui.js"></script>
 <style>
@@ -467,7 +467,7 @@ if($this->session->userdata('isLogin') != TRUE ) {
 
                     
                             </form> 
-                                    <button type="button" class="button-edit btn btn-sm btn-danger  pull-right mr-4 " id="btnEdit" value="0" >Edit</button>  
+                                    <?php if (cekAkses(($rumah[0]->status_pelayanan === 'Terlayani' ? 28 : 27), 'is_update')): ?><button type="button" class="button-edit btn btn-sm btn-danger  pull-right mr-4 " id="btnEdit" value="0" >Edit</button><?php endif; ?>  
                                    
                                     </div>
                                          

@@ -14,6 +14,7 @@ $modules = [
 		'desc' => 'Kelola data rumah umum, susun, khusus, tradisional, dan komersil.',
 		'icon' => 'la la-home',
 		'url' => base_url('dashboardDetail/perumahan'),
+		'menu' => 1,
 		'accent' => 'orange'
 	],
 	[
@@ -21,13 +22,15 @@ $modules = [
 		'desc' => 'Pantau kawasan kumuh, sanitasi, dan program permukiman.',
 		'icon' => 'la la-map-marked',
 		'url' => base_url('dashboardDetail/permukiman'),
+		'menu' => 1,
 		'accent' => 'teal'
 	],
 	[
 		'title' => 'PSU Permukiman',
 		'desc' => 'Delineasi kawasan, jaringan jalan permukiman, drainase & WebGIS.',
 		'icon' => 'la la-cube',
-		'url' => base_url('psu/peta'),
+		'url' => base_url('psu'),
+		'menu' => [44, 45, 46, 47, 48],
 		'accent' => 'cyan'
 	],
 	[
@@ -35,6 +38,7 @@ $modules = [
 		'desc' => 'Dokumen, rencana kerja, dan basis perencanaan PERKIM.',
 		'icon' => 'la la-clipboard-list',
 		'url' => base_url('PerencanaanPerkim'),
+		'menu' => 37,
 		'accent' => 'blue'
 	],
 	[
@@ -42,6 +46,7 @@ $modules = [
 		'desc' => 'Data proses perizinan dan administrasi perumahan.',
 		'icon' => 'la la-balance-scale',
 		'url' => base_url('Perizinan'),
+		'menu' => 40,
 		'accent' => 'green'
 	],
 	[
@@ -49,6 +54,7 @@ $modules = [
 		'desc' => 'Koordinasi kelompok kerja dan dokumen pendukung PKP.',
 		'icon' => 'la la-users',
 		'url' => base_url('Pokja'),
+		'menu' => 38,
 		'accent' => 'purple'
 	],
 	[
@@ -56,6 +62,7 @@ $modules = [
 		'desc' => 'Kelola berita, informasi publik, dan konten website.',
 		'icon' => 'la la-newspaper-o',
 		'url' => base_url('Publikasi'),
+		'menu' => 39,
 		'accent' => 'red'
 	],
 	[
@@ -63,6 +70,7 @@ $modules = [
 		'desc' => 'Repositori data, dokumen, dan arsip digital PERKIM.',
 		'icon' => 'la la-database',
 		'url' => base_url('BankData'),
+		'menu' => 41,
 		'accent' => 'slate'
 	],
 	[
@@ -70,9 +78,21 @@ $modules = [
 		'desc' => 'Data pendukung dan informasi tambahan lintas bidang.',
 		'icon' => 'la la-layer-group',
 		'url' => base_url('SerbaSerbi'),
+		'menu' => 42,
 		'accent' => 'amber'
 	]
 ];
+
+$dashboardLoggedIn = (bool)$this->session->userdata('isLogin');
+$dashboardUrl = static function ($menu, $url) use ($dashboardLoggedIn) {
+    if (cekAkses($menu, 'is_view')) {
+        return $url;
+    }
+    if ($dashboardLoggedIn) {
+        return null;
+    }
+    return in_array($menu, [37, 41], true) ? base_url('login') : $url;
+};
 
 $stats = [
 	['label' => 'Total Rumah', 'class' => 'jumlah', 'value' => '-', 'icon' => 'la la-city'],
@@ -510,12 +530,12 @@ $stats = [
 						<h1>Halo, <?=htmlspecialchars($namaUser, ENT_QUOTES, 'UTF-8')?>.</h1>
 						<p>Kelola data perumahan dan permukiman Kabupaten Kampar dari satu ruang kerja yang lebih ringkas, jelas, dan siap dipakai untuk pengambilan keputusan.</p>
 						<div class="hero-actions">
-							<a href="<?=base_url('dashboardDetail/perumahan')?>" class="btn btn-hero-primary">
+							<?php if ($shortcut = $dashboardUrl(1, base_url('dashboardDetail/perumahan'))): ?><a href="<?= html_escape($shortcut) ?>" class="btn btn-hero-primary">
 								<i class="la la-home mr-1"></i> Lihat Perumahan
-							</a>
-							<a href="<?=base_url('dashboardDetail/permukiman')?>" class="btn btn-hero-outline">
+							</a><?php endif; ?>
+							<?php if ($shortcut = $dashboardUrl(1, base_url('dashboardDetail/permukiman'))): ?><a href="<?= html_escape($shortcut) ?>" class="btn btn-hero-outline">
 								<i class="la la-map mr-1"></i> Lihat Permukiman
-							</a>
+							</a><?php endif; ?>
 						</div>
 					</div>
 					<div class="hero-panel">
@@ -554,7 +574,8 @@ $stats = [
 
 			<section class="module-grid" aria-label="Modul utama dashboard">
 				<?php foreach ($modules as $module): ?>
-					<a href="<?=$module['url']?>" class="module-card" data-accent="<?=$module['accent']?>">
+                    <?php $moduleUrl = $dashboardUrl($module['menu'], $module['url']); if ($moduleUrl === null) continue; ?>
+					<a href="<?= html_escape($moduleUrl) ?>" class="module-card" data-accent="<?=$module['accent']?>">
 						<div class="module-card-inner">
 							<div class="module-top">
 								<div class="module-icon"><i class="<?=$module['icon']?>"></i></div>
@@ -579,8 +600,8 @@ $stats = [
 				<div class="info-panel">
 					<h3>Akses Cepat</h3>
 					<p class="mb-3">Buka bank data untuk dokumen pendukung atau publikasi untuk memperbarui informasi website.</p>
-					<a href="<?=base_url('BankData')?>" class="btn btn-primary btn-block mb-2"><i class="la la-database mr-1"></i> Bank Data</a>
-					<a href="<?=base_url('Publikasi')?>" class="btn btn-outline-secondary btn-block"><i class="la la-newspaper-o mr-1"></i> Publikasi</a>
+					<?php if ($shortcut = $dashboardUrl(41, base_url('BankData'))): ?><a href="<?= html_escape($shortcut) ?>" class="btn btn-primary btn-block mb-2"><i class="la la-database mr-1"></i> Bank Data</a><?php endif; ?>
+					<?php if ($shortcut = $dashboardUrl(39, base_url('Publikasi'))): ?><a href="<?= html_escape($shortcut) ?>" class="btn btn-outline-secondary btn-block"><i class="la la-newspaper-o mr-1"></i> Publikasi</a><?php endif; ?>
 				</div>
 			</section>
 		</div>

@@ -626,7 +626,7 @@ $summaryCards = [
 
 <script>
 $(document).ready(() => {
-    const userRole = '<?= $this->session->userdata('role') ?>';
+    const canViewDetails = <?= cekAkses(2, 'is_view') ? 'true' : 'false' ?>;
     const numberFormatter = new Intl.NumberFormat('id-ID');
 
     function formatMetric(value) {
@@ -728,31 +728,31 @@ $(document).ready(() => {
     masterTable.columns.adjust();
 
     $(document).on('click', '.rlh', function() {
-        if (userRole === '1') {
+        if (canViewDetails) {
             window.location.href = '<?=base_url('masterData/showrlh/')?>1/' + $(this).attr('desa') + '/' + $(this).attr('kec');
         }
     });
 
     $(document).on('click', '.rtlh', function() {
-        if (userRole === '1') {
+        if (canViewDetails) {
             window.location.href = '<?=base_url('masterData/showrlh/')?>0/' + $(this).attr('desa') + '/' + $(this).attr('kec');
         }
     });
 
     $(document).on('click', '.rumahumum', function() {
-        if (userRole === '1') {
+        if (canViewDetails) {
             window.location.href = '<?=base_url('masterData/showRUmahUmum/')?>' + $(this).attr('desa') + '/' + $(this).attr('kec');
         }
     });
 
     $(document).on('click', '.pabung', function() {
-        if (userRole === '1') {
+        if (canViewDetails) {
             window.location.href = '<?=base_url('masterData/showRUmahTradisional/')?>pabung/' + $(this).attr('desa') + '/' + $(this).attr('kec');
         }
     });
 
     $(document).on('click', '.lontiok', function() {
-        if (userRole === '1') {
+        if (canViewDetails) {
             window.location.href = '<?=base_url('masterData/showRUmahTradisional/')?>lontiok/' + $(this).attr('desa') + '/' + $(this).attr('kec');
         }
     });

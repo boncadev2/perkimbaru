@@ -374,7 +374,7 @@
                                                                             title="Lihat Peta Delineasi">
                                                                         <i class="la la-eye"></i> Peta
                                                                     </button>
-                                                                <?php else: ?>
+                                                                <?php elseif (cekAkses(44, 'is_update')): ?>
                                                                     <button type="button" class="btn btn-sm btn-secondary btn-round btn-tambah-map-kec ml-1" 
                                                                             data-id-kec="<?= $kec->id_kec ?>"
                                                                             data-nama="<?= htmlspecialchars($kec->nama_kecamatan) ?>"
@@ -475,7 +475,7 @@
                                                                             data-nama="Desa <?= htmlspecialchars($desa->nama_desa) . ' (' . htmlspecialchars($desa->nama_kecamatan) . ')' ?>"
                                                                             data-nama-desa="<?= htmlspecialchars($desa->nama_desa) ?>"
                                                                             data-nama-kecamatan="<?= htmlspecialchars($desa->nama_kecamatan) ?>"
-                                                                            data-desa-id="<?= ($desa->id ?: $desa->id_desa) ?>"
+                                                                            data-desa-id="<?= $desa->id_desa ?>"
                                                                             data-type="Desa"
                                                                             data-poly='<?= htmlspecialchars($desa->polygon_coordinates ?: '') ?>'
                                                                             data-luas="<?= (float)$desa->luas_m2 ?>"
@@ -489,7 +489,7 @@
                                                                     </button>
                                                                 <?php endif; ?>
 
-                                                                <?php if (!$hasPoly): ?>
+                                                                <?php if (!$hasPoly && cekAkses(44, 'is_update')): ?>
                                                                     <button type="button" class="btn btn-sm btn-secondary btn-round btn-tambah-map-desa ml-1" 
                                                                             data-id="<?= $desa->id ?>"
                                                                             data-id-desa="<?= $desa->id_desa ?>"
@@ -952,7 +952,9 @@ $(document).ready(function() {
 
     // Tambahkan Button Tambah & Export di Samping Kolom Pencarian Kecamatan (1 Baris Sejajar)
     $('#tableKecamatan_filter').addClass('d-flex align-items-center justify-content-end flex-nowrap').removeClass('flex-wrap')
+        <?php if (cekAkses(44, 'is_create')): ?>
         .append('<button type="button" class="btn btn-info btn-round btn-sm shadow-sm" id="btnTambahKecGeneral" data-toggle="modal" data-target="#modalTambahKecamatan"><i class="la la-plus"></i> Tambah Kecamatan</button>')
+        <?php endif; ?>
         .append('<button type="button" class="btn btn-light btn-round btn-sm shadow-sm btn-open-export-modal font-weight-bold" data-target-type="kecamatan" title="Export Data Wilayah Kecamatan ke Excel"><i class="la la-download mr-1"></i> Export Data</button>');
 
     // Filter Dropdown Kecamatan & Tombol Tambah & Export di Samping Kolom Pencarian Desa
@@ -968,7 +970,9 @@ $(document).ready(function() {
                  optKecHtml +
                  '</select>' +
                  '</div>')
+        <?php if (cekAkses(44, 'is_create')): ?>
         .append('<button type="button" class="btn btn-info btn-round btn-sm ml-2 shadow-sm my-1" id="btnTambahDesaGeneral" data-toggle="modal" data-target="#modalTambahDesa"><i class="la la-plus"></i> Tambah Desa</button>')
+        <?php endif; ?>
         .append('<button type="button" class="btn btn-light btn-round btn-sm ml-2 shadow-sm my-1 btn-open-export-modal font-weight-bold" data-target-type="desa" title="Export Data Wilayah Desa ke Excel"><i class="la la-download mr-1"></i> Export Data</button>');
 
     // Fungsi Navigasi & Filter Desa Berdasarkan Kecamatan yang Dipilih
@@ -1081,7 +1085,7 @@ $(document).ready(function() {
     // Basemaps Helper
     function createBasemaps(mapInstance) {
         var osm = L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', { maxZoom: 19, attribution: '&copy; OpenStreetMap' });
-        var esriSat = L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}', { maxZoom: 18, attribution: 'Tiles &copy; Esri' }).addTo(mapInstance);
+        var esriSat = L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}', { maxNativeZoom: 19, maxZoom: 22, attribution: 'Tiles &copy; Esri' }).addTo(mapInstance);
         var cartoKey = <?= json_encode(defined('CARTO_API_KEY') ? CARTO_API_KEY : '') ?>;
         var cartoUrl = 'https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png' + (cartoKey ? '?key=' + encodeURIComponent(cartoKey) + '&api_key=' + encodeURIComponent(cartoKey) : '');
         var cartoLight = L.tileLayer(cartoUrl, { subdomains: 'abcd', maxZoom: 19, attribution: '&copy; CARTO' });
@@ -1342,12 +1346,12 @@ $(document).ready(function() {
             <?= json_encode((string)$k->id_kec) ?>: {
                 id_kec: <?= json_encode($k->id_kec) ?>,
                 nama: <?= json_encode($k->nama_kecamatan) ?>,
-                coords: <?= $k->polygon_coordinates ?>
+                coords: <?= json_encode(json_decode($k->polygon_coordinates, true), JSON_HEX_TAG) ?>
             },
             <?= json_encode(strtolower(trim($k->nama_kecamatan))) ?>: {
                 id_kec: <?= json_encode($k->id_kec) ?>,
                 nama: <?= json_encode($k->nama_kecamatan) ?>,
-                coords: <?= $k->polygon_coordinates ?>
+                coords: <?= json_encode(json_decode($k->polygon_coordinates, true), JSON_HEX_TAG) ?>
             },
         <?php endif; ?>
     <?php endforeach; ?>
@@ -1770,7 +1774,7 @@ $(document).ready(function() {
         });
 
         var esriSat = L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}', {
-            maxZoom: 18,
+            maxNativeZoom: 19, maxZoom: 22,
             attribution: 'Tiles &copy; Esri'
         }).addTo(previewMap);
 
@@ -1783,6 +1787,7 @@ $(document).ready(function() {
         });
 
         var baseMaps = {
+
             "Peta Standar (OSM)": osm,
             "Peta Satelit (Esri)": esriSat,
             "Peta Terang (Carto)": cartoLight
@@ -1950,7 +1955,7 @@ $(document).ready(function() {
     
 
             var actionHtml = '';
-            if (hasPoly) {
+            if (hasPoly && <?= cekAkses(44, 'is_update') ? 'true' : 'false' ?>) {
                 actionHtml += '<button type="button" class="btn btn-warning btn-sm btn-round text-white font-weight-bold mr-1 shadow-sm" id="btnEditMapFromPreview"><i class="la la-edit mr-1"></i> Edit Peta</button>';
             }
             actionHtml += '<a href="<?= base_url('psu/desa/') ?>' + desaId + '" class="btn btn-outline-primary btn-sm btn-round mr-1" target="_blank"><i class="la la-list"></i> Buka Inventarisasi Desa</a>';
@@ -1969,7 +1974,7 @@ $(document).ready(function() {
             $('#modalMapBadges').html('');
             
             var actionHtml = '';
-            if (hasPoly) {
+            if (hasPoly && <?= cekAkses(44, 'is_update') ? 'true' : 'false' ?>) {
                 actionHtml += '<button type="button" class="btn btn-warning btn-sm btn-round text-white font-weight-bold shadow-sm" id="btnEditMapFromPreview"><i class="la la-edit mr-1"></i> Edit Peta</button>';
             }
             $('#previewMapFooterAction').html(actionHtml);

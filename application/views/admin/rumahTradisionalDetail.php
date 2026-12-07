@@ -1,4 +1,4 @@
-<script src="https://maps.googleapis.com/maps/api/js"></script>  
+<?php $this->load->view('_partials/map_assets'); ?>
 
 <style>
 
@@ -467,7 +467,7 @@ if($this->session->userdata('isLogin') != TRUE ) {
                         </div>
                         
                     </div>   
-                     <?php if (cekAkses(9, 'is_update')) : ?>
+                     <?php if (cekAkses($rumah[0]->jenis === 'Lontiok' ? 11 : ($rumah[0]->jenis === 'Pabung 5' ? [12, 16] : 10), 'is_update')) : ?>
     
                                 <div class="action-area">
 
@@ -613,53 +613,14 @@ $(document).on("click",".clikphoto4",function(event){
 
 
 
-function loadMap(lat,lng,kategori,alamat,foto,desa,kec,editmap) {
-
-    let myStyles = [
-        {
-            featureType: "road",
-            elementType: "labels",
-            stylers: [
-                { visibility: "off" }
-            ]
-        }
-    ];
-    let mapOptions = {
-        center:new google.maps.LatLng(lat, lng),
-        mapTypeControl: false,
-        navigationControl: true,
-        scrollwheel: true,
-        zoom: 21,
-        streetViewControl: false,
-        // styles: myStyles,
-        mapTypeId: "hybrid"
-    }
-
-
-    var infowindow = new google.maps.InfoWindow();
-
-
-    let map = new google.maps.Map(document.getElementById("map"),mapOptions);
-        marker = new google.maps.Marker({
-        position: new google.maps.LatLng(lat, lng),
-        icon: new google.maps.MarkerImage("https://maps.google.com/mapfiles/ms/icons/orange-dot.png"),
-        map: map,
+function loadMap(lat, lng, kategori, alamat, foto, desa, kec, editmap) {
+    const point = PerkimMap.coordinates(lat, lng);
+    const map = PerkimMap.satellite('map', point, point ? 21 : 13);
+    PerkimMap.bindLocation(map, point, {
+        photo: foto ? <?= json_encode(base_url('apigis/images/')) ?> + encodeURIComponent(foto) : null,
+        labels: [kategori, alamat, [desa, kec].filter(Boolean).join(', ')],
+        editable: Number(editmap) === 1
     });
-
-    marker.addListener('click', function() {
-        infowindow.setContent("<div style='float:left'><img src='<?=base_url('apigis/images/').$rumah[0]->foto1?>'  width='54' height='54'></div><div style='float:right; padding: 10px; color:red;'><b>"+kategori+"</b><br/>"+alamat+"<br/>"+desa+","+kec+"</div>");
-        infowindow.open(map, marker);
-    });
-
-    if(editmap==1) {
-    google.maps.event.addListener(map, 'click', function(event) {
-    
-            placeMarker(map, event.latLng);
-
-        
-        });
-
-    }
 }
 
 function encodeImageFileAsURL(element) {
@@ -678,25 +639,7 @@ function encodeImageFileAsURL(element) {
 
 }
 
-function placeMarker(map, location) {
 
-    if( marker ){
-    // pindahkan marker
-    marker.setPosition(location);
-    } else {
-    // buat marker baru
-    marker = new google.maps.Marker({
-        position: location,
-        map: map
-    });
-    }
-
-    $('#lat').val(location.lat());
-    $('#lng').val(location.lng());
-
-    //ghaisan
-
-}  
 
 
 $("#btnCetak").click(function () {

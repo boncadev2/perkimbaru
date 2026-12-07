@@ -51,7 +51,7 @@ $(document).ready(()=>{
     var long;
 
 	//Datatable user
-     <?php if (cekAkses(17, 'is_create')) : ?>
+     <?php if (cekAkses(21, 'is_create')) : ?>
   
     var buttonsConfig = [
         {

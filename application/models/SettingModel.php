@@ -7,21 +7,19 @@ class settingModel extends CI_Model {
         $response = array();
 
         ## Read value
-        $draw = $postData['draw'];
-        $start = $postData['start'];
-        $rowperpage = $postData['length']; // Rows display per page
-        $columnIndex = $postData['order'][0]['column']; // Column index
-        $columnName = $postData['columns'][$columnIndex]['data']; // Column name
-        $columnSortOrder = $postData['order'][0]['dir']; // asc or desc
-        $searchValue = $postData['search']['value']; // Search value
+        $draw = (int)($postData['draw'] ?? 0);
+        $start = max(0, (int)($postData['start'] ?? 0));
+        $rowperpage = max(1, min(500, (int)($postData['length'] ?? 25)));
+        $columnIndex = (int)($postData['order'][0]['column'] ?? 0);
+        $sortable = ['username' => 'username', 'nama' => 'nama'];
+        $requested = $postData['columns'][$columnIndex]['data'] ?? '';
+        $columnName = is_string($requested) ? ($sortable[$requested] ?? 'username') : 'username';
+        $columnSortOrder = ($postData['order'][0]['dir'] ?? '') === 'desc' ? 'DESC' : 'ASC';
+        $searchValue = $postData['search']['value'] ?? '';
+        $searchValue = is_string($searchValue) ? trim($searchValue) : '';
 
         ## Search 
-        $searchQuery = "";
-        if($searchValue != ''){
-            $searchQuery = " (username like '%".$searchValue."%')";
 
-
-        }
 
 
         ## Total number of records without filtering
@@ -31,16 +29,18 @@ class settingModel extends CI_Model {
 
         ## Total number of record with filtering
         $this->db->select('count(*) as allcount');
-        if($searchQuery != '')
-        $this->db->where($searchQuery);
+        if ($searchValue !== '') {
+            $this->db->like('username', $searchValue);
+        }
         $records = $this->db->get('user LEFT JOIN employees ON (user.employee_id=employees.employee_id)')->result();
         $totalRecordwithFilter = $records[0]->allcount;
 
         
         ## Fetch records
         $this->db->select('*');
-        if($searchQuery != '')
-        $this->db->where($searchQuery);
+        if ($searchValue !== '') {
+            $this->db->like('username', $searchValue);
+        }
         $this->db->order_by($columnName, $columnSortOrder);
         $this->db->limit($rowperpage, $start);
         $records = $this->db->get('user LEFT JOIN employees ON (user.employee_id=employees.employee_id)')->result();

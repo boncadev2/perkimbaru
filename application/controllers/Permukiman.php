@@ -95,7 +95,7 @@ class Permukiman extends CI_Controller {
         // POST data
         $postData = $this->input->post();
         // Get data
-        $response = $this->permukimanModel->getperencanaan($postData);
+        $response = $this->permukimanModel->getperencanaan($postData, !$this->session->userdata('isLogin'));
         echo json_encode($response);	
 	}
 

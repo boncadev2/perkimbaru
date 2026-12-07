@@ -13,6 +13,11 @@ class RumahTerdampakBencana extends CI_Controller {
 
 	public function index()
 	{
+        if (!$this->session->userdata('isLogin')) {
+            $this->rekap();
+            return;
+        }
+
 		$userId=  $this->session->userdata('userid');
 		$data['user'] = $this->userModel->getDataSession($userId)->result();
 		$data['menus'] = $this->menuModel->getMenuByUser($userId);

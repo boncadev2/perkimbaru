@@ -10,7 +10,7 @@ $tableMap = [
     'susun'       => 'rumah_susun',
     'khusus'      => 'rumah_khusus',
     'komersil'    => 'rumah_komersil',
-    'bencana'     => 'rumah_bencana'
+    'bencana'     => 'mobile_rumah_bencana'
 ];
 
 $table = $tableMap[strtolower($jenis)] ?? 'rumah_umum';
@@ -39,5 +39,5 @@ try {
 
     sendJsonResponse('sukses', $result);
 } catch (Exception $e) {
-    sendJsonResponse('Gagal: ' . $e->getMessage(), []);
+    mobileServerError($e);
 }

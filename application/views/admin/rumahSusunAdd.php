@@ -1,4 +1,4 @@
-<script src="https://maps.googleapis.com/maps/api/js"></script>  
+<?php $this->load->view('_partials/map_assets'); ?>
 <link rel="stylesheet" href="https://code.jquery.com/ui/1.9.1/themes/base/jquery-ui.css" />
 <script src="https://code.jquery.com/ui/1.9.1/jquery-ui.js"></script>
 
@@ -371,56 +371,12 @@ function encodeImageFileAsURL(element) {
        
 }
 
-function initMap() {
-    var myLatlng = new google.maps.LatLng(0.34175354960496535, 101.02739911929599);
-    let myStyles = [
-            {
-                featureType: "road",
-                elementType: "labels",
-                stylers: [
-                    { visibility: "off" }
-                ]
-            }
-        ];
-
-    let mapOptions = {
-        center:myLatlng,
-        mapTypeControl: false,
-        navigationControl: true,
-        scrollwheel: true,
-        zoom: 13,
-        streetViewControl: false,
-        // styles: myStyles,
-        mapTypeId: "hybrid"
-    }
-    map = new google.maps.Map(document.getElementById("map"), mapOptions);
-
-    google.maps.event.addListener(map, 'click', function(event) {
-    
-        placeMarker(map, event.latLng);
-    });
-
-}
-
-function placeMarker(map, location) {
-
-    if( marker ){
-        // pindahkan marker
-        marker.setPosition(location);
-    } else {
-        // buat marker baru
-        marker = new google.maps.Marker({
-            position: location,
-            map: map
-        });
+    function initMap() {
+        const map = PerkimMap.satellite('map');
+        PerkimMap.bindLocation(map, null, { editable: true, longitude: 'lng' });
     }
 
-    $('#lat').val(location.lat());
-    $('#lng').val(location.lng());
 
-
-
-}  
 
 $(document).ready(()=>{
     

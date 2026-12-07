@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="id">
 <head>
+<?php $this->load->view('_partials/csrf'); ?>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Lupa Password</title>
@@ -82,10 +83,11 @@
 
           <form id="formUpdate">
           
-           <input type="hidden" name="email" value="<?= $email ?>">
+           <input type="hidden" name="user_id" value="<?= html_escape($userId) ?>">
+           <input type="hidden" name="token" value="<?= html_escape($token) ?>">
             <div class="mb-3 position-relative">
               <i class="bi bi-person-fill form-icon"></i>
-              <input type="text" class="form-control form-input" placeholder="Password Baru" id="password_baru" name="password_baru" required>
+              <input type="password" autocomplete="new-password" minlength="8" maxlength="72" class="form-control form-input" placeholder="Password Baru" id="password_baru" name="password_baru" required>
             </div>
 
 

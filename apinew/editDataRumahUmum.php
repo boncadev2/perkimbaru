@@ -4,11 +4,17 @@ require_once __DIR__ . '/config/response.php';
 require_once __DIR__ . '/config/upload.php';
 
 $id = $_POST['id'] ?? '';
-if (empty($id)) {
-    sendJsonResponse('ID data tidak valid', []);
+if (!is_scalar($id) || !ctype_digit((string)$id) || (int)$id <= 0) {
+    sendErrorResponse('ID data tidak valid', 422);
 }
 
 try {
+    $pdo->beginTransaction();
+    $existing = $pdo->prepare('SELECT id FROM rumah_umum WHERE id = ? FOR UPDATE');
+    $existing->execute([(int)$id]);
+    if (!$existing->fetchColumn()) {
+        sendErrorResponse('Data rumah tidak ditemukan', 404);
+    }
     $p1 = handleUploadPhoto('photo1', 'umum1');
     $p2 = handleUploadPhoto('photo2', 'umum2');
     $p3 = handleUploadPhoto('photo3', 'umum3');
@@ -81,7 +87,8 @@ try {
     $stmt = $pdo->prepare($sql);
     $stmt->execute($params);
 
+    $pdo->commit();
     sendJsonResponse('sukses', []);
 } catch (Exception $e) {
-    sendJsonResponse('Gagal edit: ' . $e->getMessage(), []);
+    mobileServerError($e);
 }

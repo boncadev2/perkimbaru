@@ -1,4 +1,4 @@
-<script src="https://maps.google.com/maps/api/js?key=AIzaSyBNU9R4FrEkrR1RfeGZ3tHHMA36ABYyVTI"></script>
+
 <script src="https://code.highcharts.com/highcharts.js"></script>
 <script src="https://code.highcharts.com/modules/exporting.js"></script>
 <script src="https://code.highcharts.com/modules/accessibility.js"></script>
@@ -63,8 +63,8 @@
 	.card {
 		border-radius: 2%;
 	}
-	
-	
+
+
 
 
 </style>
@@ -72,7 +72,7 @@
 
 			<div class="main-panel" style="background-image: url('<?=base_url('assets/img/bgrahman.jpeg')?>');background-size: 100% 100%; background-repeat: no-repeat;mix-blend-mode: multiply;">
 				<div class="content" >
-				    
+
 				    <!--<img src="<?=base_url('assets/img/home.png')?>" alt="Forest" width="170" height="100">-->
 					<div class="container-fluid">
 						<h4 class="page-title text-white">Dashboard</h4>
@@ -321,7 +321,7 @@ $(document).ready(()=>{
 				$(".rusus").html(data.khusus+" unit");
 				$(".tradisional").html(data.tradisional+" unit");
 				$(".jumlah").html(data.jumlah+" unit");
-				
+
 				//lainya
 				$(".rlh").html(data.rlh+" unit");
 				$(".rtlh").html(data.rtlh+" unit");

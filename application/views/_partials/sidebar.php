@@ -303,6 +303,11 @@
         <?php 
         if($this->session->userdata('isLogin') == TRUE ) {  
             $uri = trim(uri_string(), '/');
+            if (!isset($menus)) {
+                $CI =& get_instance();
+                $CI->load->model('menuModel');
+                $menus = $CI->menuModel->getMenuByUser($CI->session->userdata('userid'));
+            }
 
             function isMenuActive($menu, $currentUrl) {
 				$menuUrl = trim($menu->url, '/');
@@ -389,14 +394,14 @@
 
             // --- LOGIKA DETEKSI MENU AKTIF (GUEST) ---
             // Parent Menu
-            $is_perumahan  = (strpos($uri, 'rumahTradisional') !== false || strpos($uri, 'rumahKomersil') !== false || strpos($uri, 'swadaya') !== false || strpos($uri, 'rumahSusun') !== false || strpos($uri, 'RumahTerdampakBencana') !== false);
+            $is_perumahan  = (stripos($uri, 'rumahTradisional') !== false || stripos($uri, 'rumahKomersil') !== false || strpos($uri, 'swadaya') !== false || stripos($uri, 'rumahSusun') !== false || stripos($uri, 'RumahTerdampakBencana') !== false);
             $is_permukiman = (strpos($uri, 'permukiman') !== false);
 
             // Sub Menu Perumahan
-            $is_tradisional = (strpos($uri, 'rumahTradisional') !== false);
-            $is_komersil    = (strpos($uri, 'rumahKomersil') !== false);
+            $is_tradisional = (stripos($uri, 'rumahTradisional') !== false);
+            $is_komersil    = (stripos($uri, 'rumahKomersil') !== false);
             $is_swadaya     = (strpos($uri, 'swadaya') !== false);
-            $is_bencana     = (strpos($uri, 'RumahTerdampakBencana') !== false);
+            $is_bencana     = (stripos($uri, 'RumahTerdampakBencana') !== false);
 
             // Sub Menu Permukiman
             $is_kumuh    = (strpos($uri, 'permukiman/perencanaan') !== false || strpos($uri, 'permukiman/penanganan') !== false);
@@ -404,14 +409,14 @@
             $is_psu      = (strpos($uri, 'psu') !== false);
         ?>
             <ul class="nav">
-                <li class="nav-item <?= ($uri == '') ? 'active' : '' ?>">
+                <li class="nav-item <?= (strtolower($uri) === '') ? 'active' : '' ?>">
                     <a href="<?=base_url()?>">
                         <i class="la la-dashboard"></i>
                         <span style="font-weight:normal" class="text-white">Dashboard</span>
                     </a>
                 </li>
                 
-                <li class="nav-item <?= ($uri == 'masterData') ? 'active' : '' ?>">
+                <li class="nav-item <?= (strtolower($uri) === 'masterdata') ? 'active' : '' ?>">
                     <a href="<?=base_url('masterData')?>">
                         <i class="la la-desktop"></i>
                         <span style="font-weight:normal" class="text-white">Master Data</span>
@@ -435,19 +440,19 @@
                                 <div class="collapse <?= $is_tradisional ? 'show' : '' ?>" id="rumahtradisioanl">
                                     
                                     <ul class="nav nav-collapse level-2">
-                                        <li class="nav-item <?= ($uri == 'rumahTradisional') ? 'active' : '' ?>">
+                                        <li class="nav-item <?= (strtolower($uri) === 'rumahtradisional') ? 'active' : '' ?>">
                                             <a href="<?=base_url('rumahTradisional')?>">
                                                 <i class="la la-angle-right"></i>
                                                 <span style="font-weight:normal" class="text-white">Rekap Tradisional</span>
                                             </a>
                                         </li>
-                                        <li class="nav-item <?= ($uri == 'rumahTradisional/rumahLontiok') ? 'active' : '' ?>">
+                                        <li class="nav-item <?= (strtolower($uri) === 'rumahtradisional/rumahlontiok') ? 'active' : '' ?>">
                                             <a href="<?=base_url('rumahTradisional/rumahLontiok')?>">
                                                 <i class="la la-angle-right"></i>
                                                 <span style="font-weight:normal" class="text-white">Uma Lontiok</span>
                                             </a>
                                         </li>
-                                        <li class="nav-item <?= ($uri == 'rumahTradisional/rumahpabung') ? 'active' : '' ?>">
+                                        <li class="nav-item <?= (strtolower($uri) === 'rumahtradisional/rumahpabung') ? 'active' : '' ?>">
                                             <a href="<?=base_url('rumahTradisional/rumahpabung')?>">
                                                 <i class="la la-angle-right"></i>
                                                 <span style="font-weight:normal" class="text-white">Uma Pabung 5</span>
@@ -464,13 +469,13 @@
                                 </a>
                                 <div class="collapse <?= $is_komersil ? 'show' : '' ?>" id="komersil">
                                     <ul class="nav nav-collapse level-2">
-                                        <li class="nav-item <?= ($uri == 'rumahKomersil/rekap') ? 'active' : '' ?>">
+                                        <li class="nav-item <?= (strtolower($uri) === 'rumahkomersil/rekap') ? 'active' : '' ?>">
                                             <a href="<?=base_url('rumahKomersil/rekap')?>">
                                                 <i class="la la-angle-right"></i>
                                                 <span style="font-weight:normal" class="text-white">Rekap</span>
                                             </a>
                                         </li>
-                                        <li class="nav-item <?= ($uri == 'rumahKomersil') ? 'active' : '' ?>">
+                                        <li class="nav-item <?= (strtolower($uri) === 'rumahkomersil') ? 'active' : '' ?>">
                                             <a href="<?=base_url('rumahKomersil')?>">
                                                 <i class="la la-angle-right"></i>
                                                 <span style="font-weight:normal" class="text-white">Rincian</span>
@@ -487,13 +492,13 @@
                                 </a>
                                 <div class="collapse <?= $is_swadaya ? 'show' : '' ?>" id="rumahswadaya">
                                     <ul class="nav nav-collapse level-2">
-                                        <li class="nav-item <?= ($uri == 'swadaya') ? 'active' : '' ?>">
+                                        <li class="nav-item <?= (strtolower($uri) === 'swadaya') ? 'active' : '' ?>">
                                             <a href="<?=base_url('swadaya')?>">
                                                 <i class="la la-angle-right"></i>
                                                 <span style="font-weight:normal" class="text-white">Rekap Data</span>
                                             </a>
                                         </li>
-                                        <li class="nav-item <?= ($uri == 'swadaya/rtlh') ? 'active' : '' ?>">
+                                        <li class="nav-item <?= (strtolower($uri) === 'swadaya/rtlh') ? 'active' : '' ?>">
                                             <a href="<?=base_url('swadaya/rtlh')?>">
                                                 <i class="la la-angle-right"></i>
                                                 <span style="font-weight:normal" class="text-white">RTLH</span>
@@ -503,7 +508,7 @@
                                 </div>
                             </li>
 
-                            <li class="nav-item <?= ($uri == 'rumahSusun') ? 'active' : '' ?>">
+                            <li class="nav-item <?= (strtolower($uri) === 'rumahsusun') ? 'active' : '' ?>">
                                 <a href="<?=base_url('rumahSusun')?>">
                                     <i class="la la-clipboard"></i>
                                     <span style="font-weight:normal" class="text-white">Rumah Susun</span>
@@ -517,13 +522,13 @@
                                 </a>
                                 <div class="collapse <?= $is_bencana ? 'show' : '' ?>" id="bencana">
                                     <ul class="nav nav-collapse level-2">
-                                        <li class="nav-item <?= ($uri == 'RumahTerdampakBencana/rekap') ? 'active' : '' ?>">
+                                        <li class="nav-item <?= (strtolower($uri) === 'rumahterdampakbencana/rekap') ? 'active' : '' ?>">
                                             <a href="<?=base_url('RumahTerdampakBencana/rekap')?>">
                                                 <i class="la la-angle-right"></i>
                                                 <span style="font-weight:normal" class="text-white">Rekap Data Rutena</span>
                                             </a>
                                         </li>
-                                        <li class="nav-item <?= ($uri == 'RumahTerdampakBencana') ? 'active' : '' ?>">
+                                        <li class="nav-item <?= (strtolower($uri) === 'rumahterdampakbencana') ? 'active' : '' ?>">
                                             <a href="<?=base_url('RumahTerdampakBencana')?>">
                                                 <i class="la la-angle-right"></i>
                                                 <span style="font-weight:normal" class="text-white">Inventarisasi Ruten</span>
@@ -551,13 +556,13 @@
                                 </a>
                                 <div class="collapse <?= $is_kumuh ? 'show' : '' ?>" id="kumuh">
                                     <ul class="nav nav-collapse level-2">
-                                        <li class="nav-item <?= ($uri == 'permukiman/perencanaan') ? 'active' : '' ?>">
+                                        <li class="nav-item <?= (strtolower($uri) === 'permukiman/perencanaan') ? 'active' : '' ?>">
                                             <a href="<?=base_url('permukiman/perencanaan')?>">
                                                 <i class="la la-angle-right"></i>
                                                 <span style="font-weight:normal" class="text-white">Perencanaan</span>
                                             </a>
                                         </li>
-                                        <li class="nav-item <?= ($uri == 'permukiman/penanganan') ? 'active' : '' ?>">
+                                        <li class="nav-item <?= (strtolower($uri) === 'permukiman/penanganan') ? 'active' : '' ?>">
                                             <a href="<?=base_url('permukiman/penanganan')?>">
                                                 <i class="la la-angle-right"></i>
                                                 <span style="font-weight:normal" class="text-white">Penanganan</span>
@@ -567,7 +572,7 @@
                                 </div>
                             </li>
 
-                            <li class="nav-item <?= ($uri == 'permukiman/pisew') ? 'active' : '' ?>">
+                            <li class="nav-item <?= (strtolower($uri) === 'permukiman/pisew') ? 'active' : '' ?>">
                                 <a href="<?=base_url('permukiman/pisew')?>">
                                     <i class="la la-clone"></i>
                                     <span style="font-weight:normal" class="text-white">PISEW</span>
@@ -581,7 +586,7 @@
                                 </a>
                                 <div class="collapse <?= $is_sanitasi ? 'show' : '' ?>" id="sanitasi">
                                     <ul class="nav nav-collapse level-2">
-                                        <li class="nav-item <?= ($uri == 'permukiman/sanitasicapain') ? 'active' : '' ?>">
+                                        <li class="nav-item <?= (strtolower($uri) === 'permukiman/sanitasicapain') ? 'active' : '' ?>">
                                             <a href="<?=base_url('permukiman/sanitasicapain')?>">
                                                 <i class="la la-angle-right"></i>
                                                 <span style="font-weight:normal" class="text-white">Capaian</span>
@@ -601,31 +606,7 @@
                     </a>
                     <div class="collapse <?= $is_psu ? 'show' : '' ?>" id="psuMenu">
                         <ul class="nav nav-collapse level-1" style="margin: 2px 0 4px 10px;">
-                            <li class="nav-item <?= ($uri == 'psu/wilayah') ? 'active' : '' ?>">
-                                <a href="<?=base_url('psu/wilayah')?>" style="min-height: 32px; padding: 5px 8px; font-size: 11.5px;">
-                                    <i class="la la-map-marked" style="font-size: 13px;"></i>
-                                    <span style="font-weight:normal" class="text-white">Delineasi Wilayah</span>
-                                </a>
-                            </li>
-                            <li class="nav-item <?= ($uri == 'psu/jalan') ? 'active' : '' ?>">
-                                <a href="<?=base_url('psu/jalan')?>" style="min-height: 32px; padding: 5px 8px; font-size: 11.5px;">
-                                    <i class="la la-road" style="font-size: 13px;"></i>
-                                    <span style="font-weight:normal" class="text-white">Sarana Jalan</span>
-                                </a>
-                            </li>
-                            <li class="nav-item <?= ($uri == 'psu/drainase') ? 'active' : '' ?>">
-                                <a href="<?=base_url('psu/drainase')?>" style="min-height: 32px; padding: 5px 8px; font-size: 11.5px;">
-                                    <i class="la la-tint" style="font-size: 13px;"></i>
-                                    <span style="font-weight:normal" class="text-white">Sarana Drainase</span>
-                                </a>
-                            </li>
-                            <li class="nav-item <?= ($uri == 'psu/paket') ? 'active' : '' ?>">
-                                <a href="<?=base_url('psu/paket')?>" style="min-height: 32px; padding: 5px 8px; font-size: 11.5px;">
-                                    <i class="la la-cubes" style="font-size: 13px;"></i>
-                                    <span style="font-weight:normal" class="text-white">Rekap Kegiatan</span>
-                                </a>
-                            </li>
-                            <li class="nav-item <?= ($uri == 'psu/peta') ? 'active' : '' ?>">
+                            <li class="nav-item <?= (strtolower($uri) === 'psu/peta') ? 'active' : '' ?>">
                                 <a href="<?=base_url('psu/peta')?>" style="min-height: 32px; padding: 5px 8px; font-size: 11.5px;">
                                     <i class="la la-globe" style="font-size: 13px;"></i>
                                     <span style="font-weight:normal" class="text-white">Peta GIS PSU</span>
@@ -635,28 +616,28 @@
                     </div>
                 </li>
 
-                <li class="nav-item <?= ($uri == 'Pokja') ? 'active' : '' ?>">
+                <li class="nav-item <?= (strtolower($uri) === 'pokja') ? 'active' : '' ?>">
                     <a href="<?=base_url('Pokja')?>">
                         <i class="la la-file-image-o"></i>
                         <span style="font-weight:normal" class="text-white">Pokja PKP</span>
                     </a>
                 </li>
             
-                <li class="nav-item <?= ($uri == 'Publikasi') ? 'active' : '' ?>">
+                <li class="nav-item <?= (strtolower($uri) === 'publikasi') ? 'active' : '' ?>">
                     <a href="<?=base_url('Publikasi')?>">
                         <i class="la la-film"></i>
                         <span style="font-weight:normal" class="text-white">Publikasi</span>
                     </a>
                 </li>
             
-                <li class="nav-item <?= ($uri == 'Perizinan') ? 'active' : '' ?>">
+                <li class="nav-item <?= (strtolower($uri) === 'perizinan') ? 'active' : '' ?>">
                     <a href="<?=base_url('Perizinan')?>">
                         <i class="la la-legal"></i>
                         <span style="font-weight:normal" class="text-white">Perizinan Perumahan</span>
                     </a>
                 </li>
                 
-                <li class="nav-item <?= ($uri == 'SerbaSerbi') ? 'active' : '' ?>">
+                <li class="nav-item <?= (strtolower($uri) === 'serbaserbi') ? 'active' : '' ?>">
                     <a href="<?=base_url('SerbaSerbi')?>">
                         <i class="la la-delicious"></i>
                         <span style="font-weight:normal" class="text-white">Serba Serbi</span>

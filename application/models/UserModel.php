@@ -2,33 +2,50 @@
 class userModel extends CI_Model {
     
     
-    //lupa password
-    public function get_user_by_email($email) {
-        return $this->db->get_where('user', ['email' => $email])->row();
-    }
-    
-    public function save_token($email, $token) {
-        $this->db->where('email', $email);
-        $this->db->update('user', ['reset_token' => $token]);
-    }
-    
-   public function get_user_by_token($email, $token) {
-        return $this->db->get_where('user', ['email' => $email, 'reset_token' => $token])->row();
-    }
-    
-    
-    public function update_password($email, $password) {
-        $this->db->where('email', $email);
-        return $this->db->update('user', [
-            'password' => $password,
-            'reset_token' => null
-        ]);
+    public function getResetAccount($email)
+    {
+        $rows = $this->db->select('user_id, email')->where('email', $email)
+            ->where('is_active', 1)->limit(2)->get('user')->result();
+        return count($rows) === 1 ? $rows[0] : null;
     }
 
-    
+    public function saveResetToken($userId, $token)
+    {
+        $reset = (time() + 1800) . ':' . hash('sha256', $token);
+        return $this->db->where('user_id', $userId)->where('is_active', 1)
+            ->update('user', ['reset_token' => $reset]);
+    }
+
+    public function getValidResetToken($userId, $token)
+    {
+        if (!is_string($userId) || !preg_match('/^[1-9][0-9]{0,9}$/D', $userId)
+            || !is_string($token) || !preg_match('/^[0-9a-f]{64}$/D', $token)) {
+            return null;
+        }
+        $user = $this->db->select('reset_token')->where('user_id', $userId)
+            ->where('is_active', 1)->get('user')->row();
+        $stored = $user->reset_token ?? '';
+        if (!preg_match('/^(\d+):([0-9a-f]{64})$/D', $stored, $parts)
+            || (int)$parts[1] <= time() || !hash_equals($parts[2], hash('sha256', $token))) {
+            return null;
+        }
+        return $stored;
+    }
+
+    public function resetPassword($userId, $token, $password)
+    {
+        $stored = $this->getValidResetToken($userId, $token);
+        if (!$stored) {
+            return false;
+        }
+        return $this->db->where('user_id', $userId)->where('is_active', 1)
+            ->where('reset_token', $stored)
+            ->update('user', ['password' => password_hash($password, PASSWORD_DEFAULT), 'reset_token' => ''])
+            && $this->db->affected_rows() === 1;
+    }
 
     function auth($username,$password) {
-        $query=$this->db->query("SELECT * FROM user WHERE username='$username' AND password='$password'");
+        $query=$this->db->query("SELECT * FROM user WHERE username=? AND password=?", [$username, $password]);
         return $query->row_array();
             
     }
@@ -67,7 +84,7 @@ class userModel extends CI_Model {
     }
 
     function getDataSession($userId) {
-        $query=$this->db->query("SELECT * FROM user WHERE user_id='$userId'");
+        $query=$this->db->query("SELECT * FROM user WHERE user_id=?", [$userId]);
         return $query;
     }
 
@@ -76,21 +93,19 @@ class userModel extends CI_Model {
         $response = array();
 
         ## Read value
-        $draw = $postData['draw'];
-        $start = $postData['start'];
-        $rowperpage = $postData['length']; // Rows display per page
-        $columnIndex = $postData['order'][0]['column']; // Column index
-        $columnName = $postData['columns'][$columnIndex]['data']; // Column name
-        $columnSortOrder = $postData['order'][0]['dir']; // asc or desc
-        $searchValue = $postData['search']['value']; // Search value
+        $draw = (int)($postData['draw'] ?? 0);
+        $start = max(0, (int)($postData['start'] ?? 0));
+        $rowperpage = max(1, min(500, (int)($postData['length'] ?? 25)));
+        $columnIndex = (int)($postData['order'][0]['column'] ?? 0);
+        $sortable = ['username' => 'u.username', 'nama' => 'u.nama'];
+        $requested = $postData['columns'][$columnIndex]['data'] ?? '';
+        $columnName = is_string($requested) ? ($sortable[$requested] ?? 'u.username') : 'u.username';
+        $columnSortOrder = ($postData['order'][0]['dir'] ?? '') === 'desc' ? 'DESC' : 'ASC';
+        $searchValue = $postData['search']['value'] ?? '';
+        $searchValue = is_string($searchValue) ? trim($searchValue) : '';
 
         ## Search 
-        $searchQuery = "";
-        if($searchValue != ''){
-            $searchQuery = " (username like '%".$searchValue."%')";
 
-
-        }
 
 
         ## Total number of records without filtering
@@ -103,8 +118,8 @@ class userModel extends CI_Model {
         $this->db->select('COUNT(*) as allcount');
         $this->db->where('user_id !=', 1);
 
-        if ($searchQuery != '') {
-            $this->db->where($searchQuery);
+        if ($searchValue !== '') {
+            $this->db->like('username', $searchValue);
         }
 
         $records = $this->db->get('user')->result();
@@ -120,8 +135,8 @@ class userModel extends CI_Model {
         $this->db->join('user_roles ur', 'ur.user_id = u.user_id', 'left');
         $this->db->where('u.user_id !=', 1);
         
-        if ($searchQuery != '') {
-            $this->db->where($searchQuery);
+        if ($searchValue !== '') {
+            $this->db->like('u.username', $searchValue);
         }
         
         $this->db->group_by('u.user_id');
@@ -151,7 +166,7 @@ class userModel extends CI_Model {
                             </a>
                             <a class="btn btn-outline-secondary btn-xs deletUser" id="'.$record->user_id.'" title="delete" name="'.$record->is_active.'">'.
                                 ($record->is_active == 1 
-                                      ? '<i class="la la-check text-success"></i>' 
+                                      ? '<i class="la la-check text-success"></i>'
                                       : '<i class="la la-ban text-danger"></i>'
                                   ) .
                             '</a>'
@@ -213,15 +228,15 @@ class userModel extends CI_Model {
 
     function getUserProfil($userid) {
       $query=$this->db->query("
-        SELECT user.nama as nama_user, rumah.user_id,kategori,username,role,nama_kecamatan,nama_desa,alamat,rumah.nama,date_create,verif FROM rumah,user,kecamatan,desa WHERE user.user_id=rumah.user_id AND rumah.id_kec=kecamatan.id_kec AND rumah.id_desa=desa.id_desa AND rumah.user_id='$userid'   
+        SELECT user.nama as nama_user, rumah.user_id,kategori,username,nama_kecamatan,nama_desa,alamat,rumah.nama,date_create,verif FROM rumah,user,kecamatan,desa WHERE user.user_id=rumah.user_id AND rumah.id_kec=kecamatan.id_kec AND rumah.id_desa=desa.id_desa AND rumah.user_id=?
         UNION ALL
-        SELECT user.nama as nama_user, tradisional.user_id,kategori,username,role,nama_kecamatan,nama_desa,alamat,tradisional.nama,date_create,verif FROM tradisional,user,kecamatan,desa WHERE user.user_id=tradisional.user_id AND tradisional.id_kec=kecamatan.id_kec AND tradisional.id_desa=desa.id_desa AND tradisional.user_id='$userid' 
+        SELECT user.nama as nama_user, tradisional.user_id,kategori,username,nama_kecamatan,nama_desa,alamat,tradisional.nama,date_create,verif FROM tradisional,user,kecamatan,desa WHERE user.user_id=tradisional.user_id AND tradisional.id_kec=kecamatan.id_kec AND tradisional.id_desa=desa.id_desa AND tradisional.user_id=?
         UNION ALL
-        SELECT user.nama as nama_user, susun.user_id,kategori,username,role,nama_kecamatan,nama_desa,alamat,susun.nama_lembaga as nama,date_create,verif FROM susun,user,kecamatan,desa WHERE user.user_id=susun.user_id AND susun.id_kec=kecamatan.id_kec AND susun.id_desa=desa.id_desa AND susun.user_id='$userid' 
+        SELECT user.nama as nama_user, susun.user_id,kategori,username,nama_kecamatan,nama_desa,alamat,susun.nama_lembaga as nama,date_create,verif FROM susun,user,kecamatan,desa WHERE user.user_id=susun.user_id AND susun.id_kec=kecamatan.id_kec AND susun.id_desa=desa.id_desa AND susun.user_id=?
         UNION ALL
-        SELECT user.nama as nama_user, khusus.user_id,kategori,username,role,nama_kecamatan,nama_desa,alamat,khusus.nama,date_create,verif FROM khusus,user,kecamatan,desa WHERE user.user_id=khusus.user_id AND khusus.id_kec=kecamatan.id_kec AND khusus.id_desa=desa.id_desa AND khusus.user_id='$userid' 
+        SELECT user.nama as nama_user, khusus.user_id,kategori,username,nama_kecamatan,nama_desa,alamat,khusus.nama,date_create,verif FROM khusus,user,kecamatan,desa WHERE user.user_id=khusus.user_id AND khusus.id_kec=kecamatan.id_kec AND khusus.id_desa=desa.id_desa AND khusus.user_id=?
         UNION ALL
-        SELECT user.nama as nama_user, komersil.user_id,kategori,username,role,nama_kecamatan,nama_desa,alamat,komersil.nama_perumahan as nama,date_create,verif FROM komersil,user,kecamatan,desa WHERE user.user_id=komersil.user_id AND komersil.id_kec=kecamatan.id_kec AND komersil.id_desa=desa.id_desa AND komersil.user_id='$userid'"  );
+        SELECT user.nama as nama_user, komersil.user_id,kategori,username,nama_kecamatan,nama_desa,alamat,komersil.nama_perumahan as nama,date_create,verif FROM komersil,user,kecamatan,desa WHERE user.user_id=komersil.user_id AND komersil.id_kec=kecamatan.id_kec AND komersil.id_desa=desa.id_desa AND komersil.user_id=?", [$userid, $userid, $userid, $userid, $userid]);
             return $query;  
         
     }
@@ -234,28 +249,28 @@ class userModel extends CI_Model {
         if($tanggalAwal==null) {
             
         $query=$this->db->query("
-        SELECT user.nama as nama_user, rumah.user_id,kategori,username,role,nama_kecamatan,nama_desa,alamat,rumah.nama,date_create FROM rumah,user,kecamatan,desa WHERE user.user_id=rumah.user_id AND rumah.id_kec=kecamatan.id_kec AND rumah.id_desa=desa.id_desa AND rumah.user_id='$userid'  AND rumah.id_desa='$desa' 
+        SELECT user.nama as nama_user, rumah.user_id,kategori,username,nama_kecamatan,nama_desa,alamat,rumah.nama,date_create FROM rumah,user,kecamatan,desa WHERE user.user_id=rumah.user_id AND rumah.id_kec=kecamatan.id_kec AND rumah.id_desa=desa.id_desa AND rumah.user_id=?  AND rumah.id_desa=?
         UNION ALL
-        SELECT user.nama as nama_user, tradisional.user_id,kategori,username,role,nama_kecamatan,nama_desa,alamat,tradisional.nama,date_create FROM tradisional,user,kecamatan,desa WHERE user.user_id=tradisional.user_id AND tradisional.id_kec=kecamatan.id_kec AND tradisional.id_desa=desa.id_desa AND tradisional.user_id='$userid' AND tradisional.id_desa='$desa' 
+        SELECT user.nama as nama_user, tradisional.user_id,kategori,username,nama_kecamatan,nama_desa,alamat,tradisional.nama,date_create FROM tradisional,user,kecamatan,desa WHERE user.user_id=tradisional.user_id AND tradisional.id_kec=kecamatan.id_kec AND tradisional.id_desa=desa.id_desa AND tradisional.user_id=? AND tradisional.id_desa=?
         UNION ALL
-        SELECT user.nama as nama_user, susun.user_id,kategori,username,role,nama_kecamatan,nama_desa,alamat,susun.nama_lembaga as nama,date_create FROM susun,user,kecamatan,desa WHERE user.user_id=susun.user_id AND susun.id_kec=kecamatan.id_kec AND susun.id_desa=desa.id_desa AND susun.user_id='$userid' AND susun.id_desa='$desa' 
+        SELECT user.nama as nama_user, susun.user_id,kategori,username,nama_kecamatan,nama_desa,alamat,susun.nama_lembaga as nama,date_create FROM susun,user,kecamatan,desa WHERE user.user_id=susun.user_id AND susun.id_kec=kecamatan.id_kec AND susun.id_desa=desa.id_desa AND susun.user_id=? AND susun.id_desa=?
         UNION ALL
-        SELECT user.nama as nama_user, khusus.user_id,kategori,username,role,nama_kecamatan,nama_desa,alamat,khusus.nama,date_create FROM khusus,user,kecamatan,desa WHERE user.user_id=khusus.user_id AND khusus.id_kec=kecamatan.id_kec AND khusus.id_desa=desa.id_desa AND khusus.user_id='$userid' AND khusus.id_desa='$desa' 
+        SELECT user.nama as nama_user, khusus.user_id,kategori,username,nama_kecamatan,nama_desa,alamat,khusus.nama,date_create FROM khusus,user,kecamatan,desa WHERE user.user_id=khusus.user_id AND khusus.id_kec=kecamatan.id_kec AND khusus.id_desa=desa.id_desa AND khusus.user_id=? AND khusus.id_desa=?
         UNION ALL
-        SELECT user.nama as nama_user, komersil.user_id,kategori,username,role,nama_kecamatan,nama_desa,alamat,komersil.nama_perumahan as nama,date_create FROM komersil,user,kecamatan,desa WHERE user.user_id=komersil.user_id AND komersil.id_kec=kecamatan.id_kec AND komersil.id_desa=desa.id_desa AND komersil.user_id='$userid' AND komersil.id_desa='$desa'"  );
+        SELECT user.nama as nama_user, komersil.user_id,kategori,username,nama_kecamatan,nama_desa,alamat,komersil.nama_perumahan as nama,date_create FROM komersil,user,kecamatan,desa WHERE user.user_id=komersil.user_id AND komersil.id_kec=kecamatan.id_kec AND komersil.id_desa=desa.id_desa AND komersil.user_id=? AND komersil.id_desa=?", [$userid, $desa, $userid, $desa, $userid, $desa, $userid, $desa, $userid, $desa]);
             return $query;
         } else {
             
         $query=$this->db->query("
-        SELECT id,verif, user.nama as nama_user, rumah.user_id,kategori,username,role,nama_kecamatan,nama_desa,alamat,rumah.nama,date_create FROM rumah,user,kecamatan,desa WHERE user.user_id=rumah.user_id AND rumah.id_kec=kecamatan.id_kec AND rumah.id_desa=desa.id_desa AND rumah.user_id='$userid' AND rumah.id_desa='$desa'  AND DATE(date_create) BETWEEN '$tanggalAwal' AND '$tanggalAkhir'
+        SELECT id,verif, user.nama as nama_user, rumah.user_id,kategori,username,nama_kecamatan,nama_desa,alamat,rumah.nama,date_create FROM rumah,user,kecamatan,desa WHERE user.user_id=rumah.user_id AND rumah.id_kec=kecamatan.id_kec AND rumah.id_desa=desa.id_desa AND rumah.user_id=? AND rumah.id_desa=?  AND DATE(date_create) BETWEEN ? AND ?
         UNION ALL
-        SELECT id,verif, user.nama as nama_user, tradisional.user_id,kategori,username,role,nama_kecamatan,nama_desa,alamat,tradisional.nama,date_create FROM tradisional,user,kecamatan,desa WHERE user.user_id=tradisional.user_id AND tradisional.id_kec=kecamatan.id_kec AND tradisional.id_desa=desa.id_desa AND tradisional.user_id='$userid' AND tradisional.id_desa='$desa'  AND DATE(date_create) BETWEEN '$tanggalAwal' AND '$tanggalAkhir'
+        SELECT id,verif, user.nama as nama_user, tradisional.user_id,kategori,username,nama_kecamatan,nama_desa,alamat,tradisional.nama,date_create FROM tradisional,user,kecamatan,desa WHERE user.user_id=tradisional.user_id AND tradisional.id_kec=kecamatan.id_kec AND tradisional.id_desa=desa.id_desa AND tradisional.user_id=? AND tradisional.id_desa=?  AND DATE(date_create) BETWEEN ? AND ?
         UNION ALL
-        SELECT id,verif, user.nama as nama_user, susun.user_id,kategori,username,role,nama_kecamatan,nama_desa,alamat,susun.nama_lembaga as nama,date_create FROM susun,user,kecamatan,desa WHERE user.user_id=susun.user_id AND susun.id_kec=kecamatan.id_kec AND susun.id_desa=desa.id_desa AND susun.user_id='$userid' AND susun.id_desa='$desa'  AND DATE(date_create) BETWEEN '$tanggalAwal' AND '$tanggalAkhir'
+        SELECT id,verif, user.nama as nama_user, susun.user_id,kategori,username,nama_kecamatan,nama_desa,alamat,susun.nama_lembaga as nama,date_create FROM susun,user,kecamatan,desa WHERE user.user_id=susun.user_id AND susun.id_kec=kecamatan.id_kec AND susun.id_desa=desa.id_desa AND susun.user_id=? AND susun.id_desa=?  AND DATE(date_create) BETWEEN ? AND ?
         UNION ALL
-        SELECT id,verif, user.nama as nama_user, khusus.user_id,kategori,username,role,nama_kecamatan,nama_desa,alamat,khusus.nama,date_create FROM khusus,user,kecamatan,desa WHERE user.user_id=khusus.user_id AND khusus.id_kec=kecamatan.id_kec AND khusus.id_desa=desa.id_desa AND khusus.user_id='$userid' AND khusus.id_desa='$desa'  AND DATE(date_create) BETWEEN '$tanggalAwal' AND '$tanggalAkhir'
+        SELECT id,verif, user.nama as nama_user, khusus.user_id,kategori,username,nama_kecamatan,nama_desa,alamat,khusus.nama,date_create FROM khusus,user,kecamatan,desa WHERE user.user_id=khusus.user_id AND khusus.id_kec=kecamatan.id_kec AND khusus.id_desa=desa.id_desa AND khusus.user_id=? AND khusus.id_desa=?  AND DATE(date_create) BETWEEN ? AND ?
         UNION ALL
-        SELECT id,verif, user.nama as nama_user, komersil.user_id,kategori,username,role,nama_kecamatan,nama_desa,alamat,komersil.nama_perumahan as nama,date_create FROM komersil,user,kecamatan,desa WHERE user.user_id=komersil.user_id AND komersil.id_kec=kecamatan.id_kec AND komersil.id_desa=desa.id_desa AND komersil.user_id='$userid' AND komersil.id_desa='$desa'  AND DATE(date_create) BETWEEN '$tanggalAwal' AND '$tanggalAkhir'");
+        SELECT id,verif, user.nama as nama_user, komersil.user_id,kategori,username,nama_kecamatan,nama_desa,alamat,komersil.nama_perumahan as nama,date_create FROM komersil,user,kecamatan,desa WHERE user.user_id=komersil.user_id AND komersil.id_kec=kecamatan.id_kec AND komersil.id_desa=desa.id_desa AND komersil.user_id=? AND komersil.id_desa=?  AND DATE(date_create) BETWEEN ? AND ?", [$userid, $desa, $tanggalAwal, $tanggalAkhir, $userid, $desa, $tanggalAwal, $tanggalAkhir, $userid, $desa, $tanggalAwal, $tanggalAkhir, $userid, $desa, $tanggalAwal, $tanggalAkhir, $userid, $desa, $tanggalAwal, $tanggalAkhir]);
         return $query;
         }
     
@@ -267,15 +282,15 @@ class userModel extends CI_Model {
     {
      
         $query=$this->db->query("
-        SELECT id,verif, user.nama as nama_user, rumah.user_id,kategori,username,role,nama_kecamatan,nama_desa,alamat,rumah.nama,date_create FROM rumah,user,kecamatan,desa WHERE user.user_id=rumah.user_id AND rumah.id_kec=kecamatan.id_kec AND rumah.id_desa=desa.id_desa AND nama_desa like '$desa' AND DATE(date_create) BETWEEN '$tanggalAwal' AND '$tanggalAkhir'
+        SELECT id,verif, user.nama as nama_user, rumah.user_id,kategori,username,nama_kecamatan,nama_desa,alamat,rumah.nama,date_create FROM rumah,user,kecamatan,desa WHERE user.user_id=rumah.user_id AND rumah.id_kec=kecamatan.id_kec AND rumah.id_desa=desa.id_desa AND nama_desa like ? AND DATE(date_create) BETWEEN ? AND ?
         UNION ALL
-        SELECT id,verif, user.nama as nama_user, tradisional.user_id,kategori,username,role,nama_kecamatan,nama_desa,alamat,tradisional.nama,date_create FROM tradisional,user,kecamatan,desa WHERE user.user_id=tradisional.user_id AND tradisional.id_kec=kecamatan.id_kec AND tradisional.id_desa=desa.id_desa AND nama_desa='$desa' AND DATE(date_create) BETWEEN '$tanggalAwal' AND '$tanggalAkhir'
+        SELECT id,verif, user.nama as nama_user, tradisional.user_id,kategori,username,nama_kecamatan,nama_desa,alamat,tradisional.nama,date_create FROM tradisional,user,kecamatan,desa WHERE user.user_id=tradisional.user_id AND tradisional.id_kec=kecamatan.id_kec AND tradisional.id_desa=desa.id_desa AND nama_desa=? AND DATE(date_create) BETWEEN ? AND ?
         UNION ALL
-        SELECT id,verif, user.nama as nama_user, susun.user_id,kategori,username,role,nama_kecamatan,nama_desa,alamat,susun.nama_lembaga as nama,date_create FROM susun,user,kecamatan,desa WHERE user.user_id=susun.user_id AND susun.id_kec=kecamatan.id_kec AND susun.id_desa=desa.id_desa AND nama_desa='$desa' AND DATE(date_create) BETWEEN '$tanggalAwal' AND '$tanggalAkhir'
+        SELECT id,verif, user.nama as nama_user, susun.user_id,kategori,username,nama_kecamatan,nama_desa,alamat,susun.nama_lembaga as nama,date_create FROM susun,user,kecamatan,desa WHERE user.user_id=susun.user_id AND susun.id_kec=kecamatan.id_kec AND susun.id_desa=desa.id_desa AND nama_desa=? AND DATE(date_create) BETWEEN ? AND ?
         UNION ALL
-        SELECT id,verif, user.nama as nama_user, khusus.user_id,kategori,username,role,nama_kecamatan,nama_desa,alamat,khusus.nama,date_create FROM khusus,user,kecamatan,desa WHERE user.user_id=khusus.user_id AND khusus.id_kec=kecamatan.id_kec AND khusus.id_desa=desa.id_desa AND nama_desa='$desa' AND DATE(date_create) BETWEEN '$tanggalAwal' AND '$tanggalAkhir'
+        SELECT id,verif, user.nama as nama_user, khusus.user_id,kategori,username,nama_kecamatan,nama_desa,alamat,khusus.nama,date_create FROM khusus,user,kecamatan,desa WHERE user.user_id=khusus.user_id AND khusus.id_kec=kecamatan.id_kec AND khusus.id_desa=desa.id_desa AND nama_desa=? AND DATE(date_create) BETWEEN ? AND ?
         UNION ALL
-        SELECT id,verif, user.nama as nama_user, komersil.user_id,kategori,username,role,nama_kecamatan,nama_desa,alamat,komersil.nama_perumahan as nama,date_create FROM komersil,user,kecamatan,desa WHERE user.user_id=komersil.user_id AND komersil.id_kec=kecamatan.id_kec AND komersil.id_desa=desa.id_desa AND nama_desa='$desa' AND DATE(date_create) BETWEEN '$tanggalAwal' AND '$tanggalAkhir'");
+        SELECT id,verif, user.nama as nama_user, komersil.user_id,kategori,username,nama_kecamatan,nama_desa,alamat,komersil.nama_perumahan as nama,date_create FROM komersil,user,kecamatan,desa WHERE user.user_id=komersil.user_id AND komersil.id_kec=kecamatan.id_kec AND komersil.id_desa=desa.id_desa AND nama_desa=? AND DATE(date_create) BETWEEN ? AND ?", [$desa, $tanggalAwal, $tanggalAkhir, $desa, $tanggalAwal, $tanggalAkhir, $desa, $tanggalAwal, $tanggalAkhir, $desa, $tanggalAwal, $tanggalAkhir, $desa, $tanggalAwal, $tanggalAkhir]);
         return $query;
 
     }

@@ -10,15 +10,13 @@ use PhpOffice\PhpSpreadsheet\Style\Fill;
 
 class Psu extends CI_Controller {
 
+    private $uploadedPsuPhotos = [];
+
     public function __construct() {
         parent::__construct();
         $this->load->model('userModel');
         $this->load->model('menuModel');
         $this->load->model('PsuModel');
-
-        if ($this->session->userdata('isLogin') != TRUE) {
-            redirect('login');
-        }
     }
 
     /**
@@ -41,26 +39,19 @@ class Psu extends CI_Controller {
     }
 
     private function isAdmin() {
-        $userId   = $this->session->userdata('userid');
-        $roleId   = $this->session->userdata('role_id');
-        $username = $this->session->userdata('username');
+        return $this->hasPsuRole(1);
+    }
 
-        if ($username === 'administrator' || (int)$roleId === 1) {
-            return true;
-        }
-        if ($userId) {
-            $hasAdmin = $this->db->where('user_id', $userId)->where('role_id', 1)->count_all_results('user_roles') > 0;
-            if ($hasAdmin) {
-                return true;
-            }
-        }
-        return false;
+    private function hasPsuRole($roleId) {
+        $userId = $this->session->userdata('userid');
+        return $userId && $this->db->where('user_id', $userId)->where('role_id', $roleId)
+            ->count_all_results('user_roles') > 0;
     }
 
     public static function determineStatusAsset($sumberDana) {
         $sDana = trim((string)$sumberDana);
         if ($sDana === '' || $sDana === '-' || stripos($sDana, 'belum') !== false) {
-            return 'Perencanaan';
+            return 'Rencana';
         }
         $upper = strtoupper($sDana);
         if (
@@ -77,19 +68,133 @@ class Psu extends CI_Controller {
     }
 
     private function isVerifikator() {
-        $userId = $this->session->userdata('userid');
-        $roleId = $this->session->userdata('role_id');
+        return $this->hasPsuRole(2);
+    }
 
-        if ((int)$roleId === 2) {
-            return true;
+    private function psuResult($success, $message, array $data = []) {
+        $this->output->set_content_type('application/json')
+            ->set_output(json_encode(['success' => $success, 'message' => $message] + $data));
+    }
+
+    private function saranaMenu($jenis) {
+        return ['JALAN' => 45, 'DRAINASE' => 46][$jenis] ?? 0;
+    }
+
+    private function canEditSarana($sarana, $isAdmin) {
+        return $sarana && cekAkses($this->saranaMenu($sarana->jenis_sarana), 'is_update')
+            && ($isAdmin || (int)$sarana->validasi === 0);
+    }
+
+    private function requirePsuPermission($menu, $permission) {
+        if (!cekAkses($menu, $permission)) {
+            throw new DomainException('Anda tidak memiliki hak akses untuk melakukan tindakan ini pada menu PSU.');
         }
-        if ($userId) {
-            $hasVerifikator = $this->db->where('user_id', $userId)->where('role_id', 2)->count_all_results('user_roles') > 0;
-            if ($hasVerifikator) {
-                return true;
+    }
+
+    private function runPsuWrite(callable $action) {
+        if ($this->input->method() !== 'post') {
+            $this->output->set_header('Allow: POST')->set_status_header(405);
+            $this->psuResult(false, 'Metode permintaan harus POST.');
+            return;
+        }
+
+        $dbDebug = $this->db->db_debug;
+        $this->db->db_debug = false;
+        $committed = false;
+        try {
+            if (!$this->db->trans_begin()) {
+                throw new RuntimeException('Gagal memulai transaksi PSU.');
             }
+            $action();
+            if (!$this->db->trans_status() || !$this->db->trans_commit()) {
+                throw new RuntimeException('Gagal menyelesaikan transaksi PSU.');
+            }
+            $committed = true;
+        } catch (DomainException $e) {
+            $this->psuResult(false, $e->getMessage());
+        } catch (Throwable $e) {
+            log_message('error', 'PSU: ' . $e->getMessage());
+            $this->psuResult(false, 'Perubahan gagal disimpan. Silakan coba lagi.');
+        } finally {
+            if (!$committed) {
+                if ($this->db->trans_active()) {
+                    $this->db->trans_rollback();
+                }
+                foreach ($this->uploadedPsuPhotos as $path) {
+                    if (is_file($path) && !unlink($path)) {
+                        log_message('error', 'PSU: gagal membersihkan foto sementara ' . basename($path));
+                    }
+                }
+            }
+            $this->uploadedPsuPhotos = [];
+            $this->db->db_debug = $dbDebug;
         }
-        return false;
+    }
+
+    private function positivePsuId($value) {
+        $id = is_scalar($value) ? filter_var($value, FILTER_VALIDATE_INT, [
+            'options' => ['min_range' => 1, 'max_range' => 2147483647]
+        ]) : false;
+        return $id ?: null;
+    }
+
+    private function psuPostText($key) {
+        $value = $this->input->post($key);
+        if ($value !== null && !is_string($value)) {
+            throw new DomainException('Format kolom ' . str_replace('_', ' ', $key) . ' tidak valid.');
+        }
+        return trim($value ?? '');
+    }
+
+    private function psuFlag($value, $label, $default = 0) {
+        if ($value === null || $value === '') {
+            return $default;
+        }
+        if (!in_array($value, ['0', '1'], true)) {
+            throw new DomainException('Pilihan ' . $label . ' tidak valid.');
+        }
+        return (int)$value;
+    }
+
+    private function psuNumber($value, $label, $mustBePositive = false) {
+        if (!is_numeric($value) || !is_finite((float)$value)
+            || ($mustBePositive ? (float)$value <= 0 : (float)$value < 0)) {
+            throw new DomainException($label . ($mustBePositive ? ' harus lebih dari 0.' : ' harus berupa angka minimal 0.'));
+        }
+        return (float)$value;
+    }
+
+    private function validatePsuYear($year, $label) {
+        if (!preg_match('/^[1-9][0-9]{3}$/D', $year)) {
+            throw new DomainException($label . ' harus berupa tahun 4 digit.');
+        }
+    }
+
+    private function psuDate($value, $label) {
+        if ($value === '') {
+            return null;
+        }
+        $date = DateTimeImmutable::createFromFormat('!Y-m-d', $value);
+        if (!$date || $date->format('Y-m-d') !== $value || (int)$date->format('Y') < 1000) {
+            throw new DomainException($label . ' tidak valid.');
+        }
+        return $value;
+    }
+
+    private function psuAmount($value) {
+        $value = trim($value);
+        if ($value === '') {
+            return 0;
+        }
+        if (!preg_match('/^(?:Rp[ ]*)?(?:[0-9]+|[0-9]{1,3}(?:\.[0-9]{3})+)$/iD', $value)) {
+            throw new DomainException('Jumlah dana harus berupa rupiah bulat minimal 0.');
+        }
+        $digits = ltrim(preg_replace('/[^0-9]/', '', $value), '0');
+        $max = (string)PHP_INT_MAX;
+        if (strlen($digits) > strlen($max) || (strlen($digits) === strlen($max) && strcmp($digits, $max) > 0)) {
+            throw new DomainException('Jumlah dana melebihi batas penyimpanan.');
+        }
+        return (int)$digits;
     }
 
     private function getCommonData() {
@@ -105,7 +210,17 @@ class Psu extends CI_Controller {
     }
 
     public function index() {
-        redirect('psu/peta');
+        if (!$this->session->userdata('isLogin')) {
+            redirect('psu/peta');
+            return;
+        }
+        foreach ([47 => 'peta', 44 => 'wilayah', 45 => 'jalan', 46 => 'drainase', 48 => 'paket'] as $menu => $page) {
+            if (cekAkses($menu, 'is_view')) {
+                redirect('psu/' . $page);
+                return;
+            }
+        }
+        show_error('Anda tidak memiliki akses ke PSU.', 403);
     }
 
     /**
@@ -550,7 +665,7 @@ class Psu extends CI_Controller {
         ];
 
         // Ambil data sarana
-        $saranaRaw = $this->PsuModel->getSaranaByDesa($desa->id ?: $desa->id_desa, $filterJenis ?: null);
+        $saranaRaw = $this->PsuModel->getSaranaByDesa($desa->id_desa ?: $desa->id, $filterJenis ?: null);
         
         // Filter status aset jika dipilih
         $saranaList = [];
@@ -922,7 +1037,7 @@ class Psu extends CI_Controller {
                     // Koordinat Titik Awal
                     $coordAwal = '-';
                     if (!empty($it->koordinat_polyline)) {
-                        $poly = json_decode($it->koordinat_polyline, true);
+                        $poly = $this->flattenPsuCoords(json_decode($it->koordinat_polyline, true));
                         if (is_array($poly) && count($poly) > 0 && isset($poly[0][0]) && isset($poly[0][1])) {
                             // index 0: Lng, index 1: Lat
                             $coordAwal = number_format((float)$poly[0][1], 6, '.', '') . ', ' . number_format((float)$poly[0][0], 6, '.', '');
@@ -1185,7 +1300,7 @@ class Psu extends CI_Controller {
         $data['sarana_list'] = $this->PsuModel->getSaranaByDesa($desa->id_desa ?: $desa->id);
         $data['desa_summary'] = $this->PsuModel->getSummaryStatsByDesa($desa->id_desa ?: $desa->id);
         $data['desa_list'] = $this->PsuModel->getDesaList();
-        $data['komersil_list'] = $this->PsuModel->getKomersilWithDelineasi($desa->id_desa ?: $desa->id);
+        $data['komersil_list'] = $this->PsuModel->getKomersilWithDelineasi($desa->id_desa);
 
         $this->load->view('_partials/header');
         $this->load->view('_partials/navbar', $data);
@@ -1287,6 +1402,13 @@ class Psu extends CI_Controller {
     public function peta() {
         $data = $this->getCommonData();
         $data['title'] = 'Peta GIS PSU Permukiman';
+        $idDesa = $this->positivePsuId($this->input->get('id_desa'));
+        $idKec = $this->positivePsuId($this->input->get('id_kec'));
+        $desa = $idDesa ? $this->PsuModel->getDesaById($idDesa) : null;
+        $data['map_desa_id'] = $desa->id_desa ?? null;
+        $data['map_kec_id'] = $desa->id_kec ?? $idKec;
+        $data['map_desa_list'] = $data['map_kec_id'] !== null
+            ? $this->PsuModel->getDesaList($data['map_kec_id']) : [];
 
         $this->load->view('_partials/header');
         $this->load->view('_partials/navbar', $data);
@@ -1300,9 +1422,34 @@ class Psu extends CI_Controller {
     // =========================================================================
 
     public function getMapData() {
-        $idKec  = $this->input->get_post('id_kec');
-        $idDesa = $this->input->get_post('id_desa');
-        $jenis  = $this->input->get_post('jenis');
+        $filters = [];
+        foreach (['id_kec', 'id_desa'] as $key) {
+            $raw = $this->input->get_post($key);
+            $filters[$key] = $this->positivePsuId($raw);
+            if (!$filters[$key] && $raw !== null && $raw !== '') {
+                $this->psuResult(false, 'Filter wilayah tidak valid.');
+                return;
+            }
+        }
+        $idKec = $filters['id_kec'];
+        $idDesa = $filters['id_desa'];
+        if (!$idDesa && $this->session->userdata('isLogin') && !cekAkses(47, 'is_view')) {
+            show_error('Peta seluruh wilayah memerlukan akses Peta GIS PSU.', 403);
+        }
+        $jenis = $this->input->get_post('jenis');
+        if (!in_array($jenis, [null, '', 'JALAN', 'DRAINASE'], true)) {
+            $this->psuResult(false, 'Kategori sarana tidak valid.');
+            return;
+        }
+
+        if ($idDesa) {
+            $desa = $this->PsuModel->getDesaById($idDesa);
+            if (!$desa || ($idKec && (int)$desa->id_kec !== $idKec)) {
+                $this->psuResult(false, 'Desa tidak ditemukan pada wilayah yang dipilih.');
+                return;
+            }
+            $idKec = (int)$desa->id_kec ?: null;
+        }
 
         $mapData = $this->PsuModel->getMapData($idKec, $idDesa, $jenis);
         $this->output
@@ -1329,26 +1476,17 @@ class Psu extends CI_Controller {
     public function getDetailSarana($id) {
         $detail = $this->PsuModel->getSaranaById($id);
         if ($detail) {
-            $isAdmin = $this->isAdmin();
-            $currentUserId = $this->session->userdata('userid');
-
-            $canEdit = false;
-            $canDelete = false;
-            if ((int)$detail->validasi === 1) {
-                if ($isAdmin) {
-                    $canEdit = true;
-                    $canDelete = true;
-                }
-            } else {
-                if ($isAdmin || (!empty($detail->user_id) && (string)$detail->user_id === (string)$currentUserId)) {
-                    $canEdit = true;
-                    $canDelete = true;
-                }
+            if (!cekAkses([44, $this->saranaMenu($detail->jenis_sarana)], 'is_view')) {
+                show_error('Anda tidak memiliki akses untuk melihat sarana ini.', 403);
             }
-
+            $isAdmin = $this->isAdmin();
+            $canEdit = $this->canEditSarana($detail, $isAdmin);
             $detail->can_edit = $canEdit;
-            $detail->can_delete = $canDelete;
-            $detail->can_validate = $isAdmin || $this->isVerifikator();
+            $detail->can_delete = $canEdit;
+            $detail->can_create_history = (int)$detail->validasi === 1
+                && cekAkses($this->saranaMenu($detail->jenis_sarana), 'is_create');
+            $detail->can_validate = cekAkses($this->saranaMenu($detail->jenis_sarana), 'is_update')
+                && ($isAdmin || $this->isVerifikator());
 
             $fotos = [];
             if (!empty($detail->foto)) {
@@ -1382,73 +1520,58 @@ class Psu extends CI_Controller {
     }
 
     public function toggleValidasi() {
-        if (!$this->isAdmin() && !$this->isVerifikator()) {
-            $this->output
-                 ->set_content_type('application/json')
-                 ->set_output(json_encode([
-                     'success' => false,
-                     'message' => 'Hanya Administrator atau Verifikator yang berhak mengubah status validasi data.'
-                 ]));
-            return;
-        }
-
-        $id = (int)$this->input->post('id');
-        $validasi = (int)$this->input->post('validasi');
-
-        $updated = $this->PsuModel->validateSarana($id, $validasi);
-        $this->output
-             ->set_content_type('application/json')
-             ->set_output(json_encode([
-                 'success' => (bool)$updated,
-                 'message' => $updated ? 'Status validasi berhasil diperbarui' : 'Gagal memperbarui validasi'
-             ]));
+        $this->runPsuWrite(function () {
+            if (!$this->isAdmin() && !$this->isVerifikator()) {
+                throw new DomainException('Hanya Administrator atau Verifikator yang berhak mengubah status validasi data.');
+            }
+            $id = $this->positivePsuId($this->input->post('id'));
+            $status = $this->input->post('validasi');
+            if (!$id || !in_array($status, ['0', '1'], true)) {
+                throw new DomainException('ID sarana dan status validasi (0 atau 1) wajib diisi dengan benar.');
+            }
+            $sarana = $this->PsuModel->lockSarana([$id])[$id] ?? null;
+            if (!$sarana) {
+                throw new DomainException('Data sarana tidak ditemukan.');
+            }
+            $this->requirePsuPermission($this->saranaMenu($sarana->jenis_sarana), 'is_update');
+            if (!$this->PsuModel->validateSarana($id, (int)$status)) {
+                throw new RuntimeException('Gagal memperbarui status validasi.');
+            }
+            $this->psuResult(true, 'Status validasi berhasil diperbarui.');
+        });
     }
 
     public function hapusSarana() {
-        $id = (int)$this->input->post('id');
-        $sarana = $this->PsuModel->getSaranaById($id);
-        if (!$sarana) {
-            $this->output
-                 ->set_content_type('application/json')
-                 ->set_output(json_encode([
-                     'success' => false,
-                     'message' => 'Data sarana tidak ditemukan'
-                 ]));
-            return;
-        }
-
-        $isAdmin = $this->isAdmin();
-        $currentUserId = $this->session->userdata('userid');
-
-        if ((int)$sarana->validasi === 1) {
-            if (!$isAdmin) {
-                $this->output
-                     ->set_content_type('application/json')
-                     ->set_output(json_encode([
-                         'success' => false,
-                         'message' => 'Data sarana telah divalidasi. Hanya Administrator yang dapat menghapus data ini.'
-                     ]));
-                return;
+        $this->runPsuWrite(function () {
+            $id = $this->positivePsuId($this->input->post('id'));
+            if (!$id) {
+                throw new DomainException('ID sarana tidak valid.');
             }
-        } else {
-            if (!$isAdmin && (string)$sarana->user_id !== (string)$currentUserId) {
-                $this->output
-                     ->set_content_type('application/json')
-                     ->set_output(json_encode([
-                         'success' => false,
-                         'message' => 'Data ini hanya dapat dihapus oleh Administrator atau user yang menginputnya.'
-                     ]));
-                return;
+            $sarana = $this->PsuModel->lockSarana([$id])[$id] ?? null;
+            if (!$sarana) {
+                throw new DomainException('Data sarana tidak ditemukan.');
             }
-        }
-
-        $deleted = $this->PsuModel->deleteSarana($id);
-        $this->output
-             ->set_content_type('application/json')
-             ->set_output(json_encode([
-                 'success' => (bool)$deleted,
-                 'message' => $deleted ? 'Sarana berhasil dihapus' : 'Gagal menghapus data sarana'
-             ]));
+            if (!$this->canEditSarana($sarana, $this->isAdmin())) {
+                throw new DomainException('Anda tidak memiliki hak untuk menghapus sarana ini.');
+            }
+            $references = $this->db->select('paket_id, kode_paket')
+                ->distinct()->where('sarana_id', $id)
+                ->order_by('paket_id')->order_by('kode_paket')->get('psu_sarana_riwayat')->result();
+            $packages = [];
+            foreach ($references as $reference) {
+                $paket = $this->PsuModel->lockPaket($reference->paket_id, $reference->kode_paket);
+                if ($paket) {
+                    $packages[$paket->id] = $paket;
+                }
+            }
+            if (!$this->PsuModel->deleteSarana($id)) {
+                throw new RuntimeException('Gagal menghapus sarana.');
+            }
+            foreach ($packages as $paket) {
+                $this->syncPaketAfterRemovingHistory($paket);
+            }
+            $this->psuResult(true, 'Data sarana berhasil dihapus.');
+        });
     }
 
     public function getMasterKecamatan() {
@@ -1470,365 +1593,266 @@ class Psu extends CI_Controller {
     }
 
     public function simpanKecamatan() {
-        $idKec = (int)$this->input->post('id_kec');
-        $namaKec = trim((string)$this->input->post('nama_kecamatan'));
-        $polygon = trim((string)$this->input->post('polygon_coordinates'));
-        $luasM2 = (float)$this->input->post('luas_m2');
-        $deskripsi = trim((string)$this->input->post('deskripsi'));
+        $this->runPsuWrite(function () {
+            $idKec = $this->positivePsuId($this->input->post('id_kec'));
+            $namaKec = $this->psuPostText('nama_kecamatan');
+            if (!$idKec || $namaKec === '') {
+                throw new DomainException('Kecamatan wajib dipilih atau diisi.');
+            }
 
-        if (empty($idKec) || empty($namaKec)) {
-            $this->output
-                 ->set_content_type('application/json')
-                 ->set_output(json_encode(['success' => false, 'message' => 'Kecamatan wajib dipilih / diisi']));
-            return;
-        }
-
-        $data = [
-            'id_kec'              => $idKec,
-            'nama_kecamatan'      => $namaKec,
-            'polygon_coordinates' => !empty($polygon) ? $polygon : null,
-            'luas_m2'             => $luasM2,
-            'deskripsi'           => $deskripsi
-        ];
-
-        $saved = $this->PsuModel->saveKecamatan($data);
-        $this->output
-             ->set_content_type('application/json')
-             ->set_output(json_encode([
-                 'success' => (bool)$saved,
-                 'message' => $saved ? 'Data delineasi kecamatan berhasil disimpan' : 'Gagal menyimpan data kecamatan'
-             ]));
+            $existing = $this->PsuModel->getKecamatanById($idKec, true);
+            $this->requirePsuPermission(44, $existing ? 'is_update' : 'is_create');
+            $master = $this->db->where('id_kec', $idKec)->get('kecamatan')->row();
+            $data = [
+                'id_kec' => $idKec,
+                'nama_kecamatan' => $master->nama_kecamatan ?? $namaKec
+            ] + $this->psuDelineasiData();
+            $saved = $existing ? $this->PsuModel->updateKecamatan($idKec, $data) : $this->PsuModel->insertKecamatan($data);
+            if (!$saved) {
+                throw new RuntimeException('Gagal menyimpan delineasi kecamatan.');
+            }
+            $this->psuResult(true, 'Data delineasi kecamatan berhasil disimpan.');
+        });
     }
 
     public function hapusKecamatan() {
-        $idKec = (int)$this->input->post('id_kec');
-        $deleted = $this->PsuModel->deleteKecamatan($idKec);
-        $this->output
-             ->set_content_type('application/json')
-             ->set_output(json_encode([
-                 'success' => (bool)$deleted,
-                 'message' => $deleted ? 'Kecamatan berhasil dihapus' : 'Kecamatan tidak dapat dihapus karena masih memiliki data desa terkait'
-             ]));
+        $this->runPsuWrite(function () {
+            $this->requirePsuPermission(44, 'is_update');
+            $idKec = $this->positivePsuId($this->input->post('id_kec'));
+            if (!$idKec || !$this->PsuModel->getKecamatanById($idKec, true)) {
+                throw new DomainException('Data kecamatan PSU tidak ditemukan.');
+            }
+            if (!$this->PsuModel->deleteKecamatan($idKec)) {
+                throw new DomainException('Kecamatan tidak dapat dihapus. Periksa data desa yang terkait.');
+            }
+            $this->psuResult(true, 'Kecamatan berhasil dihapus.');
+        });
     }
 
     public function simpanDesa() {
-        $idKec = (int)$this->input->post('id_kec');
-        $namaKec = trim((string)$this->input->post('nama_kecamatan'));
-        $idDesa = (int)$this->input->post('id_desa');
-        $namaDesa = trim((string)$this->input->post('nama_desa'));
-        $polygon = trim((string)$this->input->post('polygon_coordinates'));
-        $luasM2 = (float)$this->input->post('luas_m2');
-        $deskripsi = trim((string)$this->input->post('deskripsi'));
+        $this->runPsuWrite(function () {
+            $idKec = $this->positivePsuId($this->input->post('id_kec'));
+            $idDesa = $this->positivePsuId($this->input->post('id_desa'));
+            $namaDesa = $this->psuPostText('nama_desa');
+            if (!$idKec || !$idDesa || $namaDesa === '') {
+                throw new DomainException('Kecamatan dan desa wajib dipilih atau diisi.');
+            }
 
-        if (empty($idDesa) || empty($namaDesa)) {
-            $this->output
-                 ->set_content_type('application/json')
-                 ->set_output(json_encode(['success' => false, 'message' => 'Desa wajib dipilih / diisi']));
-            return;
-        }
-
-        $data = [
-            'id_kec'              => $idKec,
-            'nama_kecamatan'      => $namaKec,
-            'id_desa'             => $idDesa,
-            'nama_desa'           => $namaDesa,
-            'polygon_coordinates' => !empty($polygon) ? $polygon : null,
-            'luas_m2'             => $luasM2,
-            'deskripsi'           => $deskripsi
-        ];
-
-        $saved = $this->PsuModel->saveDesa($data);
-        $this->output
-             ->set_content_type('application/json')
-             ->set_output(json_encode([
-                 'success' => (bool)$saved,
-                 'message' => $saved ? 'Data delineasi desa berhasil disimpan' : 'Gagal menyimpan data desa'
-             ]));
+            $kecamatan = $this->PsuModel->getKecamatanById($idKec, true)
+                ?: $this->db->where('id_kec', $idKec)->get('kecamatan')->row();
+            if (!$kecamatan) {
+                throw new DomainException('Kecamatan yang dipilih tidak ditemukan.');
+            }
+            $existing = $this->PsuModel->getDesaById($idDesa, true);
+            $this->requirePsuPermission(44, $existing ? 'is_update' : 'is_create');
+            $master = $this->db->where('id_desa', $idDesa)->get('desa')->row();
+            if ($master && (int)$master->id_kec > 0 && (int)$master->id_kec !== $idKec) {
+                throw new DomainException('Desa yang dipilih tidak berada di kecamatan tersebut.');
+            }
+            $data = [
+                'id_kec' => $idKec,
+                'nama_kecamatan' => $kecamatan->nama_kecamatan,
+                'id_desa' => $idDesa,
+                'nama_desa' => $master->nama_desa ?? $namaDesa
+            ] + $this->psuDelineasiData();
+            $saved = $existing ? $this->PsuModel->updateDesa($idDesa, $data) : $this->PsuModel->insertDesa($data);
+            if (!$saved) {
+                throw new RuntimeException('Gagal menyimpan delineasi desa.');
+            }
+            $this->psuResult(true, 'Data delineasi desa berhasil disimpan.');
+        });
     }
 
     public function hapusDesa() {
-        $idDesa = (int)$this->input->post('id_desa');
-        $deleted = $this->PsuModel->deleteDesa($idDesa);
-        $this->output
-             ->set_content_type('application/json')
-             ->set_output(json_encode([
-                 'success' => (bool)$deleted,
-                 'message' => $deleted ? 'Desa berhasil dihapus' : 'Desa tidak dapat dihapus karena masih memiliki data sarana terkait'
-             ]));
+        $this->runPsuWrite(function () {
+            $this->requirePsuPermission(44, 'is_update');
+            $idDesa = $this->positivePsuId($this->input->post('id_desa'));
+            if (!$idDesa || !$this->PsuModel->getDesaById($idDesa, true)) {
+                throw new DomainException('Data desa PSU tidak ditemukan.');
+            }
+            if (!$this->PsuModel->deleteDesa($idDesa)) {
+                throw new DomainException('Desa tidak dapat dihapus. Periksa data sarana yang terkait.');
+            }
+            $this->psuResult(true, 'Desa berhasil dihapus.');
+        });
     }
 
-    private function doUploadFotos($prefix = 'sarana') {
-        $uploaded = [];
+    private function psuDelineasiData() {
+        $polygon = $this->psuPostText('polygon_coordinates');
+        $luasM2 = $this->psuNumber($this->input->post('luas_m2') ?: '0', 'Luas delineasi');
+        if ($polygon !== '' && !PsuModel::validPsuPolygon(json_decode($polygon, true))) {
+            throw new DomainException('Delineasi harus berupa poligon dengan minimal tiga titik koordinat yang valid.');
+        }
+        return [
+            'polygon_coordinates' => $polygon !== '' ? $polygon : null,
+            'luas_m2' => $polygon !== '' ? $luasM2 : 0,
+            'deskripsi' => $this->psuPostText('deskripsi')
+        ];
+    }
+
+    private function doUploadFotos($prefix) {
         if (!isset($_FILES['foto'])) {
-            return $uploaded;
+            return [];
         }
-
+        $files = $_FILES['foto'];
         $targetDir = FCPATH . 'apinew/images/psu/';
-        if (!is_dir($targetDir)) {
-            @mkdir($targetDir, 0777, true);
-        }
-
-        $allowedExt = ['jpg', 'jpeg', 'png', 'webp', 'gif'];
-
-        if (is_array($_FILES['foto']['name'])) {
-            $totalFiles = count($_FILES['foto']['name']);
-            for ($i = 0; $i < $totalFiles; $i++) {
-                if ($_FILES['foto']['error'][$i] === UPLOAD_ERR_OK && $_FILES['foto']['size'][$i] > 0) {
-                    $ext = strtolower(pathinfo($_FILES['foto']['name'][$i], PATHINFO_EXTENSION));
-                    if (!in_array($ext, $allowedExt)) {
-                        $ext = 'jpg';
-                    }
-                    $fileName = $prefix . '_' . date('Ymd_His') . '_' . uniqid() . '_' . $i . '.' . $ext;
-                    $targetPath = $targetDir . $fileName;
-                    if (move_uploaded_file($_FILES['foto']['tmp_name'][$i], $targetPath)) {
-                        $uploaded[] = 'psu/' . $fileName;
-                    }
-                }
+        $types = [
+            IMAGETYPE_JPEG => ['jpg', 'jpeg'],
+            IMAGETYPE_PNG => ['png'],
+            IMAGETYPE_WEBP => ['webp'],
+            IMAGETYPE_GIF => ['gif']
+        ];
+        $uploaded = [];
+        foreach ((array)$files['error'] as $index => $error) {
+            if ($error === UPLOAD_ERR_NO_FILE) {
+                continue;
             }
-        } else {
-            if ($_FILES['foto']['error'] === UPLOAD_ERR_OK && $_FILES['foto']['size'] > 0) {
-                $ext = strtolower(pathinfo($_FILES['foto']['name'], PATHINFO_EXTENSION));
-                if (!in_array($ext, $allowedExt)) {
-                    $ext = 'jpg';
-                }
-                $fileName = $prefix . '_' . date('Ymd_His') . '_' . uniqid() . '.' . $ext;
-                $targetPath = $targetDir . $fileName;
-                if (move_uploaded_file($_FILES['foto']['tmp_name'], $targetPath)) {
-                    $uploaded[] = 'psu/' . $fileName;
-                }
+            if ($error !== UPLOAD_ERR_OK) {
+                throw new DomainException('Foto gagal diunggah. Periksa ukuran berkas, lalu coba lagi.');
             }
-        }
 
+            $source = ((array)$files['tmp_name'])[$index];
+            $name = ((array)$files['name'])[$index];
+            $extension = strtolower(pathinfo($name, PATHINFO_EXTENSION));
+            $image = is_uploaded_file($source) ? @getimagesize($source) : false;
+            $mime = $image ? (new finfo(FILEINFO_MIME_TYPE))->file($source) : false;
+            if (!$image || !in_array($extension, $types[$image[2]] ?? [], true) || $mime !== $image['mime']) {
+                throw new DomainException('Foto harus berupa gambar JPEG, PNG, WebP, atau GIF yang valid.');
+            }
+            if (!is_dir($targetDir) && !@mkdir($targetDir, 0755, true) && !is_dir($targetDir)) {
+                throw new RuntimeException('Folder unggahan foto PSU tidak dapat dibuat.');
+            }
+            $fileName = $prefix . '_' . bin2hex(random_bytes(16)) . '.' . $types[$image[2]][0];
+            $path = $targetDir . $fileName;
+            if (!move_uploaded_file($source, $path)) {
+                throw new DomainException('Foto gagal disimpan. Silakan coba lagi.');
+            }
+            $this->uploadedPsuPhotos[] = $path;
+            $uploaded[] = 'psu/' . $fileName;
+        }
         return $uploaded;
     }
 
     public function simpanSarana() {
-        $id          = (int)$this->input->post('id');
-        $desaId      = (int)$this->input->post('desa_id');
-        $jenisSarana = strtoupper(trim((string)$this->input->post('jenis_sarana')));
-        $namaSarana  = trim((string)$this->input->post('nama_sarana'));
-        $polyline    = trim((string)$this->input->post('koordinat_polyline'));
-        $rt          = trim((string)$this->input->post('rt'));
-        $rw          = trim((string)$this->input->post('rw'));
+        $this->runPsuWrite([$this, 'savePsuSarana']);
+    }
 
-        $komersilId  = (int)$this->input->post('komersil_id') ?: null;
+    private function savePsuSarana() {
+        $rawId       = $this->input->post('id');
+        $id          = $this->positivePsuId($rawId);
+        $desaId      = $this->positivePsuId($this->input->post('desa_id'));
+        $desaFormId  = $desaId;
+        $jenisSarana = strtoupper($this->psuPostText('jenis_sarana'));
+        $namaSarana  = $this->psuPostText('nama_sarana');
+        $polyline    = $this->psuPostText('koordinat_polyline');
+        $rt          = $this->psuPostText('rt');
+        $rw          = $this->psuPostText('rw');
+
+        if (!$id && !in_array($rawId, [null, '', '0'], true)) {
+            throw new DomainException('ID sarana tidak valid.');
+        }
+        if (!in_array($jenisSarana, ['JALAN', 'DRAINASE'], true)) {
+            throw new DomainException('Jenis sarana harus Jalan atau Drainase.');
+        }
+        $this->requirePsuPermission($this->saranaMenu($jenisSarana), $id ? 'is_update' : 'is_create');
+        if (!PsuModel::psuPolylineType(json_decode($polyline, true))) {
+            throw new DomainException('Garis sarana harus berisi minimal dua titik koordinat yang berbeda pada setiap segmen.');
+        }
+
+        $currentUserId = $this->session->userdata('userid');
+        if (!$currentUserId) {
+            throw new DomainException('Sesi pengguna tidak valid. Silakan masuk kembali.');
+        }
+        $rawKomersilId = $this->input->post('komersil_id');
+        $komersilId = $this->positivePsuId($rawKomersilId);
         if ($komersilId) {
-            $kRow = $this->db->where('id', $komersilId)->get('komersil')->row();
-            if ($kRow) {
-                if (!empty($kRow->id_desa)) {
-                    $desaId = (int)$kRow->id_desa;
-                }
-                if (empty($namaSarana)) {
-                    $namaSarana = !empty($kRow->alamat) ? $kRow->alamat : ('Perumahan ' . ($kRow->nama_perumahan ?? ''));
-                }
-                if (empty($rt) && !empty($kRow->rt)) {
-                    $rt = $kRow->rt;
-                }
-                if (empty($rw) && !empty($kRow->rw)) {
-                    $rw = $kRow->rw;
-                }
+            $perumahan = $this->db->where('id', $komersilId)->get('komersil')->row();
+            if (!$perumahan) {
+                throw new DomainException('Perumahan yang dipilih tidak ditemukan.');
             }
-        }
-
-        if ($komersilId && empty($desaId)) {
-            $this->output
-                 ->set_content_type('application/json')
-                 ->set_output(json_encode([
-                     'success' => false,
-                     'message' => 'Data Desa (id_desa) pada Perumahan ini belum terisi di tabel komersil!'
-                 ]));
-            return;
-        }
-
-        if (empty($desaId) || empty($jenisSarana) || empty($polyline)) {
-            $missing = [];
-            if (empty($desaId)) $missing[] = 'Desa';
-            if (empty($jenisSarana)) $missing[] = 'Jenis Sarana';
-            if (empty($polyline)) $missing[] = 'Gambar Garis Koordinat';
-            $this->output
-                 ->set_content_type('application/json')
-                 ->set_output(json_encode([
-                     'success' => false, 
-                     'message' => implode(', ', $missing) . ' wajib diisi!'
-                 ]));
-            return;
-        }
-
-        if (empty($this->input->post('komersil_id'))) {
-            if (empty($rt)) {
-                $this->output
-                     ->set_content_type('application/json')
-                     ->set_output(json_encode([
-                         'success' => false, 
-                         'message' => 'RT wajib diisi!'
-                     ]));
-                return;
+            $desaId = $this->positivePsuId($perumahan->id_desa);
+            if (!$desaId) {
+                throw new DomainException('Data desa pada perumahan ini belum terisi.');
             }
-
-            if (empty($rw)) {
-                $this->output
-                     ->set_content_type('application/json')
-                     ->set_output(json_encode([
-                         'success' => false, 
-                         'message' => 'RW wajib diisi!'
-                     ]));
-                return;
+            if ($this->input->post('lingkup_desa') === '1' && $desaFormId !== $desaId) {
+                throw new DomainException('Perumahan yang dipilih berada di luar desa inventarisasi.');
             }
+            $namaSarana = $namaSarana ?: ($perumahan->alamat ?: 'Perumahan ' . $perumahan->nama_perumahan);
+            $rt = $rt ?: (string)($perumahan->rt ?? '');
+            $rw = $rw ?: (string)($perumahan->rw ?? '');
+        } elseif (!in_array($rawKomersilId, [null, '', '0'], true)) {
+            throw new DomainException('ID perumahan tidak valid.');
         }
 
-        $isAdmin = $this->isAdmin();
-        $currentUserId = $this->session->userdata('userid') ?: '1';
+        if (!$desaId || !$this->PsuModel->getDesaById($desaId, true)) {
+            throw new DomainException('Desa lokasi sarana belum terdaftar pada Delineasi Wilayah PSU.');
+        }
+        if (!$komersilId && ($rt === '' || $rw === '')) {
+            throw new DomainException('RT dan RW wajib diisi.');
+        }
+
         $existing = null;
-
-        if ($id > 0) {
-            $existing = $this->PsuModel->getSaranaById($id);
+        if ($id) {
+            $existing = $this->PsuModel->lockSarana([$id])[$id] ?? null;
             if (!$existing) {
-                $this->output
-                     ->set_content_type('application/json')
-                     ->set_output(json_encode([
-                         'success' => false,
-                         'message' => 'Data sarana tidak ditemukan'
-                     ]));
-                return;
+                throw new DomainException('Data sarana tidak ditemukan.');
             }
-
-            if ((int)$existing->validasi === 1) {
-                if (!$isAdmin) {
-                    $this->output
-                         ->set_content_type('application/json')
-                         ->set_output(json_encode([
-                             'success' => false,
-                             'message' => 'Data sarana telah divalidasi. Hanya Administrator yang dapat mengubah data ini.'
-                         ]));
-                    return;
-                }
-            } else {
-                if (!$isAdmin && (string)$existing->user_id !== (string)$currentUserId) {
-                    $this->output
-                         ->set_content_type('application/json')
-                         ->set_output(json_encode([
-                             'success' => false,
-                             'message' => 'Data ini hanya dapat diubah oleh Administrator atau user yang menginputnya.'
-                         ]));
-                    return;
-                }
+            if (!$this->canEditSarana($existing, $this->isAdmin())) {
+                throw new DomainException('Anda tidak memiliki hak untuk mengubah sarana ini.');
+            }
+            if ($komersilId && $komersilId === (int)$existing->komersil_id) {
+                $rt = $rt ?: (string)$existing->rt;
+                $rw = $rw ?: (string)$existing->rw;
             }
         }
 
-        $panjangMeter = (float)$this->input->post('panjang_meter');
-        $lebarMeter   = (float)$this->input->post('lebar_meter');
-        $luasM2       = (float)$this->input->post('luas_m2');
+        $panjangMeter = $this->psuNumber($this->input->post('panjang_meter'), 'Panjang sarana', true);
+        $lebarMeter = 0;
+        $luasM2 = 0;
 
-        if ($jenisSarana == 'JALAN') {
-            if ($luasM2 <= 0 && $panjangMeter > 0 && $lebarMeter > 0) {
-                $luasM2 = $panjangMeter * $lebarMeter;
-            }
-
-            if ($lebarMeter <= 0) {
-                $this->output
-                     ->set_content_type('application/json')
-                     ->set_output(json_encode([
-                         'success' => false, 
-                         'message' => 'Lebar ruas jalan (m) wajib diisi!'
-                     ]));
-                return;
-            }
-        } else {
-            // DRAINASE: lebar dan luas dihilangkan
-            $lebarMeter = 0;
-            $luasM2     = 0;
+        if ($jenisSarana === 'JALAN') {
+            $lebarMeter = $this->psuNumber($this->input->post('lebar_meter'), 'Lebar ruas jalan', true);
+            $luasM2 = $this->psuNumber($panjangMeter * $lebarMeter, 'Luas ruas jalan', true);
         }
 
-        $kondisiEksisting = trim((string)$this->input->post('kondisi_eksisting'));
+        $kondisiEksisting = $this->psuPostText('kondisi_eksisting');
         if (empty($kondisiEksisting)) {
-            $this->output
-                 ->set_content_type('application/json')
-                 ->set_output(json_encode([
-                     'success' => false, 
-                     'message' => 'Kondisi eksisting wajib dipilih!'
-                 ]));
-            return;
+            throw new DomainException('Kondisi eksisting wajib dipilih!');
         }
 
-        $jenisJalan = $jenisSarana == 'JALAN' ? trim((string)$this->input->post('jenis_jalan')) : '';
-        $ketebalan  = $jenisSarana == 'JALAN' ? trim((string)$this->input->post('ketebalan')) : '';
+        $jenisJalan = $jenisSarana == 'JALAN' ? $this->psuPostText('jenis_jalan') : '';
+        $ketebalan  = $jenisSarana == 'JALAN' ? $this->psuPostText('ketebalan') : '';
         if ($jenisSarana == 'JALAN' && stripos($kondisiEksisting, 'belum') === false) {
             if (empty($jenisJalan)) {
-                $this->output
-                     ->set_content_type('application/json')
-                     ->set_output(json_encode([
-                         'success' => false, 
-                         'message' => 'Jenis jalan wajib dipilih!'
-                     ]));
-                return;
+                throw new DomainException('Jenis jalan wajib dipilih!');
             }
             if (empty($ketebalan)) {
-                $this->output
-                     ->set_content_type('application/json')
-                     ->set_output(json_encode([
-                         'success' => false, 
-                         'message' => 'Ketebalan jalan wajib diisi!'
-                     ]));
-                return;
+                throw new DomainException('Ketebalan jalan wajib diisi!');
             }
         }
 
-        $jenisSaluran = $jenisSarana == 'DRAINASE' ? trim((string)$this->input->post('jenis_saluran')) : '';
-        $klasifikasiSaluran = $jenisSarana == 'DRAINASE' ? trim((string)$this->input->post('klasifikasi_saluran')) : '';
+        $jenisSaluran = $jenisSarana == 'DRAINASE' ? $this->psuPostText('jenis_saluran') : '';
+        $klasifikasiSaluran = $jenisSarana == 'DRAINASE' ? $this->psuPostText('klasifikasi_saluran') : '';
         if ($jenisSarana == 'DRAINASE' && $kondisiEksisting == 'Terbangun' && empty($jenisSaluran)) {
-            $this->output
-                 ->set_content_type('application/json')
-                 ->set_output(json_encode([
-                     'success' => false, 
-                     'message' => 'Jenis saluran wajib dipilih!'
-                 ]));
-            return;
+            throw new DomainException('Jenis saluran wajib dipilih!');
         }
 
-        $tahunBangun      = trim((string)$this->input->post('tahun_bangun'));
-        $sumberDana       = trim((string)$this->input->post('sumber_dana'));
-        $jumlahDana       = trim((string)$this->input->post('jumlah_dana'));
+        $tahunBangun      = $this->psuPostText('tahun_bangun');
+        $sumberDana       = $this->psuPostText('sumber_dana');
+        $jumlahDana       = $this->psuPostText('jumlah_dana');
 
         $isBelumJalan = ($jenisSarana == 'JALAN' && stripos($kondisiEksisting, 'belum') !== false);
         $isBelumDrainase = ($jenisSarana == 'DRAINASE' && (stripos($kondisiEksisting, 'belum') !== false || stripos($kondisiEksisting, 'tanah') !== false));
         if (!$isBelumJalan && !$isBelumDrainase) {
-            if (empty($tahunBangun) || (int)$tahunBangun <= 0) {
-                $this->output
-                     ->set_content_type('application/json')
-                     ->set_output(json_encode([
-                         'success' => false, 
-                         'message' => 'Tahun pembangunan wajib diisi!'
-                     ]));
-                return;
+            $this->validatePsuYear($tahunBangun, 'Tahun pembangunan');
+            if ($sumberDana === '' || $jumlahDana === '') {
+                throw new DomainException('Sumber dana dan jumlah dana wajib diisi. Jumlah dana boleh Rp 0.');
             }
-            if (empty($sumberDana)) {
-                $this->output
-                     ->set_content_type('application/json')
-                     ->set_output(json_encode([
-                         'success' => false, 
-                         'message' => 'Sumber dana wajib dipilih!'
-                     ]));
-                return;
-            }
-            $cleanDanaStr = preg_replace('/[^0-9]/', '', (string)$jumlahDana);
-            if ($cleanDanaStr === '') {
-                $this->output
-                     ->set_content_type('application/json')
-                     ->set_output(json_encode([
-                         'success' => false, 
-                         'message' => 'Jumlah dana / biaya wajib diisi (boleh Rp 0)!'
-                     ]));
-                return;
-            }
-            $cleanDana = (int)$cleanDanaStr;
         }
 
-        $cleanDana = (int)preg_replace('/[^0-9]/', '', (string)$jumlahDana);
-        $jumlahDanaInt = (!$isBelumJalan && !$isBelumDrainase) ? $cleanDana : 0;
-        $kondisi          = trim((string)$this->input->post('kondisi') ?: 'Baik');
-        $jenisJalan       = $jenisSarana == 'JALAN' ? trim((string)$this->input->post('jenis_jalan')) : '';
-        $ketebalan        = $jenisSarana == 'JALAN' ? trim((string)$this->input->post('ketebalan')) : '';
-        $tipeSaluran      = $jenisSarana == 'DRAINASE' ? trim((string)$this->input->post('tipe_saluran')) : '';
+        $jumlahDanaInt = (!$isBelumJalan && !$isBelumDrainase) ? $this->psuAmount($jumlahDana) : 0;
+        $kondisi          = $this->psuPostText('kondisi') ?: 'Baik';
+        $tipeSaluran      = $jenisSarana == 'DRAINASE' ? $this->psuPostText('tipe_saluran') : '';
 
         if ($jenisSarana == 'JALAN' && stripos($kondisiEksisting, 'belum') !== false) {
             $tahunBangun   = '';
@@ -1840,7 +1864,7 @@ class Psu extends CI_Controller {
         } elseif ($jenisSarana == 'DRAINASE') {
             $jenisJalan = '';
             $ketebalan  = '';
-            $jenisSaluran = trim((string)$this->input->post('jenis_saluran')) ?: $tipeSaluran;
+            $jenisSaluran = $jenisSaluran ?: $tipeSaluran;
             if (stripos($kondisiEksisting, 'belum') !== false) {
                 $tahunBangun   = '';
                 $sumberDana    = '';
@@ -1866,34 +1890,13 @@ class Psu extends CI_Controller {
         $finalSumberDana = (!$isBelumJalan && !$isBelumDrainase) ? $sumberDana : '';
         $statusAsset     = self::determineStatusAsset($finalSumberDana);
 
-        $komersilId = (int)$this->input->post('komersil_id') ?: null;
-        if ($komersilId) {
-            $kRow = $this->db->where('id', $komersilId)->get('komersil')->row();
-            if ($kRow) {
-                if (!empty($kRow->id_desa)) {
-                    $desaId = (int)$kRow->id_desa;
-                }
-                if (empty($namaSarana)) {
-                    $namaSarana = !empty($kRow->alamat) ? $kRow->alamat : ('Perumahan ' . ($kRow->nama_perumahan ?? ''));
-                }
-                if (empty($rt) && !empty($kRow->rt)) {
-                    $rt = $kRow->rt;
-                }
-                if (empty($rw) && !empty($kRow->rw)) {
-                    $rw = $kRow->rw;
-                }
-            }
-        }
         $data = [
             'desa_id'            => $desaId,
             'komersil_id'        => $komersilId,
             'jenis_sarana'       => $jenisSarana,
-            'nama_sarana'        => $namaSarana,
+            'nama_sarana'        => $namaSarana ?: ($jenisSarana === 'JALAN' ? 'Ruas Jalan' : 'Saluran Drainase'),
             'rt'                 => $rt,
             'rw'                 => $rw,
-            'nama_sarana'        => !empty($namaSarana) ? $namaSarana : ($jenisSarana == 'JALAN' ? 'Ruas Jalan' : 'Saluran Drainase'),
-            'rt'                 => trim((string)$this->input->post('rt')),
-            'rw'                 => trim((string)$this->input->post('rw')),
             'panjang_meter'      => $panjangMeter,
             'lebar_meter'        => $lebarMeter,
             'luas_m2'            => $luasM2,
@@ -1909,7 +1912,7 @@ class Psu extends CI_Controller {
             'jenis_saluran'      => $jenisSarana == 'DRAINASE' ? ($jenisSaluran ?: $tipeSaluran) : '',
             'klasifikasi_saluran' => $jenisSarana == 'DRAINASE' ? $klasifikasiSaluran : '',
             'kondisi'            => $kondisi,
-            'keterangan'         => trim((string)$this->input->post('keterangan')),
+            'keterangan'         => $this->psuPostText('keterangan'),
             'user_id'            => ($id > 0 && $existing && !empty($existing->user_id)) ? $existing->user_id : $currentUserId
         ];
 
@@ -1934,18 +1937,16 @@ class Psu extends CI_Controller {
             $data['id'] = $id;
         }
 
-        if ($id > 0 && $existing) {
-            // Jika ada perubahan jenis/kondisi/tahun, pastikan riwayat baseline tercatat sebelum ditimpa
-            $isChanged = ($existing->kondisi_eksisting !== $kondisiEksisting || 
-                          $existing->kondisi !== $kondisi || 
-                          $existing->jenis_jalan !== $jenisJalan ||
-                          $existing->tahun_bangun !== $tahunBangun);
-            if ($isChanged) {
-                $this->PsuModel->autoSeedInitialRiwayat($id);
-            }
+        if ($existing) {
+            $this->PsuModel->autoSeedInitialRiwayat($id);
         }
 
         $savedId = $this->PsuModel->saveSarana($data);
+        if (!$savedId) {
+            throw new RuntimeException('Gagal menyimpan sarana.');
+        }
+
+        $this->PsuModel->autoSeedInitialRiwayat($savedId);
 
         // Jika edit (bukan insert baru) → sync kondisi ke riwayat aktif
         if ($savedId && $id > 0) {
@@ -1957,17 +1958,15 @@ class Psu extends CI_Controller {
                 'jenis_saluran'     => $jenisSarana == 'DRAINASE' ? ($jenisSaluran ?: $tipeSaluran) : '',
                 'klasifikasi_saluran' => $jenisSarana == 'DRAINASE' ? $klasifikasiSaluran : '',
                 'kondisi'           => $kondisi,
-                'keterangan'        => trim((string)$this->input->post('keterangan')),
+                'keterangan'        => $this->psuPostText('keterangan'),
             ];
-            $this->PsuModel->syncKondisiToActiveRiwayat($id, $kondisiSync);
+            if (!$this->PsuModel->syncKondisiToActiveRiwayat($id, $kondisiSync)) {
+                throw new RuntimeException('Gagal menyelaraskan kondisi sarana dengan riwayat aktif.');
+            }
         }
 
-        $this->output
-             ->set_content_type('application/json')
-             ->set_output(json_encode([
-                 'success' => (bool)$savedId,
-                 'message' => $savedId ? ($id > 0 ? 'Data Sarana ' . ucfirst(strtolower($jenisSarana)) . ' berhasil diperbarui' : 'Data Sarana ' . ucfirst(strtolower($jenisSarana)) . ' berhasil disimpan') : 'Gagal menyimpan sarana'
-             ]));
+        $label = $jenisSarana === 'JALAN' ? 'jalan' : 'drainase';
+        $this->psuResult(true, 'Data sarana ' . $label . ($id ? ' berhasil diperbarui.' : ' berhasil disimpan.'));
     }
 
     // =========================================================================
@@ -1981,19 +1980,19 @@ class Psu extends CI_Controller {
         $saranaId = (int)$saranaId;
         $sarana = $this->PsuModel->getSaranaById($saranaId);
         if (!$sarana) {
-            $this->output
-                 ->set_content_type('application/json')
-                 ->set_output(json_encode([
-                     'success' => false,
-                     'message' => 'Data sarana tidak ditemukan'
-                 ]));
+            $this->psuResult(false, 'Data sarana tidak ditemukan.');
             return;
         }
 
+        if (!cekAkses([44, $this->saranaMenu($sarana->jenis_sarana)], 'is_view')) {
+            show_error('Anda tidak memiliki akses untuk melihat riwayat sarana ini.', 403);
+        }
         $riwayat = $this->PsuModel->getRiwayatBySarana($saranaId);
-        $isAdmin = $this->isAdmin();
-        $currentUserId = $this->session->userdata('userid') ?: '1';
-        $canEdit = ($isAdmin || (string)$sarana->user_id === (string)$currentUserId);
+        $canEdit = $this->canEditSarana($sarana, $this->isAdmin());
+
+        $sarana->can_edit = $canEdit;
+        $sarana->can_create_history = (int)$sarana->validasi === 1
+            && cekAkses($this->saranaMenu($sarana->jenis_sarana), 'is_create');
 
         // Format foto URL untuk setiap riwayat
         $formattedRiwayat = [];
@@ -2014,16 +2013,15 @@ class Psu extends CI_Controller {
             $formattedRiwayat[] = $item;
         }
 
-        $this->output
-             ->set_content_type('application/json')
-             ->set_output(json_encode([
-                 'success'            => true,
-                 'sarana'             => $sarana,
-                 'can_edit'           => $canEdit,
-                 'data'               => $formattedRiwayat,
-                 'latest_perencanaan' => $this->PsuModel->getLatestRiwayatPerencanaan($saranaId),
-                 'active_riwayat'     => $this->PsuModel->getActiveRiwayat($saranaId)
-             ]));
+        $data = [
+            'success' => true,
+            'sarana' => $sarana,
+            'can_edit' => $canEdit,
+            'data' => $formattedRiwayat,
+            'latest_perencanaan' => $this->PsuModel->getLatestRiwayatPerencanaan($saranaId),
+            'active_riwayat' => $this->PsuModel->getActiveRiwayat($saranaId),
+        ];
+        $this->output->set_content_type('application/json')->set_output(json_encode($data));
     }
 
     /**
@@ -2033,7 +2031,17 @@ class Psu extends CI_Controller {
         if (empty($saranaId)) {
             $saranaId = $this->input->get('sarana_id');
         }
-        $candidates = $this->PsuModel->getSaranaCandidatesForRelation((int)$saranaId);
+        $isAdmin = $this->isAdmin();
+        $candidates = array_values(array_filter(
+            $this->PsuModel->getSaranaCandidatesForRelation((int)$saranaId),
+            function ($sarana) use ($isAdmin) {
+                return $this->canEditSarana($sarana, $isAdmin)
+                    || cekAkses($this->saranaMenu($sarana->jenis_sarana), 'is_create');
+            }
+        ));
+        foreach ($candidates as $candidate) {
+            unset($candidate->user_id, $candidate->validasi);
+        }
         $this->output
              ->set_content_type('application/json')
              ->set_output(json_encode([
@@ -2085,84 +2093,161 @@ class Psu extends CI_Controller {
              ]));
     }
 
+    private function psuTreatmentLength($value, $asset) {
+        $assetLength = (float)$asset->panjang_meter;
+        $length = $this->psuNumber($value ?? $assetLength, 'Panjang penanganan', true);
+        // Formulir menampilkan panjang ruas dengan presisi 0,1 meter.
+        if (abs($length - $assetLength) <= 0.05 + 1e-9) {
+            return $assetLength;
+        }
+        if ($length > $assetLength) {
+            throw new DomainException('Panjang penanganan tidak boleh melebihi panjang ruas.');
+        }
+        return $length;
+    }
+
+    private function psuAllocateBudget($amount, $saranaId, $relatedIds) {
+        if (!$relatedIds) {
+            return [$saranaId => $amount];
+        }
+
+        $ids = array_merge([$saranaId], $relatedIds);
+        $primary = $this->input->post('persentase_utama');
+        $related = $this->input->post('related_persentase');
+        $shares = [];
+        if ($primary === null && $related === null) {
+            $share = intdiv(10000, count($ids));
+            $shares = array_fill_keys($ids, $share);
+            $shares[$saranaId] += 10000 - $share * count($ids);
+        } else {
+            if (!is_array($related) || count($related) !== count($relatedIds)) {
+                throw new DomainException('Persentase pembagian dana wajib diisi untuk semua aset.');
+            }
+            foreach ($ids as $id) {
+                $value = $id === $saranaId ? $primary : ($related[$id] ?? null);
+                if (!is_scalar($value) || !preg_match('/^[0-9]{1,3}(?:\.[0-9]{1,2})?$/D', (string)$value) || (float)$value > 100) {
+                    throw new DomainException('Persentase per aset harus 0–100 dengan maksimal dua angka desimal.');
+                }
+                $shares[$id] = (int)round((float)$value * 100);
+            }
+            if (array_sum($shares) !== 10000) {
+                throw new DomainException('Total persentase pembagian dana harus tepat 100%.');
+            }
+        }
+
+        // Bagikan sisa pembulatan ke pecahan terbesar agar total rupiah tetap sama.
+        $allocations = [];
+        $remainders = [];
+        $unallocated = $amount;
+        foreach ($shares as $id => $share) {
+            $remainder = ($amount % 10000) * $share;
+            $allocations[$id] = intdiv($amount, 10000) * $share + intdiv($remainder, 10000);
+            $remainders[$id] = $remainder % 10000;
+            $unallocated -= $allocations[$id];
+        }
+        arsort($remainders);
+        foreach (array_slice(array_keys($remainders), 0, $unallocated) as $id) {
+            $allocations[$id]++;
+        }
+        return $allocations;
+    }
+
     /**
      * Menyimpan data riwayat penanganan baru atau update riwayat
      */
     public function simpan_riwayat() {
-        $saranaId = (int)$this->input->post('sarana_id');
-        $riwayatId = (int)$this->input->post('riwayat_id');
-        $kegiatan = trim((string)$this->input->post('kegiatan'));
-        $tahun = trim((string)$this->input->post('tahun'));
+        $this->runPsuWrite([$this, 'savePsuRiwayat']);
+    }
 
-        if ($saranaId <= 0 || empty($kegiatan) || empty($tahun)) {
-            $this->output
-                 ->set_content_type('application/json')
-                 ->set_output(json_encode([
-                     'success' => false,
-                     'message' => 'Ruas sarana, jenis kegiatan penanganan, dan tahun wajib diisi!'
-                 ]));
-            return;
+    private function savePsuRiwayat() {
+        $saranaId = $this->positivePsuId($this->input->post('sarana_id'));
+        $rawRiwayatId = $this->input->post('riwayat_id');
+        $riwayatId = $this->positivePsuId($rawRiwayatId);
+        $kegiatan = $this->psuPostText('kegiatan');
+        $tahun = $this->psuPostText('tahun');
+        if (!$saranaId || $kegiatan === '') {
+            throw new DomainException('Ruas sarana dan jenis kegiatan penanganan wajib diisi.');
+        }
+        if (!$riwayatId && !in_array($rawRiwayatId, [null, '', '0'], true)) {
+            throw new DomainException('ID riwayat tidak valid.');
+        }
+        $this->validatePsuYear($tahun, 'Tahun penanganan');
+
+        $tahapPenanganan = $this->input->post('tahap_penanganan') ?: 'realisasi';
+        if (!in_array($tahapPenanganan, ['perencanaan', 'realisasi'], true)) {
+            throw new DomainException('Tahap penanganan harus Perencanaan atau Realisasi.');
+        }
+        $isPerencanaan = $tahapPenanganan === 'perencanaan';
+        $rawRelatedIds = $this->input->post('related_sarana_ids');
+        $relatedIds = [];
+        if ($rawRelatedIds !== null && $rawRelatedIds !== '') {
+            $ids = is_array($rawRelatedIds) ? $rawRelatedIds : explode(',', $rawRelatedIds);
+            foreach ($ids as $rawId) {
+                $relatedId = $this->positivePsuId($rawId);
+                if (!$relatedId || $relatedId === $saranaId || isset($relatedIds[$relatedId])) {
+                    throw new DomainException('Aset pasangan harus berbeda, valid, dan dipilih satu kali.');
+                }
+                $relatedIds[$relatedId] = $relatedId;
+            }
+        }
+        $isMultiAset = $this->psuFlag($this->input->post('is_multi_aset'), 'multi-aset');
+        if ((bool)$isMultiAset !== (bool)$relatedIds) {
+            throw new DomainException('Paket multi-aset wajib memiliki minimal satu aset pasangan.');
         }
 
-        $sarana = $this->PsuModel->getSaranaById($saranaId);
+        $lockedAssets = $this->PsuModel->lockSarana(array_merge([$saranaId], $relatedIds));
+        $sarana = $lockedAssets[$saranaId] ?? null;
         if (!$sarana) {
-            $this->output
-                 ->set_content_type('application/json')
-                 ->set_output(json_encode([
-                     'success' => false,
-                     'message' => 'Data sarana induk tidak ditemukan'
-                 ]));
-            return;
+            throw new DomainException('Data sarana induk tidak ditemukan.');
         }
-
         $isAdmin = $this->isAdmin();
-        $currentUserId = $this->session->userdata('userid') ?: '1';
-        if (!$isAdmin && (string)$sarana->user_id !== (string)$currentUserId) {
-            $this->output
-                 ->set_content_type('application/json')
-                 ->set_output(json_encode([
-                     'success' => false,
-                     'message' => 'Anda tidak memiliki hak akses untuk mencatat riwayat pada sarana ini.'
-                 ]));
-            return;
+        $currentUserId = $this->session->userdata('userid');
+        $updateSaranaUtama = $this->psuFlag($this->input->post('update_sarana_utama'), 'perbarui sarana');
+        if (!$currentUserId) {
+            throw new DomainException('Sesi pengguna tidak valid.');
         }
 
-        $tahapPenanganan  = strtolower(trim((string)$this->input->post('tahap_penanganan') ?: 'realisasi'));
-        $kondisiEksisting = trim((string)$this->input->post('kondisi_eksisting'));
-        $jenisJalan       = trim((string)$this->input->post('jenis_jalan'));
-        $ketebalan        = trim((string)$this->input->post('ketebalan'));
-        $tipeSaluran      = trim((string)$this->input->post('tipe_saluran'));
-        $jenisSaluran     = trim((string)$this->input->post('jenis_saluran'));
+        $historyPermission = $riwayatId ? 'is_update' : 'is_create';
+        $this->requirePsuPermission($this->saranaMenu($sarana->jenis_sarana), $historyPermission);
+        if (!$riwayatId && (int)$sarana->validasi !== 1) {
+            throw new DomainException('Riwayat baru hanya dapat dicatat untuk sarana yang sudah divalidasi.');
+        }
+        foreach ($lockedAssets as $asset) {
+            $this->requirePsuPermission($this->saranaMenu($asset->jenis_sarana), $historyPermission);
+            if (($riwayatId || $updateSaranaUtama === 1) && !$this->canEditSarana($asset, $isAdmin)) {
+                throw new DomainException('Anda tidak memiliki hak untuk mengubah data salah satu aset.');
+            }
+        }
+        if (count($lockedAssets) !== 1 + count($relatedIds)) {
+            throw new DomainException('Salah satu aset pasangan tidak ditemukan.');
+        }
+        $riwayat = $riwayatId ? $this->PsuModel->getRiwayatById($riwayatId, true) : null;
+        if ($riwayatId && (!$riwayat || (int)$riwayat->sarana_id !== $saranaId)) {
+            throw new DomainException('Riwayat yang dipilih tidak ditemukan pada sarana ini.');
+        }
+
+        $kondisiEksisting = $this->psuPostText('kondisi_eksisting');
+        $jenisJalan       = $this->psuPostText('jenis_jalan');
+        $ketebalan        = $this->psuPostText('ketebalan');
+        $tipeSaluran      = $this->psuPostText('tipe_saluran');
+        $jenisSaluran     = $this->psuPostText('jenis_saluran');
 
         if ($sarana->jenis_sarana == 'JALAN') {
             if (empty($jenisJalan)) {
-                $this->output
-                     ->set_content_type('application/json')
-                     ->set_output(json_encode([
-                         'success' => false, 
-                         'message' => 'Jenis jalan wajib dipilih!'
-                     ]));
-                return;
+                throw new DomainException('Jenis jalan wajib dipilih!');
             }
             if (empty($ketebalan)) {
-                $this->output
-                     ->set_content_type('application/json')
-                     ->set_output(json_encode([
-                         'success' => false, 
-                         'message' => 'Ketebalan jalan wajib diisi!'
-                     ]));
-                return;
+                throw new DomainException('Ketebalan jalan wajib diisi!');
             }
         }
-        $kondisi          = trim((string)$this->input->post('kondisi') ?: 'Baik');
-        $sumberDana       = trim((string)$this->input->post('sumber_dana'));
+        $kondisi          = $this->psuPostText('kondisi') ?: 'Baik';
+        $sumberDana       = $this->psuPostText('sumber_dana');
         if (empty($sumberDana) && !empty($sarana->sumber_dana)) {
             $sumberDana = $sarana->sumber_dana;
         }
-        $cleanDana        = (int)preg_replace('/[^0-9]/', '', (string)$this->input->post('jumlah_dana'));
-        $keterangan       = trim((string)$this->input->post('keterangan'));
-        $tanggalPenanganan= trim((string)$this->input->post('tanggal_penanganan')) ?: null;
-        $updateSaranaUtama= (int)$this->input->post('update_sarana_utama');
+        $cleanDana         = $this->psuAmount($this->psuPostText('jumlah_dana'));
+        $keterangan        = $this->psuPostText('keterangan');
+        $tanggalPenanganan = $this->psuDate($this->psuPostText('tanggal_penanganan'), 'Tanggal penanganan');
 
         // Status aset sebelum penanganan / sebelum dipecah
         $statusAssetSebelumPecah = $sarana->status_asset;
@@ -2185,41 +2270,23 @@ class Psu extends CI_Controller {
         }
 
         // Volume Target / Penanganan Parsial vs Penuh
-        $rawPanjangPenanganan = $this->input->post('panjang_penanganan');
-        $panjangPenanganan    = (is_numeric($rawPanjangPenanganan) && (double)$rawPanjangPenanganan > 0)
-                                    ? (double)$rawPanjangPenanganan
-                                    : (double)$sarana->panjang_meter;
+        $panjangPenanganan = $this->psuTreatmentLength($this->input->post('panjang_penanganan'), $sarana);
+        $lebarPenanganan = $this->psuNumber($this->input->post('lebar_penanganan') ?: ($sarana->lebar_meter ?? 0), 'Lebar penanganan');
+        $titikSegmen = $this->psuPostText('titik_segmen');
 
-        $rawLebarPenanganan   = $this->input->post('lebar_penanganan');
-        $lebarPenanganan      = (is_numeric($rawLebarPenanganan) && (double)$rawLebarPenanganan > 0)
-                                    ? (double)$rawLebarPenanganan
-                                    : (double)$sarana->lebar_meter;
-
-        $titikSegmen          = trim((string)$this->input->post('titik_segmen'));
-
-        // Pemecahan Ruas Otomatis pada Realisasi Parsial (Auto-Split Polyline)
-        $isSplitParsial       = (int)$this->input->post('is_split_parsial');
-        $splitArah            = trim((string)$this->input->post('split_arah')) ?: 'pangkal';
-        $splitStart           = (double)$this->input->post('split_start');
-        $splitSegmentIndex    = (int)$this->input->post('split_segment_index');
-
-        // Multi-aset 1 Paket DPA
-        $isMultiAset      = (int)$this->input->post('is_multi_aset');
-        $kodePaket        = trim((string)$this->input->post('kode_paket'));
-        $namaPaket        = trim((string)$this->input->post('nama_paket'));
-        $rawRelatedIds    = $this->input->post('related_sarana_ids');
-
-        $relatedIds = [];
-        if (!empty($rawRelatedIds)) {
-            if (is_array($rawRelatedIds)) {
-                $relatedIds = array_filter(array_map('intval', $rawRelatedIds));
-            } else {
-                $relatedIds = array_filter(array_map('intval', explode(',', (string)$rawRelatedIds)));
-            }
-            $relatedIds = array_values(array_diff($relatedIds, [$saranaId]));
+        $isSplitParsial = $this->psuFlag($this->input->post('is_split_parsial'), 'pemecahan ruas');
+        $splitArah = (string)($this->input->post('split_arah') ?: 'pangkal');
+        $splitStart = $this->psuNumber($this->input->post('split_start') ?: '0', 'Titik awal segmen');
+        $splitSegmentIndex = (int)$this->input->post('split_segment_index');
+        if (!in_array($splitArah, ['pangkal', 'ujung', 'tengah'], true) || $splitSegmentIndex < 0) {
+            throw new DomainException('Posisi pemecahan ruas tidak valid.');
         }
 
-        $isPerencanaan = ($tahapPenanganan === 'perencanaan');
+        $kodePaket = $this->psuPostText('kode_paket');
+        $namaPaket = $this->psuPostText('nama_paket');
+        $alokasiDana = $this->psuAllocateBudget($cleanDana, $saranaId, $relatedIds);
+        $danaUtama = $alokasiDana[$saranaId];
+
         if ($isPerencanaan) {
             $statusAsset = 'Perencanaan';
         } else {
@@ -2243,18 +2310,63 @@ class Psu extends CI_Controller {
         }
 
         // Data Kontrak & Penyedia Jasa (Realisasi)
-        $penyediaJasa      = trim((string)$this->input->post('penyedia_jasa'));
-        $nomorKontrak      = trim((string)$this->input->post('nomor_kontrak'));
-        $tanggalKontrak    = trim((string)$this->input->post('tanggal_kontrak')) ?: null;
-        $rawNilaiKontrak   = $this->input->post('nilai_kontrak');
-        $cleanNilaiKontrak = ($rawNilaiKontrak !== null && $rawNilaiKontrak !== '') 
-                                ? (int)preg_replace('/[^0-9]/', '', (string)$rawNilaiKontrak) 
-                                : (!$isPerencanaan ? $cleanDana : 0);
-        $waktuPelaksanaan  = (int)$this->input->post('waktu_pelaksanaan') ?: null;
-        $konsultanPengawas = trim((string)$this->input->post('konsultan_pengawas'));
+        $penyediaJasa      = $this->psuPostText('penyedia_jasa');
+        $nomorKontrak      = $this->psuPostText('nomor_kontrak');
+        $tanggalKontrak    = $this->psuDate($this->psuPostText('tanggal_kontrak'), 'Tanggal kontrak');
+        $rawNilaiKontrak   = $this->psuPostText('nilai_kontrak');
+        if (!$isPerencanaan && ($penyediaJasa === '' || $nomorKontrak === ''
+            || $tanggalKontrak === null || $rawNilaiKontrak === '')) {
+            throw new DomainException('Penyedia jasa, nomor SPK, tanggal kontrak, dan nilai kontrak wajib diisi untuk realisasi.');
+        }
+        $cleanNilaiKontrak = $isPerencanaan ? 0 : $this->psuAmount($rawNilaiKontrak);
+        $rawWaktu = $this->psuPostText('waktu_pelaksanaan');
+        $waktuPelaksanaan = $this->positivePsuId($rawWaktu);
+        if (!$waktuPelaksanaan && !in_array($rawWaktu, ['', '0'], true)) {
+            throw new DomainException('Waktu pelaksanaan harus berupa jumlah hari yang valid.');
+        }
+        $konsultanPengawas = $this->psuPostText('konsultan_pengawas');
 
         // Sinkronisasi Entitas Induk Paket (psu_paket)
-        $existingPaket = $this->db->where('kode_paket', $kodePaket)->get('psu_paket')->row();
+        $existingPaket = $this->PsuModel->lockPaket($riwayat->paket_id ?? null, $riwayat->kode_paket ?? null);
+        if ($existingPaket && $existingPaket->kode_paket !== $kodePaket) {
+            $conflict = $this->PsuModel->lockPaket(null, $kodePaket);
+            if ($conflict && (int)$conflict->id !== (int)$existingPaket->id) {
+                throw new DomainException('Kode paket sudah digunakan pada paket lain.');
+            }
+        }
+        $existingPaket = $existingPaket ?: $this->PsuModel->lockPaket(null, $kodePaket);
+        if ($existingPaket && !$isAdmin && (string)$existingPaket->created_by !== (string)$currentUserId) {
+            throw new DomainException('Anda tidak memiliki hak untuk mengubah paket tersebut.');
+        }
+
+        $previousMembers = [];
+        $removedMembers = [];
+        $removedAssets = [];
+        if ($existingPaket) {
+            foreach ($this->PsuModel->getPaketMembersForUpdate($existingPaket) as $member) {
+                $memberId = (int)$member->sarana_id;
+                $previousMembers[$memberId] = $previousMembers[$memberId] ?? $member;
+                if ($memberId !== $saranaId && !isset($relatedIds[$memberId])) {
+                    $removedMembers[] = $member;
+                }
+            }
+            foreach ($previousMembers as $memberId => $member) {
+                if (isset($lockedAssets[$memberId]) && !$this->canEditSarana($lockedAssets[$memberId], $isAdmin)) {
+                    throw new DomainException('Mengubah paket yang sudah ada memerlukan izin Update pada asetnya.');
+                }
+            }
+            if ($removedMembers && !isset($previousMembers[$saranaId])) {
+                throw new DomainException('Kode paket sudah dipakai. Pilih seluruh aset yang terikat atau gunakan kode lain.');
+            }
+            if ($removedMembers) {
+                $removedAssets = $this->PsuModel->lockSarana(array_unique(array_column($removedMembers, 'sarana_id')));
+                foreach ($removedAssets as $removedAsset) {
+                    if (!$this->canEditSarana($removedAsset, $isAdmin)) {
+                        throw new DomainException('Anda tidak memiliki hak untuk melepas salah satu aset dari paket.');
+                    }
+                }
+            }
+        }
         $paketData = [
             'kode_paket'        => $kodePaket,
             'nama_paket'        => $namaPaket,
@@ -2271,34 +2383,24 @@ class Psu extends CI_Controller {
             'konsultan_pengawas'=> !empty($konsultanPengawas) ? $konsultanPengawas : ($existingPaket->konsultan_pengawas ?? null),
             'is_multi_aset'     => $isMultiAset ? 1 : 0,
             'keterangan'        => $keterangan,
-            'created_by'        => $currentUserId
+            'created_by'        => $existingPaket->created_by ?? $currentUserId
         ];
 
         if ($existingPaket) {
-            $this->db->where('id', $existingPaket->id)->update('psu_paket', $paketData);
+            if (!$this->db->where('id', $existingPaket->id)->update('psu_paket', $paketData)) {
+                throw new RuntimeException('Gagal memperbarui paket.');
+            }
             $finalPaketId = (int)$existingPaket->id;
         } else {
-            $this->db->insert('psu_paket', $paketData);
+            if (!$this->db->insert('psu_paket', $paketData)) {
+                throw new RuntimeException('Gagal membuat paket.');
+            }
             $finalPaketId = (int)$this->db->insert_id();
         }
 
-        $danaUtama = $cleanDana;
-        $danaRelMap = [];
-        if ($isMultiAset === 1 && !empty($relatedIds)) {
-            $totalAsetPaket = 1 + count($relatedIds);
-            $defaultPersen = 100.0 / $totalAsetPaket;
-            $rawPersenUtama = $this->input->post('persentase_utama');
-            $rawRelatedPersen = $this->input->post('related_persentase');
-            $persenUtama = ($rawPersenUtama !== null && $rawPersenUtama !== '' && is_numeric($rawPersenUtama))
-                ? (float)$rawPersenUtama
-                : $defaultPersen;
-            $danaUtama = (int)round($cleanDana * ($persenUtama / 100.0));
-            foreach ($relatedIds as $rId) {
-                $pRel = (is_array($rawRelatedPersen) && isset($rawRelatedPersen[$rId]) && $rawRelatedPersen[$rId] !== '' && is_numeric($rawRelatedPersen[$rId]))
-                    ? (float)$rawRelatedPersen[$rId]
-                    : $defaultPersen;
-                $danaRelMap[$rId] = (int)round($cleanDana * ($pRel / 100.0));
-            }
+        if (!$riwayat) {
+            $riwayat = $previousMembers[$saranaId] ?? null;
+            $riwayatId = $riwayat->id ?? null;
         }
 
         $riwayatData = [
@@ -2325,14 +2427,14 @@ class Psu extends CI_Controller {
             'is_multi_aset'      => $isMultiAset ? 1 : 0,
             'related_sarana_id'  => ($isMultiAset && !empty($relatedIds)) ? implode(',', $relatedIds) : null,
             'keterangan'         => $keterangan,
-            'user_id'            => $currentUserId
+            'user_id'            => $riwayat->user_id ?? $currentUserId
         ];
 
         // Upload foto riwayat jika ada
         $uploadedFotos = $this->doUploadFotos('riwayat');
         if (!empty($uploadedFotos)) {
             if ($riwayatId > 0) {
-                $curR = $this->PsuModel->getRiwayatById($riwayatId);
+                $curR = $riwayat;
                 if ($curR && !empty($curR->foto)) {
                     $dec = json_decode($curR->foto, true);
                     if (is_array($dec)) {
@@ -2346,10 +2448,13 @@ class Psu extends CI_Controller {
         }
 
         if ($riwayatId > 0) {
-            $this->PsuModel->updateRiwayat($riwayatId, $riwayatData);
-            $savedRiwayatId = $riwayatId;
+            $savedRiwayatId = $this->PsuModel->updateRiwayat($riwayatId, $riwayatData) ? $riwayatId : false;
         } else {
             $savedRiwayatId = $this->PsuModel->addRiwayat($riwayatData);
+        }
+
+        if (!$savedRiwayatId) {
+            throw new RuntimeException('Gagal menyimpan riwayat utama.');
         }
 
         // Multi-aset 1 Paket DPA: Simpan riwayat berelasi untuk sarana pasangan
@@ -2363,8 +2468,7 @@ class Psu extends CI_Controller {
             $rawRelatedSplitStart= $this->input->post('related_split_start');
 
             foreach ($relatedIds as $relId) {
-                $relSarana = $this->PsuModel->getSaranaById($relId);
-                if (!$relSarana) continue;
+                $relSarana = $lockedAssets[$relId];
 
                 $relStatusAssetSebelumPecah = $relSarana->status_asset;
                 if (empty($relStatusAssetSebelumPecah) || $relStatusAssetSebelumPecah === 'Perencanaan') {
@@ -2385,22 +2489,14 @@ class Psu extends CI_Controller {
                     }
                 }
 
-                $relPanjang = (isset($rawRelatedPanjang[$relId]) && is_numeric($rawRelatedPanjang[$relId]) && (double)$rawRelatedPanjang[$relId] > 0)
-                                ? (double)$rawRelatedPanjang[$relId]
-                                : (double)$relSarana->panjang_meter;
-
-                $relLebar   = (isset($rawRelatedLebar[$relId]) && is_numeric($rawRelatedLebar[$relId]) && (double)$rawRelatedLebar[$relId] > 0)
-                                ? (double)$rawRelatedLebar[$relId]
-                                : (double)$relSarana->lebar_meter;
+                $relPanjang = $this->psuTreatmentLength($rawRelatedPanjang[$relId] ?? null, $relSarana);
+                $relLebar = $this->psuNumber($rawRelatedLebar[$relId] ?? $relSarana->lebar_meter ?? 0, 'Lebar penanganan aset pasangan');
 
                 $relSegmen  = !empty($rawRelatedSegmen[$relId]) ? trim($rawRelatedSegmen[$relId]) : null;
 
                 $siblingIds = array_values(array_diff(array_merge([$saranaId], $relatedIds), [$relId]));
 
-                $existingRiwayat = $this->db->where('sarana_id', $relId)
-                                            ->where('kode_paket', $kodePaket)
-                                            ->get('psu_sarana_riwayat')
-                                            ->row();
+                $existingRiwayat = $previousMembers[$relId] ?? null;
 
                 $relRiwayatData = [
                     'sarana_id'          => $relId,
@@ -2419,7 +2515,7 @@ class Psu extends CI_Controller {
                     'titik_segmen'       => $relSegmen,
                     'sumber_dana'        => $sumberDana,
                     'status_asset'       => $statusAsset,
-                    'jumlah_dana'        => isset($danaRelMap[$relId]) ? $danaRelMap[$relId] : $cleanDana,
+                    'jumlah_dana'        => $alokasiDana[$relId],
                     'kode_paket'         => $kodePaket,
                     'nama_paket'         => $namaPaket,
                     'total_dana_paket'   => $cleanDana,
@@ -2430,15 +2526,21 @@ class Psu extends CI_Controller {
                 ];
 
                 if ($existingRiwayat) {
-                    $this->PsuModel->updateRiwayat($existingRiwayat->id, $relRiwayatData);
+                    $relRiwayatData['user_id'] = $existingRiwayat->user_id;
+                    $saved = $this->PsuModel->updateRiwayat($existingRiwayat->id, $relRiwayatData);
                 } else {
-                    $this->PsuModel->addRiwayat($relRiwayatData);
+                    $saved = $this->PsuModel->addRiwayat($relRiwayatData);
+                }
+                if (!$saved) {
+                    throw new RuntimeException('Gagal menyimpan riwayat aset pasangan.');
                 }
 
                 if ($updateSaranaUtama === 1) {
                     $updateRel = [
                         'paket_id'           => $finalPaketId,
-                        'status_asset'       => $statusAsset,
+                        'status_asset'       => $isPerencanaan ? ($relSarana->status_asset ?: 'Rencana') : $statusAsset,
+                        'is_perencanaan'     => (int)$isPerencanaan,
+                        'jumlah_dana'        => $alokasiDana[$relId],
                         'panjang_penanganan' => $isPerencanaan ? $relPanjang : null,
                         'lebar_penanganan'   => $isPerencanaan ? $relLebar : null,
                         'kode_paket'         => $kodePaket,
@@ -2453,17 +2555,25 @@ class Psu extends CI_Controller {
                         $updateRel['tahun_bangun'] = $tahun;
                         if ($relLebar > 0) {
                             $updateRel['lebar_meter'] = $relLebar;
+                            if ($relSarana->jenis_sarana === 'JALAN') {
+                                $updateRel['luas_m2'] = round((float)$relSarana->panjang_meter * $relLebar, 2);
+                            }
                         }
 
                         // Cek pemecahan ruas otomatis untuk aset pasangan (Auto-Split Polyline Multi-Aset)
-                        $relIsSplit = isset($rawRelatedIsSplit[$relId]) ? (int)$rawRelatedIsSplit[$relId] : 1;
+                        $relIsSplit = $this->psuFlag($rawRelatedIsSplit[$relId] ?? null, 'pemecahan ruas pasangan');
                         $relSplitArah = isset($rawRelatedSplitArah[$relId]) ? trim($rawRelatedSplitArah[$relId]) : 'pangkal';
-                        $relSplitStart = isset($rawRelatedSplitStart[$relId]) ? (double)$rawRelatedSplitStart[$relId] : 0;
-                        $relHasPolyline = !empty($relSarana->koordinat_polyline);
+                        $relSplitStart = $this->psuNumber($rawRelatedSplitStart[$relId] ?? 0, 'Titik awal segmen aset pasangan');
+                        if (!in_array($relSplitArah, ['pangkal', 'ujung', 'tengah'], true)) {
+                            throw new DomainException('Posisi pemecahan ruas pasangan tidak valid.');
+                        }
                         $relIsPartial = ($relPanjang > 0 && $relPanjang < (double)$relSarana->panjang_meter);
 
-                        if ($relIsSplit === 1 && $relIsPartial && $relHasPolyline) {
+                        if ($relIsSplit === 1 && $relIsPartial) {
                             $relRawCoords = json_decode($relSarana->koordinat_polyline, true);
+                            if (!PsuModel::psuPolylineType($relRawCoords)) {
+                                throw new DomainException('Garis salah satu aset pasangan tidak valid untuk pemecahan.');
+                            }
                             $relRawCoords = $this->flattenPsuCoords($relRawCoords);
                             if (is_array($relRawCoords) && count($relRawCoords) >= 2) {
                                 if ($relSplitArah === 'tengah') {
@@ -2487,6 +2597,8 @@ class Psu extends CI_Controller {
                                                 : ($relSarana->nama_sarana . ' - Sisa Pangkal');
                                             $sisaAwalData = [
                                                 'desa_id'            => $relSarana->desa_id,
+                                                'komersil_id'        => $relSarana->komersil_id,
+                                                'klasifikasi_saluran' => $relSarana->klasifikasi_saluran,
                                                 'jenis_sarana'       => $relSarana->jenis_sarana,
                                                 'nama_sarana'        => $sisaAwalNama,
                                                 'rt'                 => $relSarana->rt,
@@ -2505,7 +2617,7 @@ class Psu extends CI_Controller {
                                                 'status_asset'       => $relStatusAssetSebelumPecah,
                                                 'tahun_bangun'       => $relSarana->tahun_bangun,
                                                 'keterangan'         => 'Sisa pangkal belum tertangani dari pemecahan paket ' . $namaPaket,
-                                                'validasi'           => 1,
+                                                'validasi'           => (int)$relSarana->validasi,
                                                 'user_id'            => $currentUserId
                                             ];
                                             $newRelAwalId = $this->PsuModel->saveSarana($sisaAwalData);
@@ -2519,6 +2631,8 @@ class Psu extends CI_Controller {
                                                 : ($relSarana->nama_sarana . ' - Sisa Ujung');
                                             $sisaAkhirData = [
                                                 'desa_id'            => $relSarana->desa_id,
+                                                'komersil_id'        => $relSarana->komersil_id,
+                                                'klasifikasi_saluran' => $relSarana->klasifikasi_saluran,
                                                 'jenis_sarana'       => $relSarana->jenis_sarana,
                                                 'nama_sarana'        => $sisaAkhirNama,
                                                 'rt'                 => $relSarana->rt,
@@ -2537,7 +2651,7 @@ class Psu extends CI_Controller {
                                                 'status_asset'       => $relStatusAssetSebelumPecah,
                                                 'tahun_bangun'       => $relSarana->tahun_bangun,
                                                 'keterangan'         => 'Sisa ujung belum tertangani dari pemecahan paket ' . $namaPaket,
-                                                'validasi'           => 1,
+                                                'validasi'           => (int)$relSarana->validasi,
                                                 'user_id'            => $currentUserId
                                             ];
                                             $newRelAkhirId = $this->PsuModel->saveSarana($sisaAkhirData);
@@ -2565,6 +2679,8 @@ class Psu extends CI_Controller {
                                             : ($relSarana->nama_sarana . ' - Sisa');
                                         $sisaRelData = [
                                             'desa_id'            => $relSarana->desa_id,
+                                            'komersil_id'        => $relSarana->komersil_id,
+                                            'klasifikasi_saluran' => $relSarana->klasifikasi_saluran,
                                             'jenis_sarana'       => $relSarana->jenis_sarana,
                                             'nama_sarana'        => $sisaRelNama,
                                             'rt'                 => $relSarana->rt,
@@ -2583,7 +2699,7 @@ class Psu extends CI_Controller {
                                             'status_asset'       => $relStatusAssetSebelumPecah,
                                             'tahun_bangun'       => $relSarana->tahun_bangun,
                                             'keterangan'         => 'Sisa ruas belum tertangani dari pemecahan paket ' . $namaPaket . ' (' . $relLenTertangani . ' m selesai)',
-                                            'validasi'           => 1,
+                                            'validasi'           => (int)$relSarana->validasi,
                                             'user_id'            => $currentUserId
                                         ];
                                         $newRelSisaId = $this->PsuModel->saveSarana($sisaRelData);
@@ -2595,7 +2711,9 @@ class Psu extends CI_Controller {
                             }
                         }
                     }
-                    $this->PsuModel->updateSarana($relId, $updateRel);
+                    if (!$this->PsuModel->updateSarana($relId, $updateRel)) {
+                        throw new RuntimeException('Gagal memperbarui sarana pasangan.');
+                    }
                 }
             }
         }
@@ -2609,13 +2727,14 @@ class Psu extends CI_Controller {
                 // Sumber dana & pagu indikatif rencana dicatat pada sarana.
                 $updateSarana = [
                     'paket_id'           => $finalPaketId,
-                    'status_asset'       => 'Perencanaan',
+                    'status_asset'       => $sarana->status_asset ?: 'Rencana',
+                    'is_perencanaan'     => 1,
                     'panjang_penanganan' => $panjangPenanganan,
                     'lebar_penanganan'   => $lebarPenanganan,
                     'kode_paket'         => !empty($kodePaket) ? $kodePaket : $sarana->kode_paket,
                     'nama_paket'         => !empty($namaPaket) ? $namaPaket : $sarana->nama_paket,
                     'sumber_dana'        => $sumberDana ?: $sarana->sumber_dana,
-                    'jumlah_dana'        => $danaUtama > 0 ? $danaUtama : $sarana->jumlah_dana
+                    'jumlah_dana'        => $danaUtama
                 ];
             } else {
                 // TAHAP REALISASI SELESAI:
@@ -2635,10 +2754,14 @@ class Psu extends CI_Controller {
                     'tahun_bangun'      => $tahun,
                     'sumber_dana'       => $sumberDana ?: $sarana->sumber_dana,
                     'status_asset'      => $statusAsset,
+                    'is_perencanaan'    => 0,
                     'kode_paket'        => !empty($kodePaket) ? $kodePaket : $sarana->kode_paket,
                     'nama_paket'        => !empty($namaPaket) ? $namaPaket : $sarana->nama_paket,
                     'jumlah_dana'       => $danaUtama > 0 ? $danaUtama : $sarana->jumlah_dana
                 ];
+                if ($sarana->jenis_sarana === 'JALAN') {
+                    $updateSarana['luas_m2'] = round((float)$sarana->panjang_meter * $updateSarana['lebar_meter'], 2);
+                }
                 if (!empty($uploadedFotos)) {
                     $curSaranaFotos = [];
                     if (!empty($sarana->foto)) {
@@ -2653,21 +2776,23 @@ class Psu extends CI_Controller {
                 }
 
                 // Cek pemecahan ruas otomatis jika realisasi bersifat parsial (Auto-Split Polyline)
-                $hasPolyline = !empty($sarana->koordinat_polyline);
                 $isPartialRealization = ($panjangPenanganan > 0 && $panjangPenanganan < (double)$sarana->panjang_meter);
                 $splitExecuted = false;
                 $newSisaId = null;
                 $lenTertangani = $panjangPenanganan;
                 $lenSisa = 0;
 
-                if ($isSplitParsial === 1 && $isPartialRealization && $hasPolyline) {
+                if ($isSplitParsial === 1 && $isPartialRealization) {
                     $rawPoly = json_decode($sarana->koordinat_polyline, true);
+                    if (!PsuModel::psuPolylineType($rawPoly)) {
+                        throw new DomainException('Garis ruas utama tidak valid untuk pemecahan.');
+                    }
                     $isMultiSegment = (is_array($rawPoly) && count($rawPoly) > 0 && is_array($rawPoly[0]) && isset($rawPoly[0][0]) && is_array($rawPoly[0][0]));
 
                     if ($isMultiSegment) {
                         $allSegments = $rawPoly;
-                        if ($splitSegmentIndex < 0 || $splitSegmentIndex >= count($allSegments)) {
-                            $splitSegmentIndex = 0;
+                        if ($splitSegmentIndex >= count($allSegments)) {
+                            throw new DomainException('Segmen yang dipilih tidak ditemukan pada ruas utama.');
                         }
                         $rawCoords = $allSegments[$splitSegmentIndex];
                         $otherSegments = [];
@@ -2703,6 +2828,8 @@ class Psu extends CI_Controller {
                                         : ($sarana->nama_sarana . ' - Sisa Pangkal');
                                     $sisaAwalData = [
                                         'desa_id'            => $sarana->desa_id,
+                                        'komersil_id'        => $sarana->komersil_id,
+                                        'klasifikasi_saluran' => $sarana->klasifikasi_saluran,
                                         'jenis_sarana'       => $sarana->jenis_sarana,
                                         'nama_sarana'        => $sisaAwalNama,
                                         'rt'                 => $sarana->rt,
@@ -2721,7 +2848,7 @@ class Psu extends CI_Controller {
                                         'status_asset'       => $statusAssetSebelumPecah,
                                         'tahun_bangun'       => $sarana->tahun_bangun,
                                         'keterangan'         => 'Sisa pangkal belum tertangani dari pemecahan ' . $sarana->nama_sarana,
-                                        'validasi'           => 1,
+                                        'validasi'           => (int)$sarana->validasi,
                                         'user_id'            => $currentUserId
                                     ];
                                     $newAwalId = $this->PsuModel->saveSarana($sisaAwalData);
@@ -2745,6 +2872,8 @@ class Psu extends CI_Controller {
                                     $sisaAkhirPoly = (count($sisaAkhirSegs) > 1) ? $sisaAkhirSegs : $sisaAkhirSegs[0];
                                     $sisaAkhirData = [
                                         'desa_id'            => $sarana->desa_id,
+                                        'komersil_id'        => $sarana->komersil_id,
+                                        'klasifikasi_saluran' => $sarana->klasifikasi_saluran,
                                         'jenis_sarana'       => $sarana->jenis_sarana,
                                         'nama_sarana'        => $sisaAkhirNama,
                                         'rt'                 => $sarana->rt,
@@ -2763,7 +2892,7 @@ class Psu extends CI_Controller {
                                         'status_asset'       => $statusAssetSebelumPecah,
                                         'tahun_bangun'       => $sarana->tahun_bangun,
                                         'keterangan'         => 'Sisa ujung belum tertangani dari pemecahan ' . $sarana->nama_sarana,
-                                        'validasi'           => 1,
+                                        'validasi'           => (int)$sarana->validasi,
                                         'user_id'            => $currentUserId
                                     ];
                                     $newAkhirId = $this->PsuModel->saveSarana($sisaAkhirData);
@@ -2802,6 +2931,8 @@ class Psu extends CI_Controller {
                                         : ($sarana->nama_sarana . ' - Sisa');
                                     $sisaData = [
                                         'desa_id'            => $sarana->desa_id,
+                                        'komersil_id'        => $sarana->komersil_id,
+                                        'klasifikasi_saluran' => $sarana->klasifikasi_saluran,
                                         'jenis_sarana'       => $sarana->jenis_sarana,
                                         'nama_sarana'        => $sisaNama,
                                         'rt'                 => $sarana->rt,
@@ -2820,7 +2951,7 @@ class Psu extends CI_Controller {
                                         'status_asset'       => $statusAssetSebelumPecah,
                                         'tahun_bangun'       => $sarana->tahun_bangun,
                                         'keterangan'         => 'Sisa ruas belum tertangani dari pemecahan ' . $sarana->nama_sarana . ' (' . $lenTertangani . ' m selesai)',
-                                        'validasi'           => 1,
+                                        'validasi'           => (int)$sarana->validasi,
                                         'user_id'            => $currentUserId
                                     ];
                                     $newSisaId = $this->PsuModel->saveSarana($sisaData);
@@ -2833,12 +2964,37 @@ class Psu extends CI_Controller {
                     }
                 }
             }
-            $this->PsuModel->updateSarana($saranaId, $updateSarana);
+            if (!$this->PsuModel->updateSarana($saranaId, $updateSarana)) {
+                throw new RuntimeException('Gagal memperbarui sarana utama.');
+            }
+        }
+
+        if ($existingPaket && $updateSaranaUtama !== 1
+            && ($existingPaket->kode_paket !== $kodePaket || $existingPaket->nama_paket !== $namaPaket)) {
+            $packageLabel = ['paket_id' => $finalPaketId, 'kode_paket' => $kodePaket, 'nama_paket' => $namaPaket];
+            foreach ($lockedAssets as $asset) {
+                if ($this->saranaUsesPaket($asset, $existingPaket)
+                    && !$this->PsuModel->updateSarana($asset->id, $packageLabel)) {
+                    throw new RuntimeException('Gagal menyelaraskan kode dan nama paket pada sarana.');
+                }
+            }
+        }
+
+        foreach ($removedMembers as $removedMember) {
+            if (!$this->PsuModel->deleteRiwayat($removedMember->id)) {
+                throw new RuntimeException('Gagal melepas anggota lama dari paket.');
+            }
+        }
+        foreach ($removedAssets as $removedAsset) {
+            $this->syncSaranaAfterLeavingPaket($removedAsset, $existingPaket);
         }
 
         $successMsg = $isPerencanaan 
-            ? 'Rencana penanganan berhasil disimpan. Status aset ruas jalan kini menjadi PERENCANAAN (pekerjaan fisik belum dikerjakan).'
-            : 'Realisasi penanganan berhasil disimpan. Kondisi fisik jalan telah resmi diperbarui menjadi ' . ($kondisiEksisting ?: 'Aspal') . ' (' . $kondisi . ') dan status aset menjadi ' . $statusAsset . '.';
+            ? 'Rencana penanganan berhasil disimpan.'
+            : 'Realisasi penanganan berhasil disimpan.';
+        if ($updateSaranaUtama === 1) {
+            $successMsg .= ' Data sarana telah diperbarui.';
+        }
 
         if (!empty($splitExecuted) || !empty($splitRelCount)) {
             $splitList = [];
@@ -2865,61 +3021,102 @@ class Psu extends CI_Controller {
              ]));
     }
 
+    private function saranaUsesPaket($sarana, $paket) {
+        return $sarana->paket_id
+            ? (int)$sarana->paket_id === (int)$paket->id
+            : $sarana->kode_paket === $paket->kode_paket;
+    }
+
+    private function syncSaranaAfterLeavingPaket($sarana, $paket) {
+        if (!$this->saranaUsesPaket($sarana, $paket)) {
+            return;
+        }
+
+        $latest = $this->PsuModel->getCurrentPaketForSarana($sarana->id);
+        $isPlanning = ($latest->current_tahap ?? null) === 'perencanaan';
+        $data = [
+            'paket_id' => $latest->current_paket_id ?? null,
+            'kode_paket' => $latest->current_kode_paket ?? null,
+            'nama_paket' => $latest->current_nama_paket ?? null,
+            'is_perencanaan' => (int)$isPlanning,
+            'panjang_penanganan' => $isPlanning ? $latest->panjang_penanganan : null,
+            'lebar_penanganan' => $isPlanning ? $latest->lebar_penanganan : null,
+            'jumlah_dana' => $latest->jumlah_dana ?? 0,
+            'sumber_dana' => $latest->sumber_dana ?? ''
+        ];
+        if (!$isPlanning && $sarana->status_asset === 'Perencanaan') {
+            $data['status_asset'] = self::determineStatusAsset($data['sumber_dana']);
+        }
+        if (!$this->PsuModel->updateSarana($sarana->id, $data)) {
+            throw new RuntimeException('Gagal memperbarui hubungan paket pada sarana.');
+        }
+    }
+
+    private function syncPaketAfterRemovingHistory($paket) {
+        $members = $this->PsuModel->getPaketMembersForUpdate($paket);
+        if (!$members) {
+            if (!$this->db->where('id', $paket->id)->delete('psu_paket')) {
+                throw new RuntimeException('Gagal menghapus paket yang sudah kosong.');
+            }
+            return;
+        }
+
+        $memberIds = array_unique(array_map('intval', array_column($members, 'sarana_id')));
+        $isMulti = count($memberIds) > 1;
+        if (!$this->db->where('id', $paket->id)->update('psu_paket', ['is_multi_aset' => (int)$isMulti])) {
+            throw new RuntimeException('Gagal memperbarui paket setelah riwayat dihapus.');
+        }
+        foreach ($members as $member) {
+            $siblings = array_diff($memberIds, [(int)$member->sarana_id]);
+            $data = [
+                'is_multi_aset' => (int)$isMulti,
+                'related_sarana_id' => $siblings ? implode(',', $siblings) : null,
+                'total_dana_paket' => $isMulti ? $paket->pagu_anggaran : 0
+            ];
+            if (!$this->PsuModel->updateRiwayat($member->id, $data)) {
+                throw new RuntimeException('Gagal memperbarui relasi anggota paket.');
+            }
+        }
+    }
+
     /**
      * Menghapus riwayat penanganan
      */
-    public function hapus_riwayat($id) {
-        $id = (int)$id;
-        $riwayat = $this->PsuModel->getRiwayatById($id);
-        if (!$riwayat) {
-            $this->output
-                 ->set_content_type('application/json')
-                 ->set_output(json_encode([
-                     'success' => false,
-                     'message' => 'Data riwayat tidak ditemukan'
-                 ]));
-            return;
-        }
+    public function hapus_riwayat($id = null) {
+        $this->runPsuWrite(function () use ($id) {
+            $id = $this->positivePsuId($id);
+            $riwayat = $id ? $this->PsuModel->getRiwayatById($id) : null;
+            if (!$riwayat) {
+                throw new DomainException('Data riwayat tidak ditemukan.');
+            }
+            $saranaId = (int)$riwayat->sarana_id;
+            $sarana = $this->PsuModel->lockSarana([$saranaId])[$saranaId] ?? null;
+            $riwayat = $this->PsuModel->getRiwayatById($id, true);
+            if (!$sarana || !$riwayat || (int)$riwayat->sarana_id !== $saranaId) {
+                throw new DomainException('Data riwayat tidak ditemukan pada sarana ini.');
+            }
+            if (!$this->canEditSarana($sarana, $this->isAdmin())) {
+                throw new DomainException('Anda tidak memiliki hak untuk menghapus riwayat ini.');
+            }
+            $paket = $this->PsuModel->lockPaket($riwayat->paket_id, $riwayat->kode_paket);
+            if (!$this->PsuModel->deleteRiwayat($id)) {
+                throw new RuntimeException('Gagal menghapus riwayat.');
+            }
 
-        $sarana = $this->PsuModel->getSaranaById($riwayat->sarana_id);
-        $isAdmin = $this->isAdmin();
-        $currentUserId = $this->session->userdata('userid') ?: '1';
-        if (!$isAdmin && (string)$sarana->user_id !== (string)$currentUserId && (string)$riwayat->user_id !== (string)$currentUserId) {
-            $this->output
-                 ->set_content_type('application/json')
-                 ->set_output(json_encode([
-                     'success' => false,
-                     'message' => 'Anda tidak memiliki hak akses untuk menghapus riwayat ini.'
-                 ]));
-            return;
-        }
-
-        $saranaId = (int)$riwayat->sarana_id;
-        $deleted = $this->PsuModel->deleteRiwayat($id);
-        if ($deleted) {
-            // Jika yang dihapus adalah Perencanaan dan sarana saat ini berstatus Perencanaan,
-            // cek apakah masih ada riwayat perencanaan lain. Jika tidak ada, kembalikan status aset ke default.
-            if ($sarana && $sarana->status_asset === 'Perencanaan') {
-                $remRiwayat = $this->PsuModel->getRiwayatBySarana($saranaId);
-                $stillPlanning = false;
-                foreach ($remRiwayat as $rr) {
-                    if ($rr->status_asset === 'Perencanaan' || stripos($rr->kegiatan, 'PERENCANAAN') !== false) {
-                        $stillPlanning = true;
-                        break;
-                    }
+            if ($paket) {
+                $this->syncSaranaAfterLeavingPaket($sarana, $paket);
+                $this->syncPaketAfterRemovingHistory($paket);
+            } elseif (((int)$sarana->is_perencanaan === 1 || $sarana->status_asset === 'Perencanaan')
+                && !$this->PsuModel->getLatestRiwayatPerencanaan($saranaId)) {
+                $data = ['is_perencanaan' => 0, 'panjang_penanganan' => null, 'lebar_penanganan' => null];
+                if ($sarana->status_asset === 'Perencanaan') {
+                    $data['status_asset'] = self::determineStatusAsset($sarana->sumber_dana);
                 }
-                if (!$stillPlanning) {
-                    $newSt = self::determineStatusAsset($sarana->sumber_dana);
-                    $this->PsuModel->updateSarana($saranaId, ['status_asset' => $newSt]);
+                if (!$this->PsuModel->updateSarana($saranaId, $data)) {
+                    throw new RuntimeException('Gagal menyelaraskan status sarana setelah riwayat dihapus.');
                 }
             }
-        }
-
-        $this->output
-             ->set_content_type('application/json')
-             ->set_output(json_encode([
-                 'success' => (bool)$deleted,
-                 'message' => $deleted ? 'Riwayat penanganan berhasil dihapus' : 'Gagal menghapus riwayat'
-             ]));
+            $this->psuResult(true, 'Riwayat penanganan berhasil dihapus.');
+        });
     }
 }

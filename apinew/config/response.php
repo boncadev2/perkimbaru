@@ -49,3 +49,9 @@ function sendErrorResponse($message = 'Terjadi kesalahan sistem', $statusCode = 
     ], JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES);
     exit();
 }
+
+function mobileServerError(Throwable $error): void
+{
+    error_log($error->getMessage());
+    sendErrorResponse('Terjadi kesalahan sistem', 500);
+}

@@ -22,7 +22,7 @@
 		}
 	</style>
         <script src="<?=base_url('assets/jquery/jquery.min.js')?>"></script>
-    <script src="http://maps.googleapis.com/maps/api/js"></script>  
+
 </head>
 <body>
 <div class="col-12">
@@ -232,20 +232,16 @@ function loadMap(lat,lng) {
 
 var map = L.map('map').setView(curLocation, 17);
 
-var googleStreets =
-        L.tileLayer('https://{s}.google.com/vt/lyrs=m&x={x}&y={y}&z={z}',{
-        maxZoom: 21,
-        subdomains:['mt0','mt1','mt2','mt3']});
-    var googleHybrid  =
-        L.tileLayer('https://{s}.google.com/vt/lyrs=s,h&x={x}&y={y}&z={z}',{
-        maxZoom: 21,
-        subdomains:['mt0','mt1','mt2','mt3']});
+var streetTiles =
+        L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', { maxNativeZoom: 19, maxZoom: 21, attribution: '&copy; OpenStreetMap contributors' });
+    var satelliteTiles  =
+        L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}', { maxNativeZoom: 19, maxZoom: 21, attribution: 'Tiles &copy; Esri, Maxar, Earthstar Geographics, and the GIS User Community' });
 
 map.attributionControl.setPrefix(false);
 
 var base_url = '<?=base_url()?>';
 
-map.addLayer(googleHybrid);
+map.addLayer(satelliteTiles);
 
 var MarkerIcon = L.icon({
         iconUrl: base_url + 'assets/img/location-no.png',
@@ -262,8 +258,8 @@ var MarkerIcon = L.icon({
   
         
 var baseMaps = {
-    'Google Hybrid Maps': googleHybrid,
-    'Google Streets Maps': googleStreets
+    'Satelit (Esri)': satelliteTiles,
+    'Peta Jalan (OpenStreetMap)': streetTiles
 };
 
 var layerControl = L.control.layers(baseMaps).addTo(map);

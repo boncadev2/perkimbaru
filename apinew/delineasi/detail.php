@@ -12,6 +12,8 @@ if ($id <= 0) {
     exit;
 }
 
+requireMobileDelineasiOwner($pdo, $mobileUser, $id);
+
 $sql = "SELECT id, user_id, nama, lokasi, deskripsi, jenis_geometri, status, total_titik, panjang_meter, created_at, finished_at 
         FROM delineasi 
         WHERE id = ?";

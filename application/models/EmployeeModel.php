@@ -4,8 +4,8 @@ class employeeModel extends CI_Model {
 
     function getEmployeeIdSelect($keyword)
     {
-        $query = $this->db->query("SELECT  employee_id,name FROM employees WHERE name LIKE '%$keyword%' ");
-        return $query;
+        return $this->db->select('employee_id, name')
+            ->like('name', is_string($keyword) ? $keyword : '')->get('employees');
     }
 
     
@@ -14,21 +14,19 @@ class employeeModel extends CI_Model {
         $response = array();
 
         ## Read value
-        $draw = $postData['draw'];
-        $start = $postData['start'];
-        $rowperpage = $postData['length']; // Rows display per page
-        $columnIndex = $postData['order'][0]['column']; // Column index
-        $columnName = $postData['columns'][$columnIndex]['data']; // Column name
-        $columnSortOrder = $postData['order'][0]['dir']; // asc or desc
-        $searchValue = $postData['search']['value']; // Search value
+        $draw = (int)($postData['draw'] ?? 0);
+        $start = max(0, (int)($postData['start'] ?? 0));
+        $rowperpage = max(1, min(500, (int)($postData['length'] ?? 25)));
+        $columnIndex = (int)($postData['order'][0]['column'] ?? 0);
+        $sortable = ['nip' => 'nip', 'name' => 'name', 'address' => 'address', 'phone_number' => 'phone_number', 'email' => 'email', 'position' => 'position', 'active' => 'active'];
+        $requested = $postData['columns'][$columnIndex]['data'] ?? '';
+        $columnName = is_string($requested) ? ($sortable[$requested] ?? 'nip') : 'nip';
+        $columnSortOrder = ($postData['order'][0]['dir'] ?? '') === 'desc' ? 'DESC' : 'ASC';
+        $searchValue = $postData['search']['value'] ?? '';
+        $searchValue = is_string($searchValue) ? trim($searchValue) : '';
 
         ## Search 
-        $searchQuery = "";
-        if($searchValue != ''){
-            $searchQuery = " (name like '%".$searchValue."%')";
 
-
-        }
 
 
         ## Total number of records without filtering
@@ -38,16 +36,18 @@ class employeeModel extends CI_Model {
 
         ## Total number of record with filtering
         $this->db->select('count(*) as allcount');
-        if($searchQuery != '')
-        $this->db->where($searchQuery);
+        if ($searchValue !== '') {
+            $this->db->like('name', $searchValue);
+        }
         $records = $this->db->get('employees')->result();
         $totalRecordwithFilter = $records[0]->allcount;
 
         
         ## Fetch records
         $this->db->select('*');
-        if($searchQuery != '')
-        $this->db->where($searchQuery);
+        if ($searchValue !== '') {
+            $this->db->like('name', $searchValue);
+        }
         $this->db->order_by($columnName, $columnSortOrder);
         $this->db->limit($rowperpage, $start);
         $records = $this->db->get('employees')->result();

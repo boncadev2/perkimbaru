@@ -2,10 +2,10 @@
 require_once __DIR__ . '/config/database.php';
 require_once __DIR__ . '/config/response.php';
 
-$userid = $_POST['userid'] ?? $_GET['userid'] ?? '';
+$userid = $mobileUser['id'];
 
 try {
-    if (!empty($userid) && $userid !== 'admin') {
+    if (!empty($userid)) {
         $stmt = $pdo->prepare("SELECT COUNT(*) FROM rumah_umum WHERE userid = :u AND status = '1'");
         $stmt->execute([':u' => $userid]);
     } else {
@@ -15,5 +15,5 @@ try {
 
     sendJsonResponse('sukses', [['nama' => 'Data Valid', 'jumlah' => (string)($total ?? 0)]]);
 } catch (Exception $e) {
-    sendJsonResponse('Gagal: ' . $e->getMessage(), [['nama' => 'Data Valid', 'jumlah' => '0']]);
+    mobileServerError($e);
 }

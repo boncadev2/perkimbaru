@@ -25,14 +25,18 @@ try {
     $kawasan['luas_kawasan']= (float)$kawasan['luas_kawasan'];
     $kawasan['jumlah_unit'] = (int)$kawasan['jumlah_unit'];
 
-    // Ambil sarana terkait
-    $stmtSarana = $pdo->prepare("SELECT * FROM psu_sarana WHERE kawasan_id = :kid ORDER BY id ASC");
-    $stmtSarana->execute([':kid' => (int)$id]);
-    $saranaList = $stmtSarana->fetchAll();
+    $saranaList = [];
+    foreach ([45 => 'JALAN', 46 => 'DRAINASE'] as $menu => $kind) {
+        if (mobileHasAccess($mobileUser, [$menu], 'view')) {
+            $stmtSarana = $pdo->prepare('SELECT * FROM psu_sarana WHERE desa_id = ? AND jenis_sarana = ? ORDER BY id');
+            $stmtSarana->execute([$kawasan['id_desa'], $kind]);
+            $saranaList = array_merge($saranaList, $stmtSarana->fetchAll());
+        }
+    }
 
     foreach ($saranaList as &$s) {
         $s['id']            = (int)$s['id'];
-        $s['kawasan_id']    = (int)$s['kawasan_id'];
+        $s['kawasan_id']    = (int)$id;
         $s['panjang_meter'] = (float)$s['panjang_meter'];
         $s['lebar_meter']   = (float)$s['lebar_meter'];
         $s['luas_m2']       = (float)$s['luas_m2'];
@@ -42,5 +46,5 @@ try {
 
     sendPsuResponse('sukses', $kawasan, 0);
 } catch (Exception $e) {
-    sendPsuResponse('Gagal mengambil detail kawasan: ' . $e->getMessage(), null, 1);
+    mobileServerError($e);
 }

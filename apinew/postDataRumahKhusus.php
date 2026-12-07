@@ -34,7 +34,7 @@ try {
         ':tahunBangun'  => $_POST['tahunBangun'] ?? '',
         ':sumberDana'   => $_POST['sumberDana'] ?? '',
         ':program'      => $_POST['program'] ?? '',
-        ':userid'       => $_POST['userid'] ?? '1',
+        ':userid'       => $mobileUser['id'],
         ':photo1'       => $p1,
         ':photo2'       => $p2,
         ':photo3'       => $p3,
@@ -43,5 +43,5 @@ try {
 
     sendJsonResponse('sukses', []);
 } catch (Exception $e) {
-    sendJsonResponse('Gagal: ' . $e->getMessage(), []);
+    mobileServerError($e);
 }

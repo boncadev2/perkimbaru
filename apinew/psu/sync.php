@@ -1,6 +1,6 @@
 <?php
 require_once __DIR__ . '/../config/database.php';
-require_once __DIR__ . '/../config/response.php';
+require_once __DIR__ . '/../config/upload.php';
 
 $raw = file_get_contents('php://input');
 if (empty($raw)) {
@@ -8,11 +8,10 @@ if (empty($raw)) {
 }
 
 $data = json_decode($raw, true);
-if (!is_array($data)) {
-    sendPsuResponse('Format JSON sync tidak valid', null, 1);
+if (!is_array($data) || !isset($data['sarana']) || !is_array($data['sarana']) || count($data['sarana']) > 100) {
+    sendErrorResponse('Kirim array sarana dengan maksimal 100 data', 422);
 }
 
-$syncedKawasan = 0;
 $syncedSarana = 0;
 
 try {
@@ -20,7 +19,7 @@ try {
 
     // 1. Sync Sarana (Jalan & Drainase) langsung ke Desa
     if (!empty($data['sarana']) && is_array($data['sarana'])) {
-        $stmtSarana = $pdo->prepare("INSERT INTO psu_sarana (
+        $insert = $pdo->prepare("INSERT INTO psu_sarana (
             id, desa_id, jenis_sarana, nama_sarana, rt, rw,
             panjang_meter, lebar_meter, luas_m2, koordinat_polyline,
             kondisi_eksisting, tahun_bangun, sumber_dana, jumlah_dana,
@@ -32,35 +31,34 @@ try {
             :kondisi_eksisting, :tahun_bangun, :sumber_dana, :jumlah_dana,
             :jenis_saluran, :tipe_saluran, :jenis_jalan, :ketebalan, :kondisi, :keterangan, :foto,
             :validasi, :user_id
-        ) ON DUPLICATE KEY UPDATE
-            desa_id = VALUES(desa_id),
-            nama_sarana = VALUES(nama_sarana),
-            rt = VALUES(rt),
-            rw = VALUES(rw),
-            panjang_meter = VALUES(panjang_meter),
-            lebar_meter = VALUES(lebar_meter),
-            luas_m2 = VALUES(luas_m2),
-            koordinat_polyline = VALUES(koordinat_polyline),
-            kondisi_eksisting = VALUES(kondisi_eksisting),
-            tahun_bangun = VALUES(tahun_bangun),
-            sumber_dana = VALUES(sumber_dana),
-            jumlah_dana = VALUES(jumlah_dana),
-            jenis_saluran = VALUES(jenis_saluran),
-            tipe_saluran = VALUES(tipe_saluran),
-            jenis_jalan = VALUES(jenis_jalan),
-            ketebalan = VALUES(ketebalan),
-            kondisi = VALUES(kondisi),
-            keterangan = VALUES(keterangan),
-            foto = VALUES(foto),
-            validasi = VALUES(validasi),
-            user_id = CASE WHEN user_id = '' OR user_id IS NULL THEN VALUES(user_id) ELSE user_id END");
-
+        )");
+        $update = $pdo->prepare("UPDATE psu_sarana SET desa_id = :desa_id, nama_sarana = :nama_sarana, rt = :rt, rw = :rw, panjang_meter = :panjang_meter, lebar_meter = :lebar_meter, luas_m2 = :luas_m2, koordinat_polyline = :koordinat_polyline, kondisi_eksisting = :kondisi_eksisting, tahun_bangun = :tahun_bangun, sumber_dana = :sumber_dana, jumlah_dana = :jumlah_dana, jenis_saluran = :jenis_saluran, tipe_saluran = :tipe_saluran, jenis_jalan = :jenis_jalan, ketebalan = :ketebalan, kondisi = :kondisi, keterangan = :keterangan, foto = :foto WHERE id = :id");
         foreach ($data['sarana'] as $s) {
-            $desaId = !empty($s['desa_id']) ? (int)$s['desa_id'] : (!empty($s['kawasan_id']) ? (int)$s['kawasan_id'] : 1);
-            $stmtSarana->execute([
+            if (!is_array($s)) {
+                sendErrorResponse('Data sarana tidak valid', 422);
+            }
+            $desaId = (int)($s['desa_id'] ?? $s['kawasan_id'] ?? 0);
+            requireMobilePsuVillage($pdo, $desaId);
+            requireMobilePsuPolyline($s['koordinat_polyline'] ?? '');
+            $menu = mobileSaranaMenu($s['jenis_sarana'] ?? '');
+            $record = null;
+            if (!empty($s['id'])) {
+                $check = $pdo->prepare('SELECT * FROM psu_sarana WHERE id = ? FOR UPDATE');
+                $check->execute([(int)$s['id']]);
+                $record = $check->fetch();
+            }
+            if ($record) {
+                requireMobileSaranaAccess($mobileUser, $record);
+                if ($menu !== mobileSaranaMenu($record['jenis_sarana'])) {
+                    sendErrorResponse('Jenis sarana tidak dapat diubah', 422);
+                }
+            } else {
+                requireMobileAccess($mobileUser, [$menu], 'create');
+            }
+            $params = [
                 ':id'                => !empty($s['id']) ? (int)$s['id'] : null,
                 ':desa_id'           => $desaId,
-                ':jenis_sarana'      => $s['jenis_sarana'] ?? 'JALAN',
+                ':jenis_sarana'      => $menu === 45 ? 'JALAN' : 'DRAINASE',
                 ':nama_sarana'       => $s['nama_sarana'] ?? '',
                 ':rt'                => $s['rt'] ?? '',
                 ':rw'                => $s['rw'] ?? '',
@@ -71,17 +69,23 @@ try {
                 ':kondisi_eksisting' => $s['kondisi_eksisting'] ?? '',
                 ':tahun_bangun'      => $s['tahun_bangun'] ?? '',
                 ':sumber_dana'       => $s['sumber_dana'] ?? '',
-                ':jumlah_dana'       => $s['jumlah_dana'] ?? '',
+                ':jumlah_dana'       => mobilePsuAmount($s['jumlah_dana'] ?? ''),
                 ':jenis_saluran'     => $s['jenis_saluran'] ?? '',
                 ':tipe_saluran'      => $s['tipe_saluran'] ?? '',
                 ':jenis_jalan'       => $s['jenis_jalan'] ?? '',
                 ':ketebalan'         => $s['ketebalan'] ?? '',
                 ':kondisi'           => $s['kondisi'] ?? 'Baik',
                 ':keterangan'        => $s['keterangan'] ?? '',
-                ':foto'              => $s['foto'] ?? '',
-                ':validasi'          => isset($s['validasi']) ? (int)$s['validasi'] : 0,
-                ':user_id'           => $s['user_id'] ?? ''
-            ]);
+                ':foto'              => isset($s['foto']) ? mobilePsuPhotoList($s['foto']) : ($record['foto'] ?? ''),
+                ':validasi'          => 0,
+                ':user_id'           => $mobileUser['id']
+            ];
+            if ($record) {
+                unset($params[':validasi'], $params[':user_id'], $params[':jenis_sarana']);
+                $update->execute($params);
+            } else {
+                $insert->execute($params);
+            }
             $syncedSarana++;
         }
     }
@@ -95,5 +99,5 @@ try {
     if ($pdo->inTransaction()) {
         $pdo->rollBack();
     }
-    sendPsuResponse('Gagal sinkronisasi data: ' . $e->getMessage(), null, 1);
+    mobileServerError($e);
 }

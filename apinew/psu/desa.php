@@ -10,14 +10,14 @@ if ($method === 'GET') {
     try {
         if ($idKec !== null && $idKec !== '' && is_numeric($idKec)) {
             $stmt = $pdo->prepare("SELECT d.id, d.id_kec, d.nama_kecamatan, d.id_desa, d.nama_desa, d.polygon_coordinates, d.luas_m2, d.deskripsi, d.created_at,
-                                          (SELECT COUNT(*) FROM psu_sarana s WHERE s.desa_id = d.id OR s.desa_id = d.id_desa) AS total_sarana
+                                          (SELECT COUNT(*) FROM psu_sarana s WHERE s.desa_id = d.id_desa) AS total_sarana
                                    FROM psu_desa d
                                    WHERE d.id_kec = :id_kec
                                    ORDER BY d.id_desa ASC");
             $stmt->execute([':id_kec' => (int)$idKec]);
         } else {
             $stmt = $pdo->query("SELECT d.id, d.id_kec, d.nama_kecamatan, d.id_desa, d.nama_desa, d.polygon_coordinates, d.luas_m2, d.deskripsi, d.created_at,
-                                        (SELECT COUNT(*) FROM psu_sarana s WHERE s.desa_id = d.id OR s.desa_id = d.id_desa) AS total_sarana
+                                        (SELECT COUNT(*) FROM psu_sarana s WHERE s.desa_id = d.id_desa) AS total_sarana
                                  FROM psu_desa d
                                  ORDER BY d.id_kec ASC, d.id_desa ASC");
         }
@@ -35,7 +35,7 @@ if ($method === 'GET') {
 
         sendPsuResponse('sukses', $list, 0, count($list));
     } catch (Exception $e) {
-        sendPsuResponse('Gagal mengambil data psu desa: ' . $e->getMessage(), [], 1);
+        mobileServerError($e);
     }
 } else if ($method === 'POST') {
     $input = $_POST;
@@ -49,6 +49,7 @@ if ($method === 'GET') {
 
     $action = $input['action'] ?? $_GET['action'] ?? '';
     if ($action === 'delete') {
+        requireMobileAccess($mobileUser, [44], 'update');
         $idDesa = isset($input['id_desa']) ? (int)$input['id_desa'] : 0;
         if ($idDesa <= 0) {
             sendPsuResponse('id_desa tidak valid untuk dihapus', null, 1);
@@ -68,7 +69,7 @@ if ($method === 'GET') {
             $stmt->execute([':id_desa' => $idDesa]);
             sendPsuResponse('sukses', null, 0);
         } catch (Exception $e) {
-            sendPsuResponse('Gagal menghapus desa: ' . $e->getMessage(), null, 1);
+            mobileServerError($e);
         }
     }
 
@@ -85,6 +86,10 @@ if ($method === 'GET') {
     }
 
     try {
+        $pdo->beginTransaction();
+        $existing = $pdo->prepare('SELECT id FROM psu_desa WHERE id_desa = ? FOR UPDATE');
+        $existing->execute([$idDesa]);
+        requireMobileAccess($mobileUser, [44], $existing->fetchColumn() ? 'update' : 'create');
         $stmt = $pdo->prepare("INSERT INTO psu_desa (id_kec, nama_kecamatan, id_desa, nama_desa, polygon_coordinates, luas_m2, deskripsi)
             VALUES (:id_kec, :nama_kec, :id_desa, :nama_desa, :polygon, :luas, :deskripsi)
             ON DUPLICATE KEY UPDATE
@@ -116,8 +121,9 @@ if ($method === 'GET') {
             $row['luas_m2'] = (float)$row['luas_m2'];
         }
 
+        $pdo->commit();
         sendPsuResponse('sukses', $row, 0);
     } catch (Exception $e) {
-        sendPsuResponse('Gagal menyimpan psu desa: ' . $e->getMessage(), null, 1);
+        mobileServerError($e);
     }
 }

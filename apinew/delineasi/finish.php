@@ -16,6 +16,8 @@ if ($delineasiId <= 0) {
     exit;
 }
 
+requireMobileDelineasiOwner($pdo, $mobileUser, $delineasiId);
+
 // 1. Ambil seluruh titik berurutan untuk menghitung LINESTRING
 $pointsStmt = mysqli_prepare($conn, "SELECT latitude, longitude FROM delineasi_points WHERE delineasi_id = ? ORDER BY urutan ASC");
 mysqli_stmt_bind_param($pointsStmt, "i", $delineasiId);

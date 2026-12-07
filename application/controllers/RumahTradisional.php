@@ -15,6 +15,12 @@ class RumahTradisional extends CI_Controller {
 
     public function index()
 	{
+        if (!$this->session->userdata('isLogin')) {
+            $this->load->helper('public_housing');
+            render_public_housing_summary('Rekap Rumah Tradisional', 'tradisional', []);
+            return;
+        }
+
 		$userId=  $this->session->userdata('userid');
 		$data['user'] = $this->userModel->getDataSession($userId)->result();
         $data['menus'] = $this->menuModel->getMenuByUser($userId);
@@ -40,6 +46,12 @@ class RumahTradisional extends CI_Controller {
 
 	public function rumahLontiok()
 	{
+        if (!$this->session->userdata('isLogin')) {
+            $this->load->helper('public_housing');
+            render_public_housing_summary('Rekap Uma Lontiok', 'tradisional', ['r.jenis' => 'Lontiok']);
+            return;
+        }
+
 		$userId=  $this->session->userdata('userid');
 		$data['user'] = $this->userModel->getDataSession($userId)->result();
         $data['menus'] = $this->menuModel->getMenuByUser($userId);
@@ -88,6 +100,12 @@ class RumahTradisional extends CI_Controller {
 
 	public function rumahPabung()
 	{
+        if (!$this->session->userdata('isLogin')) {
+            $this->load->helper('public_housing');
+            render_public_housing_summary('Rekap Uma Pabung 5', 'tradisional', ['r.jenis' => 'Pabung 5']);
+            return;
+        }
+
 		$userId=  $this->session->userdata('userid');
 		$data['user'] = $this->userModel->getDataSession($userId)->result();
         $data['menus'] = $this->menuModel->getMenuByUser($userId);

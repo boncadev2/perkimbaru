@@ -57,7 +57,7 @@
                                 </div>
                             </div>
                             <div class="pokja-content">
-                                <div class="pokja-content-top"><span class="pokja-year">Tahun <?= html_escape($rm->tahun) ?></span><?php if (cekAkses(38, 'is_create')): ?><a class="pokja-edit" href="<?= base_url('pokja/pokjaedit/') . $rm->id_pokja ?>" title="Edit kegiatan" aria-label="Edit kegiatan"><i class="la la-pencil"></i></a><?php endif; ?></div>
+                                <div class="pokja-content-top"><span class="pokja-year">Tahun <?= html_escape($rm->tahun) ?></span><?php if (cekAkses(38, 'is_view')): ?><a class="pokja-edit" href="<?= base_url('pokja/pokjaedit/') . $rm->id_pokja ?>" title="Edit kegiatan" aria-label="Edit kegiatan"><i class="la la-pencil"></i></a><?php endif; ?></div>
                                 <h6><?= html_escape($rm->tema_kegiatan) ?></h6>
                                 <p class="pokja-description"><?= html_escape(strip_tags($rm->deskripsi)) ?></p>
                             </div>

@@ -1,4 +1,5 @@
-<script src="https://maps.googleapis.com/maps/api/js"></script>  
+<?php $this->load->view('_partials/map_assets'); ?>
+<script src="<?= base_url('assets/js/perkim-commercial-boundary.js') ?>"></script>
 <link rel="stylesheet" href="https://code.jquery.com/ui/1.9.1/themes/base/jquery-ui.css" />
 <script src="https://code.jquery.com/ui/1.9.1/jquery-ui.js"></script> 
 <style>
@@ -845,156 +846,11 @@ td .input-group img{
    
    
     function initMap() {
-        var myLatlng = new google.maps.LatLng(0.34175354960496535, 101.02739911929599);
-
-        let myStyles = [
-            {
-                featureType: "road",
-                elementType: "labels",
-                stylers: [
-                    { visibility: "off" }
-                ]
-            }
-        ];
-
-        let mapOptions = {
-            center:myLatlng,
-            mapTypeControl: false,
-            navigationControl: true,
-            scrollwheel: true,
-            zoom: 13,
-            streetViewControl: false,
-            styles: myStyles,
-            mapTypeId: "satellite"
-        }
-
-
-        map = new google.maps.Map(document.getElementById("map"), mapOptions);
-    
-        var delineasiMode = false;
-        var delineasiPath = [];
-        var delineasiMarkers = [];
-        var delineasiPolygon = null;
-
-        function calcPolygonAreaM2(path) {
-            if (!path || path.length < 3) return 0;
-            var R = 6378137;
-            var area = 0;
-            for (var i = 0; i < path.length; i++) {
-                var p1 = path[i];
-                var p2 = path[(i + 1) % path.length];
-                var lat1 = p1.lat() * Math.PI / 180;
-                var lat2 = p2.lat() * Math.PI / 180;
-                var dLng = (p2.lng() - p1.lng()) * Math.PI / 180;
-                area += dLng * (2 + Math.sin(lat1) + Math.sin(lat2));
-            }
-            return Math.abs(area * R * R / 2);
-        }
-
-        function updateDelineasiPolygon() {
-            if (delineasiPolygon) {
-                delineasiPolygon.setMap(null);
-            }
-            if (delineasiPath.length >= 2) {
-                delineasiPolygon = new google.maps.Polygon({
-                    paths: delineasiPath,
-                    strokeColor: '#10b981',
-                    strokeOpacity: 0.9,
-                    strokeWeight: 2.5,
-                    fillColor: '#10b981',
-                    fillOpacity: 0.25,
-                    clickable: false,
-                    map: map
-                });
-            }
-            var coords = delineasiPath.map(function(pt) { return [pt.lng(), pt.lat()]; });
-            $('#koordinat_polygon_komersil').val(coords.length >= 3 ? JSON.stringify(coords) : '');
-            if (delineasiPath.length >= 3) {
-                $('#idLuasLahan').val(Math.round(calcPolygonAreaM2(delineasiPath)));
-            } else {
-                $('#idLuasLahan').val('');
-            }
-        }
-
-        $('#btnToggleDelineasi').on('click', function() {
-            delineasiMode = !delineasiMode;
-            if (delineasiMode) {
-                $(this).removeClass('btn-outline-success').addClass('btn-success text-white')
-                       .html('<i class="la la-check mr-1"></i> Selesai Delineasi');
-                $('#btnUndoDelineasi, #btnResetDelineasi').show();
-                $('#lblStatusDelineasi').html('<strong class="text-success">Mode Delineasi Aktif:</strong> Klik peta untuk menambah titik polygon');
-                map.setOptions({ draggableCursor: 'crosshair' });
-            } else {
-                $(this).removeClass('btn-success text-white').addClass('btn-outline-success')
-                       .html('<i class="la la-draw-polygon mr-1"></i> Delineasi');
-                $('#lblStatusDelineasi').text('Klik peta untuk pin lokasi');
-                map.setOptions({ draggableCursor: null });
-            }
-        });
-
-        $('#btnUndoDelineasi').on('click', function() {
-            if (delineasiPath.length > 0) {
-                delineasiPath.pop();
-                var m = delineasiMarkers.pop();
-                if (m) m.setMap(null);
-                updateDelineasiPolygon();
-            }
-        });
-
-        $('#btnResetDelineasi').on('click', function() {
-            delineasiPath = [];
-            delineasiMarkers.forEach(function(m) { m.setMap(null); });
-            delineasiMarkers = [];
-            if (delineasiPolygon) {
-                delineasiPolygon.setMap(null);
-                delineasiPolygon = null;
-            }
-            $('#koordinat_polygon_komersil').val('');
-        });
-
-        google.maps.event.addListener(map, 'click', function(event) {
-            if (delineasiMode) {
-                delineasiPath.push(event.latLng);
-                var dm = new google.maps.Marker({
-                    position: event.latLng,
-                    map: map,
-                    icon: {
-                        path: google.maps.SymbolPath.CIRCLE,
-                        scale: 5,
-                        fillColor: '#10b981',
-                        fillOpacity: 1,
-                        strokeColor: '#ffffff',
-                        strokeWeight: 1.5
-                    }
-                });
-                delineasiMarkers.push(dm);
-                updateDelineasiPolygon();
-            } else {
-                placeMarker(map, event.latLng);
-            }
-        });
-
+        const map = PerkimMap.satellite('map');
+        bindCommercialBoundary(map, null, { editable: true });
     }
 
-    function placeMarker(map, location) {
 
-        if( marker ){
-        // pindahkan marker
-        marker.setPosition(location);
-        } else {
-        // buat marker baru
-        marker = new google.maps.Marker({
-            position: location,
-            map: map
-        });
-        }
-
-        $('#lat').val(location.lat());
-        $('#lng').val(location.lng());
-
-    //ghaisan
-
-    }  
 
     function showError(text) {
         Swal.fire({

@@ -1,0 +1,10 @@
+.git
+.env
+*.sql
+**/*.sql
+**/error_log
+**/log.txt
+**/logs.txt
+apinew/install.php
+apinew/setup_database.php
+info.php

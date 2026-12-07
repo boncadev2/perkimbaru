@@ -23,6 +23,8 @@ if (!isset($data['delineasi_id']) || empty($data['points']) || !is_array($data['
 $delineasiId = (int)$data['delineasi_id'];
 $points = $data['points'];
 
+requireMobileDelineasiOwner($pdo, $mobileUser, $delineasiId);
+
 // 1. Verifikasi delineasi_id ada
 $checkStmt = mysqli_prepare($conn, "SELECT id FROM delineasi WHERE id = ?");
 mysqli_stmt_bind_param($checkStmt, "i", $delineasiId);
@@ -57,7 +59,7 @@ if (!$stmt) {
     mysqli_rollback($conn);
     http_response_code(500);
     echo json_encode([
-        'message' => 'Gagal menyiapkan query batch: ' . mysqli_error($conn),
+        'message' => 'Gagal menyiapkan query batch',
         'error' => 1
     ]);
     exit;

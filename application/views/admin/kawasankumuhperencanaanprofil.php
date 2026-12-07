@@ -1,4 +1,6 @@
-<script type="text/javascript"  src="http://maps.google.com/maps/api/js?sensor=false&libraries=drawing"></script>
+<?php $this->load->view('_partials/map_assets'); ?>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet.draw/1.0.4/leaflet.draw.css">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet.draw/1.0.4/leaflet.draw.js"></script>
 
 <style>
 
@@ -335,133 +337,21 @@ function getData(){
 }
 
 function initMapDraw() {
-
-    var myLatlng = new google.maps.LatLng(0.34175354960496535, 101.02739911929599);
-    var myOptions = {
-        zoom: 13,
-        center: myLatlng,
-        mapTypeId: google.maps.MapTypeId.satellite
-    }
-    map = new google.maps.Map(document.getElementById("map"), myOptions);
-
-    //drawing
-    drawingManager = new google.maps.drawing.DrawingManager({
-        drawingMode: google.maps.drawing.OverlayType.POLYGON,
-        drawingControl: true,
-        drawingControlOptions: {
-        position: google.maps.ControlPosition.TOP_CENTER,
-        drawingModes: [google.maps.drawing.OverlayType.POLYGON]
-        },
-        polygonOptions: {
-        editable: true
-        }
-    });
-    drawingManager.setMap(map);
-
-    google.maps.event.addListener(drawingManager, "overlaycomplete", function(event) {
-        var newShape = event.overlay;
-        newShape.type = event.type;
-    });
-
-    google.maps.event.addListener(drawingManager, "overlaycomplete", function(event) {
-        overlayClickListener(event.overlay);
-        $('#vertices').val(event.overlay.getPath().getArray());
-        $('#btnSimpan').removeAttr("disabled");
-    });
-
-    }
-
-    function overlayClickListener(overlay) {
-    google.maps.event.addListener(overlay, "mouseup", function(event) {
-        $('#vertices').val(overlay.getPath().getArray());
-
-
-    });
-
+    initMap([]);
 }
+
+
 
 function initMap(data) {
-
-    console.log(data[0].polygon);
-    var koordinat = data[0].polygon;
-    var myLatlng = new google.maps.LatLng(0.34175354960496535, 101.02739911929599);
-    var myOptions = {
-        zoom: 13,
-        center: myLatlng,
-        mapTypeId: google.maps.MapTypeId.satellite
-    }
-    map = new google.maps.Map(document.getElementById("map"), myOptions);
-
-    //getData
-    for (j = 0; j < data.length; j++) {  
-    var polygon_coords_str = data[j].polygon;
-    polygon_coords_str = polygon_coords_str.substring(1, polygon_coords_str.length - 1);
-    polygon_coords_str = polygon_coords_str.split("),(");
-    // console.log(polygon_coords_str);
-    var polygon_coords = [];
-    for (var i = 0; i < polygon_coords_str.length; i++) {
-        polygon_coords.push({
-        lat: parseFloat(polygon_coords_str[i].split(',')[0]),
-        lng: parseFloat(polygon_coords_str[i].split(',')[1])
-        })
-    }
-    console.log("polygon_coords.length=" + polygon_coords.length);
-    for (var i = 0; i < polygon_coords.length; i++) {
-        console.log(polygon_coords[i]);
-    }
-    var coords = new google.maps.Polygon({
-        paths: polygon_coords,
-        strokeColor: "#FF0000",
-        strokeOpacity: 0.8,
-        strokeWeight: 1,
-        // fillColor: "#FF0000",
-        fillOpacity: 0.35,
-        editable: false
+    const map = PerkimMap.satellite('map');
+    PerkimMap.showBoundaries(map, data);
+    PerkimMap.drawBoundary(map, points => {
+        $('#vertices').val(points.map(point => `(${point.lat},${point.lng})`).join(','));
+        $('#btnSimpan').prop('disabled', points.length < 3);
     });
-    var bounds = new google.maps.LatLngBounds();
-    for (var i = 0; i < coords.getPath().getLength(); i++)
-        bounds.extend(coords.getPath().getAt(i));
-    map.fitBounds(bounds);
-    coords.setMap(map);
-
-    }
-
-    //drawing
-    drawingManager = new google.maps.drawing.DrawingManager({
-        drawingMode: google.maps.drawing.OverlayType.POLYGON,
-        drawingControl: true,
-        drawingControlOptions: {
-        position: google.maps.ControlPosition.TOP_CENTER,
-        drawingModes: [google.maps.drawing.OverlayType.POLYGON]
-        },
-        polygonOptions: {
-        editable: true
-        }
-    });
-    drawingManager.setMap(map);
-
-    google.maps.event.addListener(drawingManager, "overlaycomplete", function(event) {
-        var newShape = event.overlay;
-        newShape.type = event.type;
-    });
-
-    google.maps.event.addListener(drawingManager, "overlaycomplete", function(event) {
-        overlayClickListener(event.overlay);
-        $('#vertices').val(event.overlay.getPath().getArray());
-        $('#btnSimpan').removeAttr("disabled");
-    });
-
-
 }
 
-function overlayClickListener(overlay) {
-    google.maps.event.addListener(overlay, "mouseup", function(event) {
-        $('#vertices').val(overlay.getPath().getArray());
 
-
-    });
-
-}
 
 
 $(function() {
