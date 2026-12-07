@@ -144,6 +144,42 @@ class RumahKomersil extends CI_Controller {
                 $data['rumah'][0]->beton = round($sumBeton);
                 $data['rumah'][0]->paving_blok = round($sumPaving);
             }
+
+            $psuDrainaseRows = $this->db->select('panjang_meter')
+                                        ->from('psu_sarana')
+                                        ->where('komersil_id', (int)$id)
+                                        ->where('komersil_id IS NOT NULL')
+                                        ->where('jenis_sarana', 'DRAINASE')
+                                        ->where('kondisi_eksisting', 'Terbangun')
+                                        ->where('jenis_saluran IS NOT NULL')
+                                        ->where("jenis_saluran != ''")
+                                        ->get()
+                                        ->result();
+            if (!empty($psuDrainaseRows)) {
+                $sumDrainBeton = 0;
+                foreach ($psuDrainaseRows as $pd) {
+                    $sumDrainBeton += (float)($pd->panjang_meter ?? 0);
+                }
+                $data['rumah'][0]->drainase_beton = round($sumDrainBeton);
+            }
+
+            $psuDrainaseAlamiRows = $this->db->select('panjang_meter')
+                                             ->from('psu_sarana')
+                                             ->where('komersil_id', (int)$id)
+                                             ->where('komersil_id IS NOT NULL')
+                                             ->where('jenis_sarana', 'DRAINASE')
+                                             ->where('kondisi_eksisting', 'Saluran tanah')
+                                             ->where('jenis_saluran IS NOT NULL')
+                                             ->where("jenis_saluran != ''")
+                                             ->get()
+                                             ->result();
+            if (!empty($psuDrainaseAlamiRows)) {
+                $sumDrainAlami = 0;
+                foreach ($psuDrainaseAlamiRows as $pda) {
+                    $sumDrainAlami += (float)($pda->panjang_meter ?? 0);
+                }
+                $data['rumah'][0]->drainase_alami = round($sumDrainAlami);
+            }
             $this->load->view('_partials/header');
             $this->load->view('_partials/navbar',$data);
             $this->load->view('_partials/sidebar',$data);

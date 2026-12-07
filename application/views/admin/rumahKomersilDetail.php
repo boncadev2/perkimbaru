@@ -260,7 +260,7 @@
                                                 <tr >
                                                     <td>Luas Lahan (M2/ha) </td>
                                                     <td colspan="2" ><input type="number" size="10" class="woy"  value="<?=$rumah[0]->luas_lahan ?>"   name="idLuasLahan"  id="idLuasLahan" disabled > </td>
-                                                    <td colspan="2"  ><input type="number" size="10" class="woy"  value="<?=$rumah[0]->luas_lahan /10000 ?> Ha"   readonly ></td>
+                                                    <td colspan="2"  ><input type="text" size="10" class="woy"  value="<?= round((float)$rumah[0]->luas_lahan / 10000, 4) ?> Ha"   readonly ></td>
                                                    
 												</tr>
                                                 <tr >

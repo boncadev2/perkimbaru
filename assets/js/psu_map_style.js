@@ -540,6 +540,13 @@
         L.Map.addInitHook(function() {
             var map = this;
             map.setMaxZoom(22);
+            var googleSatDefault = L.tileLayer('https://{s}.google.com/vt/lyrs=s&x={x}&y={y}&z={z}', {
+                maxZoom: 22,
+                maxNativeZoom: 20,
+                subdomains: ['mt0', 'mt1', 'mt2', 'mt3']
+            }).addTo(map);
+            var initDone = false;
+            setTimeout(function() { initDone = true; }, 500);
             map.on('layeradd', function(ev) {
                 var lyr = ev.layer;
                 if (lyr && typeof L.TileLayer !== 'undefined' && lyr instanceof L.TileLayer) {
@@ -547,6 +554,13 @@
                         lyr.options.maxNativeZoom = lyr.options.maxZoom;
                     }
                     lyr.options.maxZoom = 22;
+                    if (!initDone && lyr !== googleSatDefault) {
+                        setTimeout(function() {
+                            if (map.hasLayer(lyr) && map.hasLayer(googleSatDefault)) {
+                                map.removeLayer(lyr);
+                            }
+                        }, 0);
+                    }
                 }
             });
             if (map._psuFullscreenAdded) return;
