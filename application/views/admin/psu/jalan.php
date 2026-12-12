@@ -948,7 +948,7 @@
                                     <div class="input-group-prepend">
                                         <span class="input-group-text bg-light font-weight-bold text-muted">Rp</span>
                                     </div>
-                                    <input type="text" class="form-control form-control-sm" name="jumlah_dana" id="riwayat_jumlah_dana" placeholder="0">
+                                    <input type="text" class="form-control form-control-sm" name="jumlah_dana" id="riwayat_jumlah_dana" placeholder="100.000.000" inputmode="numeric" autocomplete="off">
                                 </div>
                             </div>
                         </div>
@@ -1275,7 +1275,7 @@
                                                 <div class="input-group-prepend">
                                                     <span class="input-group-text bg-light font-weight-bold text-muted">Rp</span>
                                                 </div>
-                                                <input type="text" class="form-control form-control-sm" name="jumlah_dana" id="sarana_jumlah_dana" placeholder="0">
+                                                <input type="text" class="form-control form-control-sm" name="jumlah_dana" id="sarana_jumlah_dana" placeholder="100.000.000" inputmode="numeric" autocomplete="off">
                                             </div>
                                         </div>
                                     </div>
@@ -2110,9 +2110,10 @@ $(document).ready(function() {
         var str = (angka !== null && angka !== undefined) ? String(angka) : '';
         var number_string = str.replace(/[^,\d]/g, ''),
             split    = number_string.split(','),
-            sisa     = split[0].length % 3,
-            rupiah   = split[0].substr(0, sisa),
-            ribuan   = split[0].substr(sisa).match(/\d{3}/gi);
+            integerPart = split[0].replace(/^0+(?=\d)/, ''),
+            sisa     = integerPart.length % 3,
+            rupiah   = integerPart.substr(0, sisa),
+            ribuan   = integerPart.substr(sisa).match(/\d{3}/gi);
 
         if (ribuan) {
             var separator = sisa ? '.' : '';
@@ -2123,7 +2124,7 @@ $(document).ready(function() {
         return rupiah;
     }
 
-    $(document).on('keyup input', '#sarana_jumlah_dana', function() {
+    $(document).on('keyup input', '#sarana_jumlah_dana, #riwayat_jumlah_dana', function() {
         this.value = formatRupiah(this.value);
     });
 
@@ -2283,6 +2284,9 @@ $(document).ready(function() {
             formData.set('jenis_jalan', $('#sarana_jenis_jalan').val());
             formData.set('ketebalan', $.trim($('#sarana_ketebalan').val()));
         }
+
+        // Tampilan memakai titik ribuan; nilai yang dikirim tetap angka murni.
+        formData.set('jumlah_dana', String(formData.get('jumlah_dana') || '').replace(/[^0-9]/g, ''));
 
         $.ajax({
             url: '<?= base_url("psu/simpanSarana") ?>',
@@ -5184,6 +5188,8 @@ $(document).ready(function() {
             formData.set('jenis_jalan', '');
             formData.set('ketebalan', '');
         }
+        // Tampilan memakai titik ribuan; nilai yang dikirim tetap angka murni.
+        formData.set('jumlah_dana', String(formData.get('jumlah_dana') || '').replace(/[^0-9]/g, ''));
         $.ajax({
             url: '<?= base_url("psu/simpan_riwayat") ?>',
             type: 'POST',
