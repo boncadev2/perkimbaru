@@ -1,3 +1,70 @@
+<style>
+    /* Tombol hamburger sidebar (navbar-toggler / sidenav-toggler /
+       topbar-sidebar-toggler) diperkecil — menimpa ukuran Bootstrap & template */
+    .navbar-header .navbar-toggler.sidenav-toggler.topbar-sidebar-toggler {
+        width: 34px !important;
+        height: 34px !important;
+        min-width: 34px !important;
+        padding: 0 !important;
+        display: inline-flex !important;
+        align-items: center !important;
+        justify-content: center !important;
+        font-size: 16px !important;
+        line-height: 1 !important;
+        /* Hilangkan garis vertikal di kiri-kanan tombol (border & bayangan) */
+        border: none !important;
+        box-shadow: none !important;
+        outline: none !important;
+    }
+    .navbar-header .navbar-toggler.sidenav-toggler.topbar-sidebar-toggler .navbar-toggler-icon {
+        width: 18px !important;
+        height: 18px !important;
+        font-size: 18px !important;
+        line-height: 1 !important;
+        display: inline-flex !important;
+        align-items: center !important;
+        justify-content: center !important;
+    }
+    .navbar-header .navbar-toggler.sidenav-toggler.topbar-sidebar-toggler .navbar-toggler-icon i {
+        font-size: 18px !important;
+        line-height: 1 !important;
+    }
+
+    /* Tombol digeser ke kiri, rapat ke tepi kiri topbar (hilangkan padding kiri
+       navbar & container-fluid yang membuat tombol menjorok ke dalam) */
+    .navbar-header { padding-left: 0 !important; }
+    .navbar-header .container-fluid { padding-left: 0 !important; }
+
+    /* Satukan gradien header — satu gradien utuh dari ujung ke ujung.
+       Gradien dipasang di .main-header (induk logo + navbar), lalu
+       .logo-header dan .navbar-header dibuat transparan supaya gradien
+       induk terlihat menyatu tanpa garis vertikal di pertemuan keduanya.
+       Warna diambil dari header yang sekarang: oranye terang di kiri
+       (#cc692e) meredup ke oranye-merah di kanan (#903b1e). */
+    .wrapper .main-header {
+        background: linear-gradient(90deg, #cc692e 0%, #903b1e 100%) !important;
+    }
+    .wrapper .main-header .logo-header,
+    .wrapper .main-header .navbar-header {
+        background: transparent !important;
+        /* Hilangkan garis vertikal di samping kiri hamburger: border &
+           bayangan pada logo-header (sisi kanan) dan navbar-header
+           (sisi kiri) yang masih menempel meski gradien sudah menyatu */
+        border: none !important;
+        box-shadow: none !important;
+    }
+    .navbar-header .container-fluid {
+        border: none !important;
+        box-shadow: none !important;
+    }
+    /* Hilangkan garis pemisah vertikal di antara tombol hamburger dan judul */
+    .navbar-header .navbar-left,
+    .navbar-header .topbar-title {
+        border-left: none !important;
+        box-shadow: none !important;
+    }
+</style>
+
 <nav class="navbar navbar-header navbar-expand-lg">
     <div class="container-fluid">
         <button class="navbar-toggler sidenav-toggler topbar-sidebar-toggler" type="button" data-toggle="collapse" data-target="collapse" aria-controls="sidebar" aria-expanded="false" aria-label="Toggle navigation">

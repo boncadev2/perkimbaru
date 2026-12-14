@@ -15,9 +15,18 @@
         const input = document.getElementById('koordinat_polygon_komersil');
         const size = document.getElementById('idLuasLahan');
         const points = PerkimMap.polygonPoints(options.boundary, true).map(pair => L.latLng(pair));
+        const getOverlayColor = () => {
+            const st = String($('#idSerahTerima').val() || '').trim().toLowerCase();
+            return (st === 'sudah' || st === 'sudah serah terima' || st === 'serah terima') ? '#10b981' : '#ec4899';
+        };
+        const initialColor = getOverlayColor();
         const polygon = L.polygon(points, {
-            color: '#10b981', weight: 2.5, fillOpacity: 0.25, interactive: false
+            color: initialColor, fillColor: initialColor, weight: 2.5, fillOpacity: 0.25, interactive: false
         }).addTo(map);
+        $('#idSerahTerima').off('change.boundaryColor').on('change.boundaryColor', () => {
+            const c = getOverlayColor();
+            polygon.setStyle({ color: c, fillColor: c });
+        });
         if (points.length >= 3) map.fitBounds(polygon.getBounds(), { padding: [15, 15], maxZoom: 21 });
         if (!options.editable) return;
 

@@ -1,0 +1,160 @@
+.housing-list { color: #18212f; background: #f8fafc; }
+.housing-list .container-fluid { padding: 0; }
+
+.housing-list-hero {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin-bottom: 16px;
+    padding: 20px 24px;
+    border: 1px solid #e5e7eb;
+    border-top: 4px solid #ea580c;
+    border-radius: 12px;
+    background: #fff;
+    box-shadow: 0 1px 3px rgba(15, 23, 42, .05);
+}
+
+.housing-list-title-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex: 0 0 46px;
+    height: 46px;
+    border-radius: 10px;
+    background: #ffedd5;
+    color: #c2410c;
+    font-size: 24px;
+}
+
+.housing-list-hero h1 { margin: 0; color: #111827; font-size: 20px; font-weight: 800; }
+.housing-list-hero p { margin: 4px 0 0; color: #64748b; font-size: 13px; }
+
+.housing-list-panel {
+    overflow: hidden;
+    border: 1px solid #e5e7eb;
+    border-radius: 12px;
+    background: #fff;
+    box-shadow: 0 1px 3px rgba(15, 23, 42, .05);
+}
+
+.housing-list-panel-header { padding: 16px 20px; border-bottom: 1px solid #ffedd5; background: #fff7ed; }
+.housing-list-panel-header h2 { margin: 0; color: #111827; font-size: 15px; font-weight: 800; }
+.housing-list-panel-header p { margin: 2px 0 0; color: #64748b; font-size: 12px; }
+.housing-list-scroll-hint { display: none; }
+
+.housing-list-table-toolbar {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 14px 20px;
+    flex-wrap: wrap;
+}
+
+.housing-list-search { margin-right: auto; }
+.housing-list div.dt-buttons { display: flex; float: none; gap: 8px; margin: 0; flex-wrap: wrap; }
+.housing-list .dt-button {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    height: 38px;
+    margin: 0 !important;
+    padding: 0 14px !important;
+    border: 1px solid #cbd5e1 !important;
+    border-radius: 8px !important;
+    background: #f8fafc !important;
+    color: #334155 !important;
+    box-shadow: none !important;
+    font-size: 13px;
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+.housing-list .dt-button:hover { background: #f1f5f9 !important; }
+.housing-list .button-tambah { border-color: #c2410c !important; background: #c2410c !important; color: #fff !important; }
+.housing-list .button-tambah:hover { border-color: #9a3412 !important; background: #9a3412 !important; }
+.housing-list .button-export { border-color: #12816f !important; background: #555151 !important; color: #fff !important; }
+.housing-list .button-export:hover { border-color: #0f766e !important; background: #0f766e !important; }
+
+.housing-list .dataTables_filter { float: none !important; margin: 0 !important; }
+.housing-list .dataTables_filter label { display: inline-flex; align-items: center; margin: 0; color: #475569; font-size: 13px; font-weight: 700; }
+.housing-list .dataTables_filter input {
+    width: 260px;
+    height: 38px !important;
+    margin-left: 8px !important;
+    border: 1px solid #cbd5e1 !important;
+    border-radius: 8px !important;
+    background: #fff;
+}
+
+.housing-list .dataTables_filter input:focus { border-color: #ea580c !important; box-shadow: 0 0 0 3px rgba(234, 88, 12, .15) !important; }
+.housing-list-table-scroll { overflow-x: auto; margin: 0 20px 8px; }
+
+.housing-list .housing-list-table {
+    width: 100% !important;
+    min-width: var(--housing-table-min-width, 700px);
+    margin: 0 !important;
+    border: 0;
+    border-collapse: separate;
+    border-spacing: 0;
+    border-radius: 0;
+    color: #334155;
+    font-size: 13px;
+}
+
+.housing-list .housing-list-table thead th {
+    padding: 12px 26px 12px 10px;
+    border-right: 1px solid rgba(255, 255, 255, .38) !important;
+    border-bottom: 1px solid rgba(255, 255, 255, .38) !important;
+    font-size: 10px;
+    font-weight: 400;
+    line-height: 1.25;
+    text-align: left;
+    text-transform: uppercase;
+    white-space: normal;
+}
+
+.housing-list .housing-list-table tbody tr { background: #fff; }
+.housing-list .housing-list-clickable tbody tr { cursor: pointer; }
+.housing-list .housing-list-table tbody tr:nth-child(even) { background: #f8fafc; }
+.housing-list .housing-list-table tbody tr:hover,
+.housing-list .housing-list-table tbody tr:focus-within { background: #fff7ed; }
+.housing-list .housing-list-table tbody td {
+    padding: 10px;
+    border: 0;
+    border-bottom: 1px solid #eef2f7;
+    vertical-align: middle;
+    overflow-wrap: anywhere;
+}
+
+.housing-list .housing-list-table .housing-list-nowrap { white-space: nowrap; }
+.housing-list .housing-list-table tbody td.dataTables_empty { cursor: default; text-align: left; white-space: normal; }
+.housing-list-detail-link { color: #9a3412; text-decoration: underline; text-underline-offset: 2px; }
+
+.housing-list-status {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+    padding: 3px 8px;
+    border-radius: 6px;
+    font-size: 12px;
+    white-space: nowrap;
+}
+
+.housing-list-status.is-rlh { background: #e8f7ef; color: #166534; }
+.housing-list-status.is-rtlh { background: #fff3e5; color: #9a3412; }
+
+.housing-list-modal .modal-content { border: 1px solid #e5e7eb; border-radius: 12px; box-shadow: 0 20px 50px rgba(15, 23, 42, .22); }
+.housing-list-modal .modal-header { border-bottom: 1px solid #ffedd5; border-radius: 12px 12px 0 0; background: #fff7ed; }
+.housing-list-modal .modal-title { color: #111827; font-size: 16px; font-weight: 800; }
+.housing-list-modal .modal-footer { border-top: 1px solid #eef2f7; }
+
+@media (max-width: 768px) {
+    .housing-list-hero { padding: 16px; }
+    .housing-list-scroll-hint { display: inline; }
+    .housing-list-table-toolbar { padding-inline: 12px; }
+    .housing-list-search { flex: 1 1 100%; margin-right: 0; min-width: 0; }
+    .housing-list .dataTables_filter label { display: flex; width: 100%; }
+    .housing-list .dataTables_filter input { flex: 1; width: auto; min-width: 0; }
+    .housing-list-table-scroll { margin-inline: 12px; }
+}

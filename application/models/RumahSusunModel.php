@@ -53,12 +53,14 @@ class RumahSusunModel extends CI_Model {
         $records = $this->db->get()->result();
 
         $data = array();
-        $statusnya;
         foreach($records as $record ){
-
+            $filename = trim((string) $record->foto1);
+            $photoUrl = $filename !== ''
+                ? base_url('apigis/images/' . rawurlencode($filename))
+                : base_url('assets/img/rumah/noimage.jpeg');
 
             $data[] = array( 
-                "foto1"=>'<img class="rumah-susun-photo" src="'.base_url("/apigis/images/").rawurlencode($record->foto1).'" width="300" height="200" alt="Foto rumah susun">',
+                "foto1"=>'<img class="rumah-susun-photo" src="'.html_escape($photoUrl).'" width="360" height="240" loading="lazy" alt="Foto rumah susun">',
                 "nama_lembaga"=>$record->nama_lembaga,
                 "pengguna"=>$record->pengguna,
                 "alamat"=>$record->alamat,

@@ -56,7 +56,7 @@ class RumahTradisional extends CI_Controller {
 		$data['user'] = $this->userModel->getDataSession($userId)->result();
         $data['menus'] = $this->menuModel->getMenuByUser($userId);
 		$data['traditionalTitle'] = 'Rumah Lontiok';
-		$data['traditionalDescription'] = 'Kelola dan monitor data rumah Lontiok.';
+		$data['traditionalDescription'] = 'Data rumah Lontiok di Kabupaten Kampar.';
 		$data['traditionalDataUrl'] = 'rumahTradisional/getDataRumahLontiok';
 		$data['traditionalDetailUrl'] = 'rumahTradisional/getRumahLontiokId/';
 		$data['traditionalExportUrl'] = 'rumahTradisional/exportExcelLontiok/';
@@ -110,7 +110,7 @@ class RumahTradisional extends CI_Controller {
 		$data['user'] = $this->userModel->getDataSession($userId)->result();
         $data['menus'] = $this->menuModel->getMenuByUser($userId);
 		$data['traditionalTitle'] = 'Rumah Pabung 5';
-		$data['traditionalDescription'] = 'Kelola dan monitor data rumah Pabung 5.';
+		$data['traditionalDescription'] = 'Data rumah Pabung 5 di Kabupaten Kampar.';
 		$data['traditionalDataUrl'] = 'rumahTradisional/getDataRumahPabung';
 		$data['traditionalDetailUrl'] = 'rumahTradisional/getRumahPabungId/';
 		$data['traditionalExportUrl'] = 'rumahTradisional/exportExcelPabung/';

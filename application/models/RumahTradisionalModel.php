@@ -2,6 +2,17 @@
 class rumahTradisionalModel extends CI_Model {
 
     
+    private function renderListPhoto($filename)
+    {
+        $filename = basename(trim((string) $filename));
+        $url = $filename !== ''
+            ? base_url('apigis/images/' . rawurlencode($filename))
+            : base_url('assets/img/rumah/noimage.jpeg');
+
+        return '<img class="rumah-tradisional-photo" src="' . html_escape($url)
+            . '" width="360" height="240" loading="lazy" alt="Foto rumah tradisional">';
+    }
+
     function getDataRumahTradisional($postData)
     {
         $response = array();
@@ -70,7 +81,7 @@ class rumahTradisionalModel extends CI_Model {
                 "nama_desa"=>$record->nama_desa,
                 "id_rumah"=>$record->id_rumah,
                 "nama"=>$record->nama,
-                "foto1"=>'<img class="rumah-tradisional-photo" src="'.base_url("/apigis/images/").$record->foto1.'" width="300" height="200" alt="Foto rumah tradisional">',
+                "foto1"=>$this->renderListPhoto($record->foto1),
                 "jenis"=>$record->jenis,
                 "tahun"=>$record->tahun,
                 "status"=>$statusnya,
@@ -161,7 +172,7 @@ class rumahTradisionalModel extends CI_Model {
                 "nama_desa"=>$record->nama_desa,
                 "id_rumah"=>$record->id_rumah,
                 "nama"=>$record->nama,
-                 "foto1"=>'<img class="rumah-tradisional-photo" src="'.base_url("/apigis/images/").$record->foto1.'" width="300" height="200" alt="Foto rumah tradisional">',
+                 "foto1"=>$this->renderListPhoto($record->foto1),
                 "jenis"=>$record->jenis,
                 "tahun"=>$record->tahun,
                 "status"=>$statusnya,
@@ -253,7 +264,7 @@ class rumahTradisionalModel extends CI_Model {
                 "nama_desa"=>$record->nama_desa,
                 "id_rumah"=>$record->id_rumah,
                 "nama"=>$record->nama,
-                "foto1"=>'<img class="rumah-tradisional-photo" src="'.base_url("/apigis/images/").$record->foto1.'" width="300" height="200" alt="Foto rumah tradisional">',
+                "foto1"=>$this->renderListPhoto($record->foto1),
                 "jenis"=>$record->jenis,
                 "tahun"=>$record->tahun,
                 "status"=>$statusnya,

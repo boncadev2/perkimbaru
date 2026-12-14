@@ -1363,12 +1363,165 @@ class Psu extends CI_Controller {
         $data['paket_list'] = $this->PsuModel->getPaketList($filters);
         $data['filters'] = $filters;
         $data['desa_list'] = $this->PsuModel->getDesaList($filters['id_kec'] ?? null);
+        $data['sarana_list'] = $this->PsuModel->getSaranaListForPaket();
 
         $this->load->view('_partials/header');
         $this->load->view('_partials/navbar', $data);
         $this->load->view('_partials/sidebar', $data);
         $this->load->view('admin/psu/paket', $data);
         $this->load->view('_partials/footer');
+    }
+
+    /**
+     * AJAX: Simpan Tambah Kegiatan PSU / Paket (Multi-Sarana, Realisasi Fisik)
+     */
+    public function simpanPaket() {
+        $this->output->set_content_type('application/json');
+
+        $kegiatan         = trim((string)$this->input->post('kegiatan', true));
+        $tahun            = trim((string)$this->input->post('tahun', true));
+        $namaPaket        = trim((string)$this->input->post('nama_paket', true));
+        $kodePaket        = trim((string)$this->input->post('kode_paket', true));
+        $penyediaJasa     = trim((string)$this->input->post('penyedia_jasa', true));
+        $nomorKontrak     = trim((string)$this->input->post('nomor_kontrak', true));
+        $tanggalKontrak   = trim((string)$this->input->post('tanggal_kontrak', true));
+        $waktuPelaksanaan = (int)$this->input->post('waktu_pelaksanaan');
+        $rawNilaiKontrak  = preg_replace('/[^0-9]/', '', (string)$this->input->post('nilai_kontrak'));
+
+        $saranaIdsRaw = $this->input->post('sarana_ids');
+        if (!is_array($saranaIdsRaw)) {
+            $saranaIdsRaw = $saranaIdsRaw ? explode(',', (string)$saranaIdsRaw) : [];
+        }
+        $saranaIds = array_values(array_unique(array_filter(array_map('intval', $saranaIdsRaw), function ($id) {
+            return $id > 0;
+        })));
+
+        if ($namaPaket === '') {
+            echo json_encode(['success' => false, 'message' => 'Nama Pekerjaan wajib diisi.']);
+            return;
+        }
+        if ($tahun === '') {
+            $tahun = date('Y');
+        }
+        if (empty($saranaIds)) {
+            echo json_encode(['success' => false, 'message' => 'Pilih minimal 1 sarana PSU.']);
+            return;
+        }
+        if ($kodePaket === '') {
+            $kodePaket = 'PKT-' . $tahun . '-' . strtoupper(substr(uniqid(), -5));
+        }
+
+        // Cek duplikat kode_paket
+        $exists = $this->db->where('kode_paket', $kodePaket)->get('psu_paket')->row();
+        if ($exists) {
+            echo json_encode(['success' => false, 'message' => 'Kode / No. Rekening DPA sudah terdaftar. Gunakan kode lain.']);
+            return;
+        }
+
+        // Ambil data sarana terpilih & hitung jumlah_dana dari tabel psu_sarana
+        $saranaRows = $this->db->where_in('id', $saranaIds)->get('psu_sarana')->result();
+        if (empty($saranaRows)) {
+            echo json_encode(['success' => false, 'message' => 'Data sarana terpilih tidak ditemukan.']);
+            return;
+        }
+
+        $totalJumlahDana = 0;
+        $sumberDanaUtama = null;
+        foreach ($saranaRows as $sr) {
+            $totalJumlahDana += (int)($sr->jumlah_dana ?? 0);
+            if ($sumberDanaUtama === null && !empty($sr->sumber_dana)) {
+                $sumberDanaUtama = $sr->sumber_dana;
+            }
+        }
+
+        $nilaiKontrak = $rawNilaiKontrak !== '' ? (int)$rawNilaiKontrak : $totalJumlahDana;
+        if ($nilaiKontrak <= 0) {
+            $nilaiKontrak = $totalJumlahDana;
+        }
+
+        // Upload foto dokumentasi (opsional, multi-file)
+        $uploadedFotos = [];
+        if (!empty($_FILES['foto']['name']) && is_array($_FILES['foto']['name'])) {
+            $uploadDir = FCPATH . 'uploads/psu/';
+            if (!is_dir($uploadDir)) {
+                @mkdir($uploadDir, 0775, true);
+            }
+            $this->load->library('upload');
+            $fileCount = count($_FILES['foto']['name']);
+            for ($i = 0; $i < $fileCount; $i++) {
+                if (empty($_FILES['foto']['name'][$i]) || $_FILES['foto']['error'][$i] !== UPLOAD_ERR_OK) {
+                    continue;
+                }
+                $_FILES['foto_single']['name']     = $_FILES['foto']['name'][$i];
+                $_FILES['foto_single']['type']     = $_FILES['foto']['type'][$i];
+                $_FILES['foto_single']['tmp_name'] = $_FILES['foto']['tmp_name'][$i];
+                $_FILES['foto_single']['error']    = $_FILES['foto']['error'][$i];
+                $_FILES['foto_single']['size']     = $_FILES['foto']['size'][$i];
+
+                $config = [
+                    'upload_path'   => $uploadDir,
+                    'allowed_types' => 'jpg|jpeg|png|webp',
+                    'max_size'      => 10240,
+                    'encrypt_name'  => true
+                ];
+                $this->upload->initialize($config);
+                if ($this->upload->do_upload('foto_single')) {
+                    $upData = $this->upload->data();
+                    $uploadedFotos[] = $upData['file_name'];
+                }
+            }
+        }
+
+        $currentUserId = $this->session->userdata('id_user') ?? $this->session->userdata('user_id') ?? null;
+        $isMultiAset = count($saranaIds) > 1 ? 1 : 0;
+
+        $this->db->trans_begin();
+
+        $paketData = [
+            'kode_paket'        => $kodePaket,
+            'nama_paket'        => $namaPaket,
+            'kegiatan'          => $kegiatan !== '' ? $kegiatan : null,
+            'tahun'             => $tahun,
+            'sumber_dana'       => $sumberDanaUtama,
+            'status_tahap'      => 'realisasi',
+            'pagu_anggaran'     => $totalJumlahDana,
+            'nilai_kontrak'     => $nilaiKontrak,
+            'nomor_kontrak'     => $nomorKontrak !== '' ? $nomorKontrak : null,
+            'tanggal_kontrak'   => $tanggalKontrak !== '' ? $tanggalKontrak : null,
+            'penyedia_jasa'     => $penyediaJasa !== '' ? $penyediaJasa : null,
+            'waktu_pelaksanaan' => $waktuPelaksanaan > 0 ? $waktuPelaksanaan : null,
+            'is_multi_aset'     => $isMultiAset,
+            'created_by'        => $currentUserId
+        ];
+
+        $this->db->insert('psu_paket', $paketData);
+        $paketId = (int)$this->db->insert_id();
+
+        if ($paketId > 0 && !empty($saranaIds)) {
+            $this->db->where_in('id', $saranaIds)->update('psu_sarana', ['paket_id' => $paketId]);
+            $this->db->where_in('sarana_id', $saranaIds)->update('psu_sarana_riwayat', [
+                'paket_id'   => $paketId,
+                'kode_paket' => $kodePaket,
+                'nama_paket' => $namaPaket
+            ]);
+        }
+
+        if ($this->db->trans_status() === false) {
+            $dbError = $this->db->error();
+            $this->db->trans_rollback();
+            echo json_encode([
+                'success' => false,
+                'message' => 'Gagal menyimpan data kegiatan PSU / paket: ' . ($dbError['message'] ?? 'Unknown DB error')
+            ]);
+            return;
+        }
+
+        $this->db->trans_commit();
+        echo json_encode([
+            'success'  => true,
+            'message'  => 'Kegiatan PSU / Paket berhasil disimpan.',
+            'paket_id' => $paketId
+        ]);
     }
 
     /**

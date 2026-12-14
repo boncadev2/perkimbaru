@@ -42,9 +42,7 @@
     border: 0.5px solid #edf2f7;
 }
 
-/* Header biru modern */
 .table thead th{
-    background: linear-gradient(135deg, #7dd3fc, #38bdf8);
     color: #fff;
     border: none;
     font-weight: 600;

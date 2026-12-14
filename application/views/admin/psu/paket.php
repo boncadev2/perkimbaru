@@ -1,7 +1,7 @@
 <link rel="stylesheet" href="<?= base_url('assets/leaflet/leaflet.css') ?>" />
-<script src="<?= base_url('assets/js/perkim-basemaps.js') ?>"></script>
+<script src="<?= base_url('assets/js/perkim-basemaps.js?v=3') ?>"></script>
 <script src="<?= base_url('assets/leaflet/leaflet.js') ?>"></script>
-<script src="<?= base_url('assets/js/psu_map_style.js?v=' . (defined('ENVIRONMENT') && ENVIRONMENT === 'development' ? time() : '2.1')) ?>"></script>
+<script src="<?= base_url('assets/js/psu_map_style.js?v=' . (defined('ENVIRONMENT') && ENVIRONMENT === 'development' ? time() : '2.2')) ?>"></script>
 
 <style>
 .paket-stat-card {
@@ -1050,8 +1050,9 @@ $(document).ready(function() {
         }
     });
 
-    // Tambahkan Tombol Export di Samping Kanan Kolom Pencarian (Cari Paket / Kegiatan:)
+    // Tambahkan Tombol Tambah & Export di Samping Kanan Kolom Pencarian (Cari Paket / Kegiatan:)
     $('#tablePaket_filter').addClass('d-flex align-items-center justify-content-end flex-nowrap').removeClass('flex-wrap')
+        .append('<button type="button" class="btn btn-success btn-round btn-sm font-weight-bold shadow-sm ml-2" id="btnTambahPaket" data-toggle="modal" data-target="#modalTambahPaket"><i class="la la-plus-circle mr-1"></i> Tambah Kegiatan </button>')
         .append('<button type="button" class="btn btn-outline-secondary btn-round btn-sm font-weight-bold shadow-sm ml-2" id="btnExportPaket" data-toggle="modal" data-target="#modalExportPaket" title="Export Rekap Kegiatan ke Excel / PDF"><i class="la la-download mr-1"></i> Export Data</button>');
 
     // 2. Tab Filter DataTables (Semua / Perencanaan / Realisasi)
@@ -1135,7 +1136,7 @@ $(document).ready(function() {
                 "OpenStreetMap": osm
             };
 
-            L.control.layers(PerkimBasemaps.withGoogle(baseMaps), null, { position: 'topright', collapsed: false }).addTo(paketMap);
+            PerkimBasemaps.addLayerControl(paketMap, baseMaps, null, { position: 'topright', collapsed: false });
             paketLayerGroup = L.featureGroup().addTo(paketMap);
         }
     }
@@ -1636,5 +1637,311 @@ $(document).ready(function() {
 
         return true;
     });
+
+    // =========================================================================
+    // TAMBAH KEGIATAN PSU / PAKET (MULTI-SARANA)
+    // =========================================================================
+    function formatRupiahPaket(angka) {
+        var number_string = (angka || 0).toString().replace(/[^,\d]/g, '');
+        var split = number_string.split(',');
+        var sisa = split[0].length % 3;
+        var rupiah = split[0].substr(0, sisa);
+        var ribuan = split[0].substr(sisa).match(/\d{3}/gi);
+        if (ribuan) {
+            var separator = sisa ? '.' : '';
+            rupiah += separator + ribuan.join('.');
+        }
+        return rupiah || '0';
+    }
+
+    function hitungTotalDanaSaranaTerpilih() {
+        var total = 0;
+        var selected = $('#tambah_sarana_ids').find('option:selected');
+        selected.each(function() {
+            total += parseInt($(this).data('dana') || 0, 10);
+        });
+        $('#countSaranaTerpilih').text(selected.length + ' sarana dipilih');
+        $('#tambah_nilai_kontrak').val(total > 0 ? formatRupiahPaket(total) : '');
+    }
+
+    if ($.fn.select2) {
+        $('#tambah_sarana_ids').select2({
+            dropdownParent: $('#modalTambahPaket'),
+            placeholder: 'Cari dan pilih satu atau lebih sarana PSU...',
+            allowClear: true,
+            closeOnSelect: false,
+            width: '100%'
+        });
+    }
+
+    $('#tambah_sarana_ids').on('change', function() {
+        hitungTotalDanaSaranaTerpilih();
+    });
+
+    $('#tambah_nilai_kontrak').on('keyup input', function() {
+        var raw = ($(this).val() || '').replace(/[^0-9]/g, '');
+        $(this).val(raw ? formatRupiahPaket(raw) : '');
+    });
+
+    $('#tambah_foto_input').on('change', function() {
+        var files = this.files;
+        var $preview = $('#previewFotoTambahPaket');
+        $preview.empty();
+        if (files && files.length > 0) {
+            $('#labelCountFotoTambahPaket').text(files.length + ' foto');
+            $('#labelFotoTambahPaketCustom').text(files.length + ' file dipilih');
+            $preview.css('display', 'flex');
+            Array.from(files).forEach(function(file) {
+                var reader = new FileReader();
+                reader.onload = function(e) {
+                    $preview.append(
+                        '<div class="position-relative" style="width: 72px; height: 72px;">' +
+                        '<img src="' + e.target.result + '" class="rounded border w-100 h-100" style="object-fit: cover;">' +
+                        '</div>'
+                    );
+                };
+                reader.readAsDataURL(file);
+            });
+        } else {
+            $('#labelCountFotoTambahPaket').text('0 foto');
+            $('#labelFotoTambahPaketCustom').text('Pilih foto dokumen / visual kondisi...');
+            $preview.hide();
+        }
+    });
+
+    $('#formTambahPaket').on('submit', function(e) {
+        e.preventDefault();
+        var selectedSarana = $('#tambah_sarana_ids').val();
+        if (!selectedSarana || selectedSarana.length === 0) {
+            Swal.fire({ icon: 'warning', title: 'Pilih Sarana', text: 'Harap pilih minimal 1 sarana PSU.' });
+            return;
+        }
+        var $btn = $('#btnSimpanTambahPaket');
+        var origHtml = $btn.html();
+        $btn.prop('disabled', true).html('<i class="la la-spinner la-spin mr-1"></i> Menyimpan...');
+
+        var formData = new FormData(this);
+        $.ajax({
+            url: '<?= base_url("psu/simpanPaket") ?>',
+            type: 'POST',
+            data: formData,
+            processData: false,
+            contentType: false,
+            dataType: 'json',
+            success: function(resp) {
+                if (resp && resp.success) {
+                    $('#modalTambahPaket').modal('hide');
+                    Swal.fire({
+                        icon: 'success',
+                        title: 'Berhasil',
+                        text: resp.message || 'Kegiatan PSU / Paket berhasil disimpan.',
+                        timer: 1600,
+                        showConfirmButton: false
+                    }).then(function() {
+                        window.location.reload();
+                    });
+                } else {
+                    Swal.fire({ icon: 'error', title: 'Gagal', text: (resp && resp.message) ? resp.message : 'Gagal menyimpan data.' });
+                }
+            },
+            error: function() {
+                Swal.fire({ icon: 'error', title: 'Error', text: 'Terjadi kesalahan jaringan/server.' });
+            },
+            complete: function() {
+                $btn.prop('disabled', false).html(origHtml);
+            }
+        });
+    });
 });
 </script>
+
+<style>
+#modalTambahPaket .select2-container--default .select2-selection--multiple {
+    height: auto !important;
+    min-height: 38px !important;
+    max-height: none !important;
+    overflow: visible !important;
+    border: 1px solid #ced4da;
+    border-radius: 4px;
+    padding: 4px 6px;
+    background-color: #fff;
+}
+#modalTambahPaket .select2-container--default .select2-selection--multiple .select2-selection__rendered {
+    display: flex !important;
+    flex-wrap: wrap !important;
+    gap: 4px;
+    padding: 0;
+    margin: 0;
+    white-space: normal !important;
+    overflow: visible !important;
+}
+#modalTambahPaket .select2-container--default .select2-selection--multiple .select2-selection__choice {
+    background-color: #1572e8;
+    border: 1px solid #1266d4;
+    color: #fff;
+    border-radius: 4px;
+    padding: 2px 8px;
+    font-size: 12px;
+    margin: 2px 0;
+    display: inline-flex;
+    align-items: center;
+}
+#modalTambahPaket .select2-container--default .select2-selection--multiple .select2-selection__choice__remove {
+    color: #fff;
+    margin-right: 6px;
+    font-weight: bold;
+    border: none;
+    background: transparent;
+}
+#modalTambahPaket .select2-container--default .select2-selection--multiple .select2-selection__choice__remove:hover {
+    color: #ffdddd;
+}
+#modalTambahPaket .select2-results__option[aria-selected=true] {
+    background-color: #e8f2ff;
+    color: #1572e8;
+    font-weight: 600;
+}
+</style>
+
+<!-- MODAL TAMBAH KEGIATAN PSU / PAKET -->
+<div class="modal fade" id="modalTambahPaket" tabindex="-1" role="dialog" aria-hidden="true">
+    <div class="modal-dialog modal-lg modal-dialog-centered" role="document">
+        <div class="modal-content shadow-lg border-0">
+            <div class="modal-header bg-success text-white py-2">
+                <h5 class="modal-title font-weight-bold">
+                    <i class="la la-check-circle mr-1"></i> Tambah Kegiatan PSU / Paket (Realisasi Fisik)
+                </h5>
+                <button type="button" class="close text-white" data-dismiss="modal" aria-label="Close">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+            </div>
+            <form id="formTambahPaket" method="POST" enctype="multipart/form-data">
+                <div class="modal-body p-3">
+                    <div class="row">
+                        <div class="col-md-8">
+                            <div class="form-group p-0 mb-2">
+                                <label class="font-weight-bold small text-dark">Kegiatan</label>
+                                <input type="text" class="form-control form-control-sm" name="kegiatan" id="tambah_kegiatan" placeholder="Contoh: Peningkatan / Pembangunan PSU Permukiman">
+                            </div>
+                        </div>
+                        <div class="col-md-4">
+                            <div class="form-group p-0 mb-2">
+                                <label class="font-weight-bold small text-dark">Tahun Realisasi <span class="text-danger">*</span></label>
+                                <input type="number" class="form-control form-control-sm" name="tahun" id="tambah_tahun" value="<?= date('Y') ?>" required>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="row">
+                        <div class="col-md-7">
+                            <div class="form-group p-0 mb-2">
+                                <label class="font-weight-bold small text-dark">Pekerjaan <span class="text-danger">*</span></label>
+                                <input type="text" class="form-control form-control-sm" name="nama_paket" id="tambah_nama_paket" placeholder="Contoh: Peningkatan Jalan Lingkungan Permukiman RW 02" required>
+                            </div>
+                        </div>
+                        <div class="col-md-5">
+                            <div class="form-group p-0 mb-2">
+                                <label class="font-weight-bold small text-dark">Kode / No. Rekening DPA</label>
+                                <input type="text" class="form-control form-control-sm" name="kode_paket" id="tambah_kode_paket" placeholder="Otomatis jika dikosongkan">
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- PILIHAN MULTI SARANA (SELECT2) -->
+                    <div class="form-group p-0 mb-3">
+                        <label class="font-weight-bold small text-dark d-flex justify-content-between align-items-center mb-1">
+                            <span><i class="la la-cubes text-primary mr-1"></i> Pilihan Sarana PSU (Bisa Multi Sarana) <span class="text-danger">*</span></span>
+                            <span class="badge badge-primary" id="countSaranaTerpilih">0 sarana dipilih</span>
+                        </label>
+                        <select class="form-control" name="sarana_ids[]" id="tambah_sarana_ids" multiple="multiple" style="width: 100%;">
+                            <?php if (!empty($sarana_list)): ?>
+                                <?php foreach ($sarana_list as $sr): ?>
+                                    <?php
+                                        $srLabel = '[#' . (int)$sr->id . '] ' . ($sr->nama_sarana ?: '-') . ' (' . ($sr->jenis_sarana ?: '-') . ')';
+                                        $srLoc = trim(($sr->nama_desa ?? '') . ', ' . ($sr->nama_kecamatan ?? ''), ', ');
+                                        $srDana = (int)($sr->jumlah_dana ?? 0);
+                                        $optionText = $srLabel . ($srLoc !== '' ? ' - ' . $srLoc : '') . ' [Rp ' . number_format($srDana, 0, ',', '.') . ']';
+                                    ?>
+                                    <option value="<?= (int)$sr->id ?>" data-dana="<?= $srDana ?>">
+                                        <?= htmlspecialchars($optionText, ENT_QUOTES, 'UTF-8') ?>
+                                    </option>
+                                <?php endforeach; ?>
+                            <?php endif; ?>
+                        </select>
+                    </div>
+
+                    <!-- INFORMASI KONTRAK & PENYEDIA JASA -->
+                    <div class="card border rounded mb-3 bg-white shadow-sm" style="border-color: #10b981 !important;">
+                        <div class="card-header bg-light py-2 px-3 d-flex justify-content-between align-items-center" style="border-bottom: 1px solid #a7f3d0;">
+                            <span class="font-weight-bold text-dark small">
+                                <i class="la la-file-text-o text-success mr-1"></i> Informasi Kontrak & Penyedia Jasa (Rekanan)
+                            </span>
+                            <span class="badge badge-success text-white font-weight-bold"><i class="la la-check mr-1"></i> Data Kontrak</span>
+                        </div>
+                        <div class="card-body p-3 bg-light">
+                            <div class="row">
+                                <div class="col-md-6">
+                                    <div class="form-group p-0 mb-2">
+                                        <label class="font-weight-bold small text-dark">Penyedia Jasa / Pelaksana (CV / PT)</label>
+                                        <input type="text" class="form-control form-control-sm" name="penyedia_jasa" id="tambah_penyedia_jasa" placeholder="Contoh: CV. Mandiri Jaya Abadi">
+                                    </div>
+                                </div>
+                                <div class="col-md-6">
+                                    <div class="form-group p-0 mb-2">
+                                        <label class="font-weight-bold small text-dark">Nomor Surat Perjanjian / Kontrak (SPK)</label>
+                                        <input type="text" class="form-control form-control-sm" name="nomor_kontrak" id="tambah_nomor_kontrak" placeholder="Contoh: 600/DPKPP-PSU/SPK/2026/012">
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="row">
+                                <div class="col-md-4">
+                                    <div class="form-group p-0 mb-2">
+                                        <label class="font-weight-bold small text-dark">Tanggal Kontrak</label>
+                                        <input type="date" class="form-control form-control-sm" name="tanggal_kontrak" id="tambah_tanggal_kontrak">
+                                    </div>
+                                </div>
+                                <div class="col-md-4">
+                                    <div class="form-group p-0 mb-2">
+                                        <label class="font-weight-bold small text-dark">Nilai Kontrak (Rp)</label>
+                                        <div class="input-group input-group-sm">
+                                            <div class="input-group-prepend"><span class="input-group-text bg-white">Rp</span></div>
+                                            <input type="text" class="form-control form-control-sm" name="nilai_kontrak" id="tambah_nilai_kontrak" placeholder="Otomatis dari jumlah dana sarana">
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-md-4">
+                                    <div class="form-group p-0 mb-2">
+                                        <label class="font-weight-bold small text-dark">Waktu Pelaksanaan (Hari)</label>
+                                        <div class="input-group input-group-sm">
+                                            <input type="number" class="form-control form-control-sm" name="waktu_pelaksanaan" id="tambah_waktu_pelaksanaan" placeholder="Contoh: 90">
+                                            <div class="input-group-append"><span class="input-group-text bg-white">hari</span></div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- FOTO DOKUMENTASI -->
+                    <div class="form-group p-0 mb-2">
+                        <label class="font-weight-bold small d-flex justify-content-between align-items-center mb-1">
+                            <span><i class="la la-image"></i> Upload Foto Dokumentasi</span>
+                            <span class="badge badge-light border text-muted font-weight-normal" id="labelCountFotoTambahPaket">0 foto</span>
+                        </label>
+                        <div class="custom-file mb-1">
+                            <input type="file" class="custom-file-input" name="foto[]" id="tambah_foto_input" accept="image/*" multiple>
+                            <label class="custom-file-label small text-truncate" for="tambah_foto_input" id="labelFotoTambahPaketCustom">Pilih foto dokumen / visual kondisi...</label>
+                        </div>
+                        <div id="previewFotoTambahPaket" class="d-flex flex-wrap mt-2 p-2 rounded bg-light border" style="display: none !important; gap: 8px; max-height: 120px; overflow-y: auto;"></div>
+                    </div>
+                </div>
+                <div class="modal-footer bg-light py-2">
+                    <button type="button" class="btn btn-secondary btn-round btn-sm" data-dismiss="modal">Batal</button>
+                    <button type="submit" class="btn btn-success btn-round btn-sm font-weight-bold" id="btnSimpanTambahPaket">
+                        <i class="la la-check-circle mr-1"></i> Simpan Kegiatan PSU / Paket
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>

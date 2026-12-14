@@ -10,6 +10,7 @@
     --header-height: 82px;
     --bg-body: #f4f7f6;
     --text-muted: #94a3b8;
+    --table-header-background: #3ea2b4;
 }
 
 body {
@@ -446,10 +447,26 @@ body {
     color: #333; /* Warna teks standar */
 }
 
-/* Mengembalikan warna biru/teal khas di header tabel */
+/* Warna header kolom untuk seluruh tabel dashboard. */
+table > thead > tr > th,
+table > thead > tr > td {
+    background-color: var(--table-header-background) !important;
+    color: #fff !important;
+}
+
+/* Samakan garis header yang terlihat dengan mengesampingkan border lokal tiap modul. */
+@layer datatable-header {
+    table.dataTable:not(.dataTables_scrollBody *) > thead > tr > th,
+    table.dataTable:not(.dataTables_scrollBody *) > thead > tr > td,
+    .dataTables_scrollHead table > thead > tr > th,
+    .dataTables_scrollHead table > thead > tr > td {
+        border: 0 !important;
+        border-right: 1px solid rgba(255, 255, 255, .42) !important;
+        border-bottom: 1px solid rgba(255, 255, 255, .42) !important;
+    }
+}
+
 .table thead th {
-    background-color: #3ea2b4 !important; /* Warna biru/teal sesuai tema asli */
-    color: #ffffff !important; /* Teks putih */
     border: none !important;
     font-weight: 600;
     font-size: 14px;
@@ -1121,9 +1138,8 @@ body {
     border: 1px solid #edf2f7;
 }
 
-/* Header tetap warna lama */
-.table thead tr{
-    background: #4BACC6;
+.table thead tr {
+    background: var(--table-header-background);
 }
 
 .table thead td,

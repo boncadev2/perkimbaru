@@ -1,6 +1,6 @@
 
 <link rel="stylesheet" href="https://unpkg.com/leaflet/dist/leaflet.css"/>
-<script src="<?= base_url('assets/js/perkim-basemaps.js') ?>"></script>
+<script src="<?= base_url('assets/js/perkim-basemaps.js?v=3') ?>"></script>
 <script src="https://unpkg.com/leaflet/dist/leaflet.js"></script>
 
 
@@ -358,7 +358,7 @@ function initMap() {
             attribution: '&copy; Esri'
         }
     ).addTo(map);
-    L.control.layers(PerkimBasemaps.withGoogle({ 'Peta Satelit (Esri)': esri })).addTo(map);
+    PerkimBasemaps.addLayerControl(map, { 'Peta Satelit (Esri)': esri });
 
     // klik peta
     map.on('click', function (e) {

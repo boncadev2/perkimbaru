@@ -117,7 +117,7 @@ $config['menu_routes'] = [
         [46, 'view' => 'drainase'],
         [[44, 47], 'view' => 'getMapData'],
         [47, 'view' => 'peta'],
-        [48, 'view' => 'paket getDetailPaket'],
+        [48, 'view' => 'paket getDetailPaket', 'create' => 'simpanPaket'],
         [[44, 45, 46], 'view' => 'getDetailSarana get_riwayat get_candidate_sarana_relation get_riwayat_paket'],
         [[45, 46], 'record' => 'simpanSarana hapusSarana toggleValidasi simpan_riwayat hapus_riwayat'],
         [48, 'view' => 'export_paket'],

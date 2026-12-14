@@ -73,23 +73,32 @@ $summaryCards = [
 ];
 ?>
 
+<link rel="stylesheet" href="<?= base_url('assets/css/table-pagination.css') ?>">
+
 <style>
     .masterdata-page {
         color: #18212f;
+        background: #f8fafc;
     }
 
+    .masterdata-page .container-fluid { padding: 0; }
+
+    /* Hero: kartu judul, bahasa yang sama dengan halaman Daftar/Rekap */
     .masterdata-hero {
         display: flex;
         align-items: center;
         justify-content: space-between;
         gap: 18px;
-        margin-bottom: 18px;
-        padding: 22px 24px;
-        background: #ffffff;
-        border: 1px solid #e7edf3;
-        border-radius: 8px;
-        box-shadow: 0 12px 30px rgba(15, 23, 42, .06);
+        margin-bottom: 16px;
+        padding: 20px 24px;
+        border: 1px solid #e5e7eb;
+        border-top: 4px solid #ea580c;
+        border-radius: 12px;
+        background: #fff;
+        box-shadow: 0 1px 3px rgba(15, 23, 42, .05);
     }
+
+    .masterdata-eyebrow { display: block; margin-bottom: 4px; color: #c2410c; font-size: 11px; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; }
 
     .masterdata-title {
         display: flex;
@@ -98,20 +107,20 @@ $summaryCards = [
     }
 
     .masterdata-title-icon {
-        width: 46px;
-        height: 46px;
-        border-radius: 8px;
         display: inline-flex;
         align-items: center;
         justify-content: center;
-        background: #eef5ff;
-        color: #1769aa;
+        width: 46px;
+        height: 46px;
+        border-radius: 10px;
+        background: #ffedd5;
+        color: #c2410c;
         font-size: 24px;
     }
 
     .masterdata-title h5 {
         margin: 0;
-        font-size: 22px;
+        font-size: 20px;
         font-weight: 800;
         color: #111827;
     }
@@ -124,7 +133,7 @@ $summaryCards = [
 
     .masterdata-hero-actions {
         display: flex;
-        gap: 10px;
+        gap: 8px;
         flex-wrap: wrap;
         justify-content: flex-end;
     }
@@ -135,18 +144,21 @@ $summaryCards = [
         gap: 7px;
         padding: 8px 12px;
         border-radius: 8px;
-        background: #f8fafc;
+        background: #fff;
         border: 1px solid #e2e8f0;
         color: #475569;
         font-size: 12px;
         font-weight: 700;
     }
 
+    .masterdata-chip .la { color: #c2410c; font-size: 14px; }
+
+    /* Kartu ringkasan: satu aksen oranye, bukan delapan warna */
     .masterdata-summary {
         display: grid;
         grid-template-columns: repeat(4, minmax(0, 1fr));
         gap: 12px;
-        margin-bottom: 18px;
+        margin-bottom: 16px;
     }
 
     .masterdata-card {
@@ -155,20 +167,22 @@ $summaryCards = [
         gap: 12px;
         min-height: 92px;
         padding: 16px;
-        background: #ffffff;
-        border: 1px solid #e7edf3;
-        border-radius: 8px;
-        box-shadow: 0 10px 24px rgba(15, 23, 42, .05);
+        background: #fff;
+        border: 1px solid #e5e7eb;
+        border-radius: 12px;
+        box-shadow: 0 1px 3px rgba(15, 23, 42, .05);
     }
 
     .masterdata-card-icon {
-        width: 42px;
-        height: 42px;
-        flex: 0 0 42px;
-        border-radius: 8px;
         display: inline-flex;
         align-items: center;
         justify-content: center;
+        width: 42px;
+        height: 42px;
+        flex: 0 0 42px;
+        border-radius: 10px;
+        background: #fff7ed;
+        color: #c2410c;
         font-size: 22px;
     }
 
@@ -176,31 +190,25 @@ $summaryCards = [
         display: block;
         color: #111827;
         font-size: 21px;
+        font-weight: 800;
         line-height: 1.15;
+        font-variant-numeric: tabular-nums;
     }
 
     .masterdata-card span {
         display: block;
         color: #64748b;
         font-size: 12px;
-        font-weight: 800;
+        font-weight: 700;
         margin-top: 4px;
     }
 
-    .masterdata-card.is-blue .masterdata-card-icon { background: #eef5ff; color: #1769aa; }
-    .masterdata-card.is-green .masterdata-card-icon { background: #e8f7ef; color: #167044; }
-    .masterdata-card.is-teal .masterdata-card-icon { background: #e6f7f5; color: #12816f; }
-    .masterdata-card.is-amber .masterdata-card-icon { background: #fff3e5; color: #a55305; }
-    .masterdata-card.is-slate .masterdata-card-icon { background: #f1f5f9; color: #475569; }
-    .masterdata-card.is-indigo .masterdata-card-icon { background: #eef2ff; color: #4f46e5; }
-    .masterdata-card.is-cyan .masterdata-card-icon { background: #ecfeff; color: #0e7490; }
-    .masterdata-card.is-red .masterdata-card-icon { background: #fef2f2; color: #b42318; }
-
+    /* Panel */
     .masterdata-panel {
-        background: #ffffff;
-        border: 1px solid #e7edf3;
-        border-radius: 8px;
-        box-shadow: 0 12px 30px rgba(15, 23, 42, .06);
+        background: #fff;
+        border: 1px solid #e5e7eb;
+        border-radius: 12px;
+        box-shadow: 0 1px 3px rgba(15, 23, 42, .05);
         overflow: hidden;
     }
 
@@ -210,14 +218,15 @@ $summaryCards = [
         justify-content: space-between;
         gap: 16px;
         padding: 16px 20px;
-        border-bottom: 1px solid #edf2f7;
-        background: #fbfcfe;
+        border-bottom: 1px solid #ffedd5;
+        background: #fff7ed;
     }
 
     .masterdata-panel-header strong {
         display: block;
         color: #111827;
         font-size: 15px;
+        font-weight: 800;
     }
 
     .masterdata-panel-header span {
@@ -227,12 +236,13 @@ $summaryCards = [
         margin-top: 2px;
     }
 
+    /* Toolbar: pencarian dulu, tombol di kanan */
     .masterdata-page .masterdata-table-toolbar {
         display: flex;
         align-items: center;
-        justify-content: space-between;
+        justify-content: flex-end;
         gap: 14px;
-        padding: 16px 20px 8px;
+        padding: 14px 20px;
         flex-wrap: wrap;
     }
 
@@ -245,13 +255,23 @@ $summaryCards = [
     }
 
     .masterdata-page .dt-button {
+        display: inline-flex;
+        align-items: center;
+        gap: 7px;
+        height: 38px;
         margin: 0 !important;
+        padding: 0 14px !important;
+        border: 1px solid #cbd5e1 !important;
         border-radius: 8px !important;
-        padding: 9px 13px !important;
+        color: #334155 !important;
+        background: #f8fafc !important;
         box-shadow: none !important;
-        font-weight: 800;
-        border: 1px solid transparent !important;
+        font-size: 13px;
+        font-weight: 700;
+        white-space: nowrap;
     }
+
+    .masterdata-page .dt-button:hover { background: #f1f5f9 !important; }
 
     .masterdata-page .button-cetak {
         background: #f8fafc !important;
@@ -260,9 +280,12 @@ $summaryCards = [
     }
 
     .masterdata-page .button-export {
-        background: #12816f !important;
-        color: #ffffff !important;
+        background: #555151 !important;
+        color: #fff !important;
+        border-color: #12816f !important;
     }
+
+    .masterdata-page .button-export:hover { background: #0f766e !important; border-color: #0f766e !important; }
 
     .masterdata-page .dataTables_filter {
         float: none !important;
@@ -270,6 +293,8 @@ $summaryCards = [
     }
 
     .masterdata-page .dataTables_filter label {
+        display: inline-flex;
+        align-items: center;
         margin: 0;
         color: #475569;
         font-size: 13px;
@@ -277,68 +302,142 @@ $summaryCards = [
     }
 
     .masterdata-page .dataTables_filter input {
-        width: 280px;
+        width: 260px;
         height: 38px;
         border-radius: 8px !important;
         border: 1px solid #cbd5e1 !important;
-        background: #ffffff;
+        background: #fff;
         margin-left: 8px !important;
     }
 
+    .masterdata-page .dataTables_filter input:focus { border-color: #ea580c !important; box-shadow: 0 0 0 3px rgba(234, 88, 12, .15); outline: none; }
+
     .masterdata-table-wrap {
+        --masterdata-location-width: 180px;
+        --masterdata-metric-width: 88px;
+        --masterdata-table-width: calc(2 * var(--masterdata-location-width) + 14 * var(--masterdata-metric-width));
         padding: 0 20px 8px;
         overflow-x: hidden;
         overflow-y: visible;
     }
 
-    .masterdata-page #tabelmasterrumah {
-        width: 2200px !important;
+    .masterdata-table-wrap #tabelmasterrumah,
+    .masterdata-table-wrap .masterdata-table,
+    .masterdata-table-wrap .dataTables_scrollHeadInner,
+    .masterdata-table-wrap .dataTables_scrollFootInner {
+        width: var(--masterdata-table-width) !important;
+    }
+
+    .masterdata-table-wrap .masterdata-table {
+        table-layout: fixed;
         border: 0 !important;
         border-collapse: separate !important;
         border-spacing: 0;
+        color: #334155;
+        font-size: 12.5px;
+        font-variant-numeric: tabular-nums;
     }
 
-    .masterdata-page #tabelmasterrumah thead tr {
-        background: #243447;
+    /* Samakan lebar tabel header, data, dan total yang dipisah oleh DataTables. */
+    .masterdata-table thead tr:first-child > th,
+    .masterdata-table tfoot tr:first-child > * {
+        box-sizing: border-box;
+        width: var(--masterdata-metric-width) !important;
     }
 
-    .masterdata-page #tabelmasterrumah thead th {
-        color: #ffffff;
+    .masterdata-table thead tr:first-child > th:nth-child(-n+2),
+    .masterdata-table tfoot tr:first-child > :nth-child(-n+2) {
+        width: var(--masterdata-location-width) !important;
+    }
+
+    .masterdata-table thead tr:first-child > th[colspan="2"] {
+        width: calc(2 * var(--masterdata-metric-width)) !important;
+    }
+
+    .masterdata-table thead tr:first-child > th[colspan="3"] {
+        width: calc(3 * var(--masterdata-metric-width)) !important;
+    }
+
+    .masterdata-table-wrap .masterdata-table thead th {
+        height: 48px;
+        padding: 4px 11px 4px 4px;
+        border: 0 !important;
+        border-right: 1px solid rgba(255, 255, 255, .38) !important;
+        border-bottom: 1px solid rgba(255, 255, 255, .38) !important;
+        color: #fff;
+        background-color: #9a3412;
         font-size: 11px;
-        letter-spacing: 0;
-        text-transform: uppercase;
-        border-color: rgba(255, 255, 255, .18) !important;
-        padding: 11px 10px;
+        font-weight: normal;
         text-align: center;
-        vertical-align: middle;
-        white-space: normal;
-        line-height: 1.25;
-        height: 48px;
-    }
-
-    .masterdata-page #tabelmasterrumah thead th.masterdata-head-main,
-    .masterdata-page #tabelmasterrumah thead th[rowspan="2"] {
-        height: 96px;
-        min-height: 96px;
-        padding-top: 0;
-        padding-bottom: 0;
-    }
-
-    .masterdata-page .dataTables_scrollHead table thead th {
         vertical-align: middle !important;
+        white-space: normal;
+        text-wrap: balance;
         line-height: 1.25;
-        height: 48px;
-        padding: 11px 10px !important;
         box-sizing: border-box;
     }
 
-    .masterdata-page .dataTables_scrollHead table thead th.masterdata-head-main,
-    .masterdata-page .dataTables_scrollHead table thead th[rowspan="2"] {
-        height: 96px !important;
-        min-height: 96px;
-        padding-top: 0 !important;
-        padding-bottom: 0 !important;
+    .masterdata-table-wrap .masterdata-table thead tr:first-child th {
+        background-color: #c2410c;
+        font-size: 10px;
+        text-transform: uppercase;
     }
+
+    .masterdata-table-wrap .masterdata-table thead th[rowspan="2"] {
+        height: 96px;
+    }
+
+    .masterdata-table-wrap .dataTables_scrollHead .masterdata-table thead th {
+        padding-right: 11px;
+    }
+
+    .masterdata-table-wrap .masterdata-table thead .masterdata-header-compact {
+        font-size: 10px;
+        white-space: nowrap;
+    }
+
+    .masterdata-table-wrap .dataTables_scrollHead .masterdata-table thead th::before,
+    .masterdata-table-wrap .dataTables_scrollHead .masterdata-table thead th::after {
+        font-size: 8px;
+    }
+
+    .masterdata-table thead tr:first-child th:first-child,
+    .masterdata-page #tabelmasterrumah tbody td:first-child,
+    .masterdata-table tfoot th:first-child { position: sticky; left: 0; z-index: 2; }
+
+    .masterdata-table thead tr:first-child th:first-child { z-index: 3; }
+
+    .masterdata-page #tabelmasterrumah tbody tr { cursor: pointer; background: #fff; transition: background-color .15s ease; }
+    .masterdata-page #tabelmasterrumah tbody tr:nth-child(even) { background: #f8fafc; }
+    .masterdata-page #tabelmasterrumah tbody tr:hover { background: #fff7ed; }
+
+    .masterdata-page #tabelmasterrumah tbody td {
+        padding: 11px 10px;
+        border: 0 !important;
+        border-bottom: 1px solid #eef2f7 !important;
+        color: #334155;
+        font-size: 13px;
+        font-weight: normal;
+        text-align: left;
+        vertical-align: middle;
+        white-space: nowrap;
+    }
+
+    .masterdata-page #tabelmasterrumah tbody td:nth-child(n+3) { text-align: right; }
+
+    .masterdata-page #tabelmasterrumah tbody td:nth-child(5),
+    .masterdata-page #tabelmasterrumah tbody td:nth-child(8),
+    .masterdata-page #tabelmasterrumah tbody td:nth-child(10),
+    .masterdata-page #tabelmasterrumah tbody td:nth-child(12),
+    .masterdata-page #tabelmasterrumah tbody td:nth-child(14) { border-left: 1px solid #f1f5f9; }
+
+    .masterdata-page #tabelmasterrumah tbody td:nth-child(1),
+    .masterdata-page #tabelmasterrumah tbody td:nth-child(2) {
+        color: #162033;
+    }
+
+    .masterdata-page #tabelmasterrumah tbody td:first-child { background: #fff; border-right: 1px solid #e7edf3; }
+    .masterdata-page #tabelmasterrumah tbody tr:nth-child(even) td:first-child { background: #f8fafc; }
+    .masterdata-page #tabelmasterrumah tbody tr:hover td:first-child { background: #fff7ed; }
 
     .masterdata-page #tabelmasterrumah tfoot th,
     .masterdata-page #tabelmasterrumah tfoot td {
@@ -348,17 +447,22 @@ $summaryCards = [
         font-size: 12px;
         font-weight: 900;
         padding: 13px 10px;
-        text-align: center;
+        text-align: right;
         vertical-align: middle;
     }
 
-    .masterdata-page #tabelmasterrumah tfoot th:first-child {
-        text-align: left;
-    }
+    .masterdata-page #tabelmasterrumah tfoot th:first-child { text-align: left; }
 
-    .masterdata-page #tabelmasterrumah tfoot th:nth-child(2) {
-        background: #f1f5f9;
-    }
+    .masterdata-page #tabelmasterrumah tfoot td:nth-child(5),
+    .masterdata-page #tabelmasterrumah tfoot td:nth-child(8),
+    .masterdata-page #tabelmasterrumah tfoot td:nth-child(10),
+    .masterdata-page #tabelmasterrumah tfoot td:nth-child(12),
+    .masterdata-page #tabelmasterrumah tfoot td:nth-child(14) { border-left: 1px solid #dbe5ef; }
+
+    .masterdata-page #tabelmasterrumah tfoot th:first-child,
+    .masterdata-page .dataTables_scrollFoot tfoot th:first-child { background: #f1f5f9; border-right: 1px solid #dbe5ef; }
+
+    .masterdata-page #tabelmasterrumah tfoot th:nth-child(2) { background: #f1f5f9; }
 
     .masterdata-page .dataTables_scrollFoot {
         display: block !important;
@@ -369,13 +473,11 @@ $summaryCards = [
     }
 
     .masterdata-page .dataTables_scrollFootInner {
-        width: 2200px !important;
         max-width: none !important;
         padding-right: 0 !important;
     }
 
     .masterdata-page .dataTables_scrollFoot table {
-        width: 2200px !important;
         margin-top: 0 !important;
         border-collapse: separate !important;
         border-spacing: 0;
@@ -389,9 +491,17 @@ $summaryCards = [
         font-size: 12px;
         font-weight: 900;
         padding: 13px 10px;
-        text-align: center;
+        text-align: right;
         vertical-align: middle;
     }
+
+    .masterdata-page .dataTables_scrollFoot tfoot th:first-child { text-align: left; }
+
+    .masterdata-page .dataTables_scrollFoot tfoot td:nth-child(5),
+    .masterdata-page .dataTables_scrollFoot tfoot td:nth-child(8),
+    .masterdata-page .dataTables_scrollFoot tfoot td:nth-child(10),
+    .masterdata-page .dataTables_scrollFoot tfoot td:nth-child(12),
+    .masterdata-page .dataTables_scrollFoot tfoot td:nth-child(14) { border-left: 1px solid #dbe5ef !important; }
 
     .masterdata-page .dataTables_scroll {
         max-width: 100%;
@@ -404,98 +514,39 @@ $summaryCards = [
         border-bottom: 0 !important;
     }
 
+    /* Angka tanpa pill — sama seperti halaman Daftar; yang bisa diklik tetap oranye */
     .masterdata-total-pill {
-        display: inline-flex;
-        min-width: 72px;
-        justify-content: center;
-        padding: 7px 10px;
-        border-radius: 999px;
-        background: #ffffff;
-        border: 1px solid #cbd5e1;
+        display: inline;
+        min-width: 0;
+        padding: 0;
+        border: 0;
+        border-radius: 0;
+        background: transparent;
         color: #111827;
-        box-shadow: 0 2px 8px rgba(15, 23, 42, .04);
-    }
-
-    .masterdata-page #tabelmasterrumah tbody td {
-        border-color: #edf2f7;
-        padding: 12px 10px;
-        color: #334155;
-        font-size: 13px;
-        vertical-align: middle;
-        background: #ffffff;
-    }
-
-    .masterdata-page #tabelmasterrumah tbody tr:hover td {
-        background: #f6fbfb;
-    }
-
-    .masterdata-page #tabelmasterrumah tbody td:nth-child(1),
-    .masterdata-page #tabelmasterrumah tbody td:nth-child(2) {
-        font-weight: 800;
-        color: #162033;
+        font-weight: 900;
+        box-shadow: none;
+        font-variant-numeric: tabular-nums;
     }
 
     .masterdata-metric {
-        display: inline-flex;
-        min-width: 66px;
-        justify-content: center;
-        padding: 6px 10px;
-        border-radius: 999px;
-        background: #f8fafc;
-        border: 1px solid #e2e8f0;
+        display: inline;
+        min-width: 0;
+        padding: 0;
+        border: 0;
+        border-radius: 0;
+        background: transparent;
         color: #334155;
-        font-weight: 800;
+        font-variant-numeric: tabular-nums;
     }
 
     .masterdata-link-metric {
         cursor: pointer;
-        background: #eef5ff;
-        border-color: #cfe3ff;
-        color: #1769aa;
+        color: #c2410c;
     }
 
     .masterdata-link-metric:hover {
-        background: #1769aa;
-        border-color: #1769aa;
-        color: #ffffff;
-    }
-
-    .masterdata-footer {
-        display: flex;
-        align-items: center;
-        justify-content: space-between;
-        gap: 16px;
-        padding: 8px 20px 18px;
-        flex-wrap: wrap;
-    }
-
-    .masterdata-page .dataTables_length label {
-        color: #64748b;
-        font-size: 13px;
-        font-weight: 700;
-    }
-
-    .masterdata-page .dataTables_length select {
-        border-radius: 8px;
-        border: 1px solid #cbd5e1;
-        padding: 4px 8px;
-    }
-
-    .masterdata-page .dataTables_paginate {
-        float: none !important;
-    }
-
-    .masterdata-page .dataTables_paginate .paginate_button {
-        border-radius: 8px !important;
-        border: 1px solid #e2e8f0 !important;
-        margin: 0 2px !important;
-        color: #334155 !important;
-    }
-
-    .masterdata-page .dataTables_paginate .paginate_button.current {
-        background: #1769aa !important;
-        color: #ffffff !important;
-        border-color: #1769aa !important;
+        color: #9a3412;
+        text-decoration: underline;
     }
 
     @media(max-width: 1200px) {
@@ -506,9 +557,7 @@ $summaryCards = [
 
     @media(max-width: 768px) {
         .masterdata-hero,
-        .masterdata-panel-header,
-        .masterdata-page .masterdata-table-toolbar,
-        .masterdata-footer {
+        .masterdata-panel-header {
             align-items: stretch;
             flex-direction: column;
         }
@@ -521,9 +570,15 @@ $summaryCards = [
             justify-content: flex-start;
         }
 
+        .masterdata-page .masterdata-search { flex: 1 1 240px; }
+
+        .masterdata-page .dataTables_filter label { display: flex; width: 100%; }
+
         .masterdata-page .dataTables_filter input {
-            width: 100%;
-            margin: 8px 0 0 !important;
+            flex: 1;
+            width: auto;
+            min-width: 0;
+            margin: 0 0 0 8px !important;
         }
 
         .masterdata-table-wrap {
@@ -531,6 +586,7 @@ $summaryCards = [
             padding-right: 12px;
         }
     }
+
 </style>
 
 <div class="main-panel">
@@ -540,6 +596,7 @@ $summaryCards = [
                 <div class="masterdata-title">
                     <span class="masterdata-title-icon"><i class="la la-database"></i></span>
                     <div>
+                        <span class="masterdata-eyebrow">Master Data &middot; Kabupaten Kampar</span>
                         <h5>Master Rumah</h5>
                         <p>Ringkasan lintas kecamatan dan desa untuk seluruh data perumahan.</p>
                     </div>
@@ -571,20 +628,20 @@ $summaryCards = [
                 </div>
 
                 <div class="table-responsive masterdata-table-wrap">
-                    <table id="tabelmasterrumah" class="table table-bordered dt-responsive" cellspacing="0" width="100%">
+                    <table id="tabelmasterrumah" class="table table-bordered dt-responsive masterdata-table" cellspacing="0" width="100%">
                         <thead>
                             <tr>
-                                <th rowspan="2" class="masterdata-head-main">Kecamatan</th>
-                                <th rowspan="2" class="masterdata-head-main">Desa</th>
-                                <th rowspan="2" class="masterdata-head-main">Total Rumah Seluruhnya</th>
-                                <th rowspan="2" class="masterdata-head-main">Jumlah Rumah Ber IMB/PBG</th>
+                                <th rowspan="2">Kecamatan</th>
+                                <th rowspan="2">Desa</th>
+                                <th rowspan="2">Total Rumah Seluruhnya</th>
+                                <th rowspan="2">Jumlah Rumah Ber IMB/PBG</th>
                                 <th colspan="3">Rumah Umum</th>
                                 <th colspan="2">Rumah Tradisional</th>
                                 <th colspan="2">Jumlah Rumah Subsidi & Komersil</th>
                                 <th colspan="2">Jumlah Rumah Swadaya yang Ditangani</th>
-                                <th rowspan="2" class="masterdata-head-main">Rumah Susun</th>
-                                <th rowspan="2" class="masterdata-head-main">Rumah Khusus</th>
-                                <th rowspan="2" class="masterdata-head-main">Rumah Terdampak Bencana</th>
+                                <th rowspan="2">Rumah Susun</th>
+                                <th rowspan="2">Rumah Khusus</th>
+                                <th rowspan="2">Rumah Terdampak Bencana</th>
                             </tr>
                             <tr>
                                 <th>Jumlah</th>
@@ -593,7 +650,7 @@ $summaryCards = [
                                 <th>Uma Lontiok</th>
                                 <th>Uma Pabung 5</th>
                                 <th>Jumlah Komplek Perumahan</th>
-                                <th>Jumlah Rumah Subsidi & Komersil</th>
+                                <th class="masterdata-header-compact">Jumlah <br>Rumah Subsidi <br>&amp; Komersil</th>
                                 <th>RLH</th>
                                 <th>Bedah Rumah</th>
                             </tr>
@@ -620,9 +677,11 @@ $summaryCards = [
                         </tfoot>
                     </table>
                 </div>
+                <div class="masterdata-footer table-pagination"></div>
             </section>
         </div>
     </div>
+</div>
 
 <script>
 $(document).ready(() => {
@@ -653,14 +712,14 @@ $(document).ready(() => {
     }
 
     const masterTable = $('#tabelmasterrumah').DataTable({
-        dom: "<'masterdata-table-toolbar'<'masterdata-actions'B><'masterdata-search'f>>rt<'masterdata-footer'<'masterdata-length'l><'masterdata-pagination'p>>",
+        dom: "<'masterdata-table-toolbar'<'masterdata-search'f><'masterdata-actions'B>>rtlp",
         scrollX: true,
         scrollCollapse: true,
         responsive: false,
         autoWidth: false,
         processing: true,
         serverSide: true,
-        pageLength: 20,
+        pageLength: 10,
         order: [[0, 'asc']],
         buttons: [
             {
@@ -673,10 +732,6 @@ $(document).ready(() => {
                 className: 'button-export btn btn-sm',
                 action: function () {}
             },
-        ],
-        columnDefs: [
-            { width: '160px', targets: [0, 1] },
-            { className: 'text-center', targets: '_all' }
         ],
         info: false,
         lengthChange: true,
@@ -696,7 +751,10 @@ $(document).ready(() => {
             url: '<?=base_url('masterData/getDataMaster')?>'
         },
         initComplete: function() {
-            this.api().columns.adjust();
+            const table = this.api();
+            $(table.table().container()).find('.dataTables_length, .dataTables_paginate')
+                .appendTo('.masterdata-page .masterdata-footer');
+            table.columns.adjust();
             $('.masterdata-page .dataTables_scrollFoot').show();
             syncMasterFooterScroll();
         },

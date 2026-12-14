@@ -39,7 +39,7 @@
 <body>
 <script src="<?=base_url('assets/jquery/jquery.min.js')?>"></script>
 <script src="<?= base_url('assets/js/sweetalert2@11.js') ?>"></script>
-<script src="<?= base_url('assets/js/psu_map_style.js?v=' . (defined('ENVIRONMENT') && ENVIRONMENT === 'development' ? time() : '2.1')) ?>"></script>
+<script src="<?= base_url('assets/js/psu_map_style.js?v=' . (defined('ENVIRONMENT') && ENVIRONMENT === 'development' ? time() : '2.2')) ?>"></script>
 
     <div class="wrapper">
         <div class="main-header">

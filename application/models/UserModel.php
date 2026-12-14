@@ -119,7 +119,7 @@ class userModel extends CI_Model {
         $this->db->where('user_id !=', 1);
 
         if ($searchValue !== '') {
-            $this->db->like('username', $searchValue);
+            $this->filterUserDirectory($searchValue);
         }
 
         $records = $this->db->get('user')->result();
@@ -128,7 +128,7 @@ class userModel extends CI_Model {
     
         
         $this->db->select('
-            u.*,
+            u.user_id, u.nama, u.username, u.email, u.is_active,
             GROUP_CONCAT(ur.role_id ORDER BY ur.role_id SEPARATOR ",") AS roles
         ');
         $this->db->from('user u');
@@ -136,7 +136,7 @@ class userModel extends CI_Model {
         $this->db->where('u.user_id !=', 1);
         
         if ($searchValue !== '') {
-            $this->db->like('u.username', $searchValue);
+            $this->filterUserDirectory($searchValue);
         }
         
         $this->db->group_by('u.user_id');
@@ -151,26 +151,20 @@ class userModel extends CI_Model {
         $data = array();
 
         foreach($records as $record ){
-           
-            
-
+            $id = (int) $record->user_id;
+            $isActive = (int) $record->is_active === 1;
+            $statusAction = $isActive ? 'Nonaktifkan pengguna' : 'Aktifkan pengguna';
             $data[] = array( 
-                "nama" =>'<a href='.base_url('user/getDetail/'.$record->user_id).' class="viewUser" title="view" id="'.$record->user_id.'">
-                            '.$record->nama.'
-                            </a>',
+                "nama" => '<a class="viewUser" href="'.html_escape(base_url('user/getDetail/'.$id)).'">'.html_escape($record->nama ?: $record->username).'</a>',
                 "username"=>$record->username,
                 "email"=>$record->email,
                 "role"=>$record->roles,
-                "aksi" =>'<a class="btn btn-outline-secondary btn-xs editUser" title="Edit" id="'.$record->user_id.'">
-                            <i class="la la-pencil-square-o"></i>
-                            </a>
-                            <a class="btn btn-outline-secondary btn-xs deletUser" id="'.$record->user_id.'" title="delete" name="'.$record->is_active.'">'.
-                                ($record->is_active == 1 
-                                      ? '<i class="la la-check text-success"></i>'
-                                      : '<i class="la la-ban text-danger"></i>'
-                                  ) .
-                            '</a>'
-
+                "is_active" => (int) $isActive,
+                "aksi" => '<div class="user-row-actions">'
+                    . '<button type="button" class="user-icon-button editUser" data-user-id="'.$id.'" title="Ubah pengguna" aria-label="Ubah pengguna">'
+                    . 'Ubah</button>'
+                    . '<button type="button" class="user-icon-button deletUser" data-user-id="'.$id.'" data-active="'.(int) $isActive.'" title="'.$statusAction.'" aria-label="'.$statusAction.'">'
+                    . ($isActive ? 'Nonaktifkan' : 'Aktifkan').'</button></div>'
             ); 
         }
 
@@ -183,6 +177,15 @@ class userModel extends CI_Model {
         );
 
         return $response; 
+    }
+
+    private function filterUserDirectory($searchValue)
+    {
+        $this->db->group_start()
+            ->like('nama', $searchValue)
+            ->or_like('username', $searchValue)
+            ->or_like('email', $searchValue)
+            ->group_end();
     }
 
     function simpanUser($data)

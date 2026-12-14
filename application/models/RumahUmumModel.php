@@ -592,9 +592,9 @@ class rumahUmumModel extends CI_Model {
         foreach($records as $record ){
 
             if($record->status_swadaya=='0') {
-                $statusnya='<p style="color:red;">Proses</p>';
+                $statusnya='Proses';
             } else {
-                $statusnya='<p style="color:green;">Selesai</p>';
+                $statusnya='Selesai';
             }
 
             $data[] = array( 
@@ -688,9 +688,9 @@ class rumahUmumModel extends CI_Model {
         foreach($records as $record ){
 
             if($record->status_swadaya=='0') {
-                $statusnya='<p style="color:red;">Proses</p>';
+                $statusnya='Proses';
             } else {
-                $statusnya='<p style="color:green;">Selesai</p>';
+                $statusnya='Selesai';
             }
 
             $data[] = array( 

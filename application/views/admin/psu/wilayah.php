@@ -1,7 +1,8 @@
 <link rel="stylesheet" href="<?= base_url('assets/leaflet/leaflet.css') ?>" />
-<script src="<?= base_url('assets/js/perkim-basemaps.js') ?>"></script>
+<script src="<?= base_url('assets/js/perkim-basemaps.js?v=3') ?>"></script>
 <script src="<?= base_url('assets/leaflet/leaflet.js') ?>"></script>
-<script src="<?= base_url('assets/js/psu_map_style.js?v=' . (defined('ENVIRONMENT') && ENVIRONMENT === 'development' ? time() : '2.1')) ?>"></script>
+<script src="<?= base_url('assets/js/psu_map_style.js?v=' . (defined('ENVIRONMENT') && ENVIRONMENT === 'development' ? time() : '2.2')) ?>"></script>
+<link rel="stylesheet" href="<?= base_url('assets/css/table-pagination.css') ?>">
 <style>
 .preview-popup-img {
     width: 100%;
@@ -17,23 +18,13 @@
     transform: scale(1.02);
 }
 
-/* Pastikan kontrol tabel Kecamatan: Length di kiri, Filter + Tambah + Export sejajar 1 baris di kanan */
+/* Kontrol pencarian dan aksi tabel Kecamatan. */
 #tableKecamatan_wrapper > .row:first-child {
     display: flex !important;
     flex-wrap: wrap !important;
     align-items: center !important;
     justify-content: space-between !important;
     margin-bottom: 0.5rem;
-}
-#tableKecamatan_wrapper > .row:first-child > div:first-child {
-    flex: 0 0 auto !important;
-    width: auto !important;
-    max-width: none !important;
-}
-#tableKecamatan_wrapper > .row:first-child > div:last-child {
-    flex: 1 1 auto !important;
-    width: auto !important;
-    max-width: none !important;
 }
 #tableKecamatan_filter {
     display: inline-flex !important;
@@ -78,16 +69,6 @@
     align-items: center !important;
     justify-content: space-between !important;
     margin-bottom: 0.5rem;
-}
-#tableDesa_wrapper > .row:first-child > div:first-child {
-    flex: 0 0 auto !important;
-    width: auto !important;
-    max-width: none !important;
-}
-#tableDesa_wrapper > .row:first-child > div:last-child {
-    flex: 1 1 auto !important;
-    width: auto !important;
-    max-width: none !important;
 }
 #tableDesa_filter {
     display: inline-flex !important;
@@ -390,6 +371,7 @@
                                             </tbody>
                                         </table>
                                     </div>
+                                    <div class="psu-wilayah-footer table-pagination table-pagination--rekap"></div>
                                 </div>
 
                                 <!-- TAB DESA -->
@@ -508,6 +490,7 @@
                                             </tbody>
                                         </table>
                                     </div>
+                                    <div class="psu-wilayah-footer table-pagination table-pagination--rekap"></div>
                                 </div>
                             </div>
                         </div>
@@ -918,33 +901,32 @@
 
 <script>
 $(document).ready(function() {
-    var tableKecamatan = $('#tableKecamatan').DataTable({
-        pageLength: 10,
-        responsive: true,
-        language: {
-            search: "Cari Kecamatan:",
-            lengthMenu: "Tampilkan _MENU_ data",
-            info: "Menampilkan _START_ sampai _END_ dari _TOTAL_ kecamatan",
-            paginate: {
-                previous: '<i class="la la-chevron-left"></i>',
-                next: '<i class="la la-chevron-right"></i>'
+    function initWilayahTable(selector, searchLabel) {
+        return $(selector).DataTable({
+            dom: '<"row"<"col-12"f>>rtlp',
+            pageLength: 10,
+            lengthMenu: [10, 25, 50, 100],
+            info: false,
+            responsive: true,
+            language: {
+                search: searchLabel,
+                lengthMenu: '_MENU_',
+                paginate: {
+                    previous: '<i class="la la-angle-left" aria-hidden="true"></i><span class="sr-only">Sebelumnya</span>',
+                    next: '<i class="la la-angle-right" aria-hidden="true"></i><span class="sr-only">Berikutnya</span>'
+                }
+            },
+            initComplete: function () {
+                const wrapper = $(this.api().table().container());
+                const footer = wrapper.closest('.tab-pane').find('.psu-wilayah-footer');
+                wrapper.find('.dataTables_length select').attr('aria-label', 'Jumlah baris per halaman');
+                wrapper.find('.dataTables_length, .dataTables_paginate').appendTo(footer);
             }
-        }
-    });
+        });
+    }
 
-    var tableDesa = $('#tableDesa').DataTable({
-        pageLength: 10,
-        responsive: true,
-        language: {
-            search: "Cari Desa:",
-            lengthMenu: "Tampilkan _MENU_ data",
-            info: "Menampilkan _START_ sampai _END_ dari _TOTAL_ desa",
-            paginate: {
-                previous: '<i class="la la-chevron-left"></i>',
-                next: '<i class="la la-chevron-right"></i>'
-            }
-        }
-    });
+    var tableKecamatan = initWilayahTable('#tableKecamatan', 'Cari Kecamatan:');
+    var tableDesa = initWilayahTable('#tableDesa', 'Cari Desa:');
 
     // Sesuaikan kolom DataTable saat berpindah tab
     $('a[data-toggle="pill"]').on('shown.bs.tab', function(e) {
@@ -1090,7 +1072,7 @@ $(document).ready(function() {
         var cartoKey = <?= json_encode(defined('CARTO_API_KEY') ? CARTO_API_KEY : '') ?>;
         var cartoUrl = 'https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png' + (cartoKey ? '?key=' + encodeURIComponent(cartoKey) + '&api_key=' + encodeURIComponent(cartoKey) : '');
         var cartoLight = L.tileLayer(cartoUrl, { subdomains: 'abcd', maxZoom: 19, attribution: '&copy; CARTO' });
-        L.control.layers(PerkimBasemaps.withGoogle({ "Peta Satelit (Esri)": esriSat, "Peta Standar (OSM)": osm, "Peta Terang (Carto)": cartoLight }), null, { position: 'topright' }).addTo(mapInstance);
+        PerkimBasemaps.addLayerControl(mapInstance, { "Peta Satelit (Esri)": esriSat, "Peta Standar (OSM)": osm, "Peta Terang (Carto)": cartoLight }, null, { position: 'topright' });
         return { osm: osm, esri: esriSat, carto: cartoLight };
     }
 
@@ -1804,7 +1786,7 @@ $(document).ready(function() {
             "<span style='color:#06b6d4; font-weight:bold;'>&#9644;</span> Saluran Drainase": layerGroupDrainase
         };
 
-        previewLayerControl = L.control.layers(PerkimBasemaps.withGoogle(baseMaps), overlayMaps, { collapsed: false, position: 'topright' }).addTo(previewMap);
+        previewLayerControl = PerkimBasemaps.addLayerControl(previewMap, baseMaps, overlayMaps, { collapsed: false, position: 'topright' });
 
         previewMap.on('overlayadd overlayremove', function() {
             syncPreviewFilterButtons();

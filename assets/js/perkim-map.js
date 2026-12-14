@@ -18,8 +18,8 @@
             maxNativeZoom: 19,
             maxZoom: 22,
             attribution: 'Tiles &copy; Esri, Maxar, Earthstar Geographics, and the GIS User Community'
-        }).addTo(map);
-        L.control.layers(PerkimBasemaps.withGoogle({ 'Peta Satelit (Esri)': esri })).addTo(map);
+        });
+        PerkimBasemaps.addLayerControl(map, { 'Peta Satelit (Esri)': esri });
         if (typeof ResizeObserver !== 'undefined') {
             const observer = new ResizeObserver(() => map.invalidateSize({ pan: false }));
             observer.observe(element);

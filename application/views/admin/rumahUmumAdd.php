@@ -1,237 +1,34 @@
 <?php $this->load->view('_partials/map_assets'); ?>
 
-<style>
-    .rumah-add-page {
-        color: #18212f;
-    }
-
-    .rumah-add-hero {
-        display: flex;
-        align-items: center;
-        justify-content: space-between;
-        gap: 18px;
-        margin-bottom: 18px;
-        padding: 22px 24px;
-        background: #ffffff;
-        border: 1px solid #e7edf3;
-        border-radius: 8px;
-        box-shadow: 0 12px 30px rgba(15, 23, 42, .06);
-    }
-
-    .rumah-add-title {
-        display: flex;
-        align-items: center;
-        gap: 14px;
-    }
-
-    .rumah-add-title-icon {
-        width: 46px;
-        height: 46px;
-        border-radius: 8px;
-        display: inline-flex;
-        align-items: center;
-        justify-content: center;
-        background: #eef5ff;
-        color: #1769aa;
-        font-size: 24px;
-    }
-
-    .rumah-add-title h5 {
-        margin: 0;
-        color: #111827;
-        font-size: 22px;
-        font-weight: 800;
-    }
-
-    .rumah-add-title p {
-        margin: 4px 0 0;
-        color: #64748b;
-        font-size: 13px;
-    }
-
-    .rumah-add-meta {
-        display: flex;
-        gap: 10px;
-        flex-wrap: wrap;
-        justify-content: flex-end;
-    }
-
-    .rumah-add-chip {
-        display: inline-flex;
-        align-items: center;
-        gap: 7px;
-        padding: 8px 12px;
-        border-radius: 8px;
-        background: #f8fafc;
-        border: 1px solid #e2e8f0;
-        color: #475569;
-        font-size: 12px;
-        font-weight: 800;
-    }
-
-    .rumah-add-page .page-header {
-        background: transparent;
-        padding: 0;
-        border-radius: 0;
-        box-shadow: none;
-    }
-
-    .rumah-add-page .modern-card {
-        border: 1px solid #e7edf3;
-        border-radius: 8px;
-        box-shadow: 0 12px 30px rgba(15, 23, 42, .06);
-        overflow: hidden;
-    }
-
-    .rumah-add-page .modern-card-header {
-        display: flex;
-        align-items: center;
-        gap: 8px;
-        padding: 15px 18px;
-        background: #243447;
-        border-bottom: 0;
-        color: #ffffff;
-        font-size: 14px;
-        font-weight: 800;
-    }
-
-    .rumah-add-page .modern-card-body {
-        padding: 18px;
-    }
-
-    .rumah-add-page .form-group {
-        margin-bottom: 10px !important;
-    }
-
-    .rumah-add-page label {
-        color: #475569;
-        font-size: 12px;
-        font-weight: 800;
-        margin-bottom: 0;
-    }
-
-    .rumah-add-page .form-control,
-    .rumah-add-page .select2-selection {
-        min-height: 38px !important;
-        height: 38px !important;
-        border-radius: 8px !important;
-        border: 1px solid #d7e0ea !important;
-        color: #1f2937 !important;
-        font-size: 13px !important;
-    }
-
-    .rumah-add-page .select2-selection__rendered {
-        line-height: 36px !important;
-    }
-
-    .rumah-add-page .select2-selection__arrow {
-        height: 36px !important;
-    }
-
-    .rumah-add-page .carousel-inner img {
-        width: 100%;
-        height: 360px;
-        object-fit: cover;
-        border-radius: 8px;
-        cursor: pointer;
-        border: 1px solid #e2e8f0;
-    }
-
-    .rumah-add-page #map {
-        height: 360px !important;
-        width: 100%;
-        border-radius: 8px;
-        border: 1px solid #e2e8f0;
-        overflow: hidden;
-    }
-
-    .rumah-add-page .action-area {
-        display: flex;
-        justify-content: flex-end;
-        gap: 10px;
-        margin: 18px 0 0;
-    }
-
-    .rumah-add-page .button-edit,
-    .rumah-add-page #btnUpload {
-        border-radius: 8px;
-        padding: 10px 15px;
-        font-weight: 800;
-        border: 1px solid transparent;
-        box-shadow: none;
-        background: #1769aa;
-        color: #ffffff;
-    }
-
-    .rumah-add-modal .modal-content {
-        border: 0;
-        border-radius: 8px;
-        box-shadow: 0 20px 50px rgba(15, 23, 42, .22);
-    }
-
-    .rumah-add-modal .modal-header {
-        background: #243447;
-        color: #ffffff;
-        border-bottom: 0;
-        border-radius: 8px 8px 0 0;
-    }
-
-    .rumah-add-modal .modal-title {
-        font-size: 16px;
-        font-weight: 800;
-    }
-
-    .rumah-add-modal .close {
-        color: #ffffff;
-        opacity: .9;
-    }
-
-    @media(max-width: 768px) {
-        .rumah-add-hero,
-        .rumah-add-page .action-area {
-            align-items: stretch;
-            flex-direction: column;
-        }
-
-        .rumah-add-meta {
-            justify-content: flex-start;
-        }
-
-        .rumah-add-page .carousel-inner img,
-        .rumah-add-page #map {
-            height: 260px !important;
-        }
-    }
-</style>
+<link rel="stylesheet" href="<?= base_url('assets/css/rumah-umum-form.css') ?>">
 
 <div class="main-panel">
-		<div class="content rumah-add-page">
-			<div class="container-fluid">
-				 <div class="page-header mb-4">
-                    <section class="rumah-add-hero">
-                        <div class="rumah-add-title">
-                            <span class="rumah-add-title-icon"><i class="la la-home"></i></span>
-                            <div>
-                                <h5>Tambah Rumah Umum</h5>
-                                <p>Lengkapi identitas rumah, lokasi, foto, dan parameter kelayakan.</p>
-                            </div>
-                        </div>
-                        <div class="rumah-add-meta">
-                            <span class="rumah-add-chip"><i class="la la-image"></i> 4 foto wajib</span>
-                            <span class="rumah-add-chip"><i class="la la-map-marker"></i> Klik peta untuk lokasi</span>
-                        </div>
-                    </section>
+    <div class="content rumah-form-page">
+        <div class="container-fluid">
+            <section class="rumah-form-hero">
+                <div class="rumah-form-title">
+                    <span class="rumah-form-title-icon"><i class="la la-home" aria-hidden="true"></i></span>
+                    <div>
+                        <span class="rumah-form-eyebrow">Rumah Umum &middot; Kabupaten Kampar</span>
+                        <h1>Tambah Rumah Umum</h1>
+                        <p>Lengkapi identitas rumah dan data kelayakan.</p>
+                    </div>
+                </div>
+                <div class="rumah-form-meta">
+                    <span class="rumah-form-chip"><i class="la la-image" aria-hidden="true"></i> 4 foto wajib</span>
+                    <span class="rumah-form-chip"><i class="la la-map-marker" aria-hidden="true"></i> Klik peta untuk menentukan lokasi</span>
+                </div>
+            </section>
 
-				<div class="row">
-                <div class="col-12  mt-4">
-                <form id="idDataRumah" enctype="multipart/form-data">
-<div class="row">
+            <form id="idDataRumah" enctype="multipart/form-data">
+<div class="row rumah-form-media">
 
     <div class="col-md-6">
         <div class="modern-card">
             
             <div class="modern-card-header">
-                <i class="la la-image"></i> Foto Rumah
+                <i class="la la-camera" aria-hidden="true"></i> <h2>Foto Rumah</h2>
+                <button type="button" class="rumah-form-photo-action" data-toggle="modal" data-target="#modalUpdatePhoto">Pilih Foto</button>
             </div>
 
             <div class="modern-card-body">
@@ -242,17 +39,17 @@
                         <div class="carousel-inner">
 
                             <div class="carousel-item active">
-                                <img class="d-block w-100 clikphoto1" id="outputgambar" src="<?=base_url('assets/img/rumah/noimage.jpeg')?>" width="500" height="350" alt="First slide">
+                                <img class="d-block w-100 clikphoto1" id="outputgambar" src="<?=base_url('assets/img/rumah/noimage.jpeg')?>" width="500" height="350" alt="Foto rumah 1">
                             </div>
 
                             <div class="carousel-item">
-                            <img class="d-block w-100 clikphoto1" id="outputgambar2" src="<?=base_url('assets/img/rumah/noimage.jpeg')?>" width="500" height="350" alt="First slide">
+                            <img class="d-block w-100 clikphoto1" id="outputgambar2" src="<?=base_url('assets/img/rumah/noimage.jpeg')?>" width="500" height="350" alt="Foto rumah 2">
                             </div>
                             <div class="carousel-item">
-                                <img class="d-block w-100 clikphoto1" id="outputgambar3" src="<?=base_url('assets/img/rumah/noimage.jpeg')?>" width="500" height="350" alt="First slide">
+                                <img class="d-block w-100 clikphoto1" id="outputgambar3" src="<?=base_url('assets/img/rumah/noimage.jpeg')?>" width="500" height="350" alt="Foto rumah 3">
                             </div>
                             <div class="carousel-item">
-                                <img class="d-block w-100 clikphoto1" id="outputgambar4" src="<?=base_url('assets/img/rumah/noimage.jpeg')?>" width="500" height="350" alt="First slide">
+                                <img class="d-block w-100 clikphoto1" id="outputgambar4" src="<?=base_url('assets/img/rumah/noimage.jpeg')?>" width="500" height="350" alt="Foto rumah 4">
                             </div>
 
                         </div>
@@ -260,11 +57,11 @@
                     </div>
                         <a class="carousel-control-prev" href="#carouselExampleControls" role="button" data-slide="prev">
                             <span class="carousel-control-prev-icon" aria-hidden="true"></span>
-                            <span class="sr-only">Previous</span>
+                            <span class="sr-only">Sebelumnya</span>
                         </a>
                         <a class="carousel-control-next" href="#carouselExampleControls" role="button" data-slide="next">
                             <span class="carousel-control-next-icon" aria-hidden="true"></span>
-                            <span class="sr-only">Next</span>
+                            <span class="sr-only">Berikutnya</span>
                         </a>
                     </div>
 
@@ -275,7 +72,7 @@
     <div class="col-md-6">
         <div class="modern-card">
             <div class="modern-card-header">
-                <i class="la la-map-marked"></i> Lokasi Rumah
+                <i class="la la-map-marker" aria-hidden="true"></i> <h2>Lokasi Rumah</h2>
             </div>
 
             <div class="modern-card-body">
@@ -292,16 +89,17 @@
 <div class="modern-card">
 
     <div class="modern-card-header">
-        <i class="la la-clipboard-list"></i> Data Rumah 
+        <i class="la la-home" aria-hidden="true"></i> <h2>Data Rumah</h2>
     </div>
 
     <div class="modern-card-body">
 
-        <div class="row register-form">
+        <div class="row register-form mx-2">
  <!-- LEFT -->
                     <div class="col-md-6">
                         
 
+                            <h3 class="rumah-form-subheading">Identitas &amp; Alamat</h3>
                             <div class="form-group row">
                                 <label for="idNamaPemilik" class="col-sm-4 col-form-label">Nama Pemilik</label>
                                 <div class="col-sm-8">
@@ -323,7 +121,7 @@
                             <div class="form-group row">
                                 <label for="idKec" class="col-sm-4 col-form-label">Kecamatan</label>
                                 <div class="col-sm-8">
-                                <select data-width="92%" class="akses form-control form-control-sm" id="idKec" name="idKec" >
+                                <select data-width="100%" class="akses form-control form-control-sm" id="idKec" name="idKec">
                                     
                                 </select>
                             
@@ -332,8 +130,7 @@
                             <div class="form-group row">
                                 <label for="idDesa" class="col-sm-4 col-form-label">Desa</label>
                                 <div class="col-sm-8">
-                                <select data-width="92%" class="akses form-control form-control-sm " id="idDesa" name="idDesa"  >
-                                    <!-- <option value="<?=$rumah[0]->id_desa ?>" selected><?=$rumah[0]->nama_desa ?></option>  -->
+                                <select data-width="100%" class="akses form-control form-control-sm" id="idDesa" name="idDesa">
                                 </select>
                             
                                 </div>
@@ -361,6 +158,7 @@
                                 <input type="number" class="form-control" id="idSlf"  name="idSlf">
                                 </div>
                             </div>
+                            <h3 class="rumah-form-subheading">Bangunan</h3>
                             <div class="form-group row">
                                 <label for="idJenisRumah" class="col-sm-4 col-form-label">Jenis Rumah</label>
                                 <div class="col-sm-8">
@@ -441,6 +239,7 @@
  <!-- RIGHT -->
                     <div class="col-md-6">
 
+                        <h3 class="rumah-form-subheading">Penghuni &amp; Koordinat</h3>
                         <div class="form-group row">
                             <label for="idDeliniasi" class="col-sm-3 col-form-label">Jml KK / Jiwa</label>
                             <div class="col-sm-5">
@@ -488,6 +287,7 @@
                             <input type="text" class="form-control"  id="lng"  name="lng" readonly>
                             </div>
                         </div>
+                        <h3 class="rumah-form-subheading">Material &amp; Penilaian</h3>
                         <div class="form-group row">
                             <label for="idAtap" class="col-sm-3 col-form-label">Atap </label>
                             <div class="col-sm-9">
@@ -618,97 +418,46 @@
                         
                         </div>
                     </div>
-             </form> 
-
-        
-    
-
-    </div>
-
-    
-
-</div>
-							
-        <div class="action-area">
-
-
-            <button
-                type="submit"
-                class="button-edit btn btn-danger"
-                id="btnTambah">
-                <i class="fa fa-save"></i>
-                Simpan
-            </button>
-
-        </div>                
-            </div> <!-- end col -->
-        </div> <!-- end row -->
     </div>
 </div>
+</form>
+
+            <section class="modern-card rumah-form-actions" aria-label="Aksi tambah rumah">
+                <button type="button" class="button-edit btn rumah-form-button" id="btnTambah">
+                    <i class="fa fa-save" aria-hidden="true"></i> Simpan
+                </button>
+            </section>
+        </div>
+    </div>
 </div>
-<!-- Modal -->
- <div class="modal fade rumah-add-modal" id="modalUpdatePhoto"  role="dialog" aria-labelledby="exampleModalScrollableTitle" aria-hidden="true">
-    <div class="modal-dialog modal-lg modal-dialog-scrollable">
-        <div class="modal-content">
-				<div class="modal-header" id="layak">
-					<h6 class="modal-title judulRumah"><i class="la la-upload mr-2"></i>Upload Foto Rumah</h6>
-					<button type="button" class="close" data-dismiss="modal" aria-label="Close">
-						<span aria-hidden="true">&times;</span>
-					</button>
-				</div>
+
+<div class="modal fade rumah-form-photo-modal" id="modalUpdatePhoto" tabindex="-1" role="dialog" aria-labelledby="rumah-photo-title" aria-hidden="true">
+    <div class="modal-dialog modal-lg modal-dialog-scrollable" role="document">
+        <form id="formUploadFoto" class="modal-content" enctype="multipart/form-data">
+            <div class="modal-header" id="layak">
+                <h2 class="modal-title judulRumah" id="rumah-photo-title"><i class="la la-upload mr-2" aria-hidden="true"></i> Unggah Foto Rumah</h2>
+                <button type="button" class="close" data-dismiss="modal" aria-label="Tutup">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+            </div>
             <div class="modal-body">
-
-            <div class="col-md-12">
-                            <form id="formUploadFoto"  enctype="multipart/form-data">
-                            <div class="form-group row">
-                                            <label for="lng" class="col-sm-3 col-form-label">Gambar 1</label>
-                                            <div class="col-sm-9">
-                                                <div class="mb-3">
-                                                <input type="file"  class="form-control form-control-sm" id="foto1" name="foto1" onchange="encodeImageFileAsURL(this)" >
-                                                
-                                               
-                                                </div>
-                                            </div>
-                                        </div>
-                                        <div class="form-group row">
-                                            <label for="lng" class="col-sm-3 col-form-label">Gambar 2</label>
-                                            <div class="col-sm-9">
-                                                <div class="mb-3">
-                                                <input type="file"  class="form-control form-control-sm" id="foto2" name="foto2"  onchange="encodeImageFileAsURL(this)" >
-                                               
-                                                </div>
-                                            </div>
-                                        </div>
-                                        <div class="form-group row">
-                                            <label for="lng" class="col-sm-3 col-form-label">Gambar 3</label>
-                                            <div class="col-sm-9">
-                                                <div class="mb-3">
-                                                <input type="file"  class="form-control form-control-sm" id="foto3" name="foto3"  onchange="encodeImageFileAsURL(this)" >
-                                                
-                                                </div>
-                                            </div>
-                                        </div>
-                                        <div class="form-group row">
-                                            <label for="lng" class="col-sm-3 col-form-label">Gambar 4</label>
-                                            <div class="col-sm-9">
-                                                <div class="mb-3">
-                                                <input type="file"  class="form-control form-control-sm" id="foto4" name="foto4"  onchange="encodeImageFileAsURL(this)" >
-                                               
-                                                </div>
-                                            </div>
-                                        </div>
-                          </div>  
-
+                <?php for ($number = 1; $number <= 4; $number++): ?>
+                    <div class="form-group row">
+                        <label for="foto<?= $number ?>" class="col-sm-3 col-form-label">Foto <?= $number ?></label>
+                        <div class="col-sm-9">
+                            <input type="file" class="form-control-file" id="foto<?= $number ?>" name="foto<?= $number ?>" accept="image/*" onchange="encodeImageFileAsURL(this)">
+                        </div>
+                    </div>
+                <?php endfor; ?>
             </div>
             <div class="modal-footer">
-                <!-- <button type="button" class="btn btn-light" data-dismiss="modal" id="btnBatalUpload"  value=''>Batal</button> -->
-                <button type="button" class="btn" data-dismiss="modal"  id="btnUpload"  value=''><i class="la la-check mr-1"></i> Selesai</button>
+                <button type="button" class="btn" data-dismiss="modal" id="btnUpload">
+                    <i class="la la-check mr-1" aria-hidden="true"></i> Selesai
+                </button>
             </div>
-            </form>
-        </div><!-- /.modal-content -->
-    </div><!-- /.modal-dialog -->
-    </div><!-- /.modal -->
-<!-- end modal -->
+        </form>
+    </div>
+</div>
 
 <script>
     $(document).ready(()=>{
@@ -808,7 +557,7 @@
         Swal.fire({
             icon: "error",
             text: text || "Lengkapi data wajib terlebih dahulu.",
-            confirmButtonColor: "#1769aa"
+            confirmButtonColor: "#c2410c"
         });
     }
    

@@ -1,7 +1,8 @@
+    <link rel="stylesheet" href="<?= base_url('assets/css/table-pagination.css') ?>" />
     <link rel="stylesheet" href="<?= base_url('assets/leaflet/leaflet.css') ?>" />
-    <script src="<?= base_url('assets/js/perkim-basemaps.js') ?>"></script>
+    <script src="<?= base_url('assets/js/perkim-basemaps.js?v=3') ?>"></script>
     <script src="<?= base_url('assets/leaflet/leaflet.js') ?>"></script>
-    <script src="<?= base_url('assets/js/psu_map_style.js?v=' . (defined('ENVIRONMENT') && ENVIRONMENT === 'development' ? time() : '2.1')) ?>"></script>
+    <script src="<?= base_url('assets/js/psu_map_style.js?v=' . (defined('ENVIRONMENT') && ENVIRONMENT === 'development' ? time() : '2.2')) ?>"></script>
 
     <style>
     /* CSS Timeline Riwayat Penanganan PSU */
@@ -80,7 +81,7 @@
         overflow-x: hidden !important;
     }
 
-    /* Row 1: Kontrol atas (Length di kiri, Search & Buttons di kanan sejajar) */
+    /* Kontrol pencarian dan tombol aksi di atas tabel */
     #tableInventarisDesa_wrapper > .row:first-child {
         display: flex !important;
         flex-wrap: wrap !important;
@@ -91,17 +92,8 @@
         margin-left: 0 !important;
         margin-right: 0 !important;
     }
-    #tableInventarisDesa_wrapper > .row:first-child > div:first-child {
-        flex: 0 0 auto !important;
-        width: auto !important;
-        max-width: none !important;
-        padding-left: 0 !important;
-    }
-    #tableInventarisDesa_wrapper > .row:first-child > div:last-child {
-        flex: 1 1 auto !important;
-        width: auto !important;
-        max-width: none !important;
-        padding-right: 0 !important;
+    #tableInventarisDesa_wrapper > .row:first-child > .col-12 {
+        padding: 0;
     }
     #tableInventarisDesa_filter {
         display: inline-flex !important;
@@ -157,30 +149,6 @@
         overflow-x: auto !important;
         -webkit-overflow-scrolling: touch !important;
         margin-bottom: 0.5rem !important;
-    }
-
-    /* Row 3: Kontrol bawah (Info data di kiri, Nomor halaman di kanan) */
-    #tableInventarisDesa_wrapper > .row:last-child {
-        display: flex !important;
-        flex-wrap: wrap !important;
-        align-items: center !important;
-        justify-content: space-between !important;
-        width: 100% !important;
-        margin-left: 0 !important;
-        margin-right: 0 !important;
-        margin-top: 0.5rem !important;
-    }
-    #tableInventarisDesa_wrapper > .row:last-child > div:first-child {
-        flex: 0 0 auto !important;
-        width: auto !important;
-        max-width: none !important;
-        padding-left: 0 !important;
-    }
-    #tableInventarisDesa_wrapper > .row:last-child > div:last-child {
-        flex: 0 0 auto !important;
-        width: auto !important;
-        max-width: none !important;
-        padding-right: 0 !important;
     }
 
     .btn-mini {
@@ -671,6 +639,7 @@
                                             <?php endforeach; ?>
                                         </tbody>
                                     </table>
+                                    <div class="psu-sarana-footer table-pagination table-pagination--rekap"></div>
                             </div>
                         </div>
                     </div>
@@ -1324,7 +1293,7 @@
                                         <div class="form-group p-0 mb-2">
                                             <label class="font-weight-bold small">Jenis Sarana <span class="text-danger">*</span></label>
                                             <select class="form-control form-control-sm font-weight-bold" name="jenis_sarana" id="sarana_jenis_select" required>
-                                                <option value="JALAN" selected>Jalan Permukiman</option>
+                                                <option value="JALAN" selected>Sarana Jalan</option>
                                                 <option value="DRAINASE">Saluran Drainase</option>
                                             </select>
                                         </div>
@@ -1772,21 +1741,24 @@
     <script>
     $(document).ready(function() {
         var table = $('#tableInventarisDesa').DataTable({
+            dom: '<"row"<"col-12"f>><"row"<"col-12"<"table-responsive"rt>>>lp',
             pageLength: 10,
+            lengthMenu: [10, 25, 50, 100],
+            info: false,
             responsive: true,
             language: {
-                search: "Cari Sarana:",
-                lengthMenu: "Tampilkan _MENU_ data",
-                info: "Menampilkan _START_ sampai _END_ dari _TOTAL_ sarana",
+                search: 'Cari Sarana:',
+                lengthMenu: '_MENU_',
                 paginate: {
-                    previous: '<i class="la la-chevron-left"></i>',
-                    next: '<i class="la la-chevron-right"></i>'
+                    previous: '<i class="la la-angle-left" aria-hidden="true"></i><span class="sr-only">Sebelumnya</span>',
+                    next: '<i class="la la-angle-right" aria-hidden="true"></i><span class="sr-only">Berikutnya</span>'
                 }
             },
-            initComplete: function() {
-                if (!$('#tableInventarisDesa').parent().hasClass('table-responsive')) {
-                    $('#tableInventarisDesa').wrap('<div class="table-responsive" style="margin-bottom: 0;"></div>');
-                }
+            initComplete: function () {
+                const wrapper = $(this.api().table().container());
+                const footer = wrapper.next('.psu-sarana-footer');
+                wrapper.find('.dataTables_length select').attr('aria-label', 'Jumlah baris per halaman');
+                wrapper.find('.dataTables_length, .dataTables_paginate').appendTo(footer);
             }
         });
 
@@ -1949,7 +1921,7 @@
                 var cartoKey = <?= json_encode(defined('CARTO_API_KEY') ? CARTO_API_KEY : '') ?>;
                 var cartoUrl = 'https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png' + (cartoKey ? '?key=' + encodeURIComponent(cartoKey) + '&api_key=' + encodeURIComponent(cartoKey) : '');
                 var cartoLight = L.tileLayer(cartoUrl, { subdomains: 'abcd', maxZoom: 19, attribution: '&copy; CARTO' });
-                L.control.layers(PerkimBasemaps.withGoogle({  "Peta Satelit (Esri)": esriSat, "Peta Standar (OSM)": osm, "Peta Terang (Carto)": cartoLight }), null, { position: 'topright' }).addTo(drawSaranaMap);
+                PerkimBasemaps.addLayerControl(drawSaranaMap, {  "Peta Satelit (Esri)": esriSat, "Peta Standar (OSM)": osm, "Peta Terang (Carto)": cartoLight }, null, { position: 'topright' });
 
                 <?php if (!empty($desa->polygon_coordinates)): ?>
                 try {
@@ -3170,7 +3142,7 @@
                     "<span style='color:#06b6d4; font-weight:bold;'>&#9644; Saluran Drainase</span>": layerGroupDesaDrainase
                 };
 
-                desaLayerControl = L.control.layers(PerkimBasemaps.withGoogle(baseMaps), overlayMaps, { collapsed: false, position: 'topright' }).addTo(mapDesa);
+                desaLayerControl = PerkimBasemaps.addLayerControl(mapDesa, baseMaps, overlayMaps, { collapsed: false, position: 'topright' });
 
                 mapDesa.on('overlayadd overlayremove', function() {
                     syncDesaFilterButtons();
@@ -3507,7 +3479,7 @@
                                 "Peta Terang (Carto)": cartoLight
                             };
 
-                            L.control.layers(PerkimBasemaps.withGoogle(baseMaps), null, { collapsed: false, position: 'topright' }).addTo(saranaMap);
+                            PerkimBasemaps.addLayerControl(saranaMap, baseMaps, null, { collapsed: false, position: 'topright' });
                         } else {
                             saranaMap.invalidateSize();
                         }
@@ -4369,12 +4341,12 @@
 
                 var miniRelOsm = L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', { maxZoom: 19 });
                 var miniRelCarto = L.tileLayer('https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png', { subdomains: 'abcd', maxZoom: 19 });
-                L.control.layers(PerkimBasemaps.withGoogle({
+                PerkimBasemaps.addLayerControl(newMap, {
 
                     'Satelit (Esri)': miniRelEsri,
                     'Peta (OSM)': miniRelOsm,
                     'Terang (Carto)': miniRelCarto
-                }), null, { collapsed: true, position: 'topright' }).addTo(newMap);
+                }, null, { collapsed: true, position: 'topright' });
                 var lg = L.layerGroup().addTo(newMap);
                 newMap.on('click', function(e) {
                     handleMiniMapSplitRelClick(numId, e.latlng);
@@ -5324,12 +5296,12 @@
                     subdomains: 'abcd',
                     maxZoom: 19
                 });
-                L.control.layers(PerkimBasemaps.withGoogle({
+                PerkimBasemaps.addLayerControl(miniMapSplit, {
 
                     'Satelit (Esri)': miniSplitEsri,
                     'Peta (OSM)': miniSplitOsm,
                     'Terang (Carto)': miniSplitCarto
-                }), null, { collapsed: true, position: 'topright' }).addTo(miniMapSplit);
+                }, null, { collapsed: true, position: 'topright' });
                 miniSplitLayerGroup = L.layerGroup().addTo(miniMapSplit);
 
                 miniMapSplit.on('click', function(e) {

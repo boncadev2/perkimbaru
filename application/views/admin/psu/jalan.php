@@ -1,7 +1,9 @@
 <link rel="stylesheet" href="<?= base_url('assets/leaflet/leaflet.css') ?>" />
-<script src="<?= base_url('assets/js/perkim-basemaps.js') ?>"></script>
+<script src="<?= base_url('assets/js/perkim-basemaps.js?v=3') ?>"></script>
 <script src="<?= base_url('assets/leaflet/leaflet.js') ?>"></script>
-<script src="<?= base_url('assets/js/psu_map_style.js?v=' . (defined('ENVIRONMENT') && ENVIRONMENT === 'development' ? time() : '2.1')) ?>"></script>
+<script src="<?= base_url('assets/js/psu_map_style.js?v=' . (defined('ENVIRONMENT') && ENVIRONMENT === 'development' ? time() : '2.2')) ?>"></script>
+
+<link rel="stylesheet" href="<?= base_url('assets/css/table-pagination.css') ?>">
 
 <style>
 .psu-statx{position:relative;overflow:hidden;transition:transform .15s ease, box-shadow .15s ease;}
@@ -93,7 +95,7 @@
     overflow-x: hidden !important;
 }
 
-/* Row 1: Kontrol atas (Length di kiri, Search & Buttons di kanan) */
+/* Row 1: Pencarian dan tombol aksi. */
 #tableJalan_wrapper > .row:first-child {
     display: flex !important;
     flex-wrap: wrap !important;
@@ -104,18 +106,7 @@
     margin-left: 0 !important;
     margin-right: 0 !important;
 }
-#tableJalan_wrapper > .row:first-child > div:first-child {
-    flex: 0 0 auto !important;
-    width: auto !important;
-    max-width: none !important;
-    padding-left: 0 !important;
-}
-#tableJalan_wrapper > .row:first-child > div:last-child {
-    flex: 1 1 auto !important;
-    width: auto !important;
-    max-width: none !important;
-    padding-right: 0 !important;
-}
+#tableJalan_wrapper > .row:first-child > .col-12 { padding: 0; }
 #tableJalan_filter {
     display: inline-flex !important;
     flex-direction: row !important;
@@ -172,29 +163,6 @@
     margin-bottom: 0.5rem !important;
 }
 
-/* Row 3: Kontrol bawah (Info data di kiri, Nomor halaman di kanan) */
-#tableJalan_wrapper > .row:last-child {
-    display: flex !important;
-    flex-wrap: wrap !important;
-    align-items: center !important;
-    justify-content: space-between !important;
-    width: 100% !important;
-    margin-left: 0 !important;
-    margin-right: 0 !important;
-    margin-top: 0.5rem !important;
-}
-#tableJalan_wrapper > .row:last-child > div:first-child {
-    flex: 0 0 auto !important;
-    width: auto !important;
-    max-width: none !important;
-    padding-left: 0 !important;
-}
-#tableJalan_wrapper > .row:last-child > div:last-child {
-    flex: 0 0 auto !important;
-    width: auto !important;
-    max-width: none !important;
-    padding-right: 0 !important;
-}
 </style>
 
 <div class="main-panel">
@@ -476,6 +444,7 @@
                                         <?php endforeach; ?>
                                     </tbody>
                                 </table>
+                                <div class="psu-sarana-footer table-pagination table-pagination--rekap"></div>
                         </div>
                     </div>
                 </div>
@@ -1361,21 +1330,24 @@
 <script>
 $(document).ready(function() {
     var table = $('#tableJalan').DataTable({
+        dom: '<"row"<"col-12"f>><"row"<"col-12"<"table-responsive"rt>>>lp',
         pageLength: 10,
+        lengthMenu: [10, 25, 50, 100],
+        info: false,
         responsive: true,
         language: {
-            search: "Cari Jalan:",
-            lengthMenu: "Tampilkan _MENU_ data",
-            info: "Menampilkan _START_ sampai _END_ dari _TOTAL_ ruas jalan",
+            search: 'Cari Jalan:',
+            lengthMenu: '_MENU_',
             paginate: {
-                previous: '<i class="la la-chevron-left"></i>',
-                next: '<i class="la la-chevron-right"></i>'
+                previous: '<i class="la la-angle-left" aria-hidden="true"></i><span class="sr-only">Sebelumnya</span>',
+                next: '<i class="la la-angle-right" aria-hidden="true"></i><span class="sr-only">Berikutnya</span>'
             }
         },
-        initComplete: function() {
-            if (!$('#tableJalan').parent().hasClass('table-responsive')) {
-                $('#tableJalan').wrap('<div class="table-responsive" style="margin-bottom: 0;"></div>');
-            }
+        initComplete: function () {
+            const wrapper = $(this.api().table().container());
+            const footer = wrapper.next('.psu-sarana-footer');
+            wrapper.find('.dataTables_length select').attr('aria-label', 'Jumlah baris per halaman');
+            wrapper.find('.dataTables_length, .dataTables_paginate').appendTo(footer);
         }
     });
 
@@ -1481,7 +1453,7 @@ $(document).ready(function() {
             var cartoKey = <?= json_encode(defined('CARTO_API_KEY') ? CARTO_API_KEY : '') ?>;
             var cartoUrl = 'https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png' + (cartoKey ? '?key=' + encodeURIComponent(cartoKey) + '&api_key=' + encodeURIComponent(cartoKey) : '');
             var cartoLight = L.tileLayer(cartoUrl, { subdomains: 'abcd', maxZoom: 19, attribution: '&copy; CARTO' });
-            L.control.layers(PerkimBasemaps.withGoogle({  "Peta Satelit (Esri)": esriSat, "Peta Standar (OSM)": osm, "Peta Terang (Carto)": cartoLight }), null, { position: 'topright' }).addTo(drawSaranaMap);
+            PerkimBasemaps.addLayerControl(drawSaranaMap, {  "Peta Satelit (Esri)": esriSat, "Peta Standar (OSM)": osm, "Peta Terang (Carto)": cartoLight }, null, { position: 'topright' });
 
             // Custom Legend
             var legendDraw = L.control({ position: 'bottomleft' });
@@ -2527,7 +2499,7 @@ $(document).ready(function() {
                             "Peta Terang (Carto)": cartoLight
                         };
 
-                        L.control.layers(PerkimBasemaps.withGoogle(baseMaps), null, { collapsed: false, position: 'topright' }).addTo(saranaMap);
+                        PerkimBasemaps.addLayerControl(saranaMap, baseMaps, null, { collapsed: false, position: 'topright' });
                     } else {
                         saranaMap.invalidateSize();
                     }
@@ -3356,12 +3328,12 @@ $(document).ready(function() {
 
             var miniRelOsm = L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', { maxZoom: 19 });
             var miniRelCarto = L.tileLayer('https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png', { subdomains: 'abcd', maxZoom: 19 });
-            L.control.layers(PerkimBasemaps.withGoogle({
+            PerkimBasemaps.addLayerControl(newMap, {
 
                 'Satelit (Esri)': miniRelEsri,
                 'Peta (OSM)': miniRelOsm,
                 'Terang (Carto)': miniRelCarto
-            }), null, { collapsed: true, position: 'topright' }).addTo(newMap);
+            }, null, { collapsed: true, position: 'topright' });
             var lg = L.layerGroup().addTo(newMap);
             newMap.on('click', function(e) {
                 handleMiniMapSplitRelClick(numId, e.latlng);
@@ -4311,12 +4283,12 @@ $(document).ready(function() {
                 subdomains: 'abcd',
                 maxZoom: 19
             });
-            L.control.layers(PerkimBasemaps.withGoogle({
+            PerkimBasemaps.addLayerControl(miniMapSplit, {
 
                 'Satelit (Esri)': miniSplitEsri,
                 'Peta (OSM)': miniSplitOsm,
                 'Terang (Carto)': miniSplitCarto
-            }), null, { collapsed: true, position: 'topright' }).addTo(miniMapSplit);
+            }, null, { collapsed: true, position: 'topright' });
             miniSplitLayerGroup = L.layerGroup().addTo(miniMapSplit);
 
             miniMapSplit.on('click', function(e) {

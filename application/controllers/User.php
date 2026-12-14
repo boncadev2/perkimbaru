@@ -101,7 +101,13 @@ class User extends CI_Controller {
 		$data['roles'] = $this->db->get('roles')->result();
         $data['pilihMenu'] = $this->db->get('menus')->result();
 
-        $isRoleAdministrator = in_array(1, $this->actorRoles(), true);
+        $actorRoles = $this->actorRoles();
+        $isRoleAdministrator = in_array(1, $actorRoles, true);
+        $data['assignableUserRoles'] = $isRoleAdministrator
+            ? $data['roles']
+            : array_filter($data['roles'], function ($role) use ($actorRoles) {
+                return in_array((int) $role->id, $actorRoles, true);
+            });
         $data['canViewRoleSettings'] = $isRoleAdministrator;
         $data['canCreateRole'] = $isRoleAdministrator && cekAkses(4, 'is_create');
         $data['canUpdateRole'] = $isRoleAdministrator && cekAkses(4, 'is_update');

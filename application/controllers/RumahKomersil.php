@@ -180,6 +180,31 @@ class RumahKomersil extends CI_Controller {
                 }
                 $data['rumah'][0]->drainase_alami = round($sumDrainAlami);
             }
+
+            $psuTanahRows = $this->db->select('panjang_meter')
+                                     ->from('psu_sarana')
+                                     ->where('komersil_id', (int)$id)
+                                     ->where('komersil_id IS NOT NULL')
+                                     ->where('jenis_sarana', 'JALAN')
+                                     ->where('kondisi_eksisting', 'Belum ada jalan / tanah')
+                                     ->where('jenis_jalan', 'Tanah')
+                                     ->get()
+                                     ->result();
+            if (!empty($psuTanahRows)) {
+                $sumTanah = 0;
+                foreach ($psuTanahRows as $pt) {
+                    $sumTanah += (float)($pt->panjang_meter ?? 0);
+                }
+                $data['rumah'][0]->tanah = round($sumTanah);
+            }
+
+            $data['psu_sarana_list'] = $this->db->select('id, jenis_sarana, nama_sarana, panjang_meter, kondisi_eksisting, jenis_jalan, jenis_saluran, tipe_saluran, kondisi, status_asset, koordinat_polyline')
+                                                ->from('psu_sarana')
+                                                ->where('komersil_id', (int)$id)
+                                                ->where('koordinat_polyline IS NOT NULL')
+                                                ->where("koordinat_polyline != ''")
+                                                ->get()
+                                                ->result();
             $this->load->view('_partials/header');
             $this->load->view('_partials/navbar',$data);
             $this->load->view('_partials/sidebar',$data);

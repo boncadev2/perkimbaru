@@ -1,0 +1,112 @@
+.rumah-form-page { min-height: calc(100vh - var(--header-height)); padding: 28px !important; color: #18212f; background: #f8fafc !important; }
+.rumah-form-page > .container-fluid { max-width: 1500px; margin: 0 auto; padding: 0; }
+
+/* Hero */
+.rumah-form-hero { display: flex; align-items: center; justify-content: space-between; gap: 18px; margin-bottom: 16px; padding: 20px 24px; border: 1px solid #e5e7eb; border-top: 4px solid #ea580c; border-radius: 12px; background: #fff; box-shadow: 0 1px 3px rgba(15, 23, 42, .05); }
+.rumah-form-title { display: flex; align-items: center; gap: 14px; }
+.rumah-form-title-icon { display: inline-flex; align-items: center; justify-content: center; width: 46px; height: 46px; border-radius: 10px; color: #c2410c; background: #fff7ed; font-size: 24px; flex: none; }
+.rumah-form-eyebrow { display: block; margin-bottom: 4px; color: #c2410c; font-size: 11px; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; }
+.rumah-form-title h1 { margin: 0; color: #111827; font-size: 20px; font-weight: 800; }
+.rumah-form-title p { margin: 4px 0 0; color: #64748b; font-size: 13px; }
+.rumah-form-meta { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 8px; }
+.rumah-form-chip { display: inline-flex; align-items: center; gap: 7px; padding: 8px 12px; border: 1px solid #e2e8f0; border-radius: 8px; color: #475569; background: #f8fafc; font-size: 12px; font-weight: 800; }
+.rumah-form-chip-ok { border-color: #bbf7d0; color: #166534; background: #f0fdf4; }
+.rumah-form-chip-bad { border-color: #fecaca; color: #991b1b; background: #fef2f2; }
+
+/* Card */
+.rumah-form-page .modern-card { overflow: hidden; border: 1px solid #e5e7eb; border-radius: 12px; background: #fff; box-shadow: 0 1px 3px rgba(15, 23, 42, .05); margin-bottom: 16px; }
+.rumah-form-page .modern-card-header { display: flex; align-items: center; gap: 10px; padding: 14px 20px; border-bottom: 1px solid #ffedd5; background: #fff7ed; color: #111827; font-size: 15px; font-weight: 800; }
+.rumah-form-page .modern-card-header .la { color: #c2410c; font-size: 20px; }
+.rumah-form-page .modern-card-header h2 { margin: 0; font: inherit; }
+.rumah-form-page .modern-card-body { padding: 20px; }
+
+/* Foto & peta — tinggi sama supaya dua card sejajar */
+.rumah-form-page #map { width: 100%; height: 350px; border-radius: 10px; }
+.rumah-form-page .carousel-inner img { height: 350px; object-fit: cover; border-radius: 10px; cursor: zoom-in; }
+.rumah-form-page .carousel-control-prev,
+.rumah-form-page .carousel-control-next { width: 40px; }
+.rumah-form-page .carousel-control-prev-icon,
+.rumah-form-page .carousel-control-next-icon { width: 34px; height: 34px; border-radius: 50%; background-color: rgba(15, 23, 42, .55); background-size: 55% 55%; }
+
+/* Form — input disabled tetap terbaca, label rapi */
+.rumah-form-page .form-group { margin-bottom: 12px !important; }
+.rumah-form-page .col-form-label { padding-top: 9px; padding-bottom: 9px; color: #475569; font-size: 12px; font-weight: 700; }
+.rumah-form-page .form-control { min-height: 38px !important; height: 38px !important; border: 1px solid #e2e8f0; border-radius: 8px; color: #334155; font-size: 13px; }
+.rumah-form-page .select2-container { max-width: 100%; }
+.rumah-form-page .select2-container .select2-selection--single {
+    height: 38px !important;
+    border-color: #e2e8f0 !important;
+    border-radius: 8px !important;
+}
+.rumah-form-page .select2-container .select2-selection__rendered { line-height: 36px !important; }
+.rumah-form-page .select2-container .select2-selection__arrow { height: 36px !important; }
+.rumah-form-page .form-control:disabled,
+.rumah-form-page .form-control[readonly] { background: #f8fafc !important; color: #334155 !important; border-color: #e2e8f0 !important; opacity: 1; }
+.rumah-form-subheading { margin: 6px 0 12px; padding-bottom: 6px; border-bottom: 1px solid #ffedd5; color: #c2410c; font-size: 12px; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; }
+.rumah-form-subheading:first-child { margin-top: 0; }
+
+.rumah-form-page .rumah-form-actions {
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    gap: 10px;
+    padding: 16px 24px;
+    border-bottom: 3px solid #f59e0b;
+    border-radius: 16px;
+    box-shadow: 0 1px 3px rgba(15, 23, 42, .05), 0 12px 32px rgba(15, 23, 42, .04);
+}
+
+.rumah-form-page .rumah-form-button { height: 40px; padding: 0 20px; border: none; border-radius: 8px; background: #c2410c; color: #fff; font-size: 14px; font-weight: 800; box-shadow: 0 1px 3px rgba(194, 65, 12, .35); }
+.rumah-form-page .rumah-form-button:hover { background: #9a3412; }
+.rumah-form-page .rumah-form-button-secondary { border: 1px solid #cbd5e1; background: #fff; color: #334155; box-shadow: none; }
+.rumah-form-page .rumah-form-button-secondary:hover { background: #f8fafc; color: #111827; }
+.rumah-form-page .rumah-form-button:focus-visible,
+.rumah-form-page .rumah-form-photo-action:focus-visible,
+.rumah-form-zoom .zoom-close:focus-visible { outline: 2px solid #c2410c; outline-offset: 2px; }
+
+.rumah-form-page .rumah-form-photo-action {
+    margin-left: auto;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    color: #9a3412;
+    font-size: 13px;
+    font-weight: 700;
+    text-decoration: underline;
+}
+.rumah-form-page .carousel-inner img[class*="clikphoto"] { cursor: pointer; }
+
+.rumah-form-photo-modal .modal-content {
+    border: 1px solid #e5e7eb;
+    border-radius: 12px;
+    box-shadow: 0 20px 50px rgba(15, 23, 42, .22);
+    overflow: hidden;
+}
+.rumah-form-photo-modal .modal-header { border-bottom: 1px solid #ffedd5; background: #fff7ed; }
+.rumah-form-photo-modal .modal-title { color: #111827; font-size: 16px; font-weight: 800; }
+.rumah-form-photo-modal .modal-title .la { color: #c2410c; }
+.rumah-form-photo-modal .modal-footer { border-top: 1px solid #e5e7eb; }
+.rumah-form-photo-modal #btnUpload { border-radius: 8px; background: #c2410c; color: #fff; font-weight: 700; }
+.rumah-form-photo-modal #btnUpload:hover { background: #9a3412; }
+.rumah-form-photo-modal input[type="file"] { width: 100%; }
+
+
+/* Pratinjau foto */
+.rumah-form-zoom.zoom-overlay { position: fixed; inset: 0; z-index: 1050; display: none; align-items: center; justify-content: center; padding: 24px; background: rgba(15, 23, 42, .88); cursor: zoom-out; }
+.rumah-form-zoom.zoom-overlay.active { display: flex; }
+.rumah-form-zoom.zoom-overlay img { max-width: 100%; max-height: 90vh; border-radius: 12px; box-shadow: 0 24px 60px rgba(0, 0, 0, .5); }
+.rumah-form-zoom .zoom-close { position: absolute; top: 16px; right: 20px; width: 40px; height: 40px; border: none; border-radius: 50%; background: rgba(255, 255, 255, .16); color: #fff; font-size: 24px; line-height: 1; cursor: pointer; }
+.rumah-form-zoom .zoom-close:hover { background: rgba(255, 255, 255, .3); }
+
+/* Tata letak ponsel */
+@media(max-width:768px){
+    .rumah-form-page { padding: 16px 10px !important; }
+    .rumah-form-hero { align-items: flex-start; flex-direction: column; }
+    .rumah-form-meta { justify-content: flex-start; }
+    .rumah-form-media { margin-inline: -8px; }
+    .rumah-form-media > .col-md-6 { padding-inline: 8px; }
+    .rumah-form-page #map { height: 280px !important; }
+    .rumah-form-page .carousel-inner img { height: 260px !important; }
+    .rumah-form-page .rumah-form-actions { align-items: stretch; flex-direction: column; padding-inline: 16px; }
+    .rumah-form-page .rumah-form-button { width: 100%; }
+}

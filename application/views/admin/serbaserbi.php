@@ -1,178 +1,56 @@
-
 <link rel="stylesheet" href="https://code.jquery.com/ui/1.9.1/themes/base/jquery-ui.css" />
 <script src="https://code.jquery.com/ui/1.9.1/jquery-ui.js"></script>
 <style>
 
-
-
-.serba-card{
-    background:#fff;
-    border-radius:24px;
-    overflow:hidden;
-    margin-bottom:30px;
-    box-shadow:0 10px 35px rgba(0,0,0,.08);
-    transition:.3s;
-}
-
-.serba-card:hover{
-    transform:translateY(-4px);
-    box-shadow:0 20px 45px rgba(0,0,0,.12);
-}
-
-.carousel-inner{
-    border-radius:24px 0 0 24px;
-}
-
-.serba-img{
-    width:100%;
-    height:500px;
-    object-fit:cover;
-}
-
-.content-wrapper{
-    padding:30px;
-}
-
-.judul-serba{
-    font-size:20px;
-    font-weight:600;
-    color:#1e293b;
-    margin-bottom:10px;
-}
-
-.tahun-badge{
-    display:inline-block;
-    background:#e0f2fe;
-    color:#0284c7;
-    padding:6px 15px;
-    border-radius:30px;
-    font-weight:600;
-    margin-bottom:20px;
-}
-
-.btn-edit-modern{
-    background:#ffc107;
-    border:none;
-    color:#212529;
-    border-radius:12px;
-    padding:10px 18px;
-    font-weight:600;
-    transition:.3s;
-}
-
-.btn-edit-modern:hover{
-    transform:translateY(-2px);
-}
-
-.deskripsi-box{
-    color:#475569;
-    line-height:1.9;
-    font-size:15px;
-}
-
-.readmore-text{
-    display:-webkit-box;
-    -webkit-box-orient:vertical;
-    -webkit-line-clamp:12;
-    overflow:hidden;
-}
-
-.readmore-text.expanded{
-    display:block;
-}
-
-.readmore-btn{
-    margin-top:20px;
-    background:#4BACC6;
-    color:white;
-    border:none;
-    border-radius:12px;
-    padding:10px 20px;
-    font-weight:600;
-}
-
-.pagination{
-    justify-content:center;
-    margin-top:40px;
-}
-
-.pagination a,
-.pagination strong{
-    min-width:42px;
-    height:42px;
-    display:inline-flex;
-    align-items:center;
-    justify-content:center;
-    border:none;
-    border-radius:12px;
-    background:white;
-    margin:0 5px;
-    box-shadow:0 3px 10px rgba(0,0,0,.08);
-}
-
-.pagination strong{
-    background:#4BACC6;
-    color:white;
-}
-
-.pagination a:hover{
-    background:#4BACC6;
-    color:white;
-    text-decoration:none;
-}
-
-@media(max-width:768px){
-
-    .carousel-inner{
-        border-radius:24px 24px 0 0;
-    }
-
-    .serba-img{
-        height:250px;
-    }
-
-    .content-wrapper{
-        padding:20px;
-    }
-
-    .judul-serba{
-        font-size:18px;
-    }
-}
+/* Serba Serbi — bahasa desain disamakan dengan Daftar/Rekap/Master:
+   hero putih garis atas oranye, kartu putih radius 12px, aksen oranye,
+   paging 28px oranye (sama seperti halaman sebelumnya). */
 
 .serba-page { min-height: calc(100vh - var(--header-height)); padding: 28px !important; color: #18212f; background: #f8fafc !important; }
 .serba-page > .container-fluid { max-width: 1400px; margin: 0 auto; padding: 0; }
-.serba-page .page-header { margin-bottom: 0 !important; padding: 0; background: transparent; }
-.serba-page-header { display: flex; align-items: center; justify-content: space-between; gap: 18px; margin-bottom: 18px; padding: 22px 24px; border: 1px solid #e7edf3; border-radius: 8px; background: #fff; box-shadow: 0 12px 30px rgba(15, 23, 42, .06); }
+
+/* Hero — putih, garis atas oranye 4px, radius 12px, ikon + eyebrow */
+.serba-page-header { display: flex; align-items: center; gap: 16px; margin-bottom: 18px; padding: 22px 24px; border: 1px solid #e7edf3; border-top: 4px solid #c2410c; border-radius: 12px; background: #fff; box-shadow: 0 12px 30px rgba(15, 23, 42, .06); }
+.serba-hero-icon { display: inline-flex; align-items: center; justify-content: center; width: 44px; height: 44px; flex: 0 0 44px; border-radius: 10px; color: #c2410c; background: #fff7ed; font-size: 22px; }
+.serba-hero-text { min-width: 0; flex: 1; }
+.serba-eyebrow { display: block; margin-bottom: 4px; color: #c2410c; font-size: 11px; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; }
 .serba-page-header h1 { margin: 0; color: #111827; font-size: 22px; font-weight: 800; }
 .serba-page-header p { margin: 4px 0 0; color: #64748b; font-size: 13px; }
-.serba-page-header .btn-add-serba { padding: 10px 14px; border: 0; border-radius: 8px; color: #fff; background: #12816f; box-shadow: none; font-weight: 800; }
-.serba-page-header .btn-add-serba:hover { background: #0f6b5e; transform: translateY(-1px); }
-.serba-page .serba-card { margin: 0 0 18px; border: 1px solid #e7edf3; border-radius: 8px; background: #fff; box-shadow: 0 12px 30px rgba(15, 23, 42, .06); }
-.serba-page .serba-card:hover { transform: none; box-shadow: 0 16px 34px rgba(15, 23, 42, .09); }
-.serba-page .serba-image-card { height: auto !important; margin: 0; border: 0; border-radius: 8px 0 0 8px; box-shadow: none; }
-.serba-page .serba-image-card .card-body { padding: 0; }
-.serba-page .serba-img, .serba-page .carousel-inner img { display: block; width: 100%; height: 330px; border-radius: 8px 0 0 8px; object-fit: cover; }
-.serba-page .serba-content-wrapper { display: flex; min-height: 330px; flex-direction: column; justify-content: center; padding: 28px; }
-.serba-page .judul-serba { display: flex; align-items: center; gap: 8px; margin-bottom: 10px; color: #111827; font-size: 20px; font-weight: 800; }
-.serba-page .btnEdit { border: 1px solid #cbd5e1; border-radius: 6px; color: #1769aa; background: #eef5ff; }
-.serba-page .tahun-badge { margin-bottom: 18px; padding: 6px 11px; border-radius: 999px; color: #1769aa; background: #eef5ff; font-size: 12px; font-weight: 800; }
-.serba-page .deskripsi-box { color: #475569; line-height: 1.75; font-size: 14px; }
-.serba-page .readmore-btn { padding: 9px 13px; border: 0; border-radius: 6px; color: #fff; background: #1769aa; font-weight: 800; }
-.serba-page .readmore-btn:hover { background: #125487; }
-.serba-page .pagination { justify-content: flex-start; margin: 8px 0 24px; }
-.serba-page .serba-pagination-wrap { display: flex; min-height: 46px; justify-content: flex-start; width: 100%; float: none !important; margin: 56px 0 0; position: relative; z-index: 2; }
-.serba-page .serba-pagination-wrap .pagination { display: flex !important; }
-.serba-page .serba-pagination-row { display: flex; justify-content: flex-start; width: 100%; margin: -4px 0 24px; }
-.serba-page .serba-pagination-row .pagination { display: flex !important; }
-.serba-page .pagination a, .serba-page .pagination strong { min-width: 38px; height: 38px; margin: 0 3px; border: 1px solid #e2e8f0; border-radius: 8px; box-shadow: none; }
-.serba-page .pagination strong { border-color: #1769aa; background: #1769aa; }
+.serba-page-header .btn-add-serba { padding: 10px 16px; border: 0; border-radius: 8px; color: #fff; background: #c2410c; box-shadow: none; font-size: 13px; font-weight: 800; white-space: nowrap; }
+.serba-page-header .btn-add-serba:hover { background: #9a3412; transform: translateY(-1px); }
+
+/* Kartu kegiatan — putih, radius 12px, garis tipis, bayangan halus, tanpa angkat saat hover */
+.serba-card { margin: 0 0 18px; border: 1px solid #e7edf3; border-radius: 12px; background: #fff; box-shadow: 0 12px 30px rgba(15, 23, 42, .06); overflow: hidden; }
+.serba-card:hover { box-shadow: 0 16px 34px rgba(15, 23, 42, .09); }
+.serba-image-card { height: auto !important; margin: 0; border: 0; border-radius: 12px 0 0 12px; box-shadow: none; }
+.serba-image-card .card-body { padding: 0; }
+.carousel-inner { border-radius: 12px 0 0 12px; }
+.serba-img, .carousel-inner img { display: block; width: 100%; height: 330px; border-radius: 12px 0 0 12px; object-fit: cover; }
+.serba-content-wrapper { display: flex; min-height: 330px; flex-direction: column; justify-content: center; padding: 28px; }
+.judul-serba { display: flex; align-items: center; gap: 8px; margin-bottom: 10px; color: #111827; font-size: 20px; font-weight: 800; }
+.btnEdit { border: 1px solid #fed7aa; border-radius: 6px; color: #c2410c; background: #fff7ed; }
+.btnEdit:hover { background: #ffedd5; }
+.tahun-badge { display: inline-block; align-self: flex-start; margin-bottom: 18px; padding: 6px 11px; border-radius: 999px; color: #9a3412; background: #ffedd5; font-size: 12px; font-weight: 800; }
+.deskripsi-box { color: #475569; line-height: 1.75; font-size: 14px; }
+.readmore-text { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 12; overflow: hidden; }
+.readmore-text.expanded { display: block; }
+.readmore-btn { margin-top: 20px; padding: 9px 14px; border: 0; border-radius: 6px; color: #fff; background: #c2410c; font-size: 13px; font-weight: 800; }
+.readmore-btn:hover { background: #9a3412; }
+
+/* Paging — disamakan dengan Daftar/Rekap/Master: 28px, oranye */
+.serba-pagination-row { display: flex; justify-content: flex-start; width: 100%; margin: 8px 0 24px; }
+.pagination { display: flex; justify-content: flex-start; margin: 0; }
+.pagination a, .pagination strong { min-width: 28px; height: 28px; display: inline-flex; align-items: center; justify-content: center; margin: 0 3px; border: 1px solid #e2e8f0; border-radius: 6px; background: #fff; box-shadow: none; font-size: 13px; font-weight: 700; }
+.pagination strong { border-color: #c2410c; background: #c2410c; color: #fff; }
+.pagination a { color: #334155; }
+.pagination a:hover { border-color: #c2410c; background: #c2410c; color: #fff; text-decoration: none; }
+
 @media (max-width: 768px) {
     .serba-page { padding: 16px 10px !important; }
-    .serba-page-header { align-items: flex-start; flex-direction: column; padding: 20px; }
-    .serba-page .serba-image-card, .serba-page .serba-img, .serba-page .carousel-inner img { height: 250px; border-radius: 8px 8px 0 0; }
-    .serba-page .serba-content-wrapper { min-height: 0; padding: 20px; }
-    .serba-page .serba-pagination-wrap { margin-top: 12px; }
+    .serba-page-header { align-items: flex-start; flex-direction: column; gap: 12px; padding: 20px; }
+    .serba-image-card, .serba-img, .carousel-inner img, .carousel-inner { height: 250px; border-radius: 12px 12px 0 0; }
+    .serba-content-wrapper { min-height: 0; padding: 20px; }
+    .serba-pagination-row { margin-top: 12px; }
 }
 
 </style>
@@ -180,8 +58,10 @@
 <div class="main-panel">
 		<div class="content serba-page">
 			<div class="container-fluid">
-				 <div class="page-header serba-page-header p-4">
-                     <div>
+				 <div class="page-header serba-page-header">
+                     <div class="serba-hero-icon"><i class="la la-newspaper-o"></i></div>
+                     <div class="serba-hero-text">
+                        <span class="serba-eyebrow">Serba Serbi &middot; Kabupaten Kampar</span>
                         <h1>Serba Serbi</h1>
                         <p>Informasi kegiatan dan publikasi perumahan Kabupaten Kampar.</p>
                      </div>
@@ -190,6 +70,7 @@
 
                      </div>
                  </div>
+
 
                     <?php 
                     $count = 0;
@@ -291,10 +172,12 @@
                                     </div>
                                 </div>
                             </div>
+                        </div>
                            
 
 	                     <?php endforeach ?>
-                         <div class="serba-pagination-row p-4"> <?= $this->pagination->create_links(); ?></div>
+
+                         <div class="serba-pagination-row"> <?= $this->pagination->create_links(); ?></div>
                      
 					</div>
 

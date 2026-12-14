@@ -598,11 +598,11 @@ class PsuModel extends CI_Model {
                  ->join('psu_desa d', 's.desa_id = d.id_desa', 'left')
                  ->where('s.id !=', (int)$saranaId);
 
-        // Utamakan sarana dalam desa yang sama, atau kecamatan yang sama
-        if ($idKec > 0) {
-            $this->db->where('d.id_kec', $idKec);
-        } elseif ($desaId > 0) {
+        // Hanya tampilkan sarana dalam desa yang sama
+        if ($desaId > 0) {
             $this->db->where('s.desa_id', $desaId);
+        } elseif ($idKec > 0) {
+            $this->db->where('d.id_kec', $idKec);
         }
 
         $this->db->order_by('d.nama_desa', 'ASC');
@@ -1513,5 +1513,21 @@ class PsuModel extends CI_Model {
             'tahun_list'         => $tahunList,
             'sumber_dana_list'   => $danaList
         ];
+    }
+
+    /**
+     * Mengambil daftar sarana (Jalan & Drainase) untuk pilihan multi-sarana pada form Tambah Paket.
+     */
+    public function getSaranaListForPaket() {
+        return $this->db
+            ->select('s.id, s.jenis_sarana, s.nama_sarana, s.panjang_meter, s.jumlah_dana, s.sumber_dana, d.nama_desa, k.nama_kecamatan')
+            ->from('psu_sarana s')
+            ->join('desa d', 's.desa_id = d.id_desa', 'left')
+            ->join('kecamatan k', 'd.id_kec = k.id_kec', 'left')
+            ->order_by('k.nama_kecamatan', 'ASC')
+            ->order_by('d.nama_desa', 'ASC')
+            ->order_by('s.nama_sarana', 'ASC')
+            ->get()
+            ->result();
     }
 }

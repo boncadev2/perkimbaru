@@ -1,54 +1,44 @@
-<?php $this->load->view('_partials/map_assets'); ?>
-
-
-<?php 
-if($this->session->userdata('isLogin') != TRUE ) {  
-   redirect('web');
+<?php
+if (!$this->session->userdata('isLogin')) {
+    redirect('web');
 }
+
+$this->load->view('_partials/map_assets');
 ?>
 
+<link rel="stylesheet" href="<?= base_url('assets/css/rumah-umum-form.css') ?>">
 
 <div class="main-panel">
-		<div class="content">
-			<div class="container-fluid">
-				 <div class="page-header mb-4">
-                        
-                            <h5 class="page-title mb-4"> Rumah Tradisional</h5>
-
-				<div class="row">
-                <div class="col-12 mt-4">
-             
-                <div class="row">
-
-                <div class="col-lg-12">
-
-                    <div class="main-card">
-                        <div class="card-header-modern">
-                            📍 Peta Lokasi
-                        </div>
-
-                        <div class="card-body p-2">
-                            <div id="map"
-                                style="height:350px;border-radius:10px;">
-                            </div>
-                        </div>
+    <div class="content rumah-form-page">
+        <div class="container-fluid">
+            <section class="rumah-form-hero">
+                <div class="rumah-form-title">
+                    <span class="rumah-form-title-icon"><i class="la la-home" aria-hidden="true"></i></span>
+                    <div>
+                        <span class="rumah-form-eyebrow">Rumah Tradisional &middot; Kabupaten Kampar</span>
+                        <h1>Tambah Rumah Tradisional</h1>
+                        <p>Lengkapi identitas, jenis rumah, dan penilaian kelayakan.</p>
                     </div>
+                </div>
+                <div class="rumah-form-meta">
+                    <span class="rumah-form-chip"><i class="la la-image" aria-hidden="true"></i> 4 foto wajib</span>
+                    <span class="rumah-form-chip"><i class="la la-map-marker" aria-hidden="true"></i> Klik peta untuk menentukan lokasi</span>
+                </div>
+            </section>
 
-						<div class="main-card">
-                        <div class="card-header-modern mt-2">
-									<div class="card-head-row card-title">
-                                         <i class="fa fa-home text-primary"></i>  Data Rumah
+            <form id="idDataRumah" enctype="multipart/form-data">
+                <?php $this->load->view('admin/_rumahTradisionalMedia', ['traditionalHouse' => null]); ?>
 
-									</div>
-								</div>
-								<div class="card-body">
-
-                                
-                                <form id="idDataRumah">
-                                <div class="row register-form">
+                <section class="modern-card">
+                    <header class="modern-card-header">
+                        <i class="la la-home" aria-hidden="true"></i> <h2>Data Rumah</h2>
+                    </header>
+                    <div class="modern-card-body">
+                        <div class="row register-form mx-2">
                                 <div class="col-md-6">
-                                  
 
+
+                                        <h3 class="rumah-form-subheading">Identitas &amp; Alamat</h3>
                                         <div class="form-group row">
                                             <label for="idNamaPemilik" class="col-sm-4 col-form-label">Nama Pemilik</label>
                                             <div class="col-sm-8">
@@ -70,24 +60,23 @@ if($this->session->userdata('isLogin') != TRUE ) {
                                         <div class="form-group row">
                                             <label for="idKec" class="col-sm-4 col-form-label">Kecamatan</label>
                                             <div class="col-sm-8">
-                                            <select data-width="92%" class="akses form-control form-control-sm" id="idKec" name="idKec" >
-                                              
+                                            <select data-width="100%" class="akses form-control form-control-sm" id="idKec" name="idKec" >
+
                                             </select>
-                                        
+
                                             </div>
                                         </div>
                                         <div class="form-group row">
                                             <label for="idDesa" class="col-sm-4 col-form-label">Desa</label>
                                             <div class="col-sm-8">
-                                            <select data-width="92%" class="akses form-control form-control-sm " id="idDesa" name="idDesa"  >
-                                                <!-- <option value="<?=$rumah[0]->id_desa ?>" selected><?=$rumah[0]->nama_desa ?></option>  -->
+                                            <select data-width="100%" class="akses form-control form-control-sm " id="idDesa" name="idDesa"  >
                                             </select>
-                                        
+
                                             </div>
                                         </div>
 
                                         <div class="form-group row">
-                                            <label for="idDeliniasi" class="col-sm-4 col-form-label">RT / RW</label>
+                                            <label for="idRt" class="col-sm-4 col-form-label">RT / RW</label>
                                             <div class="col-sm-4">
                                                 <input type="number"    class="form-control" id="idRt"  name="idRt" >
                                             </div>
@@ -96,6 +85,7 @@ if($this->session->userdata('isLogin') != TRUE ) {
                                             </div>
                                         </div>
 
+                                        <h3 class="rumah-form-subheading">Bangunan &amp; Cagar Budaya</h3>
                                         <div class="form-group row">
                                             <label for="idCagar" class="col-sm-4 col-form-label">No Cagar Budaya</label>
                                             <div class="col-sm-8">
@@ -113,9 +103,9 @@ if($this->session->userdata('isLogin') != TRUE ) {
                                             <label for="idJenisRumah" class="col-sm-4 col-form-label">Jenis Rumah</label>
                                             <div class="col-sm-8">
                                             <select data-width="92%" class="akses form-control form-control-sm" id="idJenisRumah" name="idJenisRumah" >
-                                                <option value="" disabled selected >- Pilih Jenis Rumah -</option> 
-                                                <?php if (cekAkses(11, 'is_create')): ?><option value="Lontiok">Lontiok</option><?php endif; ?> 
-                                                <?php if (cekAkses([12, 16], 'is_create')): ?><option value="Pabung 5">Pabung 5</option><?php endif; ?> 
+                                                <option value="" disabled selected >- Pilih Jenis Rumah -</option>
+                                                <?php if (cekAkses(11, 'is_create')): ?><option value="Lontiok">Lontiok</option><?php endif; ?>
+                                                <?php if (cekAkses([12, 16], 'is_create')): ?><option value="Pabung 5">Pabung 5</option><?php endif; ?>
                                             </select>
                                             </div>
                                         </div>
@@ -123,9 +113,9 @@ if($this->session->userdata('isLogin') != TRUE ) {
                                             <label for="idKontruksi" class="col-sm-4 col-form-label">Jenis Kontruksi</label>
                                             <div class="col-sm-8">
                                             <select data-width="92%" class="akses form-control form-control-sm" id="idKontruksi" name="idKontruksi"  >
-                                            <option value="" disabled selected >- Pilih Jenis Kontruksi -</option> 
-                                            <option value="Papan">Papan</option> 
-                                            <option value="Campuran">Campuran</option> 
+                                            <option value="" disabled selected >- Pilih Jenis Kontruksi -</option>
+                                            <option value="Papan">Papan</option>
+                                            <option value="Campuran">Campuran</option>
                                             </select>
                                             </div>
                                         </div>
@@ -133,10 +123,10 @@ if($this->session->userdata('isLogin') != TRUE ) {
                                             <label for="idKeaslian" class="col-sm-4 col-form-label">Keaslian</label>
                                             <div class="col-sm-8">
                                             <select data-width="92%" class="akses form-control form-control-sm" id="idKeaslian" name="idKeaslian"  >
-                                                <option value="" disabled selected >- Pilih Keaslian -</option> 
-                                                <option value="Asli">Asli</option> 
-                                                <option value="Renovasi">Renovasi</option> 
-                                                <option value="Revitalisasi">Revitalisasi</option> 
+                                                <option value="" disabled selected >- Pilih Keaslian -</option>
+                                                <option value="Asli">Asli</option>
+                                                <option value="Renovasi">Renovasi</option>
+                                                <option value="Revitalisasi">Revitalisasi</option>
                                             </select>
                                             </div>
                                         </div>
@@ -150,10 +140,10 @@ if($this->session->userdata('isLogin') != TRUE ) {
                                             <label for="idKondisi" class="col-sm-4 col-form-label">Kondisi Rumah</label>
                                             <div class="col-sm-8">
                                             <select data-width="92%" class="akses form-control form-control-sm" id="idKondisi" name="idKondisi"  >
-                                            <option value="" disabled selected >- Pilih Kondisi Rumah -</option> 
-                                                <option value="Baik">Baik</option> 
-                                                <option value="Rusak Ringan">Rusak Ringan</option> 
-                                                <option value="Rusak">Rusak</option> 
+                                            <option value="" disabled selected >- Pilih Kondisi Rumah -</option>
+                                                <option value="Baik">Baik</option>
+                                                <option value="Rusak Ringan">Rusak Ringan</option>
+                                                <option value="Rusak">Rusak</option>
                                             </select>
                                             </div>
                                         </div>
@@ -161,11 +151,11 @@ if($this->session->userdata('isLogin') != TRUE ) {
                                             <label for="idLahan" class="col-sm-4 col-form-label">Letak Lahan</label>
                                             <div class="col-sm-8">
                                             <select data-width="92%" class="akses form-control form-control-sm" id="idLahan" name="idLahan"  >
-                                            <option value="" disabled selected >- Pilih Letak Lahan -</option> 
-                                                <option value="Perumahan">Perumahan</option> 
-                                                <option value="Permukiman">Permukiman</option> 
-                                                <option value="Kawasan Kumuh">Kawasan Kumuh</option> 
-                                                <option value="Rawan Bencana">Rawan Bencana</option> 
+                                            <option value="" disabled selected >- Pilih Letak Lahan -</option>
+                                                <option value="Perumahan">Perumahan</option>
+                                                <option value="Permukiman">Permukiman</option>
+                                                <option value="Kawasan Kumuh">Kawasan Kumuh</option>
+                                                <option value="Rawan Bencana">Rawan Bencana</option>
                                             </select>
                                             </div>
                                         </div>
@@ -173,15 +163,16 @@ if($this->session->userdata('isLogin') != TRUE ) {
                                             <label for="idKepemilikan" class="col-sm-4 col-form-label">Kepemilikan </label>
                                             <div class="col-sm-8">
                                             <select data-width="92%" class="akses form-control form-control-sm" id="idKepemilikan" name="idKepemilikan"  >
-                                            <option value="" disabled selected >- Pilih Kepemilikan -</option> 
-                                                <option value="Sendiri">Sendiri</option> 
-                                                <option value="Sewa">Sewa</option> 
-                                                <option value="Lain-lain">Lain-lain</option> 
+                                            <option value="" disabled selected >- Pilih Kepemilikan -</option>
+                                                <option value="Sendiri">Sendiri</option>
+                                                <option value="Sewa">Sewa</option>
+                                                <option value="Lain-lain">Lain-lain</option>
                                             </select>
                                             </div>
                                         </div>
+                                        <h3 class="rumah-form-subheading">Penghuni</h3>
                                         <div class="form-group row">
-                                            <label for="idDeliniasi" class="col-sm-4 col-form-label">Jml KK / Jiwa</label>
+                                            <label for="idJumlahKK" class="col-sm-4 col-form-label">Jml KK / Jiwa</label>
                                             <div class="col-sm-4">
                                                 <input type="number"  class="form-control" id="idJumlahKK"  name="idJumlahKK" >
                                             </div>
@@ -190,29 +181,30 @@ if($this->session->userdata('isLogin') != TRUE ) {
                                             </div>
                                         </div>
                                         <div class="form-group row">
-                                            <label for="idAirMinum" class="col-sm-4 col-form-label">DTKS</label>
+                                            <label for="dtks" class="col-sm-4 col-form-label">DTKS</label>
                                             <div class="col-sm-8">
                                             <select data-width="92%" class=" form-control form-control-sm" id="dtks" name="dtks" >
-                                                <option value="" disabled selected>- Pilih DTKS -</option> 
-                                                <option value="BPNT">BPNT</option> 
-                                                <option value="BST">BST</option> 
-                                                <option value="PKH">PKH</option> 
-                                                <option value="PBI-JK/KIS">PBI-JK/KIS</option> 
-                                                <option value="BLT">BLT</option> 
-                                                <option value="YATIM-PIATU">YATIM-PIATU</option> 
-                                                <option value="RST">RST</option> 
-                                                <option value="SEMBAKO">SEMBAKO</option> 
-                                                <option value="PERMAKANAN">PERMAKANAN</option> 
-                                                <option value="TIDAK ADA">TIDAK ADA</option> 
-                                             
+                                                <option value="" disabled selected>- Pilih DTKS -</option>
+                                                <option value="BPNT">BPNT</option>
+                                                <option value="BST">BST</option>
+                                                <option value="PKH">PKH</option>
+                                                <option value="PBI-JK/KIS">PBI-JK/KIS</option>
+                                                <option value="BLT">BLT</option>
+                                                <option value="YATIM-PIATU">YATIM-PIATU</option>
+                                                <option value="RST">RST</option>
+                                                <option value="SEMBAKO">SEMBAKO</option>
+                                                <option value="PERMAKANAN">PERMAKANAN</option>
+                                                <option value="TIDAK ADA">TIDAK ADA</option>
+
                                             </select>
                                         </div>
                                         </div>
-                                        
-                                </div>  
-                                                                            
+
+                                </div>
+
                                 <div class="col-md-6">
 
+                                        <h3 class="rumah-form-subheading">Koordinat</h3>
                                         <div class="form-group row">
                                             <label for="lat" class="col-sm-3 col-form-label">Lat</label>
                                             <div class="col-sm-9">
@@ -225,19 +217,20 @@ if($this->session->userdata('isLogin') != TRUE ) {
                                             <input type="text" class="form-control"  id="lng"  name="lng" readonly>
                                             </div>
                                         </div>
+                                        <h3 class="rumah-form-subheading">Material &amp; Penilaian</h3>
                                         <div class="form-group row">
                                             <label for="idAtap" class="col-sm-3 col-form-label">Atap </label>
                                             <div class="col-sm-9">
                                             <select data-width="92%" class=" form-control form-control-sm" id="idAtap" name="idAtap" >
-                                                <option value="" disabled selected>- Pilih Atap -</option>                             
-                                                <option value="Beton" >Beton</option> 
-                                                <option value="Genteng" >Genteng</option> 
-                                                <option value="Seng">Seng</option> 
-                                                <option value="Sirap">Sirap</option> 
-                                                <option value="Asbes">Asbes</option> 
-                                                <option value="Bambu">Bambu</option> 
-                                                <option value="Ijuk">Ijuk</option> 
-                                                <option value="Rumbia">Rumbia</option> 
+                                                <option value="" disabled selected>- Pilih Atap -</option>
+                                                <option value="Beton" >Beton</option>
+                                                <option value="Genteng" >Genteng</option>
+                                                <option value="Seng">Seng</option>
+                                                <option value="Sirap">Sirap</option>
+                                                <option value="Asbes">Asbes</option>
+                                                <option value="Bambu">Bambu</option>
+                                                <option value="Ijuk">Ijuk</option>
+                                                <option value="Rumbia">Rumbia</option>
                                             </select>
                                             </div>
                                         </div>
@@ -248,14 +241,14 @@ if($this->session->userdata('isLogin') != TRUE ) {
                                             <label for="idLantai" class="col-sm-3 col-form-label">Lantai</label>
                                             <div class="col-sm-9">
                                             <select data-width="92%" class="akses form-control form-control-sm" id="idLantai" name="idLantai"  >
-                                            <option value="" disabled selected>- Pilih Lantai -</option>   
-                                                <option value="Granit" >Granit</option> 
-                                                <option value="Keramik">Keramik</option> 
-                                                <option value="Ubin">Ubin</option> 
-                                                <option value="Beton">Beton</option> 
-                                                <option value="Kayu">Kayu</option> 
-                                                <option value="Bambu">Bambu</option> 
-                                                <option value="Tanah">Tanah</option> 
+                                            <option value="" disabled selected>- Pilih Lantai -</option>
+                                                <option value="Granit" >Granit</option>
+                                                <option value="Keramik">Keramik</option>
+                                                <option value="Ubin">Ubin</option>
+                                                <option value="Beton">Beton</option>
+                                                <option value="Kayu">Kayu</option>
+                                                <option value="Bambu">Bambu</option>
+                                                <option value="Tanah">Tanah</option>
                                             </select>
                                             </div>
                                         </div>
@@ -266,13 +259,13 @@ if($this->session->userdata('isLogin') != TRUE ) {
                                             <label for="idDinding" class="col-sm-3 col-form-label">Dinding</label>
                                             <div class="col-sm-9">
                                             <select data-width="92%" class="akses form-control form-control-sm" id="idDinding" name="idDinding" >
-                                            <option value="" disabled selected>- Pilih Dinding -</option>   
-                                                <option value="Tembok Bata">Tembok Bata</option> 
-                                                <option value="Cor">Cor</option> 
-                                                <option value="Sasak">Sasak</option> 
-                                                <option value="Papan">Papan</option> 
-                                                <option value="Anyaman Bambu">Anyaman Bambu</option> 
-                                                <option value="riplek/Sejenisnya">riplek/Sejenisnya</option> 
+                                            <option value="" disabled selected>- Pilih Dinding -</option>
+                                                <option value="Tembok Bata">Tembok Bata</option>
+                                                <option value="Cor">Cor</option>
+                                                <option value="Sasak">Sasak</option>
+                                                <option value="Papan">Papan</option>
+                                                <option value="Anyaman Bambu">Anyaman Bambu</option>
+                                                <option value="riplek/Sejenisnya">riplek/Sejenisnya</option>
                                             </select>
                                             </div>
                                         </div>
@@ -285,10 +278,10 @@ if($this->session->userdata('isLogin') != TRUE ) {
                                             <label for="idPondasi" class="col-sm-3 col-form-label">Pondasi</label>
                                             <div class="col-sm-9">
                                             <select data-width="92%" class=" form-control form-control-sm" id="idPondasi" name="idPondasi" >
-                                                <option value="" selected>-pilih pondasi-</option> 
-                                                <option value="Baik"> Baik</option> 
-                                                <option value="Patah">Patah</option> 
-                                                <option value="Amblas">Amblas</option> 
+                                                <option value="" selected>-pilih pondasi-</option>
+                                                <option value="Baik"> Baik</option>
+                                                <option value="Patah">Patah</option>
+                                                <option value="Amblas">Amblas</option>
                                             </select>
                                             </div>
                                         </div>
@@ -296,10 +289,10 @@ if($this->session->userdata('isLogin') != TRUE ) {
                                             <label for="idTiang" class="col-sm-3 col-form-label">Tiang</label>
                                             <div class="col-sm-9">
                                             <select data-width="92%" class=" form-control form-control-sm" id="idTiang" name="idTiang" >
-                                            <option value="" selected>-pilih tiang-</option> 
-                                                <option value="Baik"> Baik</option> 
-                                                <option value="Patah">Patah</option> 
-                                                <option value="Keropos">Keropos</option> 
+                                            <option value="" selected>-pilih tiang-</option>
+                                                <option value="Baik"> Baik</option>
+                                                <option value="Patah">Patah</option>
+                                                <option value="Keropos">Keropos</option>
                                             </select>
                                             </div>
                                         </div>
@@ -307,10 +300,10 @@ if($this->session->userdata('isLogin') != TRUE ) {
                                             <label for="idBalok" class="col-sm-3 col-form-label">Balok</label>
                                             <div class="col-sm-9">
                                             <select data-width="92%" class=" form-control form-control-sm" id="idBalok" name="idBalok" >
-                                                <option value="" selected>-pilih balok-</option> 
-                                                <option value="Baik"> Baik</option> 
-                                                <option value="Patah">Patah</option> 
-                                                <option value="Keropos">Keropos</option> 
+                                                <option value="" selected>-pilih balok-</option>
+                                                <option value="Baik"> Baik</option>
+                                                <option value="Patah">Patah</option>
+                                                <option value="Keropos">Keropos</option>
                                             </select>
                                             </div>
                                         </div>
@@ -319,9 +312,9 @@ if($this->session->userdata('isLogin') != TRUE ) {
                                             <label for="idHitungLuas" class="col-sm-3 col-form-label">Luas Bangunan</label>
                                             <div class="col-sm-9">
                                             <select data-width="92%" class=" form-control form-control-sm" id="idHitungLuas" name="idHitungLuas" >
-                                            <option value="" disabled selected>- Pilih Luas Bangunan -</option>   
-                                                <option value="0">> 7.2 M2/Orang</option> 
-                                                <option value="1">< 7.2 M2/Orang</option> 
+                                            <option value="" disabled selected>- Pilih Luas Bangunan -</option>
+                                                <option value="0">&gt; 7.2 M2/Orang</option>
+                                                <option value="1">&lt; 7.2 M2/Orang</option>
                                             </select>
                                             </div>
                                         </div>
@@ -329,9 +322,9 @@ if($this->session->userdata('isLogin') != TRUE ) {
                                             <label for="idHitungSinitasi" class="col-sm-3 col-form-label">Sanitasi</label>
                                             <div class="col-sm-9">
                                             <select data-width="92%" class=" form-control form-control-sm" id="idHitungSinitasi" name="idHitungSinitasi" >
-                                            <option value="" disabled selected>- Pilih Sinitasi -</option>   
-                                                <option value="0">Memiliki Septik Tank</option> 
-                                                <option value="1">Tidak Memiliki Septik Tank</option> 
+                                            <option value="" disabled selected>- Pilih Sinitasi -</option>
+                                                <option value="0">Memiliki Septik Tank</option>
+                                                <option value="1">Tidak Memiliki Septik Tank</option>
                                             </select>
                                             </div>
                                         </div>
@@ -339,78 +332,67 @@ if($this->session->userdata('isLogin') != TRUE ) {
                                             <label for="idAirMinum" class="col-sm-3 col-form-label">Air Minum</label>
                                             <div class="col-sm-9">
                                             <select data-width="92%" class=" form-control form-control-sm" id="idAirMinum" name="idAirMinum" >
-                                            <option value="" disabled selected>- Pilih Air Minum -</option>   
-                                                <option value="0">Memiliki Sumber Air Layak Minum</option> 
-                                                <option value="1">Tidak Memiliki Sumber Air Layak Minum</option> 
+                                            <option value="" disabled selected>- Pilih Air Minum -</option>
+                                                <option value="0">Memiliki Sumber Air Layak Minum</option>
+                                                <option value="1">Tidak Memiliki Sumber Air Layak Minum</option>
                                             </select>
                                         </div>
-                                        
+
 
                                         <!-- // -->
                                         </div>
                                         <div class="form-group row">
-                                            <label for="lat" class="col-sm-3 col-form-label">Catatan</label>
+                                            <label for="catatan" class="col-sm-3 col-form-label">Catatan</label>
                                             <div class="col-sm-9">
                                             <input type="text" class="form-control" id="catatan"  name="catatan" >
                                             </div>
                                         </div>
-                                        <div class="form-group row">
-                                            <label for="lng" class="col-sm-3 col-form-label">Gambar 1</label>
-                                            <div class="col-sm-9">
-                                                <div class="mb-3">
-                                                    <input type="file"  name="foto1" id="foto1" class="form-control form-control-sm " accept="image/*"/>
-                                                </div>
-                                            </div>
-                                        </div>
-                                        <div class="form-group row">
-                                            <label for="lng" class="col-sm-3 col-form-label">Gambar 2</label>
-                                            <div class="col-sm-9">
-                                                <div class="mb-3">
-                                                <input type="file"  name="foto2" id="foto2" class="form-control form-control-sm  "accept="image/*"/>
-                                                </div>
-                                            </div>
-                                        </div>
-                                        <div class="form-group row">
-                                            <label for="lng" class="col-sm-3 col-form-label">Gambar 3</label>
-                                            <div class="col-sm-9">
-                                                <div class="mb-3">
-                                                <input type="file"  name="foto3" id="foto3" class="form-control form-control-sm  "accept="image/*"/>
-                                                </div>
-                                            </div>
-                                        </div>
-                                        <div class="form-group row">
-                                            <label for="lng" class="col-sm-3 col-form-label">Gambar 4</label>
-                                            <div class="col-sm-9">
-                                                <div class="mb-3">
-                                                <input type="file"  name="foto4" id="foto4" class="form-control form-control-sm  "accept="image/*"/>
-                                                </div>
-                                            </div>
-                                        </div>
-                                        <button type="submit"
-                                                class="btn btn-primary float-right"
-                                                id="btnTambah">
-                                            <i class="fa fa-save"></i> Simpan 
-                                        </button>
-                                    </div>
-                    
-                            </form> 
-                                   
-                                </div>
-								</div>
-							</div>
-						</div>
-
-
+                            </div>
+                        </div>
                     </div>
-                </div> <!-- end col -->
-            </div> <!-- end row -->
+                </section>
+
+                <section class="modern-card rumah-form-actions" aria-label="Aksi tambah rumah">
+                    <button type="submit" class="btn rumah-form-button" id="btnTambah">
+                        <i class="fa fa-save" aria-hidden="true"></i> Simpan
+                    </button>
+                </section>
+            </form>
+        </div>
+    </div>
+</div>
+
+<div class="modal fade rumah-form-photo-modal" id="modalUpdatePhoto" tabindex="-1" role="dialog" aria-labelledby="rumah-photo-title" aria-hidden="true">
+    <div class="modal-dialog modal-lg modal-dialog-scrollable" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 class="modal-title" id="rumah-photo-title"><i class="la la-upload mr-2" aria-hidden="true"></i> Unggah Foto Rumah</h2>
+                <button type="button" class="close" data-dismiss="modal" aria-label="Tutup"><span aria-hidden="true">&times;</span></button>
+            </div>
+            <div class="modal-body">
+                <?php for ($number = 1; $number <= 4; $number++): ?>
+                    <div class="form-group row">
+                        <label for="foto<?= $number ?>" class="col-sm-3 col-form-label">Foto <?= $number ?></label>
+                        <div class="col-sm-9">
+                            <input type="file" class="form-control-file" id="foto<?= $number ?>" name="foto<?= $number ?>"
+                                form="idDataRumah" accept="image/*" data-preview="outputgambar<?= $number === 1 ? '' : $number ?>">
+                        </div>
+                    </div>
+                <?php endfor; ?>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn" data-dismiss="modal" id="btnUpload"><i class="la la-check mr-1" aria-hidden="true"></i> Selesai</button>
             </div>
         </div>
-
- </div>
+    </div>
+</div>
 
 <script>
-    var marker;
+    $('#modalUpdatePhoto').on('change', 'input[type=file]', function () {
+        const photo = document.getElementById(this.dataset.preview);
+        if (photo.src.startsWith('blob:')) URL.revokeObjectURL(photo.src);
+        photo.src = this.files[0] ? URL.createObjectURL(this.files[0]) : photo.dataset.fallback;
+    });
 
 
     function initMap() {
@@ -422,13 +404,6 @@ if($this->session->userdata('isLogin') != TRUE ) {
 
     $(document).ready(()=>{
 
-        setInterval(function(){
-            $("*").each(function() {
-                if ($(this).css("zIndex") == 100) {
-                    $(this).css("zIndex", "-100");
-                }
-            })}
-        , 10);
 
         initMap();
 

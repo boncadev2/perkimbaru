@@ -1,31 +1,38 @@
 <style>
-
 /* =========================
    SIDEBAR UTAMA
 ========================= */
 .sidebar {
     background-color: #1e293b !important;
     box-shadow: 2px 0 10px rgba(0, 0, 0, 0.05);
-    border-right: none;
+    border-right: 1px solid rgba(255, 255, 255, 0.06);
 }
 
-/* =========================
-   USER AREA
-========================= */
-.sidebar .user {
-    border-bottom: 1px solid rgba(255, 255, 255, 0.05) !important;
-    padding: 20px 15px !important;
-    margin-top: 0;
+/* Label kecil di atas menu */
+.sidebar .sidebar-wrapper > ul.nav::before {
+    content: 'MENU UTAMA' !important;
+    display: block;
+    width: 100%;
+    padding: 16px 24px 6px;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    color: #64748b;
 }
 
-.sidebar .user .info a > span {
-    color: #f8fafc;
-    font-weight: 600;
+/* Animasi masuk menu utama (delay lewat --i, diisi JS kecil di bawah file) */
+@keyframes sbItemIn {
+    from { opacity: 0; transform: translateY(5px); }
+    to { opacity: 1; transform: translateY(0); }
 }
-
-.sidebar .user .info .user-level {
-    color: #94a3b8 !important;
-    font-size: 12px;
+.sidebar .sidebar-wrapper > ul.nav > li.nav-item {
+    animation: sbItemIn 0.4s cubic-bezier(0.22, 0.61, 0.36, 1) both;
+    animation-delay: calc(var(--i, 0) * 45ms);
+}
+@media (prefers-reduced-motion: reduce) {
+    .sidebar .sidebar-wrapper > ul.nav > li.nav-item { animation: none; }
+    .sidebar .nav .nav-item a,
+    .sidebar .nav .nav-item a .caret { transition: none; }
 }
 
 /* =========================
@@ -33,22 +40,29 @@
 ========================= */
 .sidebar .nav .nav-item a {
     color: #cbd5e1 !important;
-    padding: 8px 14px !important;
+    padding: 9px 12px !important;
     display: flex;
     align-items: center;
-    transition: all 0.3s ease;
+    transition: background-color 0.2s ease, color 0.2s ease, box-shadow 0.25s ease;
     font-size: 13px;
-    font-weight: 400 !important;
+    font-weight: 500 !important;
     border-radius: 8px;
-    margin: 2px 10px 2px 0;
+    margin: 3px 12px;
+    box-shadow: inset 3px 0 0 transparent !important;
 }
 
-/* ACTIVE & HOVER (FIX DUPLIKAT SUDAH DIHAPUS) */
-.sidebar .nav .nav-item a:hover,
-.sidebar .nav .nav-item.active > a {
-    background-color: #334155 !important;
+/* HOVER — slate lebih terang + garis oranye */
+.sidebar .nav .nav-item a:hover {
+    background-color: #2b3a52 !important;
     color: #ffffff !important;
-    border-left: 4px solid #f97316 !important;
+    box-shadow: inset 3px 0 0 #f97316 !important;
+}
+
+/* ACTIVE — tint oranye + garis oranye */
+.sidebar .nav .nav-item.active > a {
+    background-color: rgba(249, 115, 22, 0.16) !important;
+    color: #ffffff !important;
+    box-shadow: inset 3px 0 0 #f97316 !important;
 }
 
 /* ICON */
@@ -57,7 +71,8 @@
     margin-right: 10px;
     font-size: 16px;
     color: #94a3b8;
-    transition: all 0.3s ease;
+    transition: color 0.2s ease;
+    flex-shrink: 0;
 }
 
 .sidebar .nav .nav-item a:hover i,
@@ -65,41 +80,70 @@
     color: #f97316;
 }
 
+/* Panah submenu — menghadap kanan, berputar ke bawah saat dibuka */
+.sidebar .nav .nav-item a .caret {
+    display: inline-block;
+    width: 7px;
+    height: 7px;
+    margin-left: auto;
+    flex-shrink: 0;
+    border-top: 0 !important;
+    border-left: 0 !important;
+    border-right: 1.5px solid #94a3b8 !important;
+    border-bottom: 1.5px solid #94a3b8 !important;
+    transform: rotate(-45deg) !important;
+    transition: transform 0.3s ease, border-color 0.2s ease;
+}
+.sidebar .nav .nav-item a[aria-expanded="true"] .caret {
+    transform: rotate(45deg) !important;
+    border-right-color: #f97316 !important;
+    border-bottom-color: #f97316 !important;
+}
+.sidebar .nav .nav-item a:hover .caret {
+    border-right-color: #f97316 !important;
+    border-bottom-color: #f97316 !important;
+}
+
 /* =========================
    SUBMENU LEVEL SYSTEM
 ========================= */
-.sidebar .nav-collapse.level-1 > .nav-item > a {
+.sidebar .nav-collapse > .nav-item > a {
     padding-left: 14px !important;
     font-size: 12px;
 }
 
-.sidebar .nav-collapse.level-2 > .nav-item > a {
-    padding-left: 14px !important;
-    font-size: 12px;
-}
-
-.sidebar .nav-collapse.level-3 > .nav-item > a {
-    padding-left: 14px !important;
-    font-size: 12px;
-}
-
-.sidebar .nav-collapse.level-4 > .nav-item > a {
-    padding-left: 14px !important;
-    font-size: 12px;
-}
-
-/* Submenu remains aligned with its parent; the rail provides hierarchy instead of extra indentation. */
+/* Submenu menempel pada rel kiri; rel memberi hirarki, bukan indent ekstra */
 .sidebar .nav-collapse {
     position: relative;
-    margin: 3px 0 5px;
-    padding: 3px 0;
-    border-left: 2px solid rgba(148, 163, 184, 0.34);
+    margin: 2px 12px 6px;
+    padding: 2px 0;
+    border-left: 2px solid rgba(148, 163, 184, 0.3);
     background: rgba(15, 23, 42, 0.18);
+    transition: border-color 0.3s ease;
+}
+
+/* Rel jadi oranye saat cabangnya sedang dibuka */
+.sidebar .nav-item.active > .collapse > .nav-collapse {
+    border-left-color: rgba(249, 115, 22, 0.5) !important;
 }
 
 .sidebar .nav-collapse .nav-item > a {
-    margin-right: 10px;
+    margin: 2px 10px 2px 0;
     border-radius: 0 8px 8px 0;
+    box-shadow: none !important;
+}
+.sidebar .nav-collapse .nav-item > a:hover {
+    background-color: rgba(255, 255, 255, 0.06) !important;
+    color: #ffffff !important;
+    box-shadow: none !important;
+}
+.sidebar .nav-collapse .nav-item.active > a {
+    background-color: rgba(249, 115, 22, 0.14) !important;
+    color: #ffffff !important;
+    box-shadow: none !important;
+}
+.sidebar .nav-collapse .nav-item.active > a i {
+    color: #f97316;
 }
 
 /* =========================
@@ -121,13 +165,6 @@
 }
 
 /* =========================
-   SUBMENU DEFAULT
-========================= */
-.sidebar .nav-collapse li a {
-    font-size: 13px;
-}
-
-/* =========================
    INFORMASI & KONTAK SIDEBAR
 ========================= */
 .sidebar .sidebar-wrapper {
@@ -146,13 +183,11 @@
     margin-left: 0 !important;
     margin-right: 0 !important;
     margin-bottom: 0 !important;
-    padding: 14px 14px 16px 14px;
-    background: rgba(15, 23, 42, 0.95);
-    border-top: 1px solid rgba(255, 255, 255, 0.1);
-    border-left: none !important;
-    border-right: none !important;
-    border-bottom: none !important;
-    border-radius: 0 !important;
+    padding: 16px 16px 18px;
+    background: rgba(15, 23, 42, 0.6);
+    border: 0;
+    border-top: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 0;
     color: #e2e8f0;
 }
 
@@ -188,6 +223,7 @@
     margin-bottom: 8px;
 }
 
+/* Tombol kontak: netral saat diam, warna brand saat hover */
 .sidebar-contact-card .contact-icon-btn {
     flex: 1;
     height: 34px;
@@ -197,7 +233,9 @@
     border-radius: 8px;
     text-decoration: none !important;
     transition: all 0.2s ease;
-    border: 1px solid transparent;
+    border: 1px solid rgba(255, 255, 255, 0.08) !important;
+    background: rgba(255, 255, 255, 0.05) !important;
+    color: #cbd5e1 !important;
 }
 
 .sidebar-contact-card .contact-icon-btn i {
@@ -207,69 +245,36 @@
 
 .sidebar-contact-card .contact-icon-btn:hover {
     transform: translateY(-2px);
+    color: #ffffff !important;
 }
 
 .sidebar-contact-card .contact-icon-btn:hover i {
     transform: scale(1.15);
 }
 
-/* Play Store Style */
-.sidebar-contact-card .btn-playstore {
-    background: rgba(16, 185, 129, 0.12);
-    color: #34d399 !important;
-    border-color: rgba(16, 185, 129, 0.25);
-}
 .sidebar-contact-card .btn-playstore:hover {
     background: #10b981 !important;
-    color: #ffffff !important;
+    border-color: #10b981;
     box-shadow: 0 4px 10px rgba(16, 185, 129, 0.3);
-}
-
-/* Instagram Style */
-.sidebar-contact-card .btn-ig {
-    background: rgba(236, 72, 153, 0.12);
-    color: #f472b6 !important;
-    border-color: rgba(236, 72, 153, 0.25);
 }
 .sidebar-contact-card .btn-ig:hover {
     background: #db2777 !important;
-    color: #ffffff !important;
+    border-color: #db2777;
     box-shadow: 0 4px 10px rgba(219, 39, 119, 0.3);
-}
-
-/* Email Style */
-.sidebar-contact-card .btn-email {
-    background: rgba(56, 189, 248, 0.12);
-    color: #38bdf8 !important;
-    border-color: rgba(56, 189, 248, 0.25);
 }
 .sidebar-contact-card .btn-email:hover {
     background: #0284c7 !important;
-    color: #ffffff !important;
+    border-color: #0284c7;
     box-shadow: 0 4px 10px rgba(2, 132, 199, 0.3);
-}
-
-/* WhatsApp Style */
-.sidebar-contact-card .btn-wa {
-    background: rgba(34, 197, 94, 0.12);
-    color: #4ade80 !important;
-    border-color: rgba(34, 197, 94, 0.25);
 }
 .sidebar-contact-card .btn-wa:hover {
     background: #22c55e !important;
-    color: #ffffff !important;
+    border-color: #22c55e;
     box-shadow: 0 4px 10px rgba(34, 197, 94, 0.3);
-}
-
-/* FAQ Style */
-.sidebar-contact-card .btn-faq {
-    background: rgba(168, 85, 247, 0.12);
-    color: #c084fc !important;
-    border-color: rgba(168, 85, 247, 0.25);
 }
 .sidebar-contact-card .btn-faq:hover {
     background: #a855f7 !important;
-    color: #ffffff !important;
+    border-color: #a855f7;
     box-shadow: 0 4px 10px rgba(168, 85, 247, 0.3);
 }
 
@@ -292,6 +297,22 @@
     flex-shrink: 0;
     margin-top: 1px;
 }
+
+/* =========================
+   SCROLLBAR SIDEBAR
+========================= */
+.sidebar .scrollbar-inner > .scroll-element.scroll-y .scroll-bar {
+    background-color: rgba(255, 255, 255, 0.16);
+}
+.sidebar .scrollbar-inner > .scroll-element.scroll-y:hover .scroll-bar {
+    background-color: rgba(255, 255, 255, 0.28);
+}
+.sidebar .sidebar-wrapper::-webkit-scrollbar { width: 6px; }
+.sidebar .sidebar-wrapper::-webkit-scrollbar-thumb {
+    background: rgba(255, 255, 255, 0.16);
+    border-radius: 3px;
+}
+.sidebar .sidebar-wrapper::-webkit-scrollbar-track { background: transparent; }
 </style>
 
 <div class="sidebar">
@@ -427,6 +448,7 @@
                     <a data-toggle="collapse" href="#rumahumum" aria-expanded="<?= $is_perumahan ? 'true' : 'false' ?>">
                         <i class="la la-home"></i>
                         <span style="font-weight:normal" class="text-white">Perumahan</span>
+                        <span class="caret"></span>
                     </a>
                     <div class="collapse <?= $is_perumahan ? 'show' : '' ?>" id="rumahumum">
                         
@@ -436,6 +458,7 @@
                                 <a data-toggle="collapse" href="#rumahtradisioanl" aria-expanded="<?= $is_tradisional ? 'true' : 'false' ?>">
                                     <i class="la la-clipboard"></i>
                                     <span style="font-weight:normal" class="text-white">Rumah Tradisional</span>
+                                    <span class="caret"></span>
                                 </a>
                                 <div class="collapse <?= $is_tradisional ? 'show' : '' ?>" id="rumahtradisioanl">
                                     
@@ -466,6 +489,7 @@
                                 <a data-toggle="collapse" href="#komersil" aria-expanded="<?= $is_komersil ? 'true' : 'false' ?>">
                                     <i class="la la-clipboard"></i>
                                     <span style="font-weight:normal" class="text-white">Rumah Komersil & Subsidi</span>
+                                    <span class="caret"></span>
                                 </a>
                                 <div class="collapse <?= $is_komersil ? 'show' : '' ?>" id="komersil">
                                     <ul class="nav nav-collapse level-2">
@@ -489,6 +513,7 @@
                                 <a data-toggle="collapse" href="#rumahswadaya" aria-expanded="<?= $is_swadaya ? 'true' : 'false' ?>">
                                     <i class="la la-clipboard"></i>
                                     <span style="font-weight:normal" class="text-white">Rumah Swadaya</span>
+                                    <span class="caret"></span>
                                 </a>
                                 <div class="collapse <?= $is_swadaya ? 'show' : '' ?>" id="rumahswadaya">
                                     <ul class="nav nav-collapse level-2">
@@ -519,6 +544,7 @@
                                 <a data-toggle="collapse" href="#bencana" aria-expanded="<?= $is_bencana ? 'true' : 'false' ?>">
                                     <i class="la la-clipboard"></i>
                                     <span style="font-weight:normal" class="text-white">Rumah Terdampak Bencana</span>
+                                    <span class="caret"></span>
                                 </a>
                                 <div class="collapse <?= $is_bencana ? 'show' : '' ?>" id="bencana">
                                     <ul class="nav nav-collapse level-2">
@@ -545,6 +571,7 @@
                     <a data-toggle="collapse" href="#pemukiman" aria-expanded="<?= $is_permukiman ? 'true' : 'false' ?>">
                         <i class="la la-building-o"></i>
                         <span style="font-weight:normal" class="text-white">Permukiman</span>
+                        <span class="caret"></span>
                     </a>
                     <div class="collapse <?= $is_permukiman ? 'show' : '' ?>" id="pemukiman">
                         
@@ -553,6 +580,7 @@
                                 <a data-toggle="collapse" href="#kumuh" aria-expanded="<?= $is_kumuh ? 'true' : 'false' ?>">
                                     <i class="la la-clone"></i>
                                     <span style="font-weight:normal" class="text-white">Kawasan Kumuh</span>
+                                    <span class="caret"></span>
                                 </a>
                                 <div class="collapse <?= $is_kumuh ? 'show' : '' ?>" id="kumuh">
                                     <ul class="nav nav-collapse level-2">
@@ -583,6 +611,7 @@
                                 <a data-toggle="collapse" href="#sanitasi" aria-expanded="<?= $is_sanitasi ? 'true' : 'false' ?>">
                                     <i class="la la-clone"></i>
                                     <span style="font-weight:normal" class="text-white">Sanitasi</span>
+                                    <span class="caret"></span>
                                 </a>
                                 <div class="collapse <?= $is_sanitasi ? 'show' : '' ?>" id="sanitasi">
                                     <ul class="nav nav-collapse level-2">
@@ -603,6 +632,7 @@
                     <a data-toggle="collapse" href="#psuMenu" aria-expanded="<?= $is_psu ? 'true' : 'false' ?>">
                         <i class="la la-cube"></i>
                         <span style="font-weight:normal" class="text-white">PSU Kawasan</span>
+                        <span class="caret"></span>
                     </a>
                     <div class="collapse <?= $is_psu ? 'show' : '' ?>" id="psuMenu">
                         <ul class="nav nav-collapse level-1" style="margin: 2px 0 4px 10px;">
@@ -678,3 +708,11 @@
 
     </div>
 </div>
+
+<script>
+// Delay animasi masuk tiap menu utama (dipakai --i di CSS sidebar)
+(function () {
+    var items = document.querySelectorAll('.sidebar .sidebar-wrapper > ul.nav > li.nav-item');
+    items.forEach(function (el, i) { el.style.setProperty('--i', i); });
+})();
+</script>

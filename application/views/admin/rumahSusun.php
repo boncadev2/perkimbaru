@@ -1,227 +1,205 @@
+<?php
+$canView = cekAkses(23, 'is_view');
+$canCreate = cekAkses(23, 'is_create');
+$isLoggedIn = $this->session->userdata('isLogin');
+?>
+
+<link rel="stylesheet" href="<?= base_url('assets/css/table-pagination.css') ?>">
+<link rel="stylesheet" href="<?= base_url('assets/css/housing-list.css') ?>">
 
 <style>
-    .rumahsusun-page { color: #18212f; }
-    .rumahsusun-page .rumahsusun-hero,
-    .rumahsusun-page .rumahsusun-panel { background: #fff; border: 1px solid #e7edf3; border-radius: 8px; box-shadow: 0 12px 30px rgba(15, 23, 42, .06); }
-    .rumahsusun-hero { display: flex; align-items: center; justify-content: space-between; gap: 18px; padding: 22px 24px; margin-bottom: 18px; }
-    .rumahsusun-title { display: flex; align-items: center; gap: 14px; }
-    .rumahsusun-title-icon { display: inline-flex; width: 42px; height: 42px; align-items: center; justify-content: center; color: #fff; background: #c2410c; border-radius: 8px; font-size: 22px; }
-    .rumahsusun-title h5 { margin: 0 0 4px; color: #18212f; font-size: 18px; font-weight: 600; }
-    .rumahsusun-title p { margin: 0; color: #64748b; font-size: 13px; }
-    .rumahsusun-chip { padding: 8px 12px; color: #9a3412; background: #fff7ed; border: 1px solid #fed7aa; border-radius: 999px; font-size: 12px; }
-    .rumahsusun-panel-header { display: flex; align-items: center; justify-content: space-between; gap: 14px; padding: 18px 20px; border-bottom: 1px solid #e7edf3; }
-    .rumahsusun-panel-header strong { color: #243447; font-size: 14px; font-weight: 600; }
-    .rumahsusun-panel-header span { color: #64748b; font-size: 12px; }
-    .rumahsusun-table-wrap { width: 100%; overflow: visible; padding: 0 20px 8px; }
-    #tabelrumahsusun { width: 100% !important; table-layout: fixed; border: 0 !important; border-spacing: 0 8px !important; }
-    #tabelrumahsusun th, #tabelrumahsusun td { vertical-align: middle; white-space: normal; overflow-wrap: anywhere; }
-    #tabelrumahsusun th:first-child, #tabelrumahsusun td:first-child { width: 320px !important; min-width: 320px !important; }
-    #tabelrumahsusun .rumah-susun-photo { display: block; width: 300px !important; min-width: 300px !important; max-width: none !important; height: 200px !important; min-height: 200px !important; object-fit: cover; border-radius: 8px; }
-    .rumahsusun-page #tabelrumahsusun thead tr { background: #243447; }
-    .rumahsusun-page #tabelrumahsusun thead th { padding: 12px 14px; border: 0 !important; color: #fff; font-size: 11px; font-weight: 600; text-transform: uppercase; }
-    .rumahsusun-page #tabelrumahsusun tbody tr { background: #fff; box-shadow: 0 2px 10px rgba(15, 23, 42, .05); cursor: pointer; }
-    .rumahsusun-page #tabelrumahsusun tbody tr:hover { background: #f6fbfb; transform: translateY(-1px); }
-    .rumahsusun-page #tabelrumahsusun tbody td { padding: 14px; border-top: 1px solid #e7edf3; border-bottom: 1px solid #e7edf3; border-left: 0; border-right: 0; color: #334155; font-size: 13px; }
-    .rumahsusun-page #tabelrumahsusun tbody td:first-child { border-left: 1px solid #e7edf3; border-radius: 8px 0 0 8px; }
-    .rumahsusun-page #tabelrumahsusun tbody td:last-child { border-right: 1px solid #e7edf3; border-radius: 0 8px 8px 0; }
-    #tabelrumahsusun_wrapper { width: 100%; max-width: 100%; overflow: hidden; }
-    .rumahsusun-table-toolbar, .rumahsusun-table-footer { display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
-    .rumahsusun-table-toolbar { padding: 18px 20px 10px; }
-    .rumahsusun-table-footer { padding: 8px 20px 18px; }
-    .rumahsusun-page .dataTables_filter input { width: 260px; height: 38px; margin-left: 8px !important; border: 1px solid #cbd5e1 !important; border-radius: 8px !important; }
-    .rumahsusun-page .dataTables_length label { color: #64748b; font-size: 13px; font-weight: 500; }
-    .rumahsusun-page .dataTables_paginate { float: none !important; }
-    .rumahsusun-page .dataTables_paginate .pagination { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 2px; margin: 0; }
-    .rumahsusun-page .dataTables_paginate .paginate_button { margin: 0 !important; border: 1px solid #e2e8f0 !important; border-radius: 8px !important; color: #334155 !important; }
-    .rumahsusun-page .button-tambah { background: #c2410c !important; border-color: #c2410c !important; }
-    @media (max-width: 767px) { .rumahsusun-hero { align-items: flex-start; flex-direction: column; padding: 18px; } .rumahsusun-panel-header { align-items: flex-start; flex-direction: column; } .rumahsusun-page .dataTables_filter input { width: min(260px, 100%); } }
+    .rumah-susun-toolbar { justify-content: flex-end; gap: 8px; }
+    .rumah-susun-toolbar .housing-list-search {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        flex: 0 1 auto;
+        min-width: 0;
+        max-width: 100%;
+        margin-right: 0;
+    }
+    .rumah-susun-toolbar .dataTables_filter { min-width: 0; }
+    .rumah-susun-toolbar .button-tambah { flex: none; }
+
+    .housing-list .rumah-susun-table {
+        --housing-table-min-width: 1570px;
+        table-layout: fixed;
+    }
+
+    .housing-list .rumah-susun-table th,
+    .housing-list .rumah-susun-table td { box-sizing: border-box; }
+
+    .rumah-susun-table .photo-column { width: 380px; }
+    .rumah-susun-table .recipient-column { width: 160px; }
+    .rumah-susun-table .occupant-column { width: 120px; }
+    .rumah-susun-table .type-column { width: 110px; }
+    .rumah-susun-table .quantity-column { width: 84px; }
+    .rumah-susun-table .cost-column { width: 133px; }
+    .rumah-susun-table .year-column { width: 106px; }
+    .rumah-susun-table .handover-column { width: 110px; }
+
+    .housing-list .rumah-susun-table .photo-column { text-align: center; }
+    .housing-list .rumah-susun-table th.sorting_disabled { padding-right: 10px; }
+    .housing-list .rumah-susun-table .quantity-column,
+    .housing-list .rumah-susun-table .cost-column { text-align: right; font-variant-numeric: tabular-nums; }
+    .housing-list .rumah-susun-table .year-column,
+    .housing-list .rumah-susun-table .handover-column { text-align: center; }
+
+    .rumah-susun-table .rumah-susun-photo {
+        display: block;
+        width: 360px;
+        max-width: none;
+        height: 240px;
+        margin: 0 auto;
+        border-radius: 8px;
+        background: #f1f5f9;
+        object-fit: cover;
+    }
 </style>
 
 <div class="main-panel">
-    <div class="content rumahsusun-page">
+    <div class="content housing-list">
         <div class="container-fluid">
-            <section class="rumahsusun-hero">
-                <div class="rumahsusun-title">
-                    <span class="rumahsusun-title-icon"><i class="la la-building"></i></span>
-                    <div><h5>Rumah Susun</h5><p>Kelola dan monitor data rumah susun.</p></div>
+            <section class="housing-list-hero" aria-labelledby="rumah-susun-title">
+                <span class="housing-list-title-icon"><i class="la la-building" aria-hidden="true"></i></span>
+                <div>
+                    <h1 id="rumah-susun-title">Rumah Susun</h1>
+                    <p>Data rumah susun terverifikasi di Kabupaten Kampar.</p>
                 </div>
-                <span class="rumahsusun-chip"><i class="la la-database"></i> Data rumah susun</span>
             </section>
-            <section class="rumahsusun-panel">
-                <div class="rumahsusun-panel-header"><strong>Daftar Rumah Susun</strong><span>Gunakan pencarian atau pilih baris untuk melihat detail data.</span></div>
-                <div class="table-responsive rumahsusun-table-wrap">
-                    <table id="tabelrumahsusun" class="table table-borderless dt-responsive" width="100%">
-                        <thead><tr>
-                            <th>Gambar</th><th>Lembaga Penerima</th><th>Pengguna</th><th>Alamat</th><th>Jenis Rusun</th><th>Jumlah Lantai</th><th>Jumlah Kamar</th><th>Kapasitas</th><th>Biaya Pembangunan</th><th>Tahun Pembangunan</th><th>Serah Terima Aset</th><th>Aksi</th>
-                        </tr></thead>
-                    </table>
-                </div>
+
+            <section class="housing-list-panel" aria-labelledby="rumah-susun-list-title">
+                <header class="housing-list-panel-header">
+                    <h2 id="rumah-susun-list-title">Daftar Rumah Susun</h2>
+                    <p>
+                        <?php if ($canView): ?>Klik baris untuk membuka detail.<?php endif; ?>
+                        <span class="housing-list-scroll-hint">Geser tabel untuk melihat kolom lainnya.</span>
+                    </p>
+                </header>
+                <table id="tabelrumahsusun" class="table housing-list-table rumah-susun-table<?= $canView ? ' housing-list-clickable' : '' ?>" aria-labelledby="rumah-susun-list-title">
+                    <thead>
+                        <tr>
+                            <th scope="col" class="photo-column">Foto</th>
+                            <th scope="col" class="recipient-column">Lembaga Penerima</th>
+                            <th scope="col" class="occupant-column">Pengguna</th>
+                            <th scope="col">Alamat</th>
+                            <th scope="col" class="type-column">Jenis Rusun</th>
+                            <th scope="col" class="quantity-column">Jumlah Lantai</th>
+                            <th scope="col" class="quantity-column">Jumlah Kamar</th>
+                            <th scope="col" class="quantity-column">Kapasitas</th>
+                            <th scope="col" class="cost-column">Biaya Pembangunan (Rp)</th>
+                            <th scope="col" class="year-column">Tahun Pembangunan</th>
+                            <th scope="col" class="handover-column">Serah Terima Aset</th>
+                            <th scope="col">ID</th>
+                        </tr>
+                    </thead>
+                </table>
+                <div class="rumahsusun-table-footer table-pagination"></div>
             </section>
         </div>
     </div>
 
-
 <script>
+$(function () {
+    const table = $('#tabelrumahsusun');
+    const text = $.fn.dataTable.render.text();
+    const fallbackPhoto = <?= json_encode(base_url('assets/img/rumah/noimage.jpeg'), JSON_HEX_TAG) ?>;
+    <?php if ($canView): ?>
+    const detailUrl = <?= json_encode(base_url('rumahSusun/getRumahSusunId/'), JSON_HEX_TAG) ?>;
+    <?php endif; ?>
 
+    table[0].addEventListener('error', function (event) {
+        const photo = event.target;
+        if (photo.matches('.rumah-susun-photo') && photo.src !== fallbackPhoto) {
+            photo.src = fallbackPhoto;
+        }
+    }, true);
 
-$(document).ready(()=>{
-    
-    let map;
-    var litlang;
-    var lat;
-    var long;
-
-	//Datatable user
-
-    <?php if (cekAkses(23, 'is_create')) : ?>
-    var domLayout = "<'rumahsusun-table-toolbar'<'rumahsusun-actions'B><'rumahsusun-search'f>>rt<'rumahsusun-table-footer'<'rumahsusun-length'l><'rumahsusun-pagination'p>>";
-    var buttonsConfig = [
+    const listData = table.DataTable({
+        dom: "<'housing-list-table-toolbar rumah-susun-toolbar'<'housing-list-search'f><'housing-list-actions'B>><'housing-list-table-scroll'rt>lp",
+        buttons: [
+            <?php if ($canCreate): ?>
             {
-             
-                text: '<i class="fa fa-database"></i> Tambah Data',
-                className: 'button-tambah btn btn-rounded btn-danger btn-sm ',
-                action: function ( e, dt, node, config ) {
-
-                }
-                
-             
+                text: '<i class="la la-plus-circle" aria-hidden="true"></i> Tambah',
+                className: 'button-tambah btn btn-sm',
+                action: function () { window.location.href = <?= json_encode(base_url('rumahSusun/addrumahsusun'), JSON_HEX_TAG) ?>; }
             },
-             {
-                    text:'<i class="fa fa-print"></i> Cetak',
-                    className: 'button-cetak btn btn-rounded btn-light btn-sm ',
-                    action: function (e, dt, node, conf) {
-                        // alert('Button 3 clicked on');
-                    }
-             },
+            <?php endif; ?>
+            <?php if ($isLoggedIn): ?>
             {
-                    text: '<i class="fa fa-file-export"></i> Export',
-                    className: 'button-export btn btn-rounded btn-light btn-sm ',
-                    action: function (e, dt, node, conf) {
-                        // alert('Button 3 clicked on');
-                    }
-             }
-
-    ];
-    <?php elseif($this->session->userdata('isLogin') == TRUE ): ?>
-        
-    var domLayout = "<'rumahsusun-table-toolbar'<'rumahsusun-actions'B><'rumahsusun-search'f>>rt<'rumahsusun-table-footer'<'rumahsusun-length'l><'rumahsusun-pagination'p>>";
-
-    var buttonsConfig = [
-                    {
-                    text:'<i class="fa fa-print"></i> Cetak',
-                    className: 'button-cetak btn btn-rounded btn-light btn-sm ',
-                    action: function (e, dt, node, conf) {
-                        // alert('Button 3 clicked on');
-                    }
-             },
+                text: '<i class="la la-print" aria-hidden="true"></i> Cetak',
+                className: 'button-cetak btn btn-sm',
+                action: function () { window.location.href = <?= json_encode(base_url('rumahSusun/cetakSusunPDF'), JSON_HEX_TAG) ?>; }
+            },
             {
-                    text: '<i class="fa fa-file-export"></i> Export',
-                    className: 'button-export btn btn-rounded btn-light btn-sm ',
-                    action: function (e, dt, node, conf) {
-                        // alert('Button 3 clicked on');
-                    }
-             }
-    ];
-
-    <?php else: ?>
-        
-    var domLayout = "<'rumahsusun-table-toolbar'<'rumahsusun-search'f>>rt<'rumahsusun-table-footer'<'rumahsusun-length'l><'rumahsusun-pagination'p>>";
-
-    var buttonsConfig = [
-                    
-                    
-    ];
-
-    <?php endif; ?>
-
-
-    const listData = $('#tabelrumahsusun').DataTable({
-        dom: domLayout,
-        buttons: buttonsConfig,
-
-        "columnDefs": [
-                        { "className": "all", "targets": 0 },
-                        { "width": "320px", "targets": 0 },
-                        { "width": "12%", "targets": 11 },
-                        { 'visible': false, 'targets': [11] }
-                    ],
-        "info":     false,
-        "responsive": false,
-        "scrollX": false,
-        "autoWidth": false,
-        "lengthChange": true,
-        "pageLength": 20,
-        "language": {
-            "search": "Cari",
-            "lengthMenu": "Tampilkan _MENU_ data",
-            "processing": "Memuat data...",
-            "zeroRecords": "Data rumah susun tidak ditemukan",
-            "emptyTable": "Belum ada data rumah susun",
-            "paginate": { "previous": "<i class='la la-angle-left'></i>", "next": "<i class='la la-angle-right'></i>" }
-        },
-        'processing': true,
-        'serverSide': true,
-        'serverMethod': 'post',
-        'ajax': {
-        'url':'<?=base_url('rumahSusun/getDataRumahSusun')?>'
-        },
-        'columns': [
-		    { data: 'foto1'},
-            { data: 'nama_lembaga'},
-            { data: 'pengguna' },
-            { data: 'alamat' },
-            { data: 'jenis_rusun' },
-            { data: 'jumlah_lantai' },
-            { data: 'jumlah_kamar' },
-            { data: 'kapasitas' },
-            { data: 'biaya_pembangunan' },
-            { data: 'tahun_bangun' },
-            { data: 'serah_terima' },
-            { data: 'id' }
-        
+                text: '<i class="la la-file-excel" aria-hidden="true"></i> Export Excel',
+                className: 'button-export btn btn-sm',
+                action: function () { window.location.href = <?= json_encode(base_url('rumahSusun/exportExcel'), JSON_HEX_TAG) ?>; }
+            }
+            <?php endif; ?>
         ],
+        processing: true,
+        serverSide: true,
+        info: false,
+        responsive: false,
+        autoWidth: false,
+        pageLength: 10,
+        order: [[1, 'asc']],
+        ajax: {url: <?= json_encode(base_url('rumahSusun/getDataRumahSusun'), JSON_HEX_TAG) ?>, type: 'POST'},
+        language: {
+            search: 'Cari',
+            searchPlaceholder: 'Lembaga atau alamat',
+            lengthMenu: 'Tampilkan _MENU_ data',
+            processing: 'Memuat data...',
+            zeroRecords: 'Data rumah susun tidak ditemukan',
+            emptyTable: 'Belum ada data rumah susun',
+            paginate: {
+                previous: "<i class='la la-angle-left' aria-hidden='true'></i><span class='sr-only'>Sebelumnya</span>",
+                next: "<i class='la la-angle-right' aria-hidden='true'></i><span class='sr-only'>Berikutnya</span>"
+            }
+        },
+        columns: [
+            {data: 'foto1', orderable: false, searchable: false},
+            {data: 'nama_lembaga', render: text, defaultContent: '—'},
+            {data: 'pengguna', render: text, defaultContent: '—'},
+            {data: 'alamat', render: text, defaultContent: '—'},
+            {data: 'jenis_rusun', render: text, defaultContent: '—'},
+            {data: 'jumlah_lantai', render: text, defaultContent: '—', className: 'quantity-column'},
+            {data: 'jumlah_kamar', render: text, defaultContent: '—', className: 'quantity-column'},
+            {data: 'kapasitas', render: text, defaultContent: '—', className: 'quantity-column'},
+            {data: 'biaya_pembangunan', render: text, defaultContent: '—', className: 'cost-column housing-list-nowrap'},
+            {data: 'tahun_bangun', render: text, defaultContent: '—', className: 'year-column'},
+            {data: 'serah_terima', render: text, defaultContent: '—', className: 'handover-column'},
+            {data: 'id', visible: false, searchable: false}
+        ],
+        <?php if ($canView): ?>
+        createdRow: function (row) { row.tabIndex = 0; },
+        <?php endif; ?>
+        initComplete: function () {
+            const wrapper = $(this.api().table().container());
+            wrapper.find('.housing-list-actions .button-tambah').appendTo(wrapper.find('.housing-list-search'));
+            wrapper.find('.dataTables_length, .dataTables_paginate').appendTo('.rumahsusun-table-footer');
+            wrapper.find('.housing-list-table-scroll').attr({
+                tabindex: 0,
+                role: 'region',
+                'aria-labelledby': 'rumah-susun-list-title'
+            });
+        }
     });
 
+    <?php if ($canView): ?>
+    table.on('click', 'tbody tr', function (event) {
+        if ($(event.target).closest('a').length) return;
 
-    $(document).on("click",".button-tambah",function(){
-        
-            window.location.href = '<?=base_url('rumahSusun/addrumahsusun/')?>';
-
+        const row = listData.row(this).data();
+        if (row && row.id) {
+            window.location.href = detailUrl + encodeURIComponent(row.id);
+        }
     });
 
-    <?php if (cekAkses(23, 'is_view')): ?>
-    $('#tabelrumahsusun  tbody').on( 'click', 'tr', function () {
-
-        id = listData.row(this).data().id;
-        window.location.href = '<?=base_url('rumahSusun/getrumahsusunid/')?>'+id;
-    } );
+    table.on('keydown', 'tbody tr', function (event) {
+        if (event.target === this && event.key === 'Enter') this.click();
+    });
     <?php endif; ?>
-    
-    $(document).on("click",".button-export",function(){
-
-        <?php if($this->session->userdata('isLogin') == TRUE ){ ?>
-            window.location.href = '<?=base_url('rumahSusun/exportExcel/')?>';
-
-            <?php } else { ?>
-           
-         <?php }?>
-
-    });
-
-    $(document).on("click",".button-cetak",function(){
-        <?php if($this->session->userdata('isLogin') == TRUE ){ ?>
-            window.location.href = '<?=base_url('rumahSusun/cetakSusunPDF/')?>';
-            <?php } else { ?>
-        
-        <?php }?>
-    });
-
-
-        
 });
-
-
-
-
-
 </script>
