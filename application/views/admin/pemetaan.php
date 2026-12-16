@@ -129,6 +129,7 @@
                                 <span><img src="<?=base_url('assets/img/location-kuning.png')?>"> Tradisional</span>
                                 <span><img src="<?=base_url('assets/img/location-biru.png')?>"> Susun</span>
                     </div>
+                    <p id="pemetaan-marker-status" class="px-3 pt-2 mb-2 text-muted" role="status" hidden></p>
                     <div class="pemetaan-map-wrap">
                             <div id="map"></div>
                     </div>
@@ -253,19 +254,18 @@
 
 
 
-<link rel="stylesheet"
-href="https://unpkg.com/leaflet/dist/leaflet.css">
+<link rel="stylesheet" href="<?= base_url('assets/leaflet/leaflet.css') ?>">
 
 <link rel="stylesheet"
-href="https://unpkg.com/leaflet.markercluster/dist/MarkerCluster.css">
+href="https://cdn.jsdelivr.net/npm/leaflet.markercluster@1.5.3/dist/MarkerCluster.css">
 
 <link rel="stylesheet"
-href="https://unpkg.com/leaflet.markercluster/dist/MarkerCluster.Default.css">
+href="https://cdn.jsdelivr.net/npm/leaflet.markercluster@1.5.3/dist/MarkerCluster.Default.css">
 
 <script src="<?= base_url('assets/js/perkim-basemaps.js?v=3') ?>"></script>
-<script src="https://unpkg.com/leaflet/dist/leaflet.js"></script>
+<script src="<?= base_url('assets/leaflet/leaflet.js') ?>"></script>
 
-<script src="https://unpkg.com/leaflet.markercluster/dist/leaflet.markercluster.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/leaflet.markercluster@1.5.3/dist/leaflet.markercluster.js"></script>
 <script>
 
 
@@ -279,8 +279,6 @@ $(document).ready(function(){
 
     initMap();
 
-    loadPolygon();
-
     loadMarkers();
 
     });
@@ -291,12 +289,23 @@ $(document).ready(function(){
         filterRLH = $('[data-filter="rlh"]').hasClass('active');
         filterTradisional = $('[data-filter="tradisional"]').hasClass('active');
         filterSusun = $('[data-filter="susun"]').hasClass('active');
-        loadMarkers();
+        renderMarkers();
     });
 
 
 var map;
 var markers;
+var markerRequest;
+var markerFrame;
+var areaPoints = [];
+var markerIcons;
+var markerCanvas;
+var markerStyles = {
+    rtlh: { image: '<?= base_url('assets/img/location-merah.png') ?>', color: '#b91c1c' },
+    rlh: { image: '<?= base_url('assets/img/location-hijau.png') ?>', color: '#15803d' },
+    tradisional: { image: '<?= base_url('assets/img/location-kuning.png') ?>', color: '#a16207' },
+    susun: { image: '<?= base_url('assets/img/location-biru.png') ?>', color: '#1d4ed8' }
+};
 
 function initMap()
 {
@@ -319,17 +328,20 @@ function initMap()
     });
     PerkimBasemaps.addLayerControl(map, { 'Peta Satelit (Esri)': satellite });
 
-    markers = L.markerClusterGroup({
-        chunkedLoading:true,
-        removeOutsideVisibleBounds:true
-    });
+    if (typeof L.markerClusterGroup === 'function') {
+        markers = L.markerClusterGroup({ removeOutsideVisibleBounds: true });
+        markerIcons = {};
+        Object.keys(markerStyles).forEach(function(key) {
+            markerIcons[key] = L.icon({ iconUrl: markerStyles[key].image, iconSize: [32, 32], iconAnchor: [16, 32] });
+        });
+    } else {
+        markers = L.layerGroup();
+        markerCanvas = L.canvas();
+    }
 
     map.addLayer(markers);
 
     map.on('moveend', function () {
-        if(map.getZoom() > 18){
-            return;
-        }
         loadMarkers();
     });
 }
@@ -337,8 +349,13 @@ function initMap()
 function loadMarkers()
 {
     var b = map.getBounds();
+    var status = $('#pemetaan-marker-status');
+    if (markerRequest) {
+        markerRequest.abort();
+    }
+    status.text('Memuat titik rumah di area peta…').prop('hidden', false);
 
-    $.ajax({
+    markerRequest = $.ajax({
         url:'<?=base_url('pemetaan/getRumahArea')?>',
         type:'POST',
         dataType:'json',
@@ -349,119 +366,97 @@ function loadMarkers()
             west:b.getWest()
         },
         success:function(resp){
+            if (!resp || !resp.success || !Array.isArray(resp.data)) {
+                status.text('Titik rumah gagal dimuat. Coba geser peta atau muat ulang halaman.').prop('hidden', false);
+                return;
+            }
 
-            markers.clearLayers();
-            $('#countRTLH').text(
-                resp.data.filter(x => x.status == 0).length
-            );
-
-            $('#countRLH').text(
-                resp.data.filter(x => x.status == 1).length
-            );
-            $('#countTradisional, #filterCountTradisional').text(
-                resp.data.filter(x => x.kategori == 'rumah tradisional').length
-            );
-            $('#countSusun, #filterCountSusun').text(
-                resp.data.filter(x => x.kategori == 'rumah susun').length
-            );
-            $('#filterCountRTLH').text(resp.data.filter(x => x.status == 0).length);
-            $('#filterCountRLH').text(resp.data.filter(x => x.status == 1).length);
-            resp.data.forEach(function(item){
-
-                            // RTLH
-                if(item.status == 0 && !filterRTLH){
-                    return;
-                }
-
-                // RLH
-                if(item.status == 1 && !filterRLH){
-                    return;
-                }
-
-                // Tradisional
-                if(item.kategori == 'rumah tradisional' && !filterTradisional){
-                    return;
-                }
-
-                // Susun
-                if(item.kategori == 'rumah susun' && !filterSusun){
-                    return;
-                }
-
-
-                var iconUrl;
-
-                if(item.kategori=="rumah tradisional"){
-                    iconUrl='<?=base_url('assets/img/location-kuning.png')?>';
-                }
-                else if(item.kategori=="rumah susun"){
-                    iconUrl='<?=base_url('assets/img/location-biru.png')?>';
-                }
-                else{
-                    iconUrl=
-                        item.status==1
-                        ? '<?=base_url('assets/img/location-hijau.png')?>'
-                        : '<?=base_url('assets/img/location-merah.png')?>';
-                }
-
-                var customIcon = L.icon({
-                    iconUrl:iconUrl,
-                    iconSize:[32,32],
-                    iconAnchor:[16,32]
-                });
-
-                var marker = L.marker(
-                    [item.lat,item.longi],
-                    {
-                        icon:customIcon
-                    }
-                );
-
-                var kategori =
-                    item.kategori.replaceAll(' ','');
-                
-                var foto =
-                    item.foto1
-                    ? "<?=base_url('apigis/images/')?>"+item.foto1
-                    : "<?=base_url('assets/img/noimage.jpeg')?>";
-
-                var content = `
-                    <div class="map-popup">
-
-                        <img
-                            class="popup-img"
-                            src="${foto}"
-                        >
-
-                        <h6>${item.nama}</h6>
-
-                        <div class="popup-info">
-                            ${item.alamat}<br>
-                            ${item.nama_desa}<br>
-                            ${item.nama_kecamatan}
-                        </div>
-
-                        <hr>
-
-                        <button
-                            class="btn btn-primary btn-block mt-2"
-                            onclick="DetailRumah(
-                                ${item.id},
-                                '${kategori}'
-                            )">
-                            Detail Rumah
-                        </button>
-
-                    </div>
-                `;
-
-                marker.bindPopup(content);
-
-                markers.addLayer(marker);
+            areaPoints = resp.data.filter(function(item) {
+                return item.lat != null && String(item.lat).trim() !== '' && Math.abs(Number(item.lat)) <= 90
+                    && item.longi != null && String(item.longi).trim() !== '' && Math.abs(Number(item.longi)) <= 180;
             });
-
+            $('#countRTLH, #filterCountRTLH').text(areaPoints.filter(x => x.status == 0).length);
+            $('#countRLH, #filterCountRLH').text(areaPoints.filter(x => x.status == 1).length);
+            $('#countTradisional, #filterCountTradisional').text(areaPoints.filter(x => x.kategori === 'rumah tradisional').length);
+            $('#countSusun, #filterCountSusun').text(areaPoints.filter(x => x.kategori === 'rumah susun').length);
+            renderMarkers();
+            status.text(areaPoints.length
+                ? areaPoints.length.toLocaleString('id-ID') + ' titik rumah di area peta.'
+                : 'Belum ada titik rumah terverifikasi di area ini.');
+        },
+        error:function(xhr, state){
+            if (state !== 'abort') {
+                status.text('Titik rumah gagal dimuat. Coba geser peta atau muat ulang halaman.').prop('hidden', false);
+            }
+        },
+        complete:function(){
+            markerRequest = null;
         }
     });
+}
+function renderMarkers()
+{
+    cancelAnimationFrame(markerFrame);
+    markers.clearLayers();
+
+    var points = areaPoints.filter(function(item) {
+        return (item.status != 0 || filterRTLH)
+            && (item.status != 1 || filterRLH)
+            && (item.kategori !== 'rumah tradisional' || filterTradisional)
+            && (item.kategori !== 'rumah susun' || filterSusun);
+    });
+
+    var start = 0;
+    function renderBatch() {
+        var batch = points.slice(start, start + 1000).map(function(item) {
+            var category = item.kategori === 'rumah tradisional' ? 'tradisional'
+                : item.kategori === 'rumah susun' ? 'susun'
+                : item.status == 1 ? 'rlh' : 'rtlh';
+            var position = [item.lat, item.longi];
+            var marker = markerIcons
+                ? L.marker(position, { icon: markerIcons[category] })
+                : L.circleMarker(position, { renderer: markerCanvas, radius: 5, color: markerStyles[category].color, fillOpacity: 0.8 });
+
+            return marker.bindPopup(function() {
+                return createRumahPopup(item);
+            });
+        });
+
+        if (markerIcons) {
+            markers.addLayers(batch);
+        } else {
+            batch.forEach(marker => markers.addLayer(marker));
+        }
+
+        start += batch.length;
+        if (start < points.length) {
+            markerFrame = requestAnimationFrame(renderBatch);
+        }
+    }
+
+    if (points.length) {
+        markerFrame = requestAnimationFrame(renderBatch);
+    }
+}
+
+function createRumahPopup(item)
+{
+    var content = $('<div>', { class: 'map-popup' });
+    var photo = item.foto1
+        ? '<?= base_url('apigis/images/') ?>' + item.foto1
+        : '<?= base_url('assets/img/noimage.jpeg') ?>';
+    $('<img>', { class: 'popup-img', src: photo, alt: 'Foto rumah' }).appendTo(content);
+    $('<h6>').text(item.nama || '').appendTo(content);
+    var address = $('<div>', { class: 'popup-info' }).appendTo(content);
+    address.append(document.createTextNode(item.alamat || ''), '<br>',
+        document.createTextNode(item.nama_desa || ''), '<br>', document.createTextNode(item.nama_kecamatan || ''));
+    content.append('<hr>');
+    $('<button>', { type: 'button', class: 'btn btn-primary btn-block mt-2', text: 'Detail Rumah' })
+        .on('click', function() {
+            DetailRumah(item.id, String(item.kategori || '').replace(/\s+/g, ''));
+        })
+        .appendTo(content);
+    return content[0];
 }
 function DetailRumah(id,kategori) {
 

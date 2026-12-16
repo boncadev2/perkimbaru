@@ -8,12 +8,68 @@
     .perizinan-title p { margin: 0; color: #64748b; font-size: 13px; }
     .perizinan-actions { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
     .perizinan-actions .btn { display: inline-flex; align-items: center; gap: 6px; min-height: 36px; border-radius: 6px; font-size: 13px; }
-    .perizinan-actions .button-add { color: #fff; background: #2563eb; border-color: #2563eb; }
-    .perizinan-actions .button-poster { color: #1d4ed8; background: #eff6ff; border-color: #bfdbfe; }
+    .perizinan-actions .perizinan-rekap-link {
+        --button-start: #4338ca;
+        --button-end: #1d4ed8;
+        --button-shadow: rgba(67, 56, 202, .23);
+        min-height: 42px;
+        padding: 6px 12px 6px 8px;
+        border: 1px solid var(--button-start);
+        border-radius: 10px;
+        color: #fff;
+        background: linear-gradient(120deg, var(--button-start), var(--button-end));
+        box-shadow: 0 4px 10px var(--button-shadow);
+        font-weight: 600;
+        text-align: left;
+        transition: box-shadow .18s ease;
+    }
+    .perizinan-actions .perizinan-rekap-link--psu {
+        --button-start: #047857;
+        --button-end: #0f766e;
+        --button-shadow: rgba(4, 120, 87, .23);
+    }
+    .perizinan-actions .perizinan-rekap-link .la {
+        display: inline-flex;
+        flex: 0 0 26px;
+        align-items: center;
+        justify-content: center;
+        height: 26px;
+        border-radius: 6px;
+        background: rgba(255, 255, 255, .18);
+        font-size: 16px;
+    }
+    .perizinan-actions .perizinan-rekap-link:hover {
+        color: #fff;
+        box-shadow: 0 6px 14px var(--button-shadow);
+    }
+    .perizinan-actions .perizinan-rekap-link:focus-visible {
+        outline: 2px solid var(--button-start);
+        outline-offset: 2px;
+    }
     .perizinan-layout { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(330px, .85fr); gap: 18px; align-items: start; }
     .perizinan-panel-header { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 17px 20px; border-bottom: 1px solid #e7edf3; }
     .perizinan-panel-header strong { color: #243447; font-size: 14px; font-weight: 600; }
     .perizinan-panel-header span { color: #64748b; font-size: 12px; }
+    .perizinan-panel-title { display: flex; align-items: baseline; gap: 4px 8px; flex-wrap: wrap; }
+    .perizinan-list-menu { flex-shrink: 0; }
+    .perizinan-list-menu .perizinan-list-menu-toggle {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: 32px;
+        height: 32px;
+        padding: 0;
+        border: 1px solid #bfdbfe;
+        border-radius: 7px;
+        color: #1d4ed8;
+        background: #eff6ff;
+        font-size: 18px;
+    }
+    .perizinan-list-menu-toggle:hover,
+    .perizinan-list-menu-toggle[aria-expanded="true"] { background: #dbeafe; }
+    .perizinan-list-menu-toggle:focus-visible { outline: 2px solid #1d4ed8; outline-offset: 2px; }
+    .perizinan-list-menu .dropdown-item { display: flex; align-items: center; gap: 8px; }
+    .perizinan-list-menu .dropdown-item .la { color: #1d4ed8; font-size: 16px; }
     .perizinan-gallery .carousel-inner { overflow: hidden; border-radius: 0 0 8px 8px; background: #f1f5f9; }
     .perizinan-gallery .carousel-item img { display: block; width: 100%; height: min(54vw, 520px); min-height: 310px; object-fit: cover; }
     .perizinan-gallery .carousel-control-prev, .perizinan-gallery .carousel-control-next { width: 48px; opacity: 1; }
@@ -46,10 +102,10 @@
                     <span class="perizinan-title-icon"><i class="la la-balance-scale"></i></span>
                     <div><h5>Perizinan Perumahan</h5><p>Informasi regulasi, dokumen, dan kegiatan perizinan.</p></div>
                 </div>
-                <?php if (cekAkses(40, 'is_create')): ?>
+                <?php if (cekAkses(14, 'is_view')): ?>
                     <div class="perizinan-actions">
-                        <button type="button" class="button-poster btn" id="btnTambahInformasi"><i class="la la-image"></i> Upload Poster</button>
-                        <button type="button" class="button-add btn" id="btnTambah"><i class="la la-plus-circle"></i> Tambah Data</button>
+                        <a class="btn perizinan-rekap-link" href="<?= base_url('rumahKomersil/rekap') ?>"><i class="la la-file-text-o" aria-hidden="true"></i> Izin Perizinan</a>
+                        <a class="btn perizinan-rekap-link perizinan-rekap-link--psu" href="<?= base_url('rumahKomersil/rekap') ?>"><i class="la la-check-circle" aria-hidden="true"></i> Serah Terima Aset PSU</a>
                     </div>
                 <?php endif; ?>
             </section>
@@ -73,7 +129,23 @@
                 </section>
 
                 <section class="perizinan-list-panel">
-                    <div class="perizinan-panel-header"><strong>Informasi Terkini</strong><span><?= count($rumah) ?> data</span></div>
+                    <div class="perizinan-panel-header">
+                        <div class="perizinan-panel-title">
+                            <strong>Informasi Terkini</strong>
+                            <span><?= count($rumah) ?> data</span>
+                        </div>
+                        <?php if (cekAkses(40, 'is_create')): ?>
+                            <div class="dropdown perizinan-list-menu">
+                                <button type="button" class="btn perizinan-list-menu-toggle" id="btnAksiInformasi" data-toggle="dropdown" aria-expanded="false" aria-label="Tambah informasi">
+                                    <i class="la la-plus" aria-hidden="true"></i>
+                                </button>
+                                <div class="dropdown-menu dropdown-menu-right" aria-labelledby="btnAksiInformasi">
+                                    <button type="button" class="dropdown-item" id="btnTambahInformasi"><i class="la la-image" aria-hidden="true"></i> Upload Poster</button>
+                                    <button type="button" class="dropdown-item" id="btnTambah"><i class="la la-plus-circle" aria-hidden="true"></i> Tambah Data</button>
+                                </div>
+                            </div>
+                        <?php endif; ?>
+                    </div>
                     <div class="perizinan-list">
                         <?php if (empty($rumah)): ?>
                             <div class="perizinan-empty">Belum ada informasi perizinan.</div>

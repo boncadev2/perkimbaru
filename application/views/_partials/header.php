@@ -56,4 +56,13 @@
                     </span>
                 </a>
 
+                <button class="navbar-toggler sidenav-toggler mobile-sidenav-toggler ml-auto d-lg-none" type="button" data-toggle="collapse" data-target="collapse" aria-controls="sidebar" aria-expanded="false" aria-label="Toggle navigation" style="border: none; background: transparent; color: #fff; font-size: 22px; padding: 4px 8px;">
+                    <i class="la la-bars"></i>
+                </button>
+                <style>
+                    @media (min-width: 992px) {
+                        .mobile-sidenav-toggler { display: none !important; }
+                    }
+                </style>
+
             </div>

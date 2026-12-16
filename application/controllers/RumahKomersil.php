@@ -9,6 +9,7 @@ class RumahKomersil extends CI_Controller {
         parent::__construct();
         $this->load->model('userModel');
         $this->load->model('rumahKomersilModel');
+        $this->config->load('komersil_dokumen');
         	$this->load->model('menuModel');
 
     }
@@ -224,6 +225,327 @@ class RumahKomersil extends CI_Controller {
 	}
 
 
+    private function dataFasilitasKesehatan()
+    {
+        $data = [];
+        foreach (['posyandu', 'klinik'] as $field) {
+            $jumlah = $this->input->post($field);
+            if ($jumlah !== null) {
+                if (!is_string($jumlah) || ($jumlah !== '' && (!ctype_digit($jumlah) || $jumlah > 2147483647))) {
+                    return null;
+                }
+                $data[$field] = (int) $jumlah;
+            }
+
+            $luas = $this->input->post('luas_' . $field);
+            if ($luas !== null) {
+                if (!is_string($luas) || ($luas !== '' && !preg_match('/\A(?:[0-9]{1,10}(?:\.[0-9]{1,2})?|\.[0-9]{1,2})\z/', $luas))) {
+                    return null;
+                }
+                $data['luas_' . $field] = $luas === '' ? null : $luas;
+            }
+        }
+
+        return $data;
+    }
+
+    private function dataKondisiFasos()
+    {
+        $data = [];
+        $kolomKeterangan = [
+            'posyanduket' => 'posyandu_ket',
+            'balaiket' => 'balai_gedung_ket',
+            'poskamlingket' => 'pos_kamling_ket',
+            'sanggarket' => 'sanggar_ket',
+        ];
+        foreach ($kolomKeterangan as $field => $column) {
+            $keterangan = $this->input->post($field);
+            if ($keterangan === null) {
+                continue;
+            }
+            if (!is_string($keterangan) || !preg_match('/\A.{0,111}\z/su', $keterangan)) {
+                return null;
+            }
+            $data[$column] = $keterangan;
+        }
+
+        $kondisi = $this->input->post('kondisi_fasos');
+        if ($kondisi === null) {
+            return $data;
+        }
+        $fasilitas = ['masjid', 'musholla', 'gareja', 'paud', 'tk', 'sd', 'smu', 'tpa', 'mda', 'smp', 'sekolah_lain', 'klinik'];
+        if (!is_array($kondisi) || array_diff(array_keys($kondisi), $fasilitas)) {
+            return null;
+        }
+        foreach ($kondisi as $keterangan) {
+            if (!is_string($keterangan) || !preg_match('/\A.{0,111}\z/su', $keterangan)) {
+                return null;
+            }
+        }
+        if ($kondisi) {
+            $data['kondisi_fasos'] = json_encode($kondisi);
+        }
+
+        return $data;
+    }
+
+    private function dataPrasaranaTambahan()
+    {
+        $data = [];
+        $kolomJumlah = [
+            'hidrant_apar' => 'hidrant_apar_kondisi',
+            'proteksi_hydrant_jumlah' => 'proteksi_hydrant_kondisi',
+            'proteksi_apar_jumlah' => 'proteksi_apar_kondisi',
+            'proteksi_siamese_jumlah' => 'proteksi_siamese_kondisi',
+            'lampu_jalan' => 'lampu_jalan_kondisi',
+            'lampu_pln_jumlah' => 'lampu_pln_kondisi',
+            'lampu_solar_cell_jumlah' => 'lampu_solar_cell_kondisi',
+            'taman_ekologis_jumlah' => 'taman_ekologis_kondisi',
+            'taman_bermain_jumlah' => 'taman_bermain_kondisi',
+            'lap_olahraga_jumlah' => 'lap_olahraga_kondisi',
+            'lap_multifungsi_jumlah' => 'lap_multifungsi_kondisi',
+        ];
+        foreach ($kolomJumlah as $kolom => $kolomKondisi) {
+            $jumlah = $this->input->post($kolom);
+            if ($jumlah !== null) {
+                if (!is_string($jumlah) || ($jumlah !== '' && (!ctype_digit($jumlah) || $jumlah > 2147483647))) {
+                    return null;
+                }
+                $data[$kolom] = (int) $jumlah;
+            }
+
+            $kondisi = $this->input->post($kolomKondisi);
+            if ($kondisi !== null) {
+                if (!is_string($kondisi) || !preg_match('/\A.{0,111}\z/su', $kondisi)) {
+                    return null;
+                }
+                $data[$kolomKondisi] = $kondisi === '' ? null : $kondisi;
+            }
+        }
+
+        $kolomLuasPrasarana = [
+            'taman_ekologis_luas', 'taman_bermain_luas', 'lap_olahraga_luas', 'lap_multifungsi_luas',
+            'aspal_luas', 'beton_luas', 'paving_blok_luas', 'tanah_luas',
+            'drainase_beton_luas', 'drainase_alami_luas', 'wilayah_tergenang_luas',
+            'luas_masjid', 'luas_musholla', 'luas_gareja', 'luas_paud', 'luas_tk', 'luas_sd', 'luas_smu', 'luas_tpa',
+            'luas_mda', 'luas_smp', 'luas_sekolah_lain', 'luas_balai', 'luas_poskamling', 'luas_sanggar',
+            'luas_taman', 'luas_lapangan', 'luas_fasumlain',
+        ];
+        foreach ($kolomLuasPrasarana as $kolomLuas) {
+            $luas = $this->input->post($kolomLuas);
+            if ($luas !== null) {
+                if (!is_string($luas) || ($luas !== '' && !preg_match('/\A(?:[0-9]{1,10}(?:\.[0-9]{1,2})?|\.[0-9]{1,2})\z/', $luas))) {
+                    return null;
+                }
+                $data[$kolomLuas] = $luas === '' ? null : $luas;
+            }
+        }
+
+        return $data;
+    }
+
+    private function dataSatuanPrasarana()
+    {
+        $satuan = [];
+        $jenis = [
+            'sumur_gali', 'sumur_bor', 'pdam', 'airlainya', 'sungai', 'danau',
+            'limbah_septiktenk', 'limbah_ipal', 'limbah_lainnya', 'bak_sampah', 'tps3', 'sampah_lain',
+        ];
+        foreach ($jenis as $field) {
+            $nilai = $this->input->post($field . '_satuan');
+            if ($nilai === null) {
+                continue;
+            }
+            if (!is_string($nilai) || !preg_match('/\A.{0,111}\z/su', $nilai)) {
+                return null;
+            }
+            $satuan[$field] = trim($nilai);
+        }
+
+        return $satuan ? ['satuan_prasarana' => json_encode($satuan)] : [];
+    }
+
+    private function dataPerizinan()
+    {
+        $fields = ['status_serah_terima_psu' => ['idStatusSerahTerimaPsu', 50]];
+        foreach ($this->config->item('komersil_perizinan') as $key => $labelDanInput) {
+            $suffix = $labelDanInput[1];
+            $fields['tgl_' . $key] = ['idTgl' . $suffix, 10];
+            $fields['no_' . $key] = ['idNo' . $suffix, 255];
+        }
+
+        $data = [];
+        foreach ($fields as $kolom => [$input, $max]) {
+            $nilai = $this->input->post($input);
+            if ($nilai === null) {
+                continue;
+            }
+            if (!is_string($nilai) || !preg_match('/\A.{0,' . $max . '}\z/su', $nilai)) {
+                return null;
+            }
+            $nilai = trim($nilai);
+            if ($nilai !== '' && strpos($kolom, 'tgl_') === 0) {
+                if (!preg_match('/\A([0-9]{4})-([0-9]{2})-([0-9]{2})\z/', $nilai, $bagian)
+                    || (int) $bagian[1] < 1000 || !checkdate((int) $bagian[2], (int) $bagian[3], (int) $bagian[1])) {
+                    return null;
+                }
+            }
+            $data[$kolom] = $nilai === '' ? null : $nilai;
+        }
+        return $data;
+    }
+
+    private function kolomDokumen()
+    {
+        $fields = [];
+        foreach ($this->config->item('komersil_perizinan') as $key => $labelDanInput) {
+            $fields['idFile' . $labelDanInput[1]] = 'file_' . $key;
+        }
+        foreach ($this->config->item('komersil_dokumen') as $key => $label) {
+            $fields[$key] = $key;
+        }
+        return $fields;
+    }
+
+    private function direktoriDokumen()
+    {
+        $konfigurasi = $this->config->item('komersil_direktori_dokumen');
+        return $konfigurasi ? rtrim($konfigurasi, '/\\') . DIRECTORY_SEPARATOR : APPPATH . 'storage/komersil/';
+    }
+
+    private function siapkanDirektoriDokumen()
+    {
+        $path = $this->direktoriDokumen();
+        $default = APPPATH . 'storage/komersil/';
+        $petunjuk = $path === $default ? 'application/storage/komersil/' : 'PERKIM_KOMERSIL_DOCUMENT_DIR';
+        if ($path !== $default && preg_match('~^(?:/|[a-z]:[/\\\\])~i', $path) !== 1) {
+            throw new RuntimeException('PERKIM_KOMERSIL_DOCUMENT_DIR harus berisi jalur absolut.');
+        }
+
+        // Check the nearest existing directory so a configured path cannot create public storage.
+        $induk = rtrim($path, '/\\');
+        while (!file_exists($induk) && dirname($induk) !== $induk) {
+            $induk = dirname($induk);
+        }
+        $lokasi = realpath($induk);
+        if ($lokasi !== false && !$this->direktoriDokumenPrivat($lokasi, $path)) {
+            throw new RuntimeException('Folder dokumen harus berada di penyimpanan privat.');
+        }
+
+        if (!is_dir($path) && !@mkdir($path, 0750, true) && !is_dir($path)) {
+            log_message('error', 'Tidak dapat membuat folder dokumen Rumah Komersil di ' . $path);
+            throw new RuntimeException('Folder dokumen belum tersedia. Buat ' . $petunjuk . ' dan beri izin tulis untuk proses PHP.');
+        }
+        $lokasi = realpath($path);
+        if ($lokasi === false || !$this->direktoriDokumenPrivat($lokasi, $path) || !is_writable($lokasi)) {
+            log_message('error', 'Folder dokumen Rumah Komersil tidak dapat ditulisi: ' . $path);
+            throw new RuntimeException('Folder dokumen belum dapat ditulisi. Periksa izin proses PHP untuk ' . $petunjuk . '.');
+        }
+        return $lokasi . DIRECTORY_SEPARATOR;
+    }
+
+    private function direktoriDokumenPrivat($lokasi, $path)
+    {
+        $webRoot = rtrim(realpath(FCPATH) ?: FCPATH, '/\\') . DIRECTORY_SEPARATOR;
+        $lokasi .= DIRECTORY_SEPARATOR;
+        if (strpos($lokasi, $webRoot) !== 0) {
+            return true;
+        }
+
+        $appRoot = rtrim(realpath(APPPATH) ?: APPPATH, '/\\') . DIRECTORY_SEPARATOR;
+        return $path === APPPATH . 'storage/komersil/' && strpos($lokasi, $appRoot) === 0;
+    }
+
+    private function lokasiDokumenTersimpan($nama)
+    {
+        if (!preg_match('/\A[a-f0-9]{32}\.(?:pdf|jpe?g|png|webp)\z/i', $nama)) {
+            return null;
+        }
+        foreach (array_unique([$this->direktoriDokumen(), APPPATH . 'storage/komersil/']) as $path) {
+            $lokasi = realpath($path);
+            if ($lokasi !== false && $this->direktoriDokumenPrivat($lokasi, $path) && is_file($lokasi . DIRECTORY_SEPARATOR . $nama)) {
+                return $lokasi . DIRECTORY_SEPARATOR . $nama;
+            }
+        }
+        return null;
+    }
+
+    private function uploadBerkasKomersil(array &$uploads)
+    {
+        $foto = [];
+        for ($i = 1; $i <= 8; $i++) {
+            $foto['foto' . $i] = 'foto' . $i;
+        }
+        $dokumen = $this->kolomDokumen();
+        $this->load->library('upload');
+        $data = [];
+        $pathDokumen = null;
+        foreach ($foto + $dokumen as $input => $kolom) {
+            $error = $_FILES[$input]['error'] ?? UPLOAD_ERR_NO_FILE;
+            if ($error === UPLOAD_ERR_NO_FILE) {
+                continue;
+            }
+            if ($error !== UPLOAD_ERR_OK) {
+                throw new RuntimeException($input . '. Unggahan tidak lengkap atau melebihi batas ukuran server.');
+            }
+
+            $isDocument = isset($dokumen[$input]);
+            if ($isDocument && $pathDokumen === null) {
+                $pathDokumen = $this->siapkanDirektoriDokumen();
+            }
+            $path = $isDocument ? $pathDokumen : FCPATH . 'apigis/images/';
+            $this->upload->initialize([
+                'upload_path' => $path,
+                'allowed_types' => $isDocument ? 'pdf|jpg|jpeg|png|webp' : 'jpg|jpeg|png|webp',
+                'encrypt_name' => true,
+                'max_size' => 5120,
+            ]);
+            if (!$this->upload->do_upload($input)) {
+                throw new RuntimeException($input . '. ' . $this->upload->display_errors('', ''));
+            }
+
+            $data[$kolom] = $this->upload->data('file_name');
+            $uploads[$kolom] = $path . $data[$kolom];
+        }
+        return $data;
+    }
+
+    public function unduhDokumen($id = '', $kolom = '', $mode = '')
+    {
+        if (!cekAkses(15, 'is_update') || !ctype_digit((string) $id) || !in_array($kolom, $this->kolomDokumen(), true)) {
+            show_404();
+        }
+
+        $rumah = $this->db->select($kolom)->where('id', $id)->get('komersil')->row();
+        $nama = $rumah->$kolom ?? '';
+        $path = $this->lokasiDokumenTersimpan($nama);
+        if ($path === null) {
+            show_404();
+        }
+        if ($mode === 'lihat') {
+            $mime = [
+                'pdf' => 'application/pdf',
+                'jpg' => 'image/jpeg',
+                'jpeg' => 'image/jpeg',
+                'png' => 'image/png',
+                'webp' => 'image/webp',
+            ];
+            $isi = file_get_contents($path);
+            if ($isi === false) {
+                show_404();
+            }
+            $this->output->parse_exec_vars = false;
+            return $this->output
+                ->set_header('Content-Type: ' . $mime[strtolower(pathinfo($nama, PATHINFO_EXTENSION))])
+                ->set_header('Content-Disposition: inline; filename="' . $nama . '"')
+                ->set_header('Cache-Control: private, no-store')
+                ->set_header('X-Content-Type-Options: nosniff')
+                ->set_output($isi);
+        }
+        $this->load->helper('download');
+        force_download($path, null, true);
+    }
+
     public function updateRumahKomersil()
     {
         if (!$this->input->is_ajax_request()) {
@@ -237,6 +559,32 @@ class RumahKomersil extends CI_Controller {
                 'success' => false,
                 'message' => 'ID tidak ditemukan.'
             ]);
+            return;
+        }
+
+        $fasilitasKesehatan = $this->dataFasilitasKesehatan();
+        if ($fasilitasKesehatan === null) {
+            echo json_encode(['success' => false, 'message' => 'Data fasilitas kesehatan tidak valid.']);
+            return;
+        }
+        $kondisiFasos = $this->dataKondisiFasos();
+        if ($kondisiFasos === null) {
+            echo json_encode(['success' => false, 'message' => 'Keterangan FASOS maksimal 111 karakter.']);
+            return;
+        }
+        $prasaranaTambahan = $this->dataPrasaranaTambahan();
+        if ($prasaranaTambahan === null) {
+            echo json_encode(['success' => false, 'message' => 'Jumlah, luas, atau kondisi prasarana tidak valid.']);
+            return;
+        }
+        $satuanPrasarana = $this->dataSatuanPrasarana();
+        if ($satuanPrasarana === null) {
+            echo json_encode(['success' => false, 'message' => 'Kondisi atau keterangan prasarana maksimal 111 karakter.']);
+            return;
+        }
+        $perizinan = $this->dataPerizinan();
+        if ($perizinan === null) {
+            echo json_encode(['success' => false, 'message' => 'Tanggal, nomor, atau status perizinan tidak valid.']);
             return;
         }
 
@@ -271,10 +619,8 @@ class RumahKomersil extends CI_Controller {
             'taman_kondisi'=> $this->input->post('tamanket'),
             'masjid'=>  $this->input->post('masjid'),
             'sanggar'=> $this->input->post('sanggar'),
-            'sanggar_ket'=> $this->input->post('sanggarket'),
             'mushalla'=> $this->input->post('musholla'),
             'balai_gedung'=> $this->input->post('balai'),
-            'balai_gedung_ket'=> $this->input->post('balaiket'),
             'gareja'=> $this->input->post('gareja'),
             'lap_olah_raga'=> $this->input->post('lapangan'),
             'lap_olah_raga_ket'=> $this->input->post('lapanganket'),
@@ -285,11 +631,8 @@ class RumahKomersil extends CI_Controller {
             'paud'=> $this->input->post('paud'),
             'tpa'=> $this->input->post('tpa'),
             'pos_kamling'=> $this->input->post('poskamling'),
-            'pos_kamling_ket'=> $this->input->post('poskamlingket'),
             'tk'=> $this->input->post('tk'),
             'mda'=> $this->input->post('mda'),
-            'posyandu'=> $this->input->post('posyandu'),
-            'posyandu_ket'=> $this->input->post('posyanduket'),
             'sd'=> $this->input->post('sd'),
             'smp'=> $this->input->post('smp'),
             'fasum_lain'=> $this->input->post('fasumlain'),
@@ -320,73 +663,46 @@ class RumahKomersil extends CI_Controller {
             'wilayah_tergenang'=> $this->input->post('wilayah_tergenang'),
             'wilayah_tergenang_kondisi'=> $this->input->post('wilayah_tergenang_kondisi'),
             'bak_sampah'=> $this->input->post('bak_sampah'),
-            'hidrant_apar'=> $this->input->post('hidrant_apar'),
-            'hidrant_apar_kondisi'=> $this->input->post('hidrant_apar_kondisi'),
             'tps3'=> $this->input->post('tps3'),
             'sampah_lain'=> $this->input->post('sampah_lain'),
-            'lampu_jalan'=> $this->input->post('lampu_jalan'),
-            'lampu_jalan_kondisi'=> $this->input->post('lampu_jalan_kondisi'),
 
 
         ];
 
+        $uploads = [];
+        $tersimpan = false;
         try {
+            $lama = $this->db->where('id', $id)->get('komersil')->row();
+            if (!$lama) {
+                throw new RuntimeException('Data Rumah Komersil tidak ditemukan.');
+            }
+            $data += $perizinan + $this->uploadBerkasKomersil($uploads);
 
-            // upload foto
-
-            $lama = $this->db
-                    ->where('id', $id)
-                    ->get('komersil')
-                    ->row();
-
-
-
-            for ($i = 1; $i <= 8; $i++) {
-
-                $field = 'foto'.$i;
-
-                if (!empty($_FILES[$field]['name'])) {
-
-                    $config['upload_path'] = './apigis/images/';
-                    $config['allowed_types'] = 'jpg|jpeg|png|webp';
-                    $config['encrypt_name'] = true;
-                    $config['max_size'] = 5120;
-
-                    $this->load->library('upload', $config);
-
-                    if ($this->upload->do_upload($field)) {
-
-                            if ($lama && !empty($lama->$field)) {
-
-                                $path = FCPATH.'apigis/images/'.$lama->$field;
-
-                                if (
-                                    file_exists($path) &&
-                                    $lama->$field != 'noimage.jpeg'
-                                ) {
-                                    unlink($path);
-                                }
-                            }
-
-
-                        $upload = $this->upload->data();
-                        $data[$field] = $upload['file_name'];
-
-                    } else {
-
-                        echo json_encode([
-                            'success' => false,
-                            'message' => $this->upload->display_errors('', '')
-                        ]);
-                        return;
-                    }
+            $data += $fasilitasKesehatan + $kondisiFasos + $prasaranaTambahan + $satuanPrasarana;
+            foreach (['kondisi_fasos', 'satuan_prasarana'] as $kolomJson) {
+                if (isset($data[$kolomJson])) {
+                    $nilai = $this->db->escape($data[$kolomJson]);
+                    $this->db->set($kolomJson, "JSON_MERGE_PATCH(COALESCE($kolomJson, '{}'), $nilai)", false);
+                    unset($data[$kolomJson]);
                 }
             }
-
             $this->db->where('id', $id);
             $update = $this->db->update('komersil', $data);
 
             if ($update) {
+                $tersimpan = true;
+                foreach ($uploads as $kolom => $pathBaru) {
+                    $sebelumnya = $lama->$kolom ?? '';
+                    if ($sebelumnya !== '' && $sebelumnya !== 'noimage.jpeg' && basename($sebelumnya) === $sebelumnya) {
+                        $pathLama = strpos($kolom, 'foto') === 0
+                            ? dirname($pathBaru) . '/' . $sebelumnya
+                            : $this->lokasiDokumenTersimpan($sebelumnya);
+                        if ($pathLama !== null && $pathLama !== $pathBaru && is_file($pathLama)) {
+                            @unlink($pathLama);
+                        }
+                    }
+                }
+
 
                 echo json_encode([
                     'success' => true,
@@ -407,6 +723,12 @@ class RumahKomersil extends CI_Controller {
                 'success' => false,
                 'message' => $e->getMessage()
             ]);
+        } finally {
+            if (!$tersimpan) {
+                foreach ($uploads as $path) {
+                    @unlink($path);
+                }
+            }
         }
     }
 
@@ -428,7 +750,31 @@ class RumahKomersil extends CI_Controller {
 
     public function postRumahKomersil() 
     {
-
+        $fasilitasKesehatan = $this->dataFasilitasKesehatan();
+        if ($fasilitasKesehatan === null) {
+            echo json_encode(['success' => false, 'message' => 'Data fasilitas kesehatan tidak valid.']);
+            return;
+        }
+        $kondisiFasos = $this->dataKondisiFasos();
+        if ($kondisiFasos === null) {
+            echo json_encode(['success' => false, 'message' => 'Keterangan FASOS maksimal 111 karakter.']);
+            return;
+        }
+        $prasaranaTambahan = $this->dataPrasaranaTambahan();
+        if ($prasaranaTambahan === null) {
+            echo json_encode(['success' => false, 'message' => 'Jumlah, luas, atau kondisi prasarana tidak valid.']);
+            return;
+        }
+        $satuanPrasarana = $this->dataSatuanPrasarana();
+        if ($satuanPrasarana === null) {
+            echo json_encode(['success' => false, 'message' => 'Kondisi atau keterangan prasarana maksimal 111 karakter.']);
+            return;
+        }
+        $perizinan = $this->dataPerizinan();
+        if ($perizinan === null) {
+            echo json_encode(['success' => false, 'message' => 'Tanggal, nomor, atau status perizinan tidak valid.']);
+            return;
+        }
 
         //idterakhir
         $idRumahTerakhir = $this->rumahKomersilModel->idRumahTerkahir()->result(); 
@@ -472,7 +818,14 @@ class RumahKomersil extends CI_Controller {
             'status_serah_terima'=> $this->input->post('idSerahTerima'),
             'luas_lahan'=> $this->input->post('idLuasLahan'),
             'jumlah_kavling_keseluruhan'=> $this->input->post('idJumlahKavling'),
-            'jumlah_rumah_keseluruhan'=> ((int)$this->input->post('type36')+(int)$this->input->post('type45')+(int)$this->input->post('type54')+(int)$this->input->post('type48')+(int)$this->input->post('type38')+(int)$this->input->post('typelain')),
+            'jumlah_rumah_keseluruhan' => (int) $this->input->post('type36')
+                + (int) $this->input->post('type45')
+                + (int) $this->input->post('type54')
+                + (int) $this->input->post('type48')
+                + (int) $this->input->post('type38')
+                + (int) $this->input->post('typelain')
+                + (int) $this->input->post('toko')
+                + (int) $this->input->post('ruko'),
             'type36'=> $this->input->post('type36'),
             'type45'=> $this->input->post('type45'),
             'type54'=> $this->input->post('type54'),
@@ -484,10 +837,8 @@ class RumahKomersil extends CI_Controller {
             'taman_kondisi'=> $this->input->post('tamanket'),
             'masjid'=>  $this->input->post('masjid'),
             'sanggar'=> $this->input->post('sanggar'),
-            'sanggar_ket'=> $this->input->post('sanggarket'),
             'mushalla'=> $this->input->post('musholla'),
             'balai_gedung'=> $this->input->post('balai'),
-            'balai_gedung_ket'=> $this->input->post('balaiket'),
             'gareja'=> $this->input->post('gareja'),
             'lap_olah_raga'=> $this->input->post('lapangan'),
             'lap_olah_raga_ket'=> $this->input->post('lapanganket'),
@@ -498,11 +849,8 @@ class RumahKomersil extends CI_Controller {
             'paud'=> $this->input->post('paud'),
             'tpa'=> $this->input->post('tpa'),
             'pos_kamling'=> $this->input->post('poskamling'),
-            'pos_kamling_ket'=> $this->input->post('poskamlingket'),
             'tk'=> $this->input->post('tk'),
             'mda'=> $this->input->post('mda'),
-            'posyandu'=> $this->input->post('posyandu'),
-            'posyandu_ket'=> $this->input->post('posyanduket'),
             'sd'=> $this->input->post('sd'),
             'smp'=> $this->input->post('smp'),
             'fasum_lain'=> $this->input->post('fasumlain'),
@@ -533,54 +881,22 @@ class RumahKomersil extends CI_Controller {
             'wilayah_tergenang'=> $this->input->post('wilayah_tergenang'),
             'wilayah_tergenang_kondisi'=> $this->input->post('wilayah_tergenang_kondisi'),
             'bak_sampah'=> $this->input->post('bak_sampah'),
-            'hidrant_apar'=> $this->input->post('hidrant_apar'),
-            'hidrant_apar_kondisi'=> $this->input->post('hidrant_apar_kondisi'),
             'tps3'=> $this->input->post('tps3'),
             'sampah_lain'=> $this->input->post('sampah_lain'),
-            'lampu_jalan'=> $this->input->post('lampu_jalan'),
-            'lampu_jalan_kondisi'=> $this->input->post('lampu_jalan_kondisi'),
             'delineasi'=> $this->input->post('koordinat_polygon') ?: null,
         );
 
      
 
+        $uploads = [];
+        $tersimpan = false;
         try {
+            $data += $perizinan + $this->uploadBerkasKomersil($uploads);
 
-            // upload foto
-            for ($i = 1; $i <= 8; $i++) {
-
-                $field = 'foto'.$i;
-
-                if (!empty($_FILES[$field]['name'])) {
-
-                    $config['upload_path'] = './apigis/images/';
-                    $config['allowed_types'] = 'jpg|jpeg|png|webp';
-                    $config['encrypt_name'] = true;
-                    $config['max_size'] = 5120;
-
-                    $this->load->library('upload', $config);
-
-                    if ($this->upload->do_upload($field)) {
-
-
-                        $upload = $this->upload->data();
-                        $data[$field] = $upload['file_name'];
-
-                    } else {
-
-                        echo json_encode([
-                            'success' => false,
-                            'message' => $this->upload->display_errors('', '')
-                        ]);
-                        return;
-                    }
-                }
-            }
-
-    
-            $insertData = $this->db->insert('komersil', $data);
+            $insertData = $this->db->insert('komersil', $data + $fasilitasKesehatan + $kondisiFasos + $prasaranaTambahan + $satuanPrasarana);
 
             if ($insertData) {
+                $tersimpan = true;
 
                 echo json_encode([
                     'success' => true,
@@ -601,6 +917,12 @@ class RumahKomersil extends CI_Controller {
                 'success' => false,
                 'message' => $e->getMessage()
             ]);
+        } finally {
+            if (!$tersimpan) {
+                foreach ($uploads as $path) {
+                    @unlink($path);
+                }
+            }
         }
 
     }

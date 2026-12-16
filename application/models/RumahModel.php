@@ -103,7 +103,6 @@ class rumahModel extends CI_Model {
         FROM rumah_map
         WHERE lat BETWEEN ? AND ?
         AND longi BETWEEN ? AND ?
-        LIMIT 3000
     ";
 
     return $this->db

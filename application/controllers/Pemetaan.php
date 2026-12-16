@@ -23,25 +23,29 @@ class Pemetaan extends CI_Controller {
 
 	}
 
-    // tambahan
     public function getRumahArea()
     {
-        $north = $this->input->post('north');
-        $south = $this->input->post('south');
-        $east  = $this->input->post('east');
-        $west  = $this->input->post('west');
+        $limits = ['north' => 90, 'south' => 90, 'east' => 180, 'west' => 180];
+        $bounds = [];
+        foreach ($limits as $direction => $limit) {
+            $value = $this->input->post($direction);
+            if (!is_numeric($value) || abs((float) $value) > $limit) {
+                return $this->output->set_status_header(400)
+                    ->set_content_type('application/json')
+                    ->set_output(json_encode(['success' => false]));
+            }
+            $bounds[$direction] = (float) $value;
+        }
 
         $data = $this->rumahModel->getRumahArea(
-            $north,
-            $south,
-            $east,
-            $west
+            $bounds['north'],
+            $bounds['south'],
+            $bounds['east'],
+            $bounds['west']
         );
 
-        echo json_encode([
-            'success' => true,
-            'data' => $data
-        ]);
+        return $this->output->set_content_type('application/json')
+            ->set_output(json_encode(['success' => true, 'data' => $data], JSON_INVALID_UTF8_SUBSTITUTE));
     }
 
 

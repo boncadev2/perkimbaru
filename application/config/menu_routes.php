@@ -49,7 +49,7 @@ $config['menu_routes'] = [
     ],
     'rumahkomersil' => [
         [14, 'view' => 'rekap rekapDesa getDataRumahKomersilRekap exportExcelKomersilRekap cetakKomersilRekapPDF'],
-        [15, 'view' => 'index getDataRumahKomersil getrumahkomersilid exportExcelKomersilRincian cetakKomersilPDF cetak',
+        [15, 'view' => 'index getDataRumahKomersil getrumahkomersilid exportExcelKomersilRincian cetakKomersilPDF cetak unduhDokumen',
             'create_form' => 'addrumahkomersil', 'update_form' => 'edit', 'create' => 'postRumahKomersil', 'update' => 'updateRumahKomersil'],
     ],
     'swadaya' => [

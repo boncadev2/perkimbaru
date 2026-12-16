@@ -45,6 +45,75 @@
     .komersil-rekap-chip { display: inline-flex; align-items: center; gap: 7px; padding: 8px 12px; border: 1px solid #e2e8f0; border-radius: 8px; color: #475569; background: #fff; font-size: 12px; font-weight: 700; }
     .komersil-rekap-chip .la { color: #c2410c; font-size: 14px; }
 
+    .komersil-rekap-stats {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr);
+        gap: 12px;
+        margin-top: 16px;
+    }
+    .komersil-rekap-stats .card-stats {
+        --stat-color: #ea580c;
+        position: relative;
+        overflow: hidden;
+        margin: 0;
+        transition: transform .15s ease, box-shadow .15s ease;
+    }
+    .komersil-rekap-stats .card-stats:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 10px 24px -12px rgba(36, 26, 18, .35) !important;
+    }
+    .komersil-rekap-stats .card-stats::before {
+        content: "";
+        position: absolute;
+        inset: 0 0 auto;
+        height: 4px;
+        background: var(--stat-color);
+    }
+    .komersil-rekap-stats .komersil-rekap-stat-amber { --stat-color: #f59e0b; }
+    .komersil-rekap-stats .komersil-rekap-stat-teal { --stat-color: #0e7490; }
+    .komersil-rekap-stat-heading { display: flex; align-items: center; gap: 12px; }
+    .komersil-rekap-stat-icon {
+        display: flex;
+        flex: 0 0 48px;
+        align-items: center;
+        justify-content: center;
+        height: 48px;
+        color: #fff;
+        background: var(--stat-color);
+        font-size: 24px;
+    }
+    .komersil-rekap-stat-heading h2 {
+        margin: 0;
+        color: var(--rekap-muted);
+        font-size: 11px;
+        font-weight: 700;
+        letter-spacing: .5px;
+        line-height: 1.35;
+        text-transform: uppercase;
+    }
+    .komersil-rekap-stat-value { display: block; margin-top: 4px; color: #241a12; font-size: 32px; font-weight: 700; line-height: 1; }
+    .komersil-rekap-stat-breakdown { margin: 8px 0 0; font-size: 12.5px; line-height: 1.6; }
+    .komersil-rekap-stat-breakdown > div { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; }
+    .komersil-rekap-stat-breakdown dt { color: var(--rekap-muted); font-weight: 500; }
+    .komersil-rekap-stat-breakdown dd { margin: 0; color: var(--rekap-ink); font-weight: 700; }
+    .komersil-rekap-stat-bar {
+        display: flex;
+        height: 8px;
+        overflow: hidden;
+        margin-top: 8px;
+        border-radius: 999px;
+        background: #f1efe4;
+    }
+    .komersil-rekap-stat-bar span { flex-basis: 0; background: var(--stat-color); }
+    .komersil-rekap-stat-bar span + span { background: #fcd34d; }
+    .komersil-rekap-stat-teal .komersil-rekap-stat-bar span + span { background: #38bdf8; }
+    @media (min-width: 576px) {
+        .komersil-rekap-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    @media (min-width: 1200px) {
+        .komersil-rekap-stats { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+    }
+
     /* Panel */
     .komersil-rekap-panel {
         margin-top: 16px;
@@ -82,27 +151,28 @@
     /* Tabel: baris datar, angka rata kanan, kolom pertama menempel saat scroll */
     .komersil-rekap-table-wrap { overflow-x: auto; padding: 0 20px 8px; }
     #tabelrumahkomersil { min-width: 1180px; margin: 0 !important; border: 0; border-collapse: separate; border-spacing: 0; color: #334155; font-size: 12.5px; font-variant-numeric: tabular-nums; }
-    #tabelrumahkomersil thead th { min-width: 92px; padding: 10px; border: 0 !important; color: #fff; background: #9a3412; font-size: 11px; font-weight: 700; text-align: center; vertical-align: middle; white-space: nowrap; }
-    #tabelrumahkomersil thead tr:first-child th { padding: 9px 10px; background: #c2410c; font-size: 10px; font-weight: 800; letter-spacing: .05em; text-transform: uppercase; }
+    #tabelrumahkomersil thead th { min-width: 92px; padding: 10px; border: 0 !important; color: #fff; background: #9a3412; font-size: 11px; text-align: center; vertical-align: middle; white-space: nowrap; }
+    #tabelrumahkomersil thead tr:first-child th { padding: 9px 10px; background: #c2410c; font-size: 10px; letter-spacing: .05em; text-transform: uppercase; }
     #tabelrumahkomersil thead tr:first-child th + th { border-left: 1px solid rgba(255, 255, 255, .18); }
     #tabelrumahkomersil thead tr:last-child th { text-align: right; }
     #tabelrumahkomersil thead tr:last-child th:nth-child(3) { border-left: 1px solid rgba(255, 255, 255, .16); }
     #tabelrumahkomersil thead th:first-child,
     #tabelrumahkomersil tbody td:first-child { position: sticky; left: 0; z-index: 2; }
     #tabelrumahkomersil thead th:first-child { z-index: 3; border-right: 1px solid rgba(255, 255, 255, .18); }
-    #tabelrumahkomersil tbody td { padding: 11px 10px; border: 0 !important; border-bottom: 1px solid #eef2f7 !important; vertical-align: middle; white-space: nowrap; }
-    #tabelrumahkomersil tbody tr { cursor: pointer; background: #fff; transition: background-color .15s ease; }
+    #tabelrumahkomersil tbody td { padding: 11px 10px; border: 0 !important; border-bottom: 1px solid #eef2f7 !important; font-weight: 400; vertical-align: middle; white-space: nowrap; }
+    #tabelrumahkomersil tbody tr { background: #fff; transition: background-color .15s ease; }
+    #tabelrumahkomersil tbody tr[data-rekap-desa] { cursor: pointer; }
     #tabelrumahkomersil tbody tr:nth-child(even) { background: #f8fafc; }
-    #tabelrumahkomersil tbody tr:hover { background: #fff7ed; }
-    #tabelrumahkomersil tbody td:nth-child(n+4) { color: #172033; text-align: right; }
+    #tabelrumahkomersil tbody tr[data-rekap-desa]:hover,
+    #tabelrumahkomersil tbody tr:focus-visible { background: #fff7ed; }
+    #tabelrumahkomersil tbody td:nth-child(n+4) { text-align: right; }
     #tabelrumahkomersil tbody td:nth-child(12),
     #tabelrumahkomersil tbody td:nth-child(14) { border-left: 1px solid #f1f5f9; }
-    #tabelrumahkomersil tbody td:first-child { color: #162033; font-weight: 800; background: #fff; border-right: 1px solid #e7edf3; }
+    #tabelrumahkomersil tbody td:first-child { background: #fff; border-right: 1px solid #e7edf3; }
     #tabelrumahkomersil tbody tr:nth-child(even) td:first-child { background: #f8fafc; }
-    #tabelrumahkomersil tbody tr:hover td:first-child { background: #fff7ed; }
-    .komersil-dusun { display: block; width: 230px; max-width: 230px; overflow: hidden; color: #64748b; line-height: 1.5; text-overflow: ellipsis; white-space: nowrap; }
-    .komersil-desa-link { color: #9a3412; font-weight: 700; cursor: pointer; }
-    .komersil-desa-link:hover { color: #c2410c; text-decoration: underline; }
+    #tabelrumahkomersil tbody tr[data-rekap-desa]:hover td:first-child,
+    #tabelrumahkomersil tbody tr:focus-visible td:first-child { background: #fff7ed; }
+    .komersil-dusun { display: block; width: 230px; max-width: 230px; overflow: hidden; line-height: 1.5; text-overflow: ellipsis; white-space: nowrap; }
     .komersil-rekap-table-wrap .dataTables_processing { color: #9a3412; background: rgba(255, 255, 255, .92); }
 
     @media (max-width: 768px) {
@@ -115,8 +185,9 @@
         .komersil-rekap-filter input { flex: 1; width: auto; min-width: 0; }
         .komersil-rekap-table-wrap { padding: 0 10px 8px; }
     }
-    .dataTables_scrollHead thead th,
+    .komersil-rekap-table-wrap .dataTables_scrollHead thead th,
     #tabelrumahkomersil thead th {
+        font-weight: 400;
         white-space: normal !important;
         word-break: break-word;
         vertical-align: middle !important;
@@ -170,6 +241,67 @@
                     </div>
                 </header>
 
+                <section class="komersil-rekap-stats" aria-label="Statistik Rumah Komersil" aria-live="polite">
+                    <article class="card card-stats card-round border-0 shadow-sm">
+                        <div class="card-body p-3">
+                            <div class="komersil-rekap-stat-heading">
+                                <span class="komersil-rekap-stat-icon rounded-circle bubble-shadow-small" aria-hidden="true"><i class="la la-building-o"></i></span>
+                                <div>
+                                    <h2>Jumlah Komplek Perumahan</h2>
+                                    <strong class="komersil-rekap-stat-value" data-rekap-stat="jumlah_komplek">–</strong>
+                                </div>
+                            </div>
+                        </div>
+                    </article>
+                    <article class="card card-stats card-round border-0 shadow-sm komersil-rekap-stat-amber">
+                        <div class="card-body p-3">
+                            <div class="komersil-rekap-stat-heading">
+                                <span class="komersil-rekap-stat-icon rounded-circle bubble-shadow-small" aria-hidden="true"><i class="la la-home"></i></span>
+                                <div>
+                                    <h2>Jumlah Rumah dalam Komplek</h2>
+                                    <strong class="komersil-rekap-stat-value" data-rekap-stat="jumlah_rumah">–</strong>
+                                </div>
+                            </div>
+                            <dl class="komersil-rekap-stat-breakdown">
+                                <div><dt>Subsidi</dt><dd data-rekap-stat="rumah_subsidi">–</dd></div>
+                                <div><dt>Komersial</dt><dd data-rekap-stat="rumah_komersial">–</dd></div>
+                            </dl>
+                            <div class="komersil-rekap-stat-bar" aria-hidden="true">
+                                <span data-rekap-segment="rumah_subsidi"></span>
+                                <span data-rekap-segment="rumah_komersial"></span>
+                            </div>
+                        </div>
+                    </article>
+                    <article class="card card-stats card-round border-0 shadow-sm komersil-rekap-stat-amber">
+                        <div class="card-body p-3">
+                            <div class="komersil-rekap-stat-heading">
+                                <span class="komersil-rekap-stat-icon rounded-circle bubble-shadow-small" aria-hidden="true"><i class="la la-file-text-o"></i></span>
+                                <div>
+                                    <h2>Jumlah Rekom Diterbitkan</h2>
+                                    <strong class="komersil-rekap-stat-value" data-rekap-stat="rekom_diterbitkan">–</strong>
+                                </div>
+                            </div>
+                        </div>
+                    </article>
+                    <article class="card card-stats card-round border-0 shadow-sm komersil-rekap-stat-teal">
+                        <div class="card-body p-3">
+                            <div class="komersil-rekap-stat-heading">
+                                <span class="komersil-rekap-stat-icon rounded-circle bubble-shadow-small" aria-hidden="true"><i class="la la-check-circle"></i></span>
+                                <h2>Aset PSU</h2>
+                            </div>
+                            <dl class="komersil-rekap-stat-breakdown">
+                                <div><dt>Sudah Serah Terima</dt><dd data-rekap-stat="psu_sudah">–</dd></div>
+                                <div><dt>Belum Serah Terima</dt><dd data-rekap-stat="psu_belum">–</dd></div>
+                                <div><dt>Luas Fasum &amp; Fasos</dt><dd class="text-nowrap"><span data-rekap-stat="luas_fasum_fasos">–</span> m²</dd></div>
+                            </dl>
+                            <div class="komersil-rekap-stat-bar" aria-hidden="true">
+                                <span data-rekap-segment="psu_sudah"></span>
+                                <span data-rekap-segment="psu_belum"></span>
+                            </div>
+                        </div>
+                    </article>
+                </section>
+
                 <section class="komersil-rekap-panel" aria-labelledby="rekap-table-title">
                     <div class="komersil-rekap-panel-header">
                         <h2 id="rekap-table-title">Rekap per wilayah</h2>
@@ -211,11 +343,16 @@
 
 <script>
 $(function () {
+    const angkaRekap = new Intl.NumberFormat('id-ID', { maximumFractionDigits: 2 });
+    const statistik = document.querySelectorAll('[data-rekap-stat]');
+    const segmenStatistik = document.querySelectorAll('[data-rekap-segment]');
+    const rekapDesaUrl = <?= json_encode(base_url('rumahKomersil/rekapDesa/'), JSON_HEX_TAG) ?>;
+
     function escapeHtml(value) {
         return $('<div>').text(value == null ? '' : value).html();
     }
 
-    const table = $('#tabelrumahkomersil').DataTable({
+    $('#tabelrumahkomersil').DataTable({
         dom: '<"komersil-rekap-dt-top"Bf>rt<"komersil-rekap-dt-bottom"ilp>',
         buttons: [
             <?php if (cekAkses(15, 'is_create')) : ?>
@@ -244,9 +381,8 @@ $(function () {
         ajax: { url: '<?=base_url('RumahKomersil/getDataRumahKomersilRekap')?>', type: 'POST' },
         columns: [
             { data: 'nama_kecamatan' },
-            { data: 'nama_desa', render: function (data) {
-                const safeDesa = escapeHtml(data || '-');
-                return '<span class="komersil-desa-link" title="Buka rincian desa">' + safeDesa + '</span>';
+            { data: 'nama_desa', render: function (data, type) {
+                return type === 'display' ? escapeHtml(data || '-') : data;
             } },
             { data: 'dusun', render: function (data) {
                 const fullDusun = data || '-';
@@ -257,6 +393,23 @@ $(function () {
             { data: 'dralin' }, { data: 'sampah' }, { data: 'hidrant_apar' }, { data: 'olga' }, { data: 'kmrsl' },
             { data: 'ibadah' }, { data: 'yandu' }, { data: 'sekolah' }
         ],
+        createdRow: function (row, data) {
+            if (!data.id_kec || !data.id_desa) return;
+            row.dataset.rekapDesa = rekapDesaUrl + encodeURIComponent(data.id_kec) + '/' + encodeURIComponent(data.id_desa);
+            row.tabIndex = 0;
+            row.title = 'Buka rekap desa';
+        },
+        drawCallback: function () {
+            const json = this.api().ajax.json();
+            if (!json || !json.ringkasan) return;
+            statistik.forEach(function (item) {
+                const nilai = angkaRekap.format(json.ringkasan[item.dataset.rekapStat]);
+                if (item.textContent !== nilai) item.textContent = nilai;
+            });
+            segmenStatistik.forEach(function (item) {
+                item.style.flexGrow = Math.max(0, json.ringkasan[item.dataset.rekapSegment]);
+            });
+        },
         initComplete: function () {
             const wrapper = $('#tabelrumahkomersil_wrapper');
             wrapper.find('.dt-buttons').appendTo('.komersil-rekap-actions');
@@ -267,11 +420,9 @@ $(function () {
         }
     });
 
-    $('#tabelrumahkomersil tbody').on('click', 'td:nth-child(2)', function () {
-        const row = table.row($(this).closest('tr')).data();
-        if (row && row.id_kec && row.id_desa) {
-            window.location.href = '<?=base_url('rumahKomersil/rekapDesa/')?>' + encodeURIComponent(row.id_kec) + '/' + encodeURIComponent(row.id_desa);
-        }
+    $('#tabelrumahkomersil tbody').on('click keydown', 'tr[data-rekap-desa]', function (event) {
+        if (event.type === 'keydown' && event.key !== 'Enter') return;
+        window.location.href = this.dataset.rekapDesa;
     });
 });
 </script>

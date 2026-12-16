@@ -133,30 +133,38 @@ public function getDataRumahKomersilRekap($postData)
     $searchValue = $postData['search']['value'] ?? '';
     $searchValue = is_string($searchValue) ? trim($searchValue) : '';
 
-    /*
-    |--------------------------------------------------------------------------
-    | TOTAL FILTER
-    |--------------------------------------------------------------------------
-    */
-    $this->db->from('komersil');
-    $this->db->join('kecamatan', 'komersil.id_kec = kecamatan.id_kec');
-    $this->db->join('desa', 'komersil.id_desa = desa.id_desa');
-    $this->db->where('komersil.verif', 1);
+    $this->scopeRumahKomersilRekap($searchValue);
+    $ringkasan = $this->db->select("
+        COUNT(DISTINCT komersil.id_kec, komersil.id_desa) AS total_wilayah,
+        COUNT(*) AS jumlah_komplek,
+        SUM(komersil.type36) AS rumah_subsidi,
+        SUM(
+            COALESCE(komersil.type45, 0) + COALESCE(komersil.type54, 0) +
+            COALESCE(komersil.type48, 0) + COALESCE(komersil.type38, 0) +
+            COALESCE(komersil.type_lain, 0)
+        ) AS rumah_komersial,
+        COUNT(CASE WHEN komersil.status_serah_terima = 'Disetujui' THEN 1 END) AS rekom_diterbitkan,
+        COUNT(CASE WHEN komersil.status_serah_terima_psu = 'Sudah Serah Terima' THEN 1 END) AS psu_sudah,
+        COUNT(CASE WHEN komersil.status_serah_terima_psu = 'Belum Serah Terima' THEN 1 END) AS psu_belum,
+        SUM(
+            COALESCE(komersil.luas_masjid, 0) + COALESCE(komersil.luas_musholla, 0) +
+            COALESCE(komersil.luas_gareja, 0) + COALESCE(komersil.luas_paud, 0) +
+            COALESCE(komersil.luas_tk, 0) + COALESCE(komersil.luas_sd, 0) +
+            COALESCE(komersil.luas_smu, 0) + COALESCE(komersil.luas_tpa, 0) +
+            COALESCE(komersil.luas_mda, 0) + COALESCE(komersil.luas_smp, 0) +
+            COALESCE(komersil.luas_sekolah_lain, 0) + COALESCE(komersil.luas_posyandu, 0) +
+            COALESCE(komersil.luas_klinik, 0) + COALESCE(komersil.luas_balai, 0) +
+            COALESCE(komersil.luas_poskamling, 0) + COALESCE(komersil.luas_sanggar, 0) +
 
-    if (!empty($searchValue)) {
-        $this->db->group_start();
-        $this->db->like('kecamatan.nama_kecamatan', $searchValue);
-        $this->db->or_like('desa.nama_desa', $searchValue);
-        $this->db->or_like('komersil.dusun', $searchValue);
-        $this->db->group_end();
-    }
-
-$this->db->select('COUNT(DISTINCT CONCAT(komersil.id_kec,"-",komersil.id_desa)) as total');
-
-$totalRecordwithFilter = $this->db
-    ->get()
-    ->row()
-    ->total;
+            COALESCE(komersil.luas_taman, 0) + COALESCE(komersil.luas_lapangan, 0) +
+            COALESCE(komersil.luas_fasumlain, 0) + COALESCE(komersil.taman_ekologis_luas, 0) +
+            COALESCE(komersil.taman_bermain_luas, 0) + COALESCE(komersil.lap_olahraga_luas, 0) +
+            COALESCE(komersil.lap_multifungsi_luas, 0) + COALESCE(komersil.aspal_luas, 0) +
+            COALESCE(komersil.beton_luas, 0) + COALESCE(komersil.paving_blok_luas, 0) +
+            COALESCE(komersil.tanah_luas, 0) + COALESCE(komersil.drainase_beton_luas, 0) +
+            COALESCE(komersil.drainase_alami_luas, 0) + COALESCE(komersil.wilayah_tergenang_luas, 0)
+        ) AS luas_fasum_fasos
+    ", false)->get()->row();
 
     /*
     |--------------------------------------------------------------------------
@@ -205,7 +213,12 @@ $totalRecordwithFilter = $this->db
             komersil.sampah_lain
         ) as sampah,
 
-        SUM(komersil.hidrant_apar) as hidrant_apar,
+        SUM(
+            komersil.hidrant_apar +
+            komersil.proteksi_hydrant_jumlah +
+            komersil.proteksi_apar_jumlah +
+            komersil.proteksi_siamese_jumlah
+        ) as hidrant_apar,
 
         SUM(
             komersil.masjid +
@@ -224,7 +237,7 @@ $totalRecordwithFilter = $this->db
             komersil.sekolah_lain
         ) as sekolah,
 
-        SUM(komersil.lap_olah_raga) as olga,
+        SUM(komersil.lap_olah_raga + komersil.lap_olahraga_jumlah) as olga,
         SUM(komersil.posyandu) as yandu,
 
         SUM(
@@ -233,19 +246,7 @@ $totalRecordwithFilter = $this->db
         ) as kmrsl
     ");
 
-    $this->db->from('komersil');
-    $this->db->join('kecamatan', 'komersil.id_kec = kecamatan.id_kec');
-    $this->db->join('desa', 'komersil.id_desa = desa.id_desa');
-
-    $this->db->where('komersil.verif', 1);
-
-    if (!empty($searchValue)) {
-        $this->db->group_start();
-        $this->db->like('kecamatan.nama_kecamatan', $searchValue);
-        $this->db->or_like('desa.nama_desa', $searchValue);
-        $this->db->or_like('komersil.dusun', $searchValue);
-        $this->db->group_end();
-    }
+    $this->scopeRumahKomersilRekap($searchValue);
 
     $this->db->group_by([
         'komersil.id_kec',
@@ -329,11 +330,37 @@ $totalRecordwithFilter = $this->db
     return [
         "draw" => intval($draw),
         "iTotalRecords" => $totalRecords,
-        "iTotalDisplayRecords" => $totalRecordwithFilter,
-        "aaData" => $data
+        "iTotalDisplayRecords" => (int) $ringkasan->total_wilayah,
+        "aaData" => $data,
+        "ringkasan" => [
+            "jumlah_komplek" => (int) $ringkasan->jumlah_komplek,
+            "jumlah_rumah" => (int) $ringkasan->rumah_subsidi + (int) $ringkasan->rumah_komersial,
+            "rumah_subsidi" => (int) $ringkasan->rumah_subsidi,
+            "rumah_komersial" => (int) $ringkasan->rumah_komersial,
+            "rekom_diterbitkan" => (int) $ringkasan->rekom_diterbitkan,
+            "psu_sudah" => (int) $ringkasan->psu_sudah,
+            "psu_belum" => (int) $ringkasan->psu_belum,
+            "luas_fasum_fasos" => (float) $ringkasan->luas_fasum_fasos,
+        ],
     ];
 }
-    
+
+    private function scopeRumahKomersilRekap($searchValue)
+    {
+        $this->db->from('komersil')
+            ->join('kecamatan', 'komersil.id_kec = kecamatan.id_kec')
+            ->join('desa', 'komersil.id_desa = desa.id_desa')
+            ->where('komersil.verif', 1);
+
+        if ($searchValue !== '') {
+            $this->db->group_start()
+                ->like('kecamatan.nama_kecamatan', $searchValue)
+                ->or_like('desa.nama_desa', $searchValue)
+                ->or_like('komersil.dusun', $searchValue)
+                ->group_end();
+        }
+    }
+
 
     public function getWilayahDesa($idKec, $idDesa)
     {
@@ -382,10 +409,11 @@ $totalRecordwithFilter = $this->db
         (SELECT SUM(aspal+beton+paving_blok+tanah) FROM komersil k WHERE k.id_kec=komersil.id_kec AND k.id_desa=komersil.id_desa ) as jalin,
         (SELECT SUM(drainase_beton+drainase_alami+wilayah_tergenang) FROM komersil k WHERE k.id_kec=komersil.id_kec AND k.id_desa=komersil.id_desa ) as dralin,
         (SELECT SUM(bak_sampah+tps3+sampah_lain) FROM komersil k WHERE k.id_kec=komersil.id_kec AND k.id_desa=komersil.id_desa ) as sampah,
-         (SELECT SUM(hidrant_apar) FROM komersil k WHERE k.id_kec=komersil.id_kec AND k.id_desa=komersil.id_desa ) as hidrant_apar,
+         (SELECT SUM(hidrant_apar + proteksi_hydrant_jumlah + proteksi_apar_jumlah + proteksi_siamese_jumlah)
+          FROM komersil k WHERE k.id_kec=komersil.id_kec AND k.id_desa=komersil.id_desa ) as hidrant_apar,
          (SELECT SUM(masjid+mushalla+gareja) FROM komersil k WHERE k.id_kec=komersil.id_kec AND k.id_desa=komersil.id_desa ) as ibadah,
          (SELECT SUM(paud+tk+sd+smu+tpa+mda+smp+sekolah_lain) FROM komersil k WHERE k.id_kec=komersil.id_kec AND k.id_desa=komersil.id_desa ) as sekolah,
-          (SELECT SUM(lap_olah_raga) FROM komersil k WHERE k.id_kec=komersil.id_kec AND k.id_desa=komersil.id_desa ) as olga,
+          (SELECT SUM(lap_olah_raga + lap_olahraga_jumlah) FROM komersil k WHERE k.id_kec=komersil.id_kec AND k.id_desa=komersil.id_desa ) as olga,
          (SELECT SUM(posyandu) FROM komersil k WHERE k.id_kec=komersil.id_kec AND k.id_desa=komersil.id_desa ) as yandu,
                  (SELECT SUM(ruko+toko) FROM komersil k WHERE k.id_kec=komersil.id_kec AND k.id_desa=komersil.id_desa ) as kmrsl
         FROM komersil, kecamatan, desa  WHERE  komersil.id_kec=kecamatan.id_kec AND komersil.id_desa=desa.id_desa AND verif=1

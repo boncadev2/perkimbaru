@@ -423,10 +423,13 @@
               <input type="text" class="form-control form-input" placeholder="Masukkan username" id="username" name="username" autocomplete="username" required>
             </div>
 
-            <div class="field-group">
+            <div class="field-group" style="position: relative;">
               <label for="password">Password</label>
               <i class="bi bi-lock-fill form-icon"></i>
-              <input type="password" class="form-control form-input" placeholder="Masukkan password" id="password" name="password" autocomplete="current-password" required>
+              <input type="password" class="form-control form-input" placeholder="Masukkan password" id="password" name="password" autocomplete="current-password" style="padding-right: 40px;" required>
+              <button type="button" id="togglePassword" aria-label="Tampilkan password" style="position: absolute; right: 12px; bottom: 11px; border: 0; background: transparent; color: #64748b; padding: 0; cursor: pointer; line-height: 1;">
+                <i class="bi bi-eye-fill" id="togglePasswordIcon"></i>
+              </button>
             </div>
 
             <div class="forgot-row">
@@ -478,6 +481,14 @@ $(document).ready(() => {
         }
     };
     
+    $('#togglePassword').on('click', function () {
+        const pwd = $('#password');
+        const icon = $('#togglePasswordIcon');
+        const isPassword = pwd.attr('type') === 'password';
+        pwd.attr('type', isPassword ? 'text' : 'password');
+        icon.toggleClass('bi-eye-fill', !isPassword).toggleClass('bi-eye-slash-fill', isPassword);
+    });
+
     $('#btnLupaPassword').click(e=> {
         e.preventDefault();
         const dataLupa = $('#formLupaPassword').serialize();

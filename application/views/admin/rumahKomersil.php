@@ -59,8 +59,11 @@ $pageDescription = $detailWilayah
 
     /* Tabel: baris datar, angka rata kanan, kolom pertama menempel saat scroll */
     .komersil-table-wrap { overflow-x: auto; padding: 0 20px 8px; }
-    .komersil-page #tabelrumahkomersil { min-width: 2100px; margin: 0 !important; border: 0; border-collapse: separate; border-spacing: 0; color: #334155; font-size: 12.5px; font-variant-numeric: tabular-nums; }
-    .komersil-page #tabelrumahkomersil thead th { padding: 10px; border: 0 !important; color: #fff; background: #9a3412; font-size: 11px; font-weight: 700; text-align: left; vertical-align: middle; white-space: nowrap; }
+    .komersil-page #tabelrumahkomersil { min-width: 4290px; table-layout: fixed; margin: 0 !important; border: 0; border-collapse: separate; border-spacing: 0; color: #334155; font-size: 12.5px; font-variant-numeric: tabular-nums; }
+    .komersil-kolom-perumahan { width: 180px; }
+    .komersil-kolom-alamat { width: 200px; }
+    .komersil-kolom-developer { width: 170px; }
+    .komersil-page #tabelrumahkomersil thead th { padding: 8px 6px; border: 1px solid rgba(255, 255, 255, .5) !important; color: #fff; background: #9a3412; font-size: 11px; font-weight: 700; text-align: center; vertical-align: middle; line-height: 1.25; white-space: normal; overflow-wrap: anywhere; }
     .komersil-page #tabelrumahkomersil thead tr:first-child th { padding: 9px 10px; background: #c2410c; font-size: 10px; font-weight: 800; letter-spacing: .05em; text-transform: uppercase; text-align: center; }
     .komersil-page #tabelrumahkomersil thead tr:first-child th + th { border-left: 1px solid rgba(255, 255, 255, .18); }
     .komersil-page #tabelrumahkomersil thead tr:last-child th:nth-child(n+4) { text-align: right; }
@@ -77,13 +80,15 @@ $pageDescription = $detailWilayah
     .komersil-page #tabelrumahkomersil thead tr:last-child th:nth-child(38),
     .komersil-page #tabelrumahkomersil thead tr:last-child th:nth-child(41),
     .komersil-page #tabelrumahkomersil thead tr:last-child th:nth-child(45) { border-left: 1px solid rgba(255, 255, 255, .16); }
-    .komersil-page #tabelrumahkomersil thead th:first-child,
+    .komersil-page #tabelrumahkomersil thead tr:last-child th:first-child,
     .komersil-page #tabelrumahkomersil tbody td:first-child { position: sticky; left: 0; z-index: 2; }
-    .komersil-page #tabelrumahkomersil thead th:first-child { z-index: 3; border-right: 1px solid rgba(255, 255, 255, .18); }
+    .komersil-page #tabelrumahkomersil thead tr:last-child th:first-child { z-index: 3; border-right: 1px solid rgba(255, 255, 255, .18); }
     .komersil-page #tabelrumahkomersil tbody tr { cursor: pointer; background: #fff; transition: background-color .15s ease; }
     .komersil-page #tabelrumahkomersil tbody tr:nth-child(even) { background: #f8fafc; }
     .komersil-page #tabelrumahkomersil tbody tr:hover { background: #fff7ed; }
     .komersil-page #tabelrumahkomersil tbody td { padding: 11px 10px; border: 0 !important; border-bottom: 1px solid #eef2f7 !important; vertical-align: middle; white-space: nowrap; }
+    .komersil-page #tabelrumahkomersil tbody td:nth-child(-n+3) { white-space: normal; overflow-wrap: anywhere; }
+    .komersil-page #tabelrumahkomersil tbody td.dataTables_empty { cursor: default; text-align: left; }
     .komersil-page #tabelrumahkomersil tbody td:nth-child(n+4) { text-align: right; }
     .komersil-page #tabelrumahkomersil tbody td:nth-child(5),
     .komersil-page #tabelrumahkomersil tbody td:nth-child(6),
@@ -129,43 +134,6 @@ $pageDescription = $detailWilayah
         .komersil-page .dataTables_filter input { flex: 1; width: auto; min-width: 0; margin: 0 0 0 8px !important; }
         .komersil-table-wrap { padding-right: 12px; padding-left: 12px; }
     }
-    .komersil-table-wrap .dataTables_scrollHead thead th,
-    .komersil-table-wrap #tabelrumahkomersil thead th,
-    .dataTables_scrollHead thead th,
-    #tabelrumahkomersil thead th {
-        white-space: normal !important;
-        word-break: break-word;
-        vertical-align: middle !important;
-        text-align: center;
-        line-height: 1.25;
-        padding: 8px 6px !important;
-        border: 1px solid rgba(255, 255, 255, 0.5) !important;
-    }
-    #tabelrumahkomersil thead tr:nth-child(2) th,
-    #tabelrumahkomersil tbody td {
-        min-width: 85px;
-    }
-    #tabelrumahkomersil thead tr:nth-child(2) th:nth-child(1),
-    #tabelrumahkomersil tbody td:nth-child(1) {
-        min-width: 180px;
-    }
-    #tabelrumahkomersil thead tr:nth-child(2) th:nth-child(2),
-    #tabelrumahkomersil tbody td:nth-child(2) {
-        min-width: 200px;
-    }
-    #tabelrumahkomersil thead tr:nth-child(2) th:nth-child(3),
-    #tabelrumahkomersil tbody td:nth-child(3) {
-        min-width: 170px;
-    }
-    .dataTables_scrollBody #tabelrumahkomersil thead th {
-        padding-top: 0 !important;
-        padding-bottom: 0 !important;
-        border-top: 0 !important;
-        border-bottom: 0 !important;
-        height: 0 !important;
-        line-height: 0 !important;
-        overflow: hidden !important;
-    }
 </style>
 
 <div class="main-panel">
@@ -196,7 +164,13 @@ $pageDescription = $detailWilayah
                     <div class="komersil-actions"></div>
                 </div>
                 <div class="komersil-table-wrap">
-                    <table id="tabelrumahkomersil" class="table table-bordered mt-4 dt-responsive" cellspacing="0" width="100%">
+                    <table id="tabelrumahkomersil" class="table table-bordered">
+                        <colgroup>
+                            <col class="komersil-kolom-perumahan">
+                            <col class="komersil-kolom-alamat">
+                            <col class="komersil-kolom-developer">
+                            <col span="44">
+                        </colgroup>
                         <thead>
                             <tr>
                                 <th colspan="4" class="text-center">Data Umum</th>
@@ -279,16 +253,6 @@ $(document).ready(()=>{
     var lat;
     var long;
 
-    // DataTables aligns grouped headers reliably when header cells use TH elements.
-    $('#tabelrumahkomersil thead td').each(function () {
-        const th = document.createElement('th');
-        Array.from(this.attributes).forEach(function (attribute) {
-            th.setAttribute(attribute.name, attribute.value);
-        });
-        th.innerHTML = this.innerHTML;
-        this.replaceWith(th);
-    });
-
 	//Datatable user
     const listData = $('#tabelrumahkomersil').DataTable({
         dom: 'Bfrtip',
@@ -326,13 +290,12 @@ $(document).ready(()=>{
         ],
 
         "columnDefs": [
-                        { "width": "12%", "targets": 47 },
                         { 'visible': false, 'targets': [47] }
                     ],
         "info":     false,
         "responsive": false,
         "scrollX": false,
-        "autoWidth": true,
+        "autoWidth": false,
         "pageLength": 10,
         "lengthChange": true,
         "language": {
@@ -417,8 +380,8 @@ $(document).ready(()=>{
 
     <?php if (cekAkses(15, 'is_view')): ?>
     $('#tabelrumahkomersil  tbody').on( 'click', 'tr', function () {
-        id = listData.row(this).data().id;
-        window.location.href = '<?=base_url('rumahKomersil/getrumahkomersilid/')?>'+id;
+        const row = listData.row(this).data();
+        if (row) window.location.href = '<?=base_url('rumahKomersil/getrumahkomersilid/')?>' + row.id;
     } );
     <?php endif; ?>
 

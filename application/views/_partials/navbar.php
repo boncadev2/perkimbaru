@@ -63,6 +63,40 @@
         border-left: none !important;
         box-shadow: none !important;
     }
+    #navbarDropdown,
+    #navbarDropdown:hover,
+    #navbarDropdown:focus,
+    #navbarDropdown:active,
+    .nav-item.show > #navbarDropdown {
+        background: transparent !important;
+        background-color: transparent !important;
+        box-shadow: none !important;
+        border: none !important;
+        outline: none !important;
+    }
+    @media (max-width: 991.98px) {
+        .navbar-header .container-fluid {
+            display: flex !important;
+            align-items: center !important;
+            flex-wrap: nowrap !important;
+        }
+        .navbar-header .navbar-left {
+            order: 1 !important;
+            flex: 1 1 auto !important;
+            min-width: 0 !important;
+        }
+        .navbar-header .topbar-toggler {
+            order: 2 !important;
+            margin-left: 4px !important;
+        }
+        .navbar-header .navbar-toggler.sidenav-toggler.topbar-sidebar-toggler {
+            order: 3 !important;
+            margin-left: auto !important;
+            margin-right: 4px !important;
+            display: inline-flex !important;
+            color: #fff !important;
+        }
+    }
 </style>
 
 <nav class="navbar navbar-header navbar-expand-lg">

@@ -1,180 +1,9 @@
 <?php $this->load->view('_partials/map_assets'); ?>
-<script src="<?= base_url('assets/js/perkim-commercial-boundary.js') ?>"></script>
+<script src="<?= base_url('assets/js/perkim-commercial-boundary.js?v=2') ?>"></script>
+<script src="<?= base_url('assets/js/perkim-fasos-picker.js?v=4') ?>" defer></script>
 <link rel="stylesheet" href="https://code.jquery.com/ui/1.9.1/themes/base/jquery-ui.css" />
 <script src="https://code.jquery.com/ui/1.9.1/jquery-ui.js"></script>
-<style>
-  /* ==========================================================
-     DETAIL RUMAH KOMERSIL - versi card (2026-12-08)
-     Tabel diganti card; semua id, name, variabel PHP, dan
-     JavaScript di bawah tidak diubah. Tema tetap oranye PSU.
-     ========================================================== */
-  .komersil-detail-page {
-    min-height: calc(100vh - var(--header-height));
-    padding: 28px !important;
-    background: #f3f4f6 !important;
-    color: #1f2937;
-    font-family: "Plus Jakarta Sans", "Segoe UI", system-ui, -apple-system, "Helvetica Neue", Arial, sans-serif;
-  }
-  .komersil-detail-page .page-wrap { max-width: 1280px; margin: 0 auto; }
-  .kcard {
-    background: #fff;
-    border: 1px solid #e5e7eb;
-    border-radius: 16px;
-    box-shadow: 0 1px 3px rgba(15, 23, 42, .05), 0 12px 32px rgba(15, 23, 42, .04);
-    margin-bottom: 20px;
-    overflow: hidden;
-  }
-  .kcard.kd-headcard { border-top: 4px solid #ea580c; }
-  .komersil-detail-heading {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 18px;
-    padding: 22px 26px;
-  }
-  .kdh-eyebrow {
-    display: block;
-    margin-bottom: 4px;
-    color: #c2410c;
-    font-size: 11px;
-    font-weight: 800;
-    letter-spacing: .08em;
-    text-transform: uppercase;
-  }
-  .komersil-detail-heading h5 { margin: 0 0 4px; color: #111827; font-size: 21px; font-weight: 800; }
-  .komersil-detail-heading h5 .la { color: #ea580c; }
-  .komersil-detail-heading p { margin: 0; color: #64748b; font-size: 13px; }
-  .kcard-head {
-    display: flex;
-    align-items: flex-start;
-    gap: 14px;
-    padding: 18px 24px;
-    background: #fff7ed;
-    border-bottom: 1px solid #ffedd5;
-  }
-  .kcard-icon {
-    flex: none;
-    width: 40px;
-    height: 40px;
-    border-radius: 11px;
-    background: #ffedd5;
-    color: #c2410c;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-size: 19px;
-  }
-  .kcard-head h6 { margin: 0; color: #111827; font-size: 15px; font-weight: 800; }
-  .kcard-head p { margin: 3px 0 0; color: #64748b; font-size: 12.5px; }
-  .kcard-body { padding: 20px 24px 24px; }
-  .krow3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; align-items: stretch; margin-bottom: 20px; }
-  .krow3 .kcard { margin-bottom: 0; }
-  .krow3 .kcard { display: flex; flex-direction: column; }
-  .krow3 .kcard-body { flex: 1; display: flex; flex-direction: column; }
-  .krow3 .kcard-body > .kgrid { flex: 1; }
-  .krow3 .kgrid-4 { grid-auto-rows: 1fr; }
-  .krow3 .kphoto { display: flex; flex-direction: column; }
-  .krow3 .kphoto img { flex: 1; height: auto; min-height: 170px; }
-  .krow3 .kgrid { grid-template-columns: minmax(0, 1fr); }
-  .krow3 .kgrid-3 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .krow3 .kgrid-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .krow3 .kspan-2 { grid-column: span 1; }
-  .komersil-detail-page .krow3 #map { flex: 1; height: auto !important; min-height: 460px; }
-
-  .kgrid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
-  .kgrid-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-  .kgrid-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
-  .kgrid-align-end > .kfield { display: flex; flex-direction: column; justify-content: space-between; }
-  .kspan-2 { grid-column: span 2; }
-  .kfield label {
-    display: block;
-    margin-bottom: 6px;
-    color: #64748b;
-    font-size: 11px;
-    font-weight: 700;
-    letter-spacing: .05em;
-    text-transform: uppercase;
-  }
-  .kfield .woy,
-  .kfield .form-control {
-    width: 100%;
-    min-height: 40px;
-    border: 1px solid #d1d5db;
-    border-radius: 9px;
-    color: #1f2937;
-    background: #fff;
-    font-size: 13px;
-    transition: border-color .15s, box-shadow .15s;
-  }
-  .kfield .woy { padding: 9px 12px; }
-  .kfield .woy:focus,
-  .kfield .form-control:focus { border-color: #ea580c; box-shadow: 0 0 0 3px rgba(234, 88, 12, .15); outline: none; }
-  .komersil-detail-page input:disabled,
-  .komersil-detail-page select:disabled { color: #475569; background: #f8fafc !important; }
-  .kfield-row { display: flex; gap: 10px; align-items: flex-end; }
-  .kfield-row .grow { flex: 1; min-width: 0; }
-  .ksuffix { padding-bottom: 11px; color: #64748b; font-size: 13px; white-space: nowrap; }
-  .ksub { background: #fff; border: 1px solid #e2e8f0; border-radius: 12px; padding: 16px; }
-  .ksub > h6 { margin: 0 0 14px; color: #9a3412; font-size: 12px; font-weight: 800; letter-spacing: .05em; text-transform: uppercase; }
-  .ksub .kgrid { gap: 12px; }
-  .ff-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; align-items: start; }
-  .ff-col { background: #fff; border: 1px solid #e2e8f0; border-radius: 12px; padding: 16px; }
-  .ff-head, .ff-row { display: grid; grid-template-columns: minmax(0, 1fr) 84px 104px; gap: 10px; align-items: center; }
-  .ff-head { padding: 0 0 10px; color: #64748b; font-size: 11px; font-weight: 700; letter-spacing: .05em; text-transform: uppercase; border-bottom: 1px solid #e2e8f0; margin-bottom: 4px; }
-  .ff-head span:nth-child(2), .ff-head span:nth-child(3) { text-align: center; }
-  .ff-row { padding: 7px 0; border-bottom: 1px solid #f1f5f9; }
-  .ff-row > span { color: #334155; font-size: 13px; font-weight: 600; }
-  .ff-row .woy, .ff-total .woy { width: 100%; min-height: 36px; border: 1px solid #d1d5db; border-radius: 8px; color: #1f2937; background: #fff; font-size: 13px; padding: 7px 10px; text-align: right; transition: border-color .15s, box-shadow .15s; }
-  .ff-row .woy:focus, .ff-total .woy:focus { border-color: #ea580c; box-shadow: 0 0 0 3px rgba(234, 88, 12, .15); outline: none; }
-  .ff-row input[type="text"] { text-align: left; }
-  .ff-group { margin-top: 14px; }
-  .ff-group > h6 { margin: 0 0 6px; color: #9a3412; font-size: 12px; font-weight: 800; }
-  .ff-total { display: grid; grid-template-columns: minmax(0, 1fr) 104px; gap: 10px; align-items: center; margin-top: 14px; padding-top: 12px; border-top: 2px solid #e2e8f0; }
-  .ff-total > span { color: #7c2d12; font-size: 13px; font-weight: 800; }
-  .ff-total .woy { font-weight: 800; color: #7c2d12; background: #fff !important; }
-
-  .kduo { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
-  .kgroup { display: flex; flex-direction: column; gap: 6px; }
-  .kgroup > span { color: #334155; font-size: 12.5px; font-weight: 700; }
-  .komersil-detail-page #map { width: 100% !important; height: 620px !important; border: 1px solid #d1d5db; border-radius: 12px; box-shadow: none; }
-  #toolbarDelineasiDetail { margin-bottom: 10px; }
-  #toolbarDelineasiDetail .btn { border-radius: 6px; font-size: 12px; font-weight: 700; }
-  #toolbarDelineasiDetail .btn-outline-success { color: #047857; border-color: #a7f3d0; background: #ecfdf5; }
-  #toolbarDelineasiDetail .btn-outline-danger { color: #b91c1c; border-color: #fecaca; background: #fef2f2; }
-  #lblStatusDelineasiEdit { font-size: 12px; }
-  .kphoto { margin: 0; }
-  .kphoto label { display: block; cursor: pointer; }
-  .kphoto img { width: 100%; height: 170px; border: 1px solid #e5e7eb; border-radius: 10px; object-fit: cover; box-shadow: none; }
-  .kphoto figcaption { margin-top: 8px; color: #374151; font-size: 12.5px; font-weight: 700; }
-  .komersil-detail-actions { display: flex; justify-content: flex-end; gap: 10px; padding-top: 4px; }
-  .komersil-detail-actions .button-cetak,
-  .komersil-detail-actions .button-edit { min-width: 110px; padding: 10px 20px; border-radius: 8px; font-size: 13px; font-weight: 700; box-shadow: none; transition: background .15s, transform .15s; }
-  .komersil-detail-actions .button-cetak { color: #374151; background: #fff; border: 1px solid #d1d5db; }
-  .komersil-detail-actions .button-cetak:hover { background: #f9fafb; }
-  .komersil-detail-actions .button-edit { color: #fff; background: #ea580c; border: 0; }
-  .komersil-detail-actions .button-edit:hover { background: #c2410c; }
-  .komersil-detail-actions button:hover { transform: translateY(-1px); }
-  .komersil-detail-actions button:disabled { opacity: .65; transform: none; }
-  @media (max-width: 1100px) {
-    .krow3 { grid-template-columns: minmax(0, 1fr); }
-    .komersil-detail-page .krow3 #map { flex: none; height: 420px !important; min-height: 0; }
-  }
-  @media (max-width: 900px) {
-    .kgrid-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-    .kgrid-3 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  }
-  @media (max-width: 768px) {
-    .komersil-detail-page { padding: 16px 10px !important; }
-    .komersil-detail-heading { align-items: flex-start; flex-direction: column; padding: 20px; }
-    .kgrid, .kgrid-3, .kgrid-4 { grid-template-columns: minmax(0, 1fr); }
-    .krow3 .kgrid, .krow3 .kgrid-3, .krow3 .kgrid-4 { grid-template-columns: minmax(0, 1fr); }
-    .ff-grid { grid-template-columns: minmax(0, 1fr); }
-    .kspan-2 { grid-column: span 1; }
-    .komersil-detail-page #map { height: 420px !important; }
-    .komersil-detail-actions { justify-content: stretch; }
-    .komersil-detail-actions button { flex: 1; }
-  }
-</style>
+<link rel="stylesheet" href="<?= base_url('assets/css/rumah-komersil-form.css?v=2') ?>">
 
 <div class="main-panel">
   <div class="content komersil-detail-page">
@@ -249,22 +78,7 @@
                 <label for="lng">Longitude</label>
                 <input type="text" class="woy" value="<?=$rumah[0]->longi ?>" name="lng" id="lng" disabled>
               </div>
-              <?php $isSudahSerahTerima = (strtolower(trim((string)($rumah[0]->status_serah_terima ?? ''))) === 'sudah'); ?>
-              <div class="kfield">
-                <label for="idSerahTerima">Serah Terima</label>
-                <select class="woy" name="idSerahTerima" id="idSerahTerima" disabled>
-                  <option value="Belum" <?= !$isSudahSerahTerima ? 'selected' : '' ?>>Belum</option>
-                  <option value="Sudah" <?= $isSudahSerahTerima ? 'selected' : '' ?>>Sudah</option>
-                </select>
-              </div>
-              <div class="kfield" id="wrapTglSerahTerima" style="<?= $isSudahSerahTerima ? '' : 'display: none;' ?>">
-                <label for="idTglSerahTerima">Tanggal Serah Terima</label>
-                <input type="date" class="woy" value="<?= htmlspecialchars((string)($rumah[0]->tgl_serah_terima ?? ''), ENT_QUOTES, 'UTF-8') ?>" name="idTglSerahTerima" id="idTglSerahTerima" disabled>
-              </div>
-              <div class="kfield kspan-2" id="wrapNoSerahTerima" style="<?= $isSudahSerahTerima ? '' : 'display: none;' ?>">
-                <label for="idNoSerahTerima">No. Serah Terima</label>
-                <input type="text" class="woy" value="<?= htmlspecialchars((string)($rumah[0]->no_serah_terima ?? ''), ENT_QUOTES, 'UTF-8') ?>" name="idNoSerahTerima" id="idNoSerahTerima" placeholder="Masukkan nomor serah terima..." disabled>
-              </div>
+
             </div>
           </div>
         </section>
@@ -298,6 +112,258 @@
         </section>
           </div>
         </div>
+
+        <?php $this->load->view('_partials/komersil_perizinan_detail', ['rumahPerizinan' => $rumah[0]]); ?>
+
+        <!-- RUMAH -->
+        <section class="kcard">
+          <div class="kcard-head">
+            <div class="kcard-icon"><i class="la la-home"></i></div>
+            <div>
+              <h6>Rumah</h6>
+              <p>Luas lahan, jumlah kavling, dan rincian tipe rumah</p>
+            </div>
+          </div>
+          <div class="kcard-body">
+<div class="kgrid kgrid-4 kgrid-align-end" style="max-width: 720px; margin-right: auto;">
+              <div class="kfield">
+                <label for="idTahun">Tahun di Bangun</label>
+                <div class="input-group input-group-sm position-relative" style="display: flex; flex-wrap: nowrap; align-items: stretch;">
+                  <input type="text" class="woy form-control input-yearpicker bg-white" value="<?=$rumah[0]->tahun_dibangaun ?>" name="idTahun" id="idTahun" placeholder="Pilih tahun..." maxlength="4" autocomplete="off" style="flex: 1 1 auto; width: 1%; min-width: 0; cursor: pointer;" disabled>
+                  <div class="input-group-append">
+                    <span class="input-group-text bg-light text-primary btn-trigger-yearpicker" style="cursor: pointer;" title="Buka Kalender Tahun"><i class="la la-calendar font-weight-bold" style="font-size: 15px;"></i></span>
+                  </div>
+                </div>
+              </div>
+              <div class="kfield">
+                <label for="idLuasLahan">Luas Lahan (M&sup2;)</label>
+                <div class="kfield-row">
+                  <div class="grow"><input type="number" size="10" class="woy" value="<?=$rumah[0]->luas_lahan ?>" name="idLuasLahan" id="idLuasLahan" disabled></div>
+                  <span class="ksuffix">m&sup2;</span>
+                </div>
+              </div>
+              <div class="kfield">
+                <label for="idJumlahKavling">Jumlah Kavling Keseluruhan</label>
+                <div class="kfield-row">
+                  <div class="grow"><input type="number" class="woy" value="<?=$rumah[0]->jumlah_kavling_keseluruhan ?>" name="idJumlahKavling" id="idJumlahKavling" disabled></div>
+                  <span class="ksuffix">Unit</span>
+                </div>
+              </div>
+              <div class="kfield">
+                <label for="idJumlahRumah">Jumlah Rumah Keseluruhan</label>
+                <div class="kfield-row">
+                  <div class="grow"><input type="number" class="woy" value="<?=$rumah[0]->jumlah_rumah_keseluruhan ?>" name="idJumlahRumah" id="idJumlahRumah" readonly disabled></div>
+                  <span class="ksuffix">Unit</span>
+                </div>
+              </div>
+            </div>
+            <div class="ksub" style="margin-top:16px;">
+              <h6>Rincian Topologi (Unit)</h6>
+              <div class="kgrid kgrid-3">
+                <div class="kfield">
+                  <label for="type36">Type 36</label>
+                  <input type="number" class="woy" value="<?=$rumah[0]->type36 ?>" name="type36" id="type36" size="4" disabled>
+                </div>
+                <div class="kfield">
+                  <label for="type45">Type 45</label>
+                  <input type="number" class="woy" value="<?=$rumah[0]->type45 ?>" name="type45" id="type45" size="4" disabled>
+                </div>
+                <div class="kfield">
+                  <label for="type54">Type 54</label>
+                  <input type="number" class="woy" value="<?=$rumah[0]->type54 ?>" name="type54" id="type54" size="4" disabled>
+                </div>
+                <div class="kfield">
+                  <label for="type48">Type 48</label>
+                  <input type="number" class="woy" value="<?=$rumah[0]->type48 ?>" name="type48" id="type48" size="4" disabled>
+                </div>
+                <div class="kfield">
+                  <label for="type38">Type 38</label>
+                  <input type="number" class="woy" value="<?=$rumah[0]->type38 ?>" name="type38" id="type38" size="4" disabled>
+                </div>
+                <div class="kfield">
+                  <label for="typelain">Type Lainnya</label>
+                  <input type="number" class="woy" value="<?=$rumah[0]->type_lain ?>" name="typelain" id="typelain" size="4" disabled>
+                </div>
+                <div class="kfield">
+                  <label for="toko">Toko</label>
+                  <input type="number" class="woy" name="toko" id="toko" value="<?= (int) $rumah[0]->toko ?>" disabled>
+                  <input type="hidden" name="tokoket" id="tokoket" value="<?= html_escape($rumah[0]->toko_ket ?? '') ?>">
+                </div>
+                <div class="kfield">
+                  <label for="ruko">Ruko</label>
+                  <input type="number" class="woy" name="ruko" id="ruko" value="<?= (int) $rumah[0]->ruko ?>" disabled>
+                  <input type="hidden" name="rukoket" id="rukoket" value="<?= html_escape($rumah[0]->ruko_ket ?? '') ?>">
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- FASOS & FASUM -->
+        <section class="kcard">
+          <div class="kcard-head">
+            <div class="kcard-icon"><i class="la la-users"></i></div>
+            <div>
+              <h6>FASOS</h6>
+              <p>Rincian fasilitas ibadah, sekolah, kesehatan, dan fasilitas lainnya.</p>
+            </div>
+          </div>
+          <div class="kcard-body">
+            <div class="d-block">
+              <div class="ff-fasos-panel">
+                <?php $kondisiFasos = json_decode($rumah[0]->kondisi_fasos ?? '{}', true) ?: []; ?>
+                <div class="ff-fasos-layout" data-fasos-picker="<?= cekAkses(15, 'is_update') ? 'edit' : 'view' ?>">
+                  <div class="ff-col ff-group">
+                    <div class="ff-head">
+                      <h6>Fasilitas Ibadah</h6>
+                      <span>Jumlah (Unit)</span><span>Luas (m&sup2;)</span><span>Kondisi / Ket</span>
+                    </div>
+                    <div class="ff-row">
+                      <span>Masjid</span>
+                      <input type="number" class="woy" value="<?=$rumah[0]->masjid ?>" name="masjid" id="masjid" size="3" disabled>
+                      <input type="number" class="woy luas-fasos" value="<?= html_escape($rumah[0]->luas_masjid ?? '') ?>" name="luas_masjid" id="luas_masjid" step="0.01" min="0" placeholder="m&sup2;" disabled>
+                      <input type="text" class="woy ff-kondisi" name="kondisi_fasos[masjid]" id="kondisi_masjid" maxlength="111" placeholder="Kondisi / Ket" aria-label="Kondisi Masjid" value="<?= html_escape($kondisiFasos['masjid'] ?? '') ?>" disabled>
+                    </div>
+                    <div class="ff-row">
+                      <span>Mushollah</span>
+                      <input type="number" class="woy" value="<?=$rumah[0]->mushalla ?>" name="musholla" id="musholla" size="3" disabled>
+                      <input type="number" class="woy luas-fasos" value="<?= html_escape($rumah[0]->luas_musholla ?? '') ?>" name="luas_musholla" id="luas_musholla" step="0.01" min="0" placeholder="m&sup2;" disabled>
+                      <input type="text" class="woy ff-kondisi" name="kondisi_fasos[musholla]" id="kondisi_musholla" maxlength="111" placeholder="Kondisi / Ket" aria-label="Kondisi Mushollah" value="<?= html_escape($kondisiFasos['musholla'] ?? '') ?>" disabled>
+                    </div>
+                    <div class="ff-row">
+                      <span>Gereja</span>
+                      <input type="number" class="woy" value="<?=$rumah[0]->gareja ?>" name="gareja" id="gareja" size="3" disabled>
+                      <input type="number" class="woy luas-fasos" value="<?= html_escape($rumah[0]->luas_gareja ?? '') ?>" name="luas_gareja" id="luas_gareja" step="0.01" min="0" placeholder="m&sup2;" disabled>
+                      <input type="text" class="woy ff-kondisi" name="kondisi_fasos[gareja]" id="kondisi_gareja" maxlength="111" placeholder="Kondisi / Ket" aria-label="Kondisi Gereja" value="<?= html_escape($kondisiFasos['gareja'] ?? '') ?>" disabled>
+                    </div>
+                  </div>
+                  <div class="ff-col ff-group ff-fasos-school">
+                    <div class="ff-head">
+                      <h6>Sekolah</h6>
+                      <span>Jumlah (Unit)</span><span>Luas (m&sup2;)</span><span>Kondisi / Ket</span>
+                    </div>
+                    <div class="ff-row">
+                      <span>Paud</span>
+                      <input type="number" class="woy" value="<?=$rumah[0]->paud ?>" name="paud" id="paud" size="3" disabled>
+                      <input type="number" class="woy luas-fasos" value="<?= html_escape($rumah[0]->luas_paud ?? '') ?>" name="luas_paud" id="luas_paud" step="0.01" min="0" placeholder="m&sup2;" disabled>
+                      <input type="text" class="woy ff-kondisi" name="kondisi_fasos[paud]" id="kondisi_paud" maxlength="111" placeholder="Kondisi / Ket" aria-label="Kondisi Paud" value="<?= html_escape($kondisiFasos['paud'] ?? '') ?>" disabled>
+                    </div>
+                    <div class="ff-row">
+                      <span>TK</span>
+                      <input type="number" class="woy" value="<?=$rumah[0]->tk ?>" name="tk" id="tk" size="3" disabled>
+                      <input type="number" class="woy luas-fasos" value="<?= html_escape($rumah[0]->luas_tk ?? '') ?>" name="luas_tk" id="luas_tk" step="0.01" min="0" placeholder="m&sup2;" disabled>
+                      <input type="text" class="woy ff-kondisi" name="kondisi_fasos[tk]" id="kondisi_tk" maxlength="111" placeholder="Kondisi / Ket" aria-label="Kondisi TK" value="<?= html_escape($kondisiFasos['tk'] ?? '') ?>" disabled>
+                    </div>
+                    <div class="ff-row">
+                      <span>SD</span>
+                      <input type="number" class="woy" value="<?=$rumah[0]->sd ?>" name="sd" id="sd" size="3" disabled>
+                      <input type="number" class="woy luas-fasos" value="<?= html_escape($rumah[0]->luas_sd ?? '') ?>" name="luas_sd" id="luas_sd" step="0.01" min="0" placeholder="m&sup2;" disabled>
+                      <input type="text" class="woy ff-kondisi" name="kondisi_fasos[sd]" id="kondisi_sd" maxlength="111" placeholder="Kondisi / Ket" aria-label="Kondisi SD" value="<?= html_escape($kondisiFasos['sd'] ?? '') ?>" disabled>
+                    </div>
+                    <div class="ff-row">
+                      <span>SMU/K</span>
+                      <input type="number" class="woy" value="<?=$rumah[0]->smu ?>" name="smu" id="smu" size="3" disabled>
+                      <input type="number" class="woy luas-fasos" value="<?= html_escape($rumah[0]->luas_smu ?? '') ?>" name="luas_smu" id="luas_smu" step="0.01" min="0" placeholder="m&sup2;" disabled>
+                      <input type="text" class="woy ff-kondisi" name="kondisi_fasos[smu]" id="kondisi_smu" maxlength="111" placeholder="Kondisi / Ket" aria-label="Kondisi SMU/K" value="<?= html_escape($kondisiFasos['smu'] ?? '') ?>" disabled>
+                    </div>
+                    <div class="ff-row">
+                      <span>TPA</span>
+                      <input type="number" class="woy" value="<?=$rumah[0]->tpa ?>" name="tpa" id="tpa" size="3" disabled>
+                      <input type="number" class="woy luas-fasos" value="<?= html_escape($rumah[0]->luas_tpa ?? '') ?>" name="luas_tpa" id="luas_tpa" step="0.01" min="0" placeholder="m&sup2;" disabled>
+                      <input type="text" class="woy ff-kondisi" name="kondisi_fasos[tpa]" id="kondisi_tpa" maxlength="111" placeholder="Kondisi / Ket" aria-label="Kondisi TPA" value="<?= html_escape($kondisiFasos['tpa'] ?? '') ?>" disabled>
+                    </div>
+                    <div class="ff-row">
+                      <span>MDA</span>
+                      <input type="number" class="woy" value="<?=$rumah[0]->mda ?>" name="mda" id="mda" size="3" disabled>
+                      <input type="number" class="woy luas-fasos" value="<?= html_escape($rumah[0]->luas_mda ?? '') ?>" name="luas_mda" id="luas_mda" step="0.01" min="0" placeholder="m&sup2;" disabled>
+                      <input type="text" class="woy ff-kondisi" name="kondisi_fasos[mda]" id="kondisi_mda" maxlength="111" placeholder="Kondisi / Ket" aria-label="Kondisi MDA" value="<?= html_escape($kondisiFasos['mda'] ?? '') ?>" disabled>
+                    </div>
+                    <div class="ff-row">
+                      <span>SMP</span>
+                      <input type="number" class="woy" value="<?=$rumah[0]->smp ?>" name="smp" id="smp" size="3" disabled>
+                      <input type="number" class="woy luas-fasos" value="<?= html_escape($rumah[0]->luas_smp ?? '') ?>" name="luas_smp" id="luas_smp" step="0.01" min="0" placeholder="m&sup2;" disabled>
+                      <input type="text" class="woy ff-kondisi" name="kondisi_fasos[smp]" id="kondisi_smp" maxlength="111" placeholder="Kondisi / Ket" aria-label="Kondisi SMP" value="<?= html_escape($kondisiFasos['smp'] ?? '') ?>" disabled>
+                    </div>
+                    <div class="ff-row">
+                      <span>Lainnya</span>
+                      <input type="number" class="woy" value="<?=$rumah[0]->sekolah_lain ?>" name="sekolah_lain" id="sekolah_lain" size="3" disabled>
+                      <input type="number" class="woy luas-fasos" value="<?= html_escape($rumah[0]->luas_sekolah_lain ?? '') ?>" name="luas_sekolah_lain" id="luas_sekolah_lain" step="0.01" min="0" placeholder="m&sup2;" disabled>
+                      <input type="text" class="woy ff-kondisi" name="kondisi_fasos[sekolah_lain]" id="kondisi_sekolah_lain" maxlength="111" placeholder="Kondisi / Ket" aria-label="Kondisi Lainnya" value="<?= html_escape($kondisiFasos['sekolah_lain'] ?? '') ?>" disabled>
+                    </div>
+                  </div>
+                  <div class="ff-col ff-group">
+                    <div class="ff-head">
+                      <h6>Fasilitas Kesehatan</h6>
+                      <span>Jumlah (Unit)</span><span>Luas (m&sup2;)</span><span>Kondisi / Ket</span>
+                    </div>
+                    <div class="ff-row">
+                      <span>Posyandu</span>
+                      <input type="number" class="woy" name="posyandu" id="posyandu" min="0" aria-label="Jumlah Posyandu" value="<?= (int) ($rumah[0]->posyandu ?? 0) ?>" disabled>
+                      <input type="number" class="woy luas-fasos" name="luas_posyandu" id="luas_posyandu" step="0.01" min="0" placeholder="m&sup2;" aria-label="Luas Posyandu" value="<?= html_escape($rumah[0]->luas_posyandu ?? '') ?>" disabled>
+                      <input type="text" class="woy ff-kondisi" name="posyanduket" id="posyanduket" maxlength="111" placeholder="Kondisi / Ket" aria-label="Kondisi Posyandu" value="<?= html_escape($rumah[0]->posyandu_ket ?? '') ?>" disabled>
+                    </div>
+                    <div class="ff-row">
+                      <span>Klinik</span>
+                      <input type="number" class="woy" name="klinik" id="klinik" min="0" aria-label="Jumlah Klinik" value="<?= (int) ($rumah[0]->klinik ?? 0) ?>" disabled>
+                      <input type="number" class="woy luas-fasos" name="luas_klinik" id="luas_klinik" step="0.01" min="0" placeholder="m&sup2;" aria-label="Luas Klinik" value="<?= html_escape($rumah[0]->luas_klinik ?? '') ?>" disabled>
+                      <input type="text" class="woy ff-kondisi" name="kondisi_fasos[klinik]" id="kondisi_klinik" maxlength="111" placeholder="Kondisi / Ket" aria-label="Kondisi Klinik" value="<?= html_escape($kondisiFasos['klinik'] ?? '') ?>" disabled>
+                    </div>
+                  </div>
+                  <div class="ff-col ff-group">
+                    <div class="ff-head">
+                      <h6>Fasilitas Lainnya</h6>
+                      <span>Jumlah (Unit)</span><span>Luas (m&sup2;)</span><span>Kondisi / Ket</span>
+                    </div>
+                    <div class="ff-row">
+                      <span>Balai/Pertemuan</span>
+                      <input type="number" class="woy" value="<?=$rumah[0]->balai_gedung ?>" name="balai" id="balai" size="3" aria-label="Jumlah Balai/Pertemuan" disabled>
+                      <input type="number" class="woy luas-fasos" value="<?= html_escape($rumah[0]->luas_balai ?? '') ?>" name="luas_balai" id="luas_balai" aria-label="Luas Balai/Pertemuan" step="0.01" min="0" placeholder="m&sup2;" disabled>
+                      <input type="text" class="woy ff-kondisi" name="balaiket" id="balaiket" maxlength="111" placeholder="Kondisi / Ket" aria-label="Kondisi Balai/Pertemuan" value="<?= html_escape($rumah[0]->balai_gedung_ket ?? '') ?>" disabled>
+                    </div>
+                    <div class="ff-row">
+                      <span>Pos Kamling</span>
+                      <input type="number" class="woy" value="<?=$rumah[0]->pos_kamling ?>" name="poskamling" id="poskamling" size="3" aria-label="Jumlah Pos Kamling" disabled>
+                      <input type="number" class="woy luas-fasos" value="<?= html_escape($rumah[0]->luas_poskamling ?? '') ?>" name="luas_poskamling" id="luas_poskamling" aria-label="Luas Pos Kamling" step="0.01" min="0" placeholder="m&sup2;" disabled>
+                      <input type="text" class="woy ff-kondisi" name="poskamlingket" id="poskamlingket" maxlength="111" placeholder="Kondisi / Ket" aria-label="Kondisi Pos Kamling" value="<?= html_escape($rumah[0]->pos_kamling_ket ?? '') ?>" disabled>
+                    </div>
+                    <div class="ff-row">
+                      <span>Sanggar</span>
+                      <input type="number" class="woy" value="<?=$rumah[0]->sanggar ?>" name="sanggar" id="sanggar" size="3" aria-label="Jumlah Sanggar" disabled>
+                      <input type="number" class="woy luas-fasos" value="<?= html_escape($rumah[0]->luas_sanggar ?? '') ?>" name="luas_sanggar" id="luas_sanggar" aria-label="Luas Sanggar" step="0.01" min="0" placeholder="m&sup2;" disabled>
+                      <input type="text" class="woy ff-kondisi" name="sanggarket" id="sanggarket" maxlength="111" placeholder="Kondisi / Ket" aria-label="Kondisi Sanggar" value="<?= html_escape($rumah[0]->sanggar_ket ?? '') ?>" disabled>
+                    </div>
+                  </div>
+                </div>
+                <div class="ff-total"><span>Total Luas Seluruhnya</span><input type="number" class="woy" id="total_luas_fasos" name="total_luas_fasos" value="0" readonly></div>
+              </div>
+              <div class="ff-col" hidden>
+                <div class="ff-head"><span>Fasum</span><span style="white-space: nowrap;">Jumlah (Unit)</span><span>Luas (m&sup2;)</span></div>
+                <div class="ff-row"><span>Taman</span><input type="number" class="woy" value="<?=$rumah[0]->taman ?>" name="taman" id="taman" size="3" disabled><input type="number" class="woy luas-fasum" value="<?= html_escape($rumah[0]->luas_taman ?? '') ?>" name="luas_taman" id="luas_taman" step="0.01" min="0" placeholder="m&sup2;" disabled><input type="hidden" name="tamanket" id="tamanket" value="<?=$rumah[0]->taman_kondisi ?>"></div>
+                <div class="ff-row"><span>Lapangan Olahraga</span><input type="number" class="woy" value="<?=$rumah[0]->lap_olah_raga ?>" name="lapangan" id="lapangan" size="3" disabled><input type="number" class="woy luas-fasum" value="<?= html_escape($rumah[0]->luas_lapangan ?? '') ?>" name="luas_lapangan" id="luas_lapangan" step="0.01" min="0" placeholder="m&sup2;" disabled><input type="hidden" name="lapanganket" id="lapanganket" value="<?=$rumah[0]->lap_olah_raga_ket ?>"></div>
+                <div class="ff-row"><span>Lainnya</span><input type="number" class="woy" value="<?=$rumah[0]->fasum_lain ?>" name="fasumlain" id="fasumlain" size="3" disabled><input type="number" class="woy luas-fasum" value="<?= html_escape($rumah[0]->luas_fasumlain ?? '') ?>" name="luas_fasumlain" id="luas_fasumlain" step="0.01" min="0" placeholder="m&sup2;" disabled><input type="hidden" name="fasumlainket" id="fasumlainket" value="<?=$rumah[0]->fasum_lain_ket ?>"></div>
+                <div class="ff-total"><span>Total Luas Seluruhnya</span><input type="number" class="woy" id="total_luas_fasum" name="total_luas_fasum" value="0" readonly></div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- INFRASTRUKTUR / PSU -->
+        <section class="kcard">
+          <div class="kcard-head">
+            <div class="kcard-icon"><i class="la la-tools"></i></div>
+            <div>
+              <h6>Fasum/Prasarana Sarana Utilitas</h6>
+              <p>Air minum, air limbah, jalan, drainase, persampahan, dan penerangan</p>
+            </div>
+          </div>
+          <div class="kcard-body">
+            <?php $this->load->view('_partials/komersil_jalan_drainase', ['rumahInfrastruktur' => $rumah[0]]); ?>
+            <?php $this->load->view('_partials/komersil_air_sampah', ['rumahPrasarana' => $rumah[0]]); ?>
+            <?php $this->load->view('_partials/komersil_utilitas', ['utilitasRumah' => $rumah[0]]); ?>
+
+            <div class="ff-total" style="margin-top: 10px;"><span>Total Luas Infrastruktur Keseluruhan (m²)</span><input type="number" class="woy" id="total_luas_psu" name="total_luas_psu" value="0" readonly></div>
+          </div>
+        </section>
 
         <!-- FOTO KONDISI EKSISTING -->
         <section class="kcard">
@@ -426,222 +492,16 @@
           </div>
         </section>
 
-        </div>
-
-        <!-- RUMAH -->
-        <section class="kcard">
-          <div class="kcard-head">
-            <div class="kcard-icon"><i class="la la-home"></i></div>
-            <div>
-              <h6>Rumah</h6>
-              <p>Luas lahan, jumlah kavling, dan rincian tipe rumah</p>
-            </div>
-          </div>
-          <div class="kcard-body">
-<div class="kgrid kgrid-4 kgrid-align-end" style="max-width: 720px; margin-right: auto;">
-              <div class="kfield">
-                <label for="idTahun">Tahun di Bangun</label>
-                <div class="input-group input-group-sm position-relative" style="display: flex; flex-wrap: nowrap; align-items: stretch;">
-                  <input type="text" class="woy form-control input-yearpicker bg-white" value="<?=$rumah[0]->tahun_dibangaun ?>" name="idTahun" id="idTahun" placeholder="Pilih tahun..." maxlength="4" autocomplete="off" style="flex: 1 1 auto; width: 1%; min-width: 0; cursor: pointer;" disabled>
-                  <div class="input-group-append">
-                    <span class="input-group-text bg-light text-primary btn-trigger-yearpicker" style="cursor: pointer;" title="Buka Kalender Tahun"><i class="la la-calendar font-weight-bold" style="font-size: 15px;"></i></span>
-                  </div>
-                </div>
-              </div>
-              <div class="kfield">
-                <label for="idLuasLahan">Luas Lahan (M&sup2;)</label>
-                <div class="kfield-row">
-                  <div class="grow"><input type="number" size="10" class="woy" value="<?=$rumah[0]->luas_lahan ?>" name="idLuasLahan" id="idLuasLahan" disabled></div>
-                  <input type="text" size="10" class="woy" value="<?= round((float)$rumah[0]->luas_lahan / 10000, 4) ?> Ha" readonly style="max-width:110px;">
-                </div>
-              </div>
-              <div class="kfield">
-                <label for="idJumlahKavling">Jumlah Kavling Keseluruhan</label>
-                <div class="kfield-row">
-                  <div class="grow"><input type="number" class="woy" value="<?=$rumah[0]->jumlah_kavling_keseluruhan ?>" name="idJumlahKavling" id="idJumlahKavling" disabled></div>
-                  <span class="ksuffix">Unit</span>
-                </div>
-              </div>
-              <div class="kfield">
-                <label for="idJumlahRumah">Luas Rumah Keseluruhan</label>
-                <div class="kfield-row">
-                  <div class="grow"><input type="number" class="woy" value="<?=$rumah[0]->jumlah_rumah_keseluruhan ?>" name="idJumlahRumah" id="idJumlahRumah" disabled></div>
-                  <span class="ksuffix">Unit</span>
-                </div>
-              </div>
-            </div>
-            <div class="ksub" style="margin-top:16px;">
-              <h6>Rincian Topologi (Unit)</h6>
-              <div class="kgrid kgrid-3">
-                <div class="kfield">
-                  <label for="type36">Type 36</label>
-                  <input type="number" class="woy" value="<?=$rumah[0]->type36 ?>" name="type36" id="type36" size="4" disabled>
-                </div>
-                <div class="kfield">
-                  <label for="type45">Type 45</label>
-                  <input type="number" class="woy" value="<?=$rumah[0]->type45 ?>" name="type45" id="type45" size="4" disabled>
-                </div>
-                <div class="kfield">
-                  <label for="type54">Type 54</label>
-                  <input type="number" class="woy" value="<?=$rumah[0]->type54 ?>" name="type54" id="type54" size="4" disabled>
-                </div>
-                <div class="kfield">
-                  <label for="type48">Type 48</label>
-                  <input type="number" class="woy" value="<?=$rumah[0]->type48 ?>" name="type48" id="type48" size="4" disabled>
-                </div>
-                <div class="kfield">
-                  <label for="type38">Type 38</label>
-                  <input type="number" class="woy" value="<?=$rumah[0]->type38 ?>" name="type38" id="type38" size="4" disabled>
-                </div>
-                <div class="kfield">
-                  <label for="typelain">Type Lainnya</label>
-                  <input type="number" class="woy" value="<?=$rumah[0]->type_lain ?>" name="typelain" id="typelain" size="4" disabled>
-                </div>
-              </div>
-            </div>
-          </div>
-        </section>
-
-        <!-- FASOS & FASUM -->
-        <section class="kcard">
-          <div class="kcard-head">
-            <div class="kcard-icon"><i class="la la-users"></i></div>
-            <div>
-              <h6>Fasilitas Sosial (FASOS) &amp; Fasilitas Umum (FASUM)</h6>
-              <p>Fasilitas ibadah, sekolah, dan fasilitas umum perumahan</p>
-            </div>
-          </div>
-          <div class="kcard-body">
-            <div class="ff-grid">
-              <div class="ff-col">
-                <div class="ff-head"><span>Fasos</span><span style="white-space: nowrap;">Jumlah (Unit)</span><span>Luas (m&sup2;)</span></div>
-                <div class="ff-group">
-                  <h6>1. Fasilitas Ibadah</h6>
-                  <div class="ff-row"><span>Masjid</span><input type="number" class="woy" value="<?=$rumah[0]->masjid ?>" name="masjid" id="masjid" size="3" disabled><input type="number" class="woy luas-fasos" value="" name="luas_masjid" id="luas_masjid" step="0.01" min="0" placeholder="m&sup2;" disabled></div>
-                  <div class="ff-row"><span>Mushollah</span><input type="number" class="woy" value="<?=$rumah[0]->mushalla ?>" name="musholla" id="musholla" size="3" disabled><input type="number" class="woy luas-fasos" value="" name="luas_musholla" id="luas_musholla" step="0.01" min="0" placeholder="m&sup2;" disabled></div>
-                  <div class="ff-row"><span>Gereja</span><input type="number" class="woy" value="<?=$rumah[0]->gareja ?>" name="gareja" id="gareja" size="3" disabled><input type="number" class="woy luas-fasos" value="" name="luas_gareja" id="luas_gareja" step="0.01" min="0" placeholder="m&sup2;" disabled></div>
-                </div>
-                <div class="ff-group">
-                  <h6>2. Sekolah</h6>
-                  <div class="ff-row"><span>Paud</span><input type="number" class="woy" value="<?=$rumah[0]->paud ?>" name="paud" id="paud" size="3" disabled><input type="number" class="woy luas-fasos" value="" name="luas_paud" id="luas_paud" step="0.01" min="0" placeholder="m&sup2;" disabled></div>
-                  <div class="ff-row"><span>TK</span><input type="number" class="woy" value="<?=$rumah[0]->tk ?>" name="tk" id="tk" size="3" disabled><input type="number" class="woy luas-fasos" value="" name="luas_tk" id="luas_tk" step="0.01" min="0" placeholder="m&sup2;" disabled></div>
-                  <div class="ff-row"><span>SD</span><input type="number" class="woy" value="<?=$rumah[0]->sd ?>" name="sd" id="sd" size="3" disabled><input type="number" class="woy luas-fasos" value="" name="luas_sd" id="luas_sd" step="0.01" min="0" placeholder="m&sup2;" disabled></div>
-                  <div class="ff-row"><span>SMU/K</span><input type="number" class="woy" value="<?=$rumah[0]->smu ?>" name="smu" id="smu" size="3" disabled><input type="number" class="woy luas-fasos" value="" name="luas_smu" id="luas_smu" step="0.01" min="0" placeholder="m&sup2;" disabled></div>
-                  <div class="ff-row"><span>TPA</span><input type="number" class="woy" value="<?=$rumah[0]->tpa ?>" name="tpa" id="tpa" size="3" disabled><input type="number" class="woy luas-fasos" value="" name="luas_tpa" id="luas_tpa" step="0.01" min="0" placeholder="m&sup2;" disabled></div>
-                  <div class="ff-row"><span>MDA</span><input type="number" class="woy" value="<?=$rumah[0]->mda ?>" name="mda" id="mda" size="3" disabled><input type="number" class="woy luas-fasos" value="" name="luas_mda" id="luas_mda" step="0.01" min="0" placeholder="m&sup2;" disabled></div>
-                  <div class="ff-row"><span>SMP</span><input type="number" class="woy" value="<?=$rumah[0]->smp ?>" name="smp" id="smp" size="3" disabled><input type="number" class="woy luas-fasos" value="" name="luas_smp" id="luas_smp" step="0.01" min="0" placeholder="m&sup2;" disabled></div>
-                  <div class="ff-row"><span>Lainnya</span><input type="number" class="woy" value="<?=$rumah[0]->sekolah_lain ?>" name="sekolah_lain" id="sekolah_lain" size="3" disabled><input type="number" class="woy luas-fasos" value="" name="luas_sekolah_lain" id="luas_sekolah_lain" step="0.01" min="0" placeholder="m&sup2;" disabled></div>
-                </div>
-                <div class="ff-total"><span>Total Luas Seluruhnya</span><input type="number" class="woy" id="total_luas_fasos" name="total_luas_fasos" value="0" readonly></div>
-              </div>
-              <div class="ff-col">
-                <div class="ff-head"><span>Fasum</span><span style="white-space: nowrap;">Jumlah (Unit)</span><span>Luas (m&sup2;)</span></div>
-                <div class="ff-row"><span>Taman</span><input type="number" class="woy" value="<?=$rumah[0]->taman ?>" name="taman" id="taman" size="3" disabled><input type="number" class="woy luas-fasum" value="" name="luas_taman" id="luas_taman" step="0.01" min="0" placeholder="m&sup2;" disabled><input type="hidden" name="tamanket" id="tamanket" value="<?=$rumah[0]->taman_kondisi ?>"></div>
-                <div class="ff-row"><span>Sanggar</span><input type="number" class="woy" value="<?=$rumah[0]->sanggar ?>" name="sanggar" id="sanggar" size="3" disabled><input type="number" class="woy luas-fasum" value="" name="luas_sanggar" id="luas_sanggar" step="0.01" min="0" placeholder="m&sup2;" disabled><input type="hidden" name="sanggarket" id="sanggarket" value="<?=$rumah[0]->sanggar_ket ?>"></div>
-                <div class="ff-row"><span>Balai / Gedung Pertemuan</span><input type="number" class="woy" value="<?=$rumah[0]->balai_gedung ?>" name="balai" id="balai" size="3" disabled><input type="number" class="woy luas-fasum" value="" name="luas_balai" id="luas_balai" step="0.01" min="0" placeholder="m&sup2;" disabled><input type="hidden" name="balaiket" id="balaiket" value="<?=$rumah[0]->balai_gedung_ket ?>"></div>
-                <div class="ff-row"><span>Lapangan Olahraga</span><input type="number" class="woy" value="<?=$rumah[0]->lap_olah_raga ?>" name="lapangan" id="lapangan" size="3" disabled><input type="number" class="woy luas-fasum" value="" name="luas_lapangan" id="luas_lapangan" step="0.01" min="0" placeholder="m&sup2;" disabled><input type="hidden" name="lapanganket" id="lapanganket" value="<?=$rumah[0]->lap_olah_raga_ket ?>"></div>
-                <div class="ff-row"><span>Ruko</span><input type="number" class="woy" value="<?=$rumah[0]->ruko ?>" name="ruko" id="ruko" size="3" disabled><input type="number" class="woy luas-fasum" value="" name="luas_ruko" id="luas_ruko" step="0.01" min="0" placeholder="m&sup2;" disabled><input type="hidden" name="rukoket" id="rukoket" value="<?=$rumah[0]->ruko_ket ?>"></div>
-                <div class="ff-row"><span>Toko</span><input type="number" class="woy" value="<?=$rumah[0]->toko ?>" name="toko" id="toko" size="3" disabled><input type="number" class="woy luas-fasum" value="" name="luas_toko" id="luas_toko" step="0.01" min="0" placeholder="m&sup2;" disabled><input type="hidden" name="tokoket" id="tokoket" value="<?=$rumah[0]->toko_ket ?>"></div>
-                <div class="ff-row"><span>Pos Kamling</span><input type="number" class="woy" value="<?=$rumah[0]->pos_kamling ?>" name="poskamling" id="poskamling" size="3" disabled><input type="number" class="woy luas-fasum" value="" name="luas_poskamling" id="luas_poskamling" step="0.01" min="0" placeholder="m&sup2;" disabled><input type="hidden" name="poskamlingket" id="poskamlingket" value="<?=$rumah[0]->pos_kamling_ket ?>"></div>
-                <div class="ff-row"><span>Posyandu</span><input type="number" class="woy" value="<?=$rumah[0]->posyandu ?>" name="posyandu" id="posyandu" size="3" disabled><input type="number" class="woy luas-fasum" value="" name="luas_posyandu" id="luas_posyandu" step="0.01" min="0" placeholder="m&sup2;" disabled><input type="hidden" name="posyanduket" id="posyanduket" value="<?=$rumah[0]->posyandu_ket ?>"></div>
-                <div class="ff-row"><span>Lainnya</span><input type="number" class="woy" value="<?=$rumah[0]->fasum_lain ?>" name="fasumlain" id="fasumlain" size="3" disabled><input type="number" class="woy luas-fasum" value="" name="luas_fasumlain" id="luas_fasumlain" step="0.01" min="0" placeholder="m&sup2;" disabled><input type="hidden" name="fasumlainket" id="fasumlainket" value="<?=$rumah[0]->fasum_lain_ket ?>"></div>
-                <div class="ff-total"><span>Total Luas Seluruhnya</span><input type="number" class="woy" id="total_luas_fasum" name="total_luas_fasum" value="0" readonly></div>
-              </div>
-            </div>
-          </div>
-        </section>
-
-        <!-- INFRASTRUKTUR / PSU -->
-        <section class="kcard">
-          <div class="kcard-head">
-            <div class="kcard-icon"><i class="la la-tools"></i></div>
-            <div>
-              <h6>Infrastruktur / Sarana Prasarana (PSU)</h6>
-              <p>Air minum, air limbah, jalan, drainase, persampahan, dan penerangan</p>
-            </div>
-          </div>
-          <div class="kcard-body">
-            <style>
-              .ff-head.ff-4col, .ff-row.ff-4col {
-                display: grid !important;
-                grid-template-columns: 1fr 85px 85px 115px !important;
-                gap: 6px;
-                align-items: center;
-              }
-            </style>
-            <div class="ff-grid">
-              <div class="ff-col">
-                <div class="ff-head ff-4col"><span>Jalan Lingkungan</span><span>Panjang (m)</span><span>Luas (m²)</span><span>Kondisi</span></div>
-                <div class="ff-row ff-4col"><span>Aspal</span><input type="number" step="any" class="woy" value="<?=$rumah[0]->aspal ?>" name="aspal" id="aspal" disabled><input type="number" step="any" class="woy luas-psu" value="<?=$rumah[0]->aspal_luas ?? '' ?>" name="aspal_luas" id="aspal_luas" disabled><input type="text" class="woy" value="<?=$rumah[0]->aspal_kondisi ?>" name="aspalkondisi" id="aspalkondisi" placeholder="Kondisi" disabled></div>
-                <div class="ff-row ff-4col"><span>Beton</span><input type="number" step="any" class="woy" value="<?=$rumah[0]->beton ?>" name="beton" id="beton" disabled><input type="number" step="any" class="woy luas-psu" value="<?=$rumah[0]->beton_luas ?? '' ?>" name="beton_luas" id="beton_luas" disabled><input type="text" class="woy" value="<?=$rumah[0]->beton_kondisi ?>" name="betonkondisi" id="betonkondisi" placeholder="Kondisi" disabled></div>
-                <div class="ff-row ff-4col"><span>Paving Block</span><input type="number" step="any" class="woy" value="<?=$rumah[0]->paving_blok ?>" name="paving_blok" id="paving_blok" disabled><input type="number" step="any" class="woy luas-psu" value="<?=$rumah[0]->paving_blok_luas ?? '' ?>" name="paving_blok_luas" id="paving_blok_luas" disabled><input type="text" class="woy" value="<?=$rumah[0]->paving_blok_kondisi ?>" name="paving_blok_kondisi" id="paving_blok_kondisi" placeholder="Kondisi" disabled></div>
-                <div class="ff-row ff-4col"><span>Tanah</span><input type="number" step="any" class="woy" value="<?=$rumah[0]->tanah ?>" name="tanah" id="tanah" disabled><input type="number" step="any" class="woy luas-psu" value="<?=$rumah[0]->tanah_luas ?? '' ?>" name="tanah_luas" id="tanah_luas" disabled><input type="text" class="woy" value="<?=$rumah[0]->tanah_kondisi ?>" name="tanahkondisi" id="tanahkondisi" placeholder="Kondisi" disabled></div>
-              </div>
-              <div class="ff-col">
-                <div class="ff-head ff-4col"><span>Drainase Lingkungan</span><span>Panjang (m)</span><span>Luas (m²)</span><span>Kondisi</span></div>
-                <div class="ff-row ff-4col"><span>Drainase Beton</span><input type="number" step="any" class="woy" value="<?=$rumah[0]->drainase_beton ?>" name="drainase_beton" id="drainase_beton" disabled><input type="number" step="any" class="woy luas-psu" value="<?=$rumah[0]->drainase_beton_luas ?? '' ?>" name="drainase_beton_luas" id="drainase_beton_luas" disabled><input type="text" class="woy" value="<?=$rumah[0]->drainase_beton_kondisi ?>" name="drainase_beton_kondisi" id="drainase_beton_kondisi" placeholder="Kondisi" disabled></div>
-                <div class="ff-row ff-4col"><span>Drainase Alami</span><input type="number" step="any" class="woy" value="<?=$rumah[0]->drainase_alami ?>" name="drainase_alami" id="drainase_alami" disabled><input type="number" step="any" class="woy luas-psu" value="<?=$rumah[0]->drainase_alami_luas ?? '' ?>" name="drainase_alami_luas" id="drainase_alami_luas" disabled><input type="text" class="woy" value="<?=$rumah[0]->drainase_alami_kondisi ?>" name="drainase_alami_kondisi" id="drainase_alami_kondisi" placeholder="Kondisi" disabled></div>
-                <div class="ff-row ff-4col"><span>Wilayah Tergenang</span><input type="number" step="any" class="woy" value="<?=$rumah[0]->wilayah_tergenang ?>" name="wilayah_tergenang" id="wilayah_tergenang" disabled><input type="number" step="any" class="woy luas-psu" value="<?=$rumah[0]->wilayah_tergenang_luas ?? '' ?>" name="wilayah_tergenang_luas" id="wilayah_tergenang_luas" disabled><input type="text" class="woy" value="<?=$rumah[0]->wilayah_tergenang_kondisi ?>" name="wilayah_tergenang_kondisi" id="wilayah_tergenang_kondisi" placeholder="Kondisi" disabled></div>
-              </div>
-            </div>
-            <div class="ff-group">
-              <div class="ff-grid">
-                <div class="ff-col">
-                  <div class="ff-head"><span>Air Bersih Layak</span><span>Jumlah</span><span>Satuan (unit)</span></div>
-                  <div class="ff-row"><span>Sumur Gali</span><input type="number" class="woy" value="<?=$rumah[0]->sumur_gali ?>" name="sumur_gali" id="sumur_gali" size="3" disabled><input type="text" class="woy" value="" name="sumur_gali_satuan" id="sumur_gali_satuan" size="3" placeholder="Unit" disabled></div>
-                  <div class="ff-row"><span>Sumur Bor</span><input type="number" class="woy" value="<?=$rumah[0]->sumur_bor ?>" name="sumur_bor" id="sumur_bor" size="3" disabled><input type="text" class="woy" value="" name="sumur_bor_satuan" id="sumur_bor_satuan" size="3" placeholder="Unit" disabled></div>
-                  <div class="ff-row"><span>PDAM</span><input type="number" class="woy" value="<?=$rumah[0]->pdam ?>" name="pdam" id="pdam" size="3" disabled><input type="text" class="woy" value="" name="pdam_satuan" id="pdam_satuan" size="3" placeholder="Unit" disabled></div>
-                  <div class="ff-row"><span>Air Bersih Lainnya</span><input type="number" class="woy" value="<?=$rumah[0]->airlainya ?>" name="airlainya" id="airlainya" size="3" disabled><input type="text" class="woy" value="" name="airlainya_satuan" id="airlainya_satuan" size="3" placeholder="Unit" disabled></div>
-                </div>
-                <div class="ff-col">
-                  <div class="ff-head"><span>Air Bersih Tidak Layak</span><span>Jumlah</span><span>Satuan (unit)</span></div>
-                  <div class="ff-row"><span>Sungai</span><input type="number" class="woy" value="<?=$rumah[0]->sungai ?>" name="sungai" id="sungai" size="3" disabled><input type="text" class="woy" value="" name="sungai_satuan" id="sungai_satuan" size="3" placeholder="Unit" disabled></div>
-                  <div class="ff-row"><span>Danau</span><input type="number" class="woy" value="<?=$rumah[0]->danau ?>" name="danau" id="danau" size="3" disabled><input type="text" class="woy" value="" name="danau_satuan" id="danau_satuan" size="3" placeholder="Unit" disabled></div>
-                </div>
-              </div>
-            </div>
-            <div class="ff-group">
-              <div class="ff-grid">
-              <div class="ff-col">
-                <div class="ff-head"><span>Air Limbah</span><span>Jumlah</span><span>Satuan (unit)</span></div>
-                <div class="ff-row"><span>Septik Tank Pribadi</span><input type="number" class="woy" value="<?=$rumah[0]->limbah_septiktenk ?>" name="limbah_septiktenk" id="limbah_septiktenk" size="3" disabled><input type="text" class="woy" value="" name="limbah_septiktenk_satuan" id="limbah_septiktenk_satuan" size="3" placeholder="Unit" disabled></div>
-                <div class="ff-row"><span>IPAL Komunal</span><input type="number" class="woy" value="<?=$rumah[0]->limbah_ipal ?>" name="limbah_ipal" id="limbah_ipal" size="3" disabled><input type="text" class="woy" value="" name="limbah_ipal_satuan" id="limbah_ipal_satuan" size="3" placeholder="Unit" disabled></div>
-                <div class="ff-row"><span>Lainnya</span><input type="number" class="woy" value="<?=$rumah[0]->limbah_lainnya ?>" name="limbah_lainnya" id="limbah_lainnya" size="3" disabled><input type="text" class="woy" value="" name="limbah_lainnya_satuan" id="limbah_lainnya_satuan" size="3" placeholder="Unit" disabled></div>
-              </div>
-              <div class="ff-col">
-                <div class="ff-head"><span>Persampahan</span><span>Jumlah</span><span>Satuan (unit)</span></div>
-                <div class="ff-row"><span>Bak Sampah Umum</span><input type="number" class="woy" value="<?=$rumah[0]->bak_sampah ?>" name="bak_sampah" id="bak_sampah" size="3" disabled><input type="text" class="woy" value="" name="bak_sampah_satuan" id="bak_sampah_satuan" size="3" placeholder="Unit" disabled></div>
-                <div class="ff-row"><span>TPS3R</span><input type="number" class="woy" value="<?=$rumah[0]->tps3 ?>" name="tps3" id="tps3" size="3" disabled><input type="text" class="woy" value="" name="tps3_satuan" id="tps3_satuan" size="3" placeholder="Unit" disabled></div>
-                <div class="ff-row"><span>Lainnya</span><input type="number" class="woy" value="<?=$rumah[0]->sampah_lain ?>" name="sampah_lain" id="sampah_lain" size="3" disabled><input type="text" class="woy" value="" name="sampah_lain_satuan" id="sampah_lain_satuan" size="3" placeholder="Unit" disabled></div>
-              </div>
-              </div>
-            </div>
-            <div class="ff-group">
-              <div class="ff-grid">
-              <div class="ff-col">
-                <div class="ff-head"><span>Proteksi Kebakaran</span><span>Jumlah</span><span>Kondisi</span></div>
-                <div class="ff-row"><span>Hydrant / APAR</span><input type="number" class="woy" value="<?=$rumah[0]->hidrant_apar ?>" name="hidrant_apar" id="hidrant_apar" size="3" disabled><input type="text" class="woy" value="<?=$rumah[0]->hidrant_apar_kondisi ?>" name="hidrant_apar_kondisi" id="hidrant_apar_kondisi" size="3" placeholder="Kondisi" disabled></div>
-              </div>
-              <div class="ff-col">
-                <div class="ff-head"><span>Penerangan Jalan Umum</span><span>Jumlah</span><span>Kondisi</span></div>
-                <div class="ff-row"><span>Lampu Jalan</span><input type="number" class="woy" value="<?=$rumah[0]->lampu_jalan ?>" name="lampu_jalan" id="lampu_jalan" size="3" disabled><input type="text" class="woy" value="<?=$rumah[0]->lampu_jalan_kondisi ?>" name="lampu_jalan_kondisi" id="lampu_jalan_kondisi" size="3" placeholder="Kondisi" disabled></div>
-              </div>
-              </div>
-            </div>
-            <div class="ff-total" style="margin-top: 10px;"><span>Total Luas Infrastruktur Keseluruhan (m²)</span><input type="number" class="woy" id="total_luas_psu" name="total_luas_psu" value="0" readonly></div>
-          </div>
-        </section>
-
-        <?php if (cekAkses(15, 'is_update')) : ?>
-        <div class="text-right mt-4 komersil-detail-actions mb-4 mr-4">
-        </div>
-        <?php endif?>
-        <section class="kcard" style="width: 100%; box-sizing: border-box; border-bottom: 3px solid #f59e0b; margin-top: -18px;">
-          <div class="kcard-body d-flex justify-content-end align-items-center py-3" style="gap: 10px;">
+        <section class="kcard komersil-form-footer">
+          <div class="kcard-body komersil-detail-actions">
             <button type="button" class="button-cetak btn" id="btnCetak">
-              <i class="fas fa-print"></i> Cetak</button>
-            <button type="button" class="button-edit btn" data-id="0" id="btnEdit">
-              <i class="fas fa-pencil"></i> Edit</button>
+              <i class="fas fa-print"></i> Cetak
+            </button>
+            <?php if (cekAkses(15, 'is_update')): ?>
+              <button type="button" class="button-edit btn" data-id="0" id="btnEdit">
+                <i class="fas fa-pencil"></i> Edit
+              </button>
+            <?php endif; ?>
           </div>
         </section>
       </form>
@@ -778,6 +638,7 @@ $(document).on("click","#btnEdit",function(event){
                     $("#formkomersil")
                         .find("input,select")
                         .prop("disabled",false);
+                    $('#formkomersil [data-fasos-picker="edit"]').addClass('is-editing');
 
 
 
@@ -885,16 +746,6 @@ $("#btnCetak").click(function () {
     });
 
 
-function toggleSerahTerimaFields() {
-    var val = ($('#idSerahTerima').val() || '').toLowerCase();
-    if (val === 'sudah') {
-        $('#wrapTglSerahTerima, #wrapNoSerahTerima').show();
-    } else {
-        $('#wrapTglSerahTerima, #wrapNoSerahTerima').hide();
-    }
-}
-$('#idSerahTerima').on('change', toggleSerahTerimaFields);
-
 function encodeImageFileAsURL(element) {
         var id = element.id;
 
@@ -995,8 +846,14 @@ function hitungTotalLuas() {
     if (tPsu) tPsu.value = sumOf('luas-psu');
 }
 document.addEventListener('DOMContentLoaded', hitungTotalLuas);
+const isianJumlahRumah = ['type36', 'type45', 'type54', 'type48', 'type38', 'typelain', 'toko', 'ruko'];
 document.getElementById('formkomersil').addEventListener('input', function(e) {
-    if (e.target.classList.contains('luas-fasos') || e.target.classList.contains('luas-fasum')) hitungTotalLuas();
+    if (isianJumlahRumah.includes(e.target.id)) {
+        document.getElementById('idJumlahRumah').value = isianJumlahRumah.reduce(function(total, id) {
+            return total + (parseInt(document.getElementById(id).value, 10) || 0);
+        }, 0);
+    }
+    if (e.target.matches('.luas-fasos, .luas-fasum, .luas-psu')) hitungTotalLuas();
 });
 </script>
 <script src="<?= base_url('assets/js/psu_map_style.js?v=2.2') ?>"></script>
