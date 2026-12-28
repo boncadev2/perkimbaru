@@ -23,6 +23,7 @@
 /* Foto & peta — tinggi sama supaya dua card sejajar */
 .rumah-form-page #map { width: 100%; height: 350px; border-radius: 10px; }
 .rumah-form-page .carousel-inner img { height: 350px; object-fit: cover; border-radius: 10px; cursor: zoom-in; }
+.rumah-form-page .housing-photo-carousel img { cursor: default; }
 .rumah-form-page .carousel-control-prev,
 .rumah-form-page .carousel-control-next { width: 40px; }
 .rumah-form-page .carousel-control-prev-icon,

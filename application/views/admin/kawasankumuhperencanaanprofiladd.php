@@ -10,22 +10,29 @@ if($this->session->userdata('isLogin') != TRUE ) {
 }
 ?>
 
+<link rel="stylesheet" href="<?= base_url('assets/css/housing-list.css') ?>">
+<link rel="stylesheet" href="<?= base_url('assets/css/rumah-umum-form.css') ?>">
+<link rel="stylesheet" href="<?= base_url('assets/css/permukiman-ui.css') ?>">
 
-<div class="main-panel">
-		<div class="content">
+<div class="main-panel permukiman-theme">
+		<div class="content rumah-form-page permukiman-ui">
 			<div class="container-fluid">
 				 <div class="page-header mb-4">
-                         
-                    <h5 class="page-title mb-0">
-                        <!-- <i class="fa fa-tint text-primary mr-2"></i> -->
-                        Kawasan Kumuh  </h5>
-                           
+
+                    <?php $this->load->view('_partials/permukiman_hero', [
+
+                        'title' => 'Tambah Profil Kawasan Kumuh',
+
+                        'icon' => 'la-map-marker',
+
+                    ]); ?>
+
 				<div class="row">
 
                 <div class="col-12">
-                <div class="modern-card">
+<div class="modern-card">
                     <div class="modern-card-header">
-                        📷 Lokasi Kawasan 
+                        <i class="la la-map-marker" aria-hidden="true"></i><h2>Lokasi Kawasan</h2>
                     </div>
 								<div class="card-body">
 									<div class="chart-container" style="min-height: 375px">
@@ -42,7 +49,7 @@ if($this->session->userdata('isLogin') != TRUE ) {
 							
            <div class="modern-card">
                     <div class="modern-card-header">
-                        📷 Data Kawasan 
+                        <i class="la la-clipboard" aria-hidden="true"></i><h2>Data Kawasan</h2>
                     </div>
 
                 <div class="card-body">
@@ -115,9 +122,9 @@ if($this->session->userdata('isLogin') != TRUE ) {
 								</div>
 							</div>
 						</div>
-                         <div class="action-area">
+                         <div class="action-area permukiman-actions">
 
-                            <button type="button" class="btn-modern button-edit btn btn-primary btn-sm"  id="btnSimpan"  > <i class="fa fa-save"> </i> Simpan</button>  
+                            <button type="button" class="btn-modern button-edit btn btn-primary btn-sm permukiman-save"  id="btnSimpan"  > <i class="fa fa-save"> </i> Simpan</button>
 
                         </div>
 

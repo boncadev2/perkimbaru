@@ -211,13 +211,13 @@
     }
     .ff-ruang-terbuka-layout .ff-head > span:nth-child(4) { display: block; }
     .ff-ruang-terbuka-layout .ff-head > span:nth-child(5) { display: none; }
-    .komersil-card-prasarana .ff-row input[type="number"] { padding-inline: 4px; }
+    .komersil-card-prasarana .ff-row input:is([type="number"], [data-komersil-area]) { padding-inline: 4px; }
   }
   .ff-row { padding: 7px 0; border-bottom: 1px solid #f1f5f9; }
   .ff-row > span { color: #334155; font-size: 13px; font-weight: 600; }
   .ff-row .woy, .ff-total .woy { width: 100%; min-height: 36px; border: 1px solid #d1d5db; border-radius: 8px; color: #1f2937; background: #fff; font-size: 13px; padding: 7px 10px; text-align: right; transition: border-color .15s, box-shadow .15s; }
   .ff-row .woy:focus, .ff-total .woy:focus { border-color: #ea580c; box-shadow: 0 0 0 3px rgba(234, 88, 12, .15); outline: none; }
-  .ff-row input[type="text"] { text-align: left; }
+  .ff-row input[type="text"]:not([data-komersil-area]) { text-align: left; }
   .ff-group { margin-top: 14px; }
   .ff-group > h6 { margin: 0 0 6px; color: #9a3412; font-size: 12px; font-weight: 800; }
   .ff-total { display: grid; grid-template-columns: minmax(0, 1fr) 104px; gap: 10px; align-items: center; margin-top: 14px; padding-top: 12px; border-top: 2px solid #e2e8f0; }
@@ -272,7 +272,7 @@
   .ff-row3 > span { color: #334155; font-size: 13px; font-weight: 600; }
   .ff-row3 .woy { width: 100%; min-height: 36px; border: 1px solid #d1d5db; border-radius: 8px; color: #1f2937; background: #fff; font-size: 13px; padding: 7px 10px; text-align: right; transition: border-color .15s, box-shadow .15s; }
   .ff-row3 .woy:focus { border-color: #ea580c; box-shadow: 0 0 0 3px rgba(234, 88, 12, .15); outline: none; }
-  .ff-row3 input[type="text"] { text-align: left; }
+  .ff-row3 input[type="text"]:not([data-komersil-area]) { text-align: left; }
   .komersil-detail-actions .button-tambah { min-width: 130px; padding: 10px 20px; border-radius: 8px; font-size: 13px; font-weight: 700; box-shadow: none; transition: background .15s, transform .15s; color: #fff; background: #ea580c; border: 0; }
   .komersil-detail-actions .button-tambah:hover { background: #c2410c; }
 .komersil-form-footer { border-bottom: 3px solid #f59e0b; }

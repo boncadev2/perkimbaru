@@ -236,6 +236,21 @@ $summaryCards = [
         margin-top: 2px;
     }
 
+    .masterdata-region-filters {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px 12px;
+    }
+
+    .masterdata-region-filters label {
+        margin: 0;
+        color: #475569;
+        font-size: 13px;
+        font-weight: 700;
+    }
+
+    .masterdata-region-filters select { margin-top: 4px; }
+
     /* Toolbar: pencarian dulu, tombol di kanan */
     .masterdata-page .masterdata-table-toolbar {
         display: flex;
@@ -625,6 +640,28 @@ $summaryCards = [
                         <strong>Rekapitulasi Per Wilayah</strong>
                         <span>Klik angka berwarna untuk membuka rincian data pada wilayah terkait.</span>
                     </div>
+                    <div class="masterdata-region-filters">
+                        <label for="masterdata-kecamatan">
+                            Kecamatan
+                            <select id="masterdata-kecamatan" class="form-control form-control-sm">
+                                <option value="">Semua kecamatan</option>
+                                <?php foreach (array_column($wilayah, 'nama_kecamatan', 'id_kec') as $idKec => $namaKec) : ?>
+                                    <option value="<?= html_escape($idKec) ?>"><?= html_escape($namaKec) ?></option>
+                                <?php endforeach; ?>
+                            </select>
+                        </label>
+                        <label for="masterdata-desa">
+                            Desa
+                            <select id="masterdata-desa" class="form-control form-control-sm">
+                                <option value="">Semua desa</option>
+                                <?php foreach ($wilayah as $desa) : ?>
+                                    <option value="<?= html_escape($desa['id_desa']) ?>" data-kec="<?= html_escape($desa['id_kec']) ?>">
+                                        <?= html_escape($desa['nama_desa']) ?>
+                                    </option>
+                                <?php endforeach; ?>
+                            </select>
+                        </label>
+                    </div>
                 </div>
 
                 <div class="table-responsive masterdata-table-wrap">
@@ -687,6 +724,9 @@ $summaryCards = [
 $(document).ready(() => {
     const canViewDetails = <?= cekAkses(2, 'is_view') ? 'true' : 'false' ?>;
     const numberFormatter = new Intl.NumberFormat('id-ID');
+    const $kecamatan = $('#masterdata-kecamatan');
+    const $desa = $('#masterdata-desa');
+    const $desaOptions = $desa.find('option[data-kec]');
 
     function formatMetric(value) {
         const numberValue = Number(value || 0);
@@ -748,7 +788,11 @@ $(document).ready(() => {
         },
         serverMethod: 'post',
         ajax: {
-            url: '<?=base_url('masterData/getDataMaster')?>'
+            url: '<?=base_url('masterData/getDataMaster')?>',
+            data: function (request) {
+                request.filter_kec = $kecamatan.val();
+                request.filter_desa = $desa.val();
+            }
         },
         initComplete: function() {
             const table = this.api();
@@ -784,6 +828,24 @@ $(document).ready(() => {
     });
 
     masterTable.columns.adjust();
+
+    $kecamatan.on('change', function () {
+        const idKec = $kecamatan.val();
+        const idDesa = $desa.val();
+        $desaOptions.detach();
+        $desa.append($desaOptions.filter(function () {
+            return !idKec || this.dataset.kec === idKec;
+        }));
+        $desa.val(idDesa);
+        if ($desa.val() === null) {
+            $desa.val('');
+        }
+        masterTable.ajax.reload();
+    });
+
+    $desa.on('change', function () {
+        masterTable.ajax.reload();
+    });
 
     $(document).on('click', '.rlh', function() {
         if (canViewDetails) {

@@ -1,41 +1,38 @@
+<link rel="stylesheet" href="<?= base_url('assets/css/housing-list.css') ?>">
+<link rel="stylesheet" href="<?= base_url('assets/css/table-pagination.css') ?>">
+<link rel="stylesheet" href="<?= base_url('assets/css/permukiman-ui.css') ?>">
 
-
-	<div class="main-panel">
-		<div class="content">
-			<div class="container-fluid">
-				 <div class="page-header mb-4">
-                        
-                            <h5 class="page-title mb-0">
-                                <!-- <i class="fa fa-tint text-primary mr-2"></i> -->
-                               Rekap Data Kawasan Kumuh
-                            </h5>
-                            <p class="text-muted mb-0 small">
-                                Data rekap kawasan kumuh Kabupaten kampar
-                            </p>
-
-
-                            <div class="table-responsive"> 
-                            <table id="tabelkawasankumuhperencanaan" class="table table-bordered mt-4 dt-responsive" cellspacing="0" width="100%">
-                                <thead>
-                                <tr bgcolor="#4BACC6">
-									<!-- <th>No</th> -->
-                                    <th style="color:white; font-size:10pt;">Nama Kawasan</th>
-                                    <th style="color:white; font-size:10pt;">Kecamatan</th>
-                                    <th style="color:white; font-size:10pt;">Desa</th>
-									<th style="color:white; font-size:10pt;">Deliniasi Kumuh</th>
-                                    <th style="color:white; font-size:10pt;">Total Luas Wilayah</th>
-                                    <th style="color:white; font-size:10pt;">Total Luas Kawasan kumuh</th>
-                                    <th style="color:white; font-size:10pt;">Tingkat Kumuh</th>
-                                    <th style="color:white; font-size:10pt;">Detail</th>
-                                    <th style="color:white; font-size:10pt;">id</th>
-                                </tr>
-
-                            </table>
-
-                        </div>
-                    </div>
-                </div> <!-- end col -->
-            </div> <!-- end row -->
+<div class="main-panel permukiman-theme">
+    <div class="content housing-list permukiman-ui">
+        <div class="container-fluid">
+            <?php $this->load->view('_partials/permukiman_hero', [
+                'title' => 'Rekap Data Kawasan Kumuh',
+                'icon' => 'la-map-marker',
+                'description' => 'Data rekap kawasan kumuh Kabupaten Kampar.',
+            ]); ?>
+            <section class="housing-list-panel" aria-labelledby="permukiman-list-title">
+                <header class="housing-list-panel-header">
+                    <h2 id="permukiman-list-title">Daftar Kawasan</h2>
+                </header>
+                <table id="tabelkawasankumuhperencanaan" class="table housing-list-table  permukiman-wide-table" cellspacing="0" width="100%">
+                    <thead>
+                        <tr>
+                            <!-- <th>No</th> -->
+                            <th>Nama Kawasan</th>
+                            <th>Kecamatan</th>
+                            <th>Desa</th>
+                            <th>Deliniasi Kumuh</th>
+                            <th>Total Luas Wilayah</th>
+                            <th>Total Luas Kawasan kumuh</th>
+                            <th>Tingkat Kumuh</th>
+                            <th>Detail</th>
+                            <th>id</th>
+                        </tr>
+                    </thead>
+                </table>
+            </section>
+        </div>
+    </div>
 
 <script>
 
@@ -44,7 +41,7 @@ $(document).ready(()=>{
 
 	//Datatable user
     <?php if (cekAkses(31, 'is_create')) : ?>
-    var domLayout = 'Bfrtip';
+    var domLayout = "<'housing-list-table-toolbar permukiman-toolbar-right'<'housing-list-search'f><'housing-list-actions'B>><'housing-list-table-scroll'rt><'table-pagination table-pagination--rekap permukiman-table-footer'ip>";
     var buttonsConfig = [
         {
              
@@ -72,7 +69,7 @@ $(document).ready(()=>{
 
     ];
     <?php elseif ($this->session->userdata('isLogin') == TRUE): ?>
-    var domLayout = 'Bfrtip';
+    var domLayout = "<'housing-list-table-toolbar permukiman-toolbar-right'<'housing-list-search'f><'housing-list-actions'B>><'housing-list-table-scroll'rt><'table-pagination table-pagination--rekap permukiman-table-footer'ip>";
     var buttonsConfig = [
 
              {
@@ -92,7 +89,7 @@ $(document).ready(()=>{
 
     ];
     <?php else: ?>
-    var domLayout = 'frtip';
+    var domLayout = "<'housing-list-table-toolbar permukiman-toolbar-right'<'housing-list-search'f>><'housing-list-table-scroll'rt><'table-pagination table-pagination--rekap permukiman-table-footer'ip>";
     var buttonsConfig = [
                     
     ];
@@ -111,8 +108,12 @@ $(document).ready(()=>{
         "responsive": true,
         "lengthChange": true,
         "oLanguage": {
-                        "sSearch": "Cari "
-                        },
+            "sSearch": "Cari ",
+            "oPaginate": {
+                "sPrevious": "<span aria-hidden='true'>‹</span><span class='sr-only'>Sebelumnya</span>",
+                "sNext": "<span aria-hidden='true'>›</span><span class='sr-only'>Berikutnya</span>"
+            }
+        },
         'processing': true,
         'serverSide': true,
         'serverMethod': 'post',

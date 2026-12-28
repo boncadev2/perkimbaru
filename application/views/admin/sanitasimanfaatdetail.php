@@ -1,23 +1,7 @@
 <?php $this->load->view('_partials/map_assets'); ?>
 <link rel="stylesheet" href="https://code.jquery.com/ui/1.9.1/themes/base/jquery-ui.css" />
 <script src="https://code.jquery.com/ui/1.9.1/jquery-ui.js"></script> 
-<style>
 
-    #map{
-        width:100%;
-        height:350px;
-        object-fit:cover;
-        border-radius:10px;
-    }
-
-    @media(max-width:768px){
-        .carousel-inner img,
-        #map{
-            height:20px !important;
-        }
-    }
-
-</style>
 
 <?php 
 if($this->session->userdata('isLogin') != TRUE ) {  
@@ -25,13 +9,19 @@ if($this->session->userdata('isLogin') != TRUE ) {
 }
 ?>
 
+<link rel="stylesheet" href="<?= base_url('assets/css/housing-list.css') ?>">
+<link rel="stylesheet" href="<?= base_url('assets/css/rumah-umum-form.css') ?>">
+<link rel="stylesheet" href="<?= base_url('assets/css/permukiman-ui.css') ?>">
 
-<div class="main-panel">
+<div class="main-panel permukiman-theme">
      <form id="formpisew" enctype="multipart/form-data">
-		<div class="content">
+		<div class="content rumah-form-page permukiman-ui">
 			<div class="container-fluid">
 				 <div class="page-header mb-4">
-				<h5 class="page-title"> Sanitasi  </h5>
+				<?php $this->load->view('_partials/permukiman_hero', [
+				    'title' => 'Detail Penerima Manfaat Sanitasi',
+				    'icon' => 'la-tint',
+				]); ?>
               
 
                   <div class="row mt-4">
@@ -39,8 +29,7 @@ if($this->session->userdata('isLogin') != TRUE ) {
                     <div class="col-lg-6 ">
                         <div class="modern-card">
                             <div class="modern-card-header">
-                                <i class="fa fa-map-marker-alt"></i>
-                                Lokasi Pemetaan
+                                <i class="la la-map-marker" aria-hidden="true"></i><h2>Lokasi Pemetaan</h2>
                             </div>
 
                             <div class="card-body p-3">
@@ -54,11 +43,11 @@ if($this->session->userdata('isLogin') != TRUE ) {
                         <!-- Foto -->
                     <div class="modern-card">
                             <div class="modern-card-header">
-                                📷 Foto Rumah
+                                <i class="la la-camera" aria-hidden="true"></i><h2>Foto Rumah</h2>
                             </div>
 
                             <div class="card-body p-3">
-                                        <div id="carouselExampleControls" class="carousel slide" data-ride="carousel">
+                                        <div id="carouselExampleControls" class="carousel slide permukiman-media" data-ride="carousel">
                                 <div id="slidenya">
 
                                     <div class="carousel-inner">
@@ -144,8 +133,7 @@ if($this->session->userdata('isLogin') != TRUE ) {
  <div class="col-lg-12">
         <div class="modern-card">
             <div class="modern-card-header">
-                <i class="fa fa-file"></i>
-                Data Rumah
+                <i class="la la-clipboard" aria-hidden="true"></i><h2>Data Rumah</h2>
             </div>
 
             <div class="card-body ">
@@ -286,7 +274,7 @@ if($this->session->userdata('isLogin') != TRUE ) {
                         
                         </div>
                                      <?php if (cekAkses(36, 'is_update')) : ?>
-                                 <div class="action-area">
+                                 <div class="action-area permukiman-actions">
 
                                       <button type="button"  class="button-cetak btn btn-light btn-sm "  id="btnCetak"  ><i class="fa fa-print   "></i> Cetak</button> 
                                       <button type="button" class="button-hapus btn btn-danger btn-sm  " id="btnHapus" value="<?=$rumah[0]->id_sanitasi?>" ><i class="fa fa-trash"></i> Hapus</button> 

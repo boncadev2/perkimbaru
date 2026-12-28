@@ -14,7 +14,7 @@ $config['menu_routes'] = [
         [1, 'view' => 'index perumahan permukiman getDataDashboardPerumahan getDataDashboardPermukiman'],
     ],
     'masterdata' => [
-        [2, 'view' => 'index getDataMaster showRlH showRumahUmum showRumahTradisional getDetailMasterRLHRTLH getDetailMasterRumahUmum getDetailMasterRumahTradisional exportExcel exportExcelRLHRTLH cetakMasterPDF'],
+        [2, 'view' => 'index getDataMaster showRlH showRumahUmum showRumahTradisional getDetailMasterRLHRTLH getDetailMasterRumahUmum getDetailMasterRumahTradisional exportExcel exportExcelRLHRTLH exportMasterDetailExcel cetakMasterPDF'],
     ],
     'rekap' => [
         [2, 'view' => 'index getKecamatan getDesa getDataRekap getHalamanRekap'],

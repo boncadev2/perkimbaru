@@ -1,198 +1,26 @@
 <?php $this->load->view('_partials/map_assets'); ?>
 
-<style>
+<link rel="stylesheet" href="<?= base_url('assets/css/housing-list.css') ?>">
+<link rel="stylesheet" href="<?= base_url('assets/css/rumah-umum-form.css') ?>">
+<link rel="stylesheet" href="<?= base_url('assets/css/permukiman-ui.css') ?>">
 
-  /* Background halaman */
-.content{
-    background: #f5f7fb;
-    padding: 20px;
-}
-
-/* Card */
-.card{
-    border: none;
-    border-radius: 20px;
-    overflow: hidden;
-    background: #fff;
-    box-shadow: 0 10px 35px rgba(0,0,0,.08);
-}
-
-/* Judul */
-.page-title{
-    font-size: 28px;
-    font-weight: 700;
-    color: #1f2937;
-    margin-bottom: 25px;
-}
-
-/* Tabel */
-.table{
-     border-radius: 10px;
-    overflow: hidden;
-    border-collapse: separate;
-    border-spacing: 0;
-    margin-bottom: 0;
-    font-size: 14px;
-}
-
-.table td,
-.table th{
-    padding: 12px 15px;
-    vertical-align: middle;
-    border: 0.5px solid #edf2f7;
-}
-
-.table thead th{
-    color: #fff;
-    border: none;
-    font-weight: 600;
-    text-align: center;
-    font-size: 14px;
-}
-
-/* Warna gold menjadi lebih soft */
-.table td[bgcolor="Gold"],
-.table th[bgcolor="Gold"]{
-    background: #fff8e7 !important;
-    color: #92400e;
-    font-weight: 600;
-}
-
-/* Hover */
-.table tbody tr:hover{
-    background: #f8fafc;
-    transition: .3s;
-}
-
-/* Input */
-.woy,
-.form-control{
-    width: 100%;
-    border: 1px solid #dbe2ea;
-    border-radius: 10px;
-    padding: 8px 12px;
-    background: #fff;
-    transition: .3s;
-}
-
-.woy:focus,
-.form-control:focus{
-    border-color: #2563eb;
-    box-shadow: 0 0 0 4px rgba(37,99,235,.15);
-    outline: none;
-}
-
-/* Input disabled */
-input:disabled,
-select:disabled{
-    background: #f8fafc !important;
-    color: #475569;
-}
-
-/* Foto */
-#outputgambar,
-#outputgambar2,
-#outputgambar3,
-#outputgambar4,
-#outputgambar5,
-#outputgambar6,
-#outputgambar7,
-#outputgambar8{
-    border-radius: 15px;
-    object-fit: cover;
-    border: 3px solid #fff;
-    box-shadow: 0 5px 20px rgba(0,0,0,.15);
-}
-
-/* Map */
-#map{
-    border-radius: 20px;
-    overflow: hidden;
-    box-shadow: inset 0 0 20px rgba(0,0,0,.08);
-}
-
-/* Tombol */
-.button-edit,
-.button-cetak, .button-hapus {
-    border: none;
-    border-radius: 12px;
-    padding: 10px 22px;
-    font-weight: 600;
-    transition: .3s;
-    box-shadow: 0 5px 15px rgba(0,0,0,.1);
-}
-
-.button-edit:hover,
-.button-cetak:hover,
-.button-hapus:hover{
-    transform: translateY(-3px);
-}
-
-.button-edit{
-    background: linear-gradient(135deg,#ef4444,#dc2626);
-    color: #fff;
-}
-
-.button-hapus{
-    background: black;
-    color: #fff;
-}
-
-/* Scroll table */
-.table-responsive{
-    border-radius: 20px;
-    overflow: hidden;
-}
-
-/* Scrollbar */
-::-webkit-scrollbar{
-    width: 10px;
-    height: 10px;
-}
-
-::-webkit-scrollbar-thumb{
-    background: #cbd5e1;
-    border-radius: 10px;
-}
-
-td .input-group{
-    width: 100%;
-    height: 100%;
-}
-
-td .input-group label{
-    width: 100%;
-    margin: 0;
-}
-
-td .input-group img{
-    width: 100%;
-    height: 300px;
-    object-fit: cover;
-}
-</style>
-
-
-	<div class="main-panel" >
-		<div class="content">
-			<div class="card">
-                <div class="card-body p-4">
-
-                    <div class="d-flex justify-content-between align-items-center ">
-                        <div>
-                            <h5 class="mb-1 font-weight-bold">
-                                Profil kumuh kawasan <?=$rumah[0]->nama_kawasan?>
-                            </h5>
-                            <p class="text-muted small mb-0">
-                                Data kawasan kumuh kab. kampar
-                            </p>
-                        </div>
-                    </div>
-                        <table class="table table-bordered mt-4" style="min-width:1800px;">
-									<div class="card-body">
-                                        <form id="idDataRumah">
+<div class="main-panel permukiman-theme">
+    <div class="content rumah-form-page permukiman-ui">
+        <div class="container-fluid">
+            <?php $this->load->view('_partials/permukiman_hero', [
+                'title' => 'Profil Kawasan Kumuh ' . $rumah[0]->nama_kawasan,
+                'icon' => 'la-map-marker',
+                'description' => 'Data kawasan kumuh Kabupaten Kampar.',
+            ]); ?>
+            <section class="modern-card">
+                <header class="modern-card-header">
+                    <i class="la la-clipboard" aria-hidden="true"></i><h2>Profil Kawasan</h2>
+                </header>
+                <div class="permukiman-profile-card">
+                    <div class="permukiman-profile-scroll" tabindex="0" role="region" aria-label="Tabel profil kawasan">
+                        <form id="idDataRumah">
                                             <input type="hidden" value="<?=$rumah[0]->id_kawasan?>" id="id_kawasan" name="id_kawasan">
-                                    <table class="table table-bordered  mt-4">
+                                    <table class="table table-bordered permukiman-profile-table mb-0">
                                             <tbody>	
                                       
                                                 <tr>
@@ -507,39 +335,30 @@ td .input-group img{
 											</tbody>
 										</table>
                                     </form>
-                                     <?php if (cekAkses(31, 'is_update')) : ?>    
+                    </div>
+                    <?php if (cekAkses(31, 'is_update')) : ?>
 
-                                     <div class="text-right mt-4">
+                                     <div class="permukiman-actions">
                                          <button type="button"
-                                            class="button-hapus btn-sm"
+                                            class="btn button-hapus btn-sm"
                                             id="btnHapus" data-id="<?=$rumah[0]->id_kawasan?>">
                                             <i class="fas fa-trash" ></i> Hapus</button>
                                        <button type="button"
-                                           class="button-cetak btn-sm"
+                                           class="btn button-cetak btn-sm"
                                            id="btnCetak">
                                            <i class="fas fa-print"></i> Cetak</button>
                                         <button type="button" 
-                                            class="button-edit btn-sm"
+                                            class="btn button-edit btn-sm"
                                             data-id="0"
                                             id="btnEdit"> <i class="fas fa-pencil"></i> Edit</button>
 
                                     </div>
 
                                     <?php endif?>
-                                </div>
-                                    </div>              
-                                    </div>
-                                    </div>
-			
                 </div>
-                </div> <!-- end col -->
-            </div> <!-- end row -->
-            </div>
+            </section>
         </div>
-
- 
-
-
+    </div>
 
 <script>
 

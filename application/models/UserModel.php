@@ -231,15 +231,15 @@ class userModel extends CI_Model {
 
     function getUserProfil($userid) {
       $query=$this->db->query("
-        SELECT user.nama as nama_user, rumah.user_id,kategori,username,nama_kecamatan,nama_desa,alamat,rumah.nama,date_create,verif FROM rumah,user,kecamatan,desa WHERE user.user_id=rumah.user_id AND rumah.id_kec=kecamatan.id_kec AND rumah.id_desa=desa.id_desa AND rumah.user_id=?
+        SELECT user.nama as nama_user, rumah.user_id,kategori,username,nama_kecamatan,nama_desa,alamat,rumah.nama,date_create,verif,rumah.id,'rumahumum' AS jenis_verifikasi FROM rumah,user,kecamatan,desa WHERE user.user_id=rumah.user_id AND rumah.id_kec=kecamatan.id_kec AND rumah.id_desa=desa.id_desa AND rumah.user_id=?
         UNION ALL
-        SELECT user.nama as nama_user, tradisional.user_id,kategori,username,nama_kecamatan,nama_desa,alamat,tradisional.nama,date_create,verif FROM tradisional,user,kecamatan,desa WHERE user.user_id=tradisional.user_id AND tradisional.id_kec=kecamatan.id_kec AND tradisional.id_desa=desa.id_desa AND tradisional.user_id=?
+        SELECT user.nama as nama_user, tradisional.user_id,kategori,username,nama_kecamatan,nama_desa,alamat,tradisional.nama,date_create,verif,tradisional.id,'rumahtradisional' AS jenis_verifikasi FROM tradisional,user,kecamatan,desa WHERE user.user_id=tradisional.user_id AND tradisional.id_kec=kecamatan.id_kec AND tradisional.id_desa=desa.id_desa AND tradisional.user_id=?
         UNION ALL
-        SELECT user.nama as nama_user, susun.user_id,kategori,username,nama_kecamatan,nama_desa,alamat,susun.nama_lembaga as nama,date_create,verif FROM susun,user,kecamatan,desa WHERE user.user_id=susun.user_id AND susun.id_kec=kecamatan.id_kec AND susun.id_desa=desa.id_desa AND susun.user_id=?
+        SELECT user.nama as nama_user, susun.user_id,kategori,username,nama_kecamatan,nama_desa,alamat,susun.nama_lembaga as nama,date_create,verif,susun.id,'rumahsusun' AS jenis_verifikasi FROM susun,user,kecamatan,desa WHERE user.user_id=susun.user_id AND susun.id_kec=kecamatan.id_kec AND susun.id_desa=desa.id_desa AND susun.user_id=?
         UNION ALL
-        SELECT user.nama as nama_user, khusus.user_id,kategori,username,nama_kecamatan,nama_desa,alamat,khusus.nama,date_create,verif FROM khusus,user,kecamatan,desa WHERE user.user_id=khusus.user_id AND khusus.id_kec=kecamatan.id_kec AND khusus.id_desa=desa.id_desa AND khusus.user_id=?
+        SELECT user.nama as nama_user, khusus.user_id,kategori,username,nama_kecamatan,nama_desa,alamat,khusus.nama,date_create,verif,khusus.id,'rumahkhusus' AS jenis_verifikasi FROM khusus,user,kecamatan,desa WHERE user.user_id=khusus.user_id AND khusus.id_kec=kecamatan.id_kec AND khusus.id_desa=desa.id_desa AND khusus.user_id=?
         UNION ALL
-        SELECT user.nama as nama_user, komersil.user_id,kategori,username,nama_kecamatan,nama_desa,alamat,komersil.nama_perumahan as nama,date_create,verif FROM komersil,user,kecamatan,desa WHERE user.user_id=komersil.user_id AND komersil.id_kec=kecamatan.id_kec AND komersil.id_desa=desa.id_desa AND komersil.user_id=?", [$userid, $userid, $userid, $userid, $userid]);
+        SELECT user.nama as nama_user, komersil.user_id,kategori,username,nama_kecamatan,nama_desa,alamat,komersil.nama_perumahan as nama,date_create,verif,komersil.id,'rumahkomersil' AS jenis_verifikasi FROM komersil,user,kecamatan,desa WHERE user.user_id=komersil.user_id AND komersil.id_kec=kecamatan.id_kec AND komersil.id_desa=desa.id_desa AND komersil.user_id=? ORDER BY date_create DESC", [$userid, $userid, $userid, $userid, $userid]);
             return $query;  
         
     }

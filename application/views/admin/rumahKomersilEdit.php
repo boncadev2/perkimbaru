@@ -1,4 +1,5 @@
 <?php $this->load->view('_partials/map_assets'); ?>
+<script src="<?= base_url('assets/js/perkim-commercial-area.js?v=1') ?>" defer></script>
 <style>
 
     .form-control {
@@ -181,7 +182,7 @@
                                 <div class="form-group row">
                                     <label for="idLuasLahan" class="col-sm-4 col-form-label">Luas Lahan</label>
                                     <div class="col-sm-8">
-                                    <input type="text" class="form-control" id="idLuasLahan" value="<?=$rumah[0]->luas_lahan ?>" disabled name="idLuasLahan">
+                                    <input type="text" inputmode="decimal" data-komersil-area class="form-control" id="idLuasLahan" value="<?= html_escape($rumah[0]->luas_lahan ?? '') ?>" disabled name="idLuasLahan">
                                     </div>
                                 </div>
                                 <div class="form-group row">
@@ -352,6 +353,8 @@ $(document).ready(()=>{
         }
 
         
+
+        if (!PerkimCommercialArea.prepare(document.getElementById('idDataRumah'))) return false;
 
         $(this).text('edit');
         $(this).prop('value', '0');

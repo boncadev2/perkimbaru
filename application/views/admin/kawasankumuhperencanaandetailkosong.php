@@ -1,69 +1,35 @@
+<link rel="stylesheet" href="<?= base_url('assets/css/housing-list.css') ?>">
+<link rel="stylesheet" href="<?= base_url('assets/css/table-pagination.css') ?>">
+<link rel="stylesheet" href="<?= base_url('assets/css/permukiman-ui.css') ?>">
 
-<style>
-
-    div.dt-buttons {
-
-    margin-bottom: -45px;
-    float: right;
-    }
-
-    /* .dataTables_filter {
-    float: right !important;
-    margin-right: 75px;
-    } */
-
-
-    div.dt-buttons {
-
-    margin-bottom: -45px;
-    float: right;
-    }
-
-    .dataTables_filter {
-    /* float: right !important; */
-    margin-right: 75px;
-    }
-
-
-
-</style>
-
-
-	<div class="main-panel">
-		<div class="content">
-			<div class="container-fluid">
-				<h4 class="page-title">Detail Kawasan <?=$rumah[0]->nama_kawasan?></h4>
-                <div class="loading"></div>
-				<div class="row">
-                <div class="col-12">
-                    <div class="card">
-                        <div class="card-body xl">
-
-                            <table id="tabelkawasankumuhperencanaan" class="table table-bordered table-hover dt-responsive" cellspacing="0" width="100%">
-                                <thead>
-                                <tr bgcolor="#4BACC6">
-									<!-- <th>No</th> -->
-									<th style="color:white; font-size:10pt;">Deliniasi kumuh</th>
-                                    <th style="color:white; font-size:10pt;">Luas Deliniasi</th>
-                                    <th style="color:white; font-size:10pt;">Jumlah Penduduk</th>
-                                    <th style="color:white; font-size:10pt;">Jumlah KK</th>
-                                    <th style="color:white; font-size:10pt;">Jumlah MBR</th>
-    
-                                    <th>id</th>
-                                </tr>
-
-                            </table>
-
-                        </div>
-                    </div>
-                </div> <!-- end col -->
-            </div> <!-- end row -->
-					</div>
-				</div>
-                </div>
-                </div>
-
-
+<div class="main-panel permukiman-theme">
+    <div class="content housing-list permukiman-ui">
+        <div class="container-fluid">
+            <?php $this->load->view('_partials/permukiman_hero', [
+                'title' => 'Detail Kawasan ' . $rumah[0]->nama_kawasan,
+                'icon' => 'la-map-marker',
+            ]); ?>
+            <div class="loading"></div>
+            <section class="housing-list-panel" aria-labelledby="permukiman-list-title">
+                <header class="housing-list-panel-header">
+                    <h2 id="permukiman-list-title">Daftar Delineasi</h2>
+                </header>
+                <table id="tabelkawasankumuhperencanaan" class="table housing-list-table housing-list-clickable" cellspacing="0" width="100%">
+                    <thead>
+                        <tr>
+                            <!-- <th>No</th> -->
+                            <th>Deliniasi kumuh</th>
+                            <th>Luas Deliniasi</th>
+                            <th>Jumlah Penduduk</th>
+                            <th>Jumlah KK</th>
+                            <th>Jumlah MBR</th>
+                            <th>id</th>
+                        </tr>
+                    </thead>
+                </table>
+            </section>
+        </div>
+    </div>
 
 <script>
 
@@ -74,7 +40,7 @@ $(document).ready(()=>{
 	//Datatable user
     const listData = $('#tabelkawasankumuhperencanaan').DataTable({
         
-        dom: 'Bfrtip',
+        dom: "<'housing-list-table-toolbar'<'housing-list-search'f><'housing-list-actions'B>><'housing-list-table-scroll'rt><'table-pagination table-pagination--rekap permukiman-table-footer'ip>",
         buttons: [
 			{
                 text: 'Tambah',
@@ -101,8 +67,12 @@ $(document).ready(()=>{
         "responsive": true,
         "lengthChange": true,
         "oLanguage": {
-                        "sSearch": "Cari "
-                        },
+            "sSearch": "Cari ",
+            "oPaginate": {
+                "sPrevious": "<span aria-hidden='true'>‹</span><span class='sr-only'>Sebelumnya</span>",
+                "sNext": "<span aria-hidden='true'>›</span><span class='sr-only'>Berikutnya</span>"
+            }
+        },
         'processing': true,
         'serverSide': true,
         'serverMethod': 'post',

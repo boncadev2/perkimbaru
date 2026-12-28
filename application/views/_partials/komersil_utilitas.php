@@ -83,8 +83,8 @@ $bisaTambahPrasarana = $sedangTambah || cekAkses(15, 'is_update');
                       <input type="text" class="woy ff-kondisi" name="<?= $name ?>" id="<?= $name ?>" maxlength="111"
                              aria-label="<?= $label ?>" placeholder="Kondisi" value="<?= html_escape($value) ?>"<?= $sedangTambah ? '' : ' disabled' ?>>
                     <?php else: ?>
-                      <input type="number" class="woy" name="<?= $name ?>" id="<?= $name ?>" min="0"
-                             <?= $kolom === 'luas' ? 'step="0.01" data-picker-area' : '' ?>
+                      <input <?= $kolom === 'luas' ? 'type="text" inputmode="decimal" data-komersil-area data-picker-area class="woy luas-psu"' : 'type="number" min="0" class="woy"' ?>
+                             name="<?= $name ?>" id="<?= $name ?>"
                              aria-label="<?= $label ?>" value="<?= html_escape($value) ?>"<?= $sedangTambah ? '' : ' disabled' ?>>
                     <?php endif; ?>
                   <?php endforeach; ?>

@@ -1,46 +1,48 @@
+<link rel="stylesheet" href="<?= base_url('assets/css/housing-list.css') ?>">
+<link rel="stylesheet" href="<?= base_url('assets/css/table-pagination.css') ?>">
+<link rel="stylesheet" href="<?= base_url('assets/css/permukiman-ui.css') ?>">
 
+<div class="main-panel permukiman-theme">
+    <div class="content housing-list permukiman-ui">
+        <div class="container-fluid">
+            <?php $this->load->view('_partials/permukiman_hero', [
+                'title' => 'Penanganan Kawasan Kumuh Kabupaten Kampar',
+                'icon' => 'la-wrench',
+                'description' => 'Data rekap penanganan kawasan kumuh.',
+            ]); ?>
 
-	<div class="main-panel">
-		<div class="content">
-			<div class="container-fluid">
-				 <div class="page-header mb-4">
-                        
-                            <h5 class="page-title mb-0">
-                                <!-- <i class="fa fa-tint text-primary mr-2"></i> -->
-                               Penanganan Kawasan Kumuh Kabupaten Kampar
-                            </h5>
-                            <p class="text-muted mb-4 small">
-                                Data rekap penanganan kawasan kumuh
-                            </p>
+            <?php if (!$tahun): ?>
+                <div class="housing-list-panel"><p class="permukiman-empty">Belum ada data penanganan kawasan kumuh.</p></div>
+            <?php endif; ?>
 
-                        <?php 
-                        $no=1;
-                        foreach($tahun as $th) {?>
-                           
-                            <!-- <h3 class="p pull-right mr-2 " id="btnUpgrade" value="0" > <?=$th["tahun"]?></h3>   -->
-                         
-                        <table id="tabelmasterrumah" class="table table-bordered  dt-responsive"  cellspacing="0" width="100%">
-                                <thead>
-                                    <tr bgcolor="#4BACC6">
-                                        <!-- <th>No</th> -->
-                                        <th style="color:white; font-size:10pt; text-align: center;" rowspan="2">Kecamatan</th>
-                                        <th style="color:white; font-size:10pt; text-align: center;" rowspan="2">Desa/Kelurahan</th>
-                                        <th style="color:white; font-size:10pt; text-align: center;" rowspan="2">Total Luas Kawasan</th>
-                                        <!-- <th style="color:white; font-size:10pt;" rowspan="2">  Jenis Kegiatan yg dilaksanakan</th>
-                                        <th style="color:white; font-size:10pt;" rowspan="2">Lokasi / Delineasi(RT/RW)</th> -->
-                                        <th style="color:white; font-size:10pt; text-align: center;" rowspan="2">Luas Deleneasi</th>
-                                        <th style="color:white; font-size:10pt; text-align: center;" colspan="5">Tahun <?=$th["tahun"]?></th>
-                                    </tr>
-                                    <tr bgcolor="#4BACC6">
-                                    <th style="color:white; font-size:10pt; text-align: center;" >APBD</th>
-                                    <th style="color:white; font-size:10pt; text-align: center;" >APBD PROV</th>
-                                    <th style="color:white; font-size:10pt; text-align: center;" >APBN</th>
-                                    <th style="color:white; font-size:10pt; text-align: center;" >LOAN</th>
-                                    <th style="color:white; font-size:10pt; text-align: center;" >View</th>
-                                    
-                                    </tr>
-
-                                    <?php foreach($th["data"] as $dt) {?>
+            <?php foreach ($tahun as $th): ?>
+                <section class="housing-list-panel">
+                    <header class="housing-list-panel-header">
+                        <h2>Rekap Penanganan</h2>
+                    </header>
+                    <div class="housing-list-table-scroll" tabindex="0" role="region" aria-label="Rekap Penanganan">
+                    <table id="tabelmasterrumah" class="table housing-list-table permukiman-static-table permukiman-wide-table"  cellspacing="0" width="100%">
+                        <thead>
+                            <tr>
+                                <!-- <th>No</th> -->
+                                <th rowspan="2">Kecamatan</th>
+                                <th rowspan="2">Desa/Kelurahan</th>
+                                <th rowspan="2">Total Luas Kawasan</th>
+                                <!-- <th rowspan="2">  Jenis Kegiatan yg dilaksanakan</th>
+                                <th rowspan="2">Lokasi / Delineasi(RT/RW)</th> -->
+                                <th rowspan="2">Luas Deleneasi</th>
+                                <th colspan="5">Tahun <?=$th["tahun"]?></th>
+                            </tr>
+                            <tr>
+                                <th >APBD</th>
+                                <th >APBD PROV</th>
+                                <th >APBN</th>
+                                <th >LOAN</th>
+                                <th >View</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <?php foreach($th["data"] as $dt) {?>
                                 <tr >
                                     <td><?=$dt->nama_kecamatan?></td>
                                     <td><?=$dt->nama_desa?></td>
@@ -48,31 +50,22 @@
                                     <!-- <td><?=$dt->jenis_kegiatan?></td>
                                     <td><?=$dt->deliniasi_kumuh?></td> -->
                                     <td><?=$dt->luas?></td>
-
                                     <td><?=$dt->apbd==null?'0':number_format($dt->apbd,0, ',', '.')?></td>
                                     <td><?=$dt->apbdprov==null?'0':number_format($dt->apbdprov,0, ',', '.')?></td>
                                     <td><?=$dt->apbn==null?'0':number_format($dt->apbn,0, ',', '.')?></td>
                                     <td><?=$dt->loan==null?'0':number_format($dt->loan,0, ',', '.')?></td>
                                     <td><a class="btn btn-outline-secondary btn-xs tampilkan" title="Detail" id="<?=$dt->id_desa?>" value="<?=$th["tahun"]?>">
-                            <i class="la la-eye"></i>
-                            </a></td>
-                                   
-                   
+                                    <i class="la la-eye"></i>
+                                    </a></td>
                                 </tr>
-                                <?php }?>               
-                                </thead>
-
-                            </table>
-                    <?php }?>
-                         
-
+                            <?php }?>
+                        </tbody>
+                    </table>
                     </div>
-                </div>
-            </div> 
-    
-
-
-
+                </section>
+            <?php endforeach; ?>
+        </div>
+    </div>
 
 <script>
 

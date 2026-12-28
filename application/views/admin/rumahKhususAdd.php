@@ -1,300 +1,181 @@
-<?php $this->load->view('_partials/map_assets'); ?>
-<link rel="stylesheet" href="https://code.jquery.com/ui/1.9.1/themes/base/jquery-ui.css" />
-<script src="https://code.jquery.com/ui/1.9.1/jquery-ui.js"></script>
-
-
-<?php 
-if($this->session->userdata('isLogin') != TRUE ) {  
-   redirect('web');
+<?php
+if ($this->session->userdata('isLogin') != TRUE) {
+    redirect('web');
 }
 ?>
 
+<?php $this->load->view('_partials/map_assets'); ?>
+<link rel="stylesheet" href="<?= base_url('assets/css/rumah-umum-form.css?v=2') ?>">
+<link rel="stylesheet" href="<?= base_url('assets/jquery/jquery-ui.css') ?>">
+<script src="<?= base_url('assets/jquery/jquery-ui.js') ?>"></script>
 
 <div class="main-panel">
-		<div class="content">
-			<div class="container-fluid">
-				 <div class="page-header mb-4">
-				<h4 class="page-title">Rumah Khusus </h4>
-             
-				<div class="row">
-                <div class="col-12 mt-4">
-                <form id="idDataRumah" enctype="multipart/form-data">
-<div class="row">
-
-    <div class="col-md-6">
-        <div class="modern-card">
-            
-            <div class="modern-card-header">
-                📷 Foto Rumah
-            </div>
-
-            <div class="modern-card-body">
-
-                <!-- carousel lama -->
-                <div id="carouselExampleControls" class="carousel slide" data-ride="carousel">
-                    <div id="slidenya">
-                        <div class="carousel-inner">
-
-                            <div class="carousel-item active">
-                                <img class="d-block w-100 clikphoto1" id="outputgambar" src="<?=base_url('assets/img/rumah/noimage.jpeg')?>" width="500" height="350" alt="First slide">
-                            </div>
-
-                            <div class="carousel-item">
-                            <img class="d-block w-100 clikphoto1" id="outputgambar2" src="<?=base_url('assets/img/rumah/noimage.jpeg')?>" width="500" height="350" alt="First slide">
-                            </div>
-                            <div class="carousel-item">
-                                <img class="d-block w-100 clikphoto1" id="outputgambar3" src="<?=base_url('assets/img/rumah/noimage.jpeg')?>" width="500" height="350" alt="First slide">
-                            </div>
-                            <div class="carousel-item">
-                                <img class="d-block w-100 clikphoto1" id="outputgambar4" src="<?=base_url('assets/img/rumah/noimage.jpeg')?>" width="500" height="350" alt="First slide">
-                            </div>
-
-                        </div>
-
+    <div class="content rumah-form-page">
+        <div class="container-fluid">
+            <section class="rumah-form-hero">
+                <div class="rumah-form-title">
+                    <span class="rumah-form-title-icon"><i class="la la-key" aria-hidden="true"></i></span>
+                    <div>
+                        <h1>Tambah Rumah Khusus</h1>
+                        <p>Klik peta untuk memilih lokasi dan unggah empat foto rumah.</p>
                     </div>
-                        <a class="carousel-control-prev" href="#carouselExampleControls" role="button" data-slide="prev">
-                            <span class="carousel-control-prev-icon" aria-hidden="true"></span>
-                            <span class="sr-only">Previous</span>
-                        </a>
-                        <a class="carousel-control-next" href="#carouselExampleControls" role="button" data-slide="next">
-                            <span class="carousel-control-next-icon" aria-hidden="true"></span>
-                            <span class="sr-only">Next</span>
-                        </a>
+                </div>
+                <div class="rumah-form-meta">
+                    <a class="rumah-form-chip" href="<?= base_url('rumahKhusus') ?>"><i class="la la-arrow-left" aria-hidden="true"></i> Daftar Rumah Khusus</a>
+                </div>
+            </section>
+
+            <form id="idDataRumah" enctype="multipart/form-data">
+                <div class="row rumah-form-media">
+                    <?php $this->load->view('_partials/housing_photo_card', [
+                        'carouselId' => 'carouselExampleControls',
+                        'photoTitle' => 'Foto Rumah',
+                        'photoIds' => ['outputgambar', 'outputgambar2', 'outputgambar3', 'outputgambar4'],
+                        'photoModal' => 'modalUpdatePhoto',
+                    ]); ?>
+                    <div class="col-md-6">
+                        <section class="modern-card">
+                            <div class="modern-card-header"><i class="la la-map-marker" aria-hidden="true"></i><h2>Lokasi Rumah</h2></div>
+                            <div class="modern-card-body"><div id="map"></div></div>
+                        </section>
                     </div>
-
-            </div>
-        </div>
-    </div>
-
-    <div class="col-md-6">
-        <div class="modern-card">
-            <div class="modern-card-header">
-                📍 Lokasi Rumah
-            </div>
-
-            <div class="modern-card-body">
-
-                <div id="map"
-                     style="height:350px;width:100%">
                 </div>
 
-            </div>
-        </div>
-    </div>
-
-</div>
-              
-                 <div class="modern-card">
-
-    <div class="modern-card-header">
-        🏠 Data Rumah 
-    </div>
-
-    <div class="modern-card-body">
-                                    <form id="idDataRumah">
-                                <div class="row register-form p-2 mx-2">
-                                <div class="col-md-6 ">
-                                    
-                                        <div class="form-group row">
-                                            <label for="idNama" class="col-sm-4 col-form-label">Nama Pemilik</label>
-                                            <div class="col-sm-8">
-                                            <input type="text" class="form-control" id="idNama"  name="idNama" >
-                                            </div>
-                                        </div>
-                                        <div class="form-group row">
-                                            <label for="idNik" class="col-sm-4 col-form-label">NIK</label>
-                                            <div class="col-sm-8">
-                                            <input type="text" class="form-control" id="idNik"  name="idNik">
-                                            </div>
-                                        </div>
-                                        <div class="form-group row">
-                                            <label for="idAlamat" class="col-sm-4 col-form-label">Alamat</label>
-                                            <div class="col-sm-8">
-                                            <input type="text" class="form-control" id="idAlamat"  name="idAlamat">
-                                            </div>
-                                        </div>
-                                        <div class="form-group row">
-                                            <label for="idKec" class="col-sm-4 col-form-label">Kecamatan</label>
-                                            <div class="col-sm-8">
-                                            <select data-width="92%" class="akses form-control form-control-sm" id="idKec" name="idKec" >
-                                            </select>
-                                        
-                                            </div>
-                                        </div>
-                                        <div class="form-group row">
-                                            <label for="idDesa" class="col-sm-4 col-form-label">Desa</label>
-                                            <div class="col-sm-8">
-                                            <select data-width="92%" class="akses form-control form-control-sm " id="idDesa" name="idDesa"  >
-                                        
-                                            </select>
-                                        
-                                            </div>
-                                        </div>
-
-                                        <div class="form-group row">
-                                            <label for="idDeliniasi" class="col-sm-4 col-form-label">RT / RW</label>
-                                            <div class="col-sm-4">
-                                                <input type="number"   class="form-control" id="idRt"  name="idRt" >
-                                            </div>
-                                            <div class="col-sm-4">
-                                                <input type="number"   class="form-control" id="idRw"  name="idRw" >
-                                            </div>
-                                        </div>
-
-                                       
-
-
-                                        
-                                </div>  
-                                                                            
-                                <div class="col-md-6">
-
-                                        <div class="form-group row">
-                                            <label for="lat" class="col-sm-3 col-form-label">Lat</label>
-                                            <div class="col-sm-9">
-                                            <input type="text" class="form-control" id="lat"  name="lat" readonly>
-                                            </div>
-                                        </div>
-                                        <div class="form-group row">
-                                            <label for="lng" class="col-sm-3 col-form-label">Lng</label>
-                                            <div class="col-sm-9">
-                                            <input type="text" class="form-control"  id="lng"  name="lng" readonly>
-                                            </div>
-                                        </div>
-                                        <div class="form-group row">
-                                            <label for="idTahunBangun" class="col-sm-3 col-form-label">Tahun Bangun</label>
-                                            <div class="col-sm-9">
-                                            <input type="text" class="form-control" id="idTahunBangun"   name="idTahunBangun" >
-                                            </div>
-                                        </div>
-                                        <div class="form-group row">
-                                            <label for="idSumberDana" class="col-sm-3 col-form-label">Sumber Dana</label>
-                                            <div class="col-sm-9">
-                                            <select data-width="92%" class="akses form-control form-control-sm" id="idSumberDana" name="idSumberDana"  >
-                                                <option value="" selected disabled >- Pilih Sumber Dana -</option>     
-                                                <option value="APDB Kab">APDB Kab</option> 
-                                                <option value="APBD Prov">APBD Prov</option> 
-                                                <option value="APBN">APBN</option> 
-                                                <option value="DAK">DAK</option> 
-                                                <option value="Laon">Laon</option> 
-                                                <option value="CSR">CSR</option> 
-                                            </select>
-                                            </div>
-                                        </div>
-                                        <div class="form-group row">
-                                            <label for="idProgram" class="col-sm-3 col-form-label">Program </label>
-                                            <div class="col-sm-9">
-                                            <select data-width="92%" class="akses form-control form-control-sm" id="idProgram" name="idProgram"  >
-                                                <option value="" selected disabled >- Pilih Program -</option>        
-                                                <option value="Reguler Kab">Reguler Kab</option> 
-                                                <option value="Bankeu">Bankeu</option> 
-                                                <option value="BSPS">BSPS</option> 
-                                                <option value="BPPS">BPPS</option> 
-                                                <option value="PB">PB</option> 
-                                            </select>
-                                            </div>
-                                        </div>
-
-
-                                       
+                <section class="modern-card">
+                    <div class="modern-card-header"><i class="la la-home" aria-hidden="true"></i><h2>Data Rumah</h2></div>
+                    <div class="modern-card-body">
+                        <div class="row register-form">
+                            <div class="col-md-6">
+                                <h3 class="rumah-form-subheading">Identitas &amp; Alamat</h3>
+                                <div class="form-group row">
+                                    <label for="idNama" class="col-sm-4 col-form-label">Nama Pemilik</label>
+                                    <div class="col-sm-8">
+                                        <input type="text" class="form-control" id="idNama"  name="idNama" >
                                     </div>
-                    
-                            </form> 
-                                   
+                                </div>
+                                <div class="form-group row">
+                                    <label for="idNik" class="col-sm-4 col-form-label">NIK</label>
+                                    <div class="col-sm-8">
+                                        <input type="text" class="form-control" id="idNik"  name="idNik">
+                                    </div>
+                                </div>
+                                <div class="form-group row">
+                                    <label for="idAlamat" class="col-sm-4 col-form-label">Alamat</label>
+                                    <div class="col-sm-8">
+                                        <input type="text" class="form-control" id="idAlamat"  name="idAlamat">
+                                    </div>
+                                </div>
+                                <div class="form-group row">
+                                    <label for="idKec" class="col-sm-4 col-form-label">Kecamatan</label>
+                                    <div class="col-sm-8">
+                                        <select data-width="100%" class="akses form-control form-control-sm" id="idKec" name="idKec" >
+                                        </select>
+                                    </div>
+                                </div>
+                                <div class="form-group row">
+                                    <label for="idDesa" class="col-sm-4 col-form-label">Desa</label>
+                                    <div class="col-sm-8">
+                                        <select data-width="100%" class="akses form-control form-control-sm " id="idDesa" name="idDesa"  >
+                                        </select>
+                                    </div>
+                                </div>
+                                <div class="form-group row">
+                                    <label for="idRt" class="col-sm-4 col-form-label">RT / RW</label>
+                                    <div class="col-sm-4">
+                                        <input type="number"   class="form-control" id="idRt" aria-label="RT"  name="idRt" >
+                                    </div>
+                                    <div class="col-sm-4">
+                                        <input type="number"   class="form-control" id="idRw" aria-label="RW"  name="idRw" >
+                                    </div>
+                                </div>
                             </div>
-                                         
+                            <div class="col-md-6">
+                                <h3 class="rumah-form-subheading">Lokasi &amp; Program</h3>
+                                <div class="form-group row">
+                                    <label for="lat" class="col-sm-3 col-form-label">Latitude</label>
+                                    <div class="col-sm-9">
+                                        <input type="text" class="form-control" id="lat"  name="lat" readonly>
+                                    </div>
+                                </div>
+                                <div class="form-group row">
+                                    <label for="lng" class="col-sm-3 col-form-label">Longitude</label>
+                                    <div class="col-sm-9">
+                                        <input type="text" class="form-control"  id="lng"  name="lng" readonly>
+                                    </div>
+                                </div>
+                                <div class="form-group row">
+                                    <label for="idTahunBangun" class="col-sm-3 col-form-label">Tahun Bangun</label>
+                                    <div class="col-sm-9">
+                                        <input type="text" class="form-control" id="idTahunBangun"   name="idTahunBangun" >
+                                    </div>
+                                </div>
+                                <div class="form-group row">
+                                    <label for="idSumberDana" class="col-sm-3 col-form-label">Sumber Dana</label>
+                                    <div class="col-sm-9">
+                                        <select data-width="100%" class="akses form-control form-control-sm" id="idSumberDana" name="idSumberDana"  >
+                                            <option value="" selected disabled >- Pilih Sumber Dana -</option>
+                                            <option value="APDB Kab">APDB Kab</option>
+                                            <option value="APBD Prov">APBD Prov</option>
+                                            <option value="APBN">APBN</option>
+                                            <option value="DAK">DAK</option>
+                                            <option value="Laon">Laon</option>
+                                            <option value="CSR">CSR</option>
+                                        </select>
+                                    </div>
+                                </div>
+                                <div class="form-group row">
+                                    <label for="idProgram" class="col-sm-3 col-form-label">Program </label>
+                                    <div class="col-sm-9">
+                                        <select data-width="100%" class="akses form-control form-control-sm" id="idProgram" name="idProgram"  >
+                                            <option value="" selected disabled >- Pilih Program -</option>
+                                            <option value="Reguler Kab">Reguler Kab</option>
+                                            <option value="Bankeu">Bankeu</option>
+                                            <option value="BSPS">BSPS</option>
+                                            <option value="BPPS">BPPS</option>
+                                            <option value="PB">PB</option>
+                                        </select>
+                                    </div>
+                                </div>
+                            </div>
                         </div>
-                        
-                        </div>
-                         <div class="action-area">
-
-                             <button type="submit" class="btn-modern btn btn-danger  " id="btnTambah"  ><i class="fas fa-save"></i> Simpan</button>  
-                         </div>
-                                        <!-- <button type="button" class="button-edit btn btn-sm btn-primary  pull-right mr-4 " id="btnTambah"  >Simpan</button>   -->
                     </div>
-                </div>
+                </section>
 
-    </div>
-</div>
-</div>
-
-<!-- Modal -->
-<div class="modal fade" id="modalUpdatePhoto"  role="dialog" aria-labelledby="exampleModalScrollableTitle" aria-hidden="true">
-    <div class="modal-dialog modal-lg modal-dialog-scrollable">
-        <div class="modal-content">
-				<div class="modal-header bg-secondary" id="layak">
-					<h6 class="modal-title judulRumah text-white">Uploud Foto  </h6>
-					<button type="button" class="close" data-dismiss="modal" aria-label="Close">
-						<span aria-hidden="true">&times;</span>
-					</button>
-				</div>
-            <div class="modal-body">
-
-            <div class="col-md-12">
-                            <form id="formUploadFoto" enctype="multipart/form-data" >
-                            <div class="form-group row">
-                                            <label for="lng" class="col-sm-3 col-form-label">Gambar 1</label>
-                                            <div class="col-sm-9">
-                                                <div class="mb-3">
-                                                <input type="file"  class="form-control form-control-sm" id="foto1" name="foto1" onchange="encodeImageFileAsURL(this)" >
-                                                
-                                               
-                                                </div>
-                                            </div>
-                                        </div>
-                                        <div class="form-group row">
-                                            <label for="lng" class="col-sm-3 col-form-label">Gambar 2</label>
-                                            <div class="col-sm-9">
-                                                <div class="mb-3">
-                                                <input type="file"  class="form-control form-control-sm" id="foto2" name="foto2" onchange="encodeImageFileAsURL(this)" >
-                                               
-                                                </div>
-                                            </div>
-                                        </div>
-                                        <div class="form-group row">
-                                            <label for="lng" class="col-sm-3 col-form-label">Gambar 3</label>
-                                            <div class="col-sm-9">
-                                                <div class="mb-3">
-                                                <input type="file"  class="form-control form-control-sm" id="foto3" name="foto3" onchange="encodeImageFileAsURL(this)" >
-                                                
-                                                </div>
-                                            </div>
-                                        </div>
-                                        <div class="form-group row">
-                                            <label for="lng" class="col-sm-3 col-form-label">Gambar 4</label>
-                                            <div class="col-sm-9">
-                                                <div class="mb-3">
-                                                <input type="file"  class="form-control form-control-sm" id="foto4" name="foto4" onchange="encodeImageFileAsURL(this)" >
-                                               
-                                                </div>
-                                            </div>
-                                        </div>
-                          </div>  
-
-            </div>
-            <div class="modal-footer">
-                <!-- <button type="button" class="btn btn-light" data-dismiss="modal" id="btnBatalUpload"  value=''>Batal</button> -->
-                <button type="button" class="btn btn-danger" data-dismiss="modal"  id="btnUpload"  value=''>OK</button>
-            </div>
+                <section class="modern-card rumah-form-actions" aria-label="Aksi tambah rumah">
+                    <a class="btn rumah-form-button rumah-form-button-secondary d-inline-flex align-items-center justify-content-center" href="<?= base_url('rumahKhusus') ?>">Batal</a>
+                    <button type="submit" class="btn rumah-form-button" id="btnTambah"><i class="fas fa-save" aria-hidden="true"></i> Simpan</button>
+                </section>
             </form>
-        </div><!-- /.modal-content -->
-    </div><!-- /.modal-dialog -->
-    </div><!-- /.modal -->
-<!-- end modal -->
+        </div>
+    </div>
 
+    <div class="modal fade rumah-form-photo-modal" id="modalUpdatePhoto" tabindex="-1" role="dialog" aria-labelledby="rumah-khusus-photo-title" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-scrollable" role="document">
+            <form id="formUploadFoto" class="modal-content" enctype="multipart/form-data">
+                <div class="modal-header">
+                    <h2 class="modal-title" id="rumah-khusus-photo-title">Pilih Foto Rumah</h2>
+                    <button type="button" class="close" data-dismiss="modal" aria-label="Tutup">&times;</button>
+                </div>
+                <div class="modal-body">
+                    <?php for ($index = 1; $index <= 4; $index++): ?>
+                        <div class="form-group">
+                            <label for="foto<?= $index ?>">Foto <?= $index ?></label>
+                            <input type="file" class="form-control-file" id="foto<?= $index ?>" name="foto<?= $index ?>"
+                                   accept="image/jpeg,image/png" onchange="encodeImageFileAsURL(this)">
+                        </div>
+                    <?php endfor; ?>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn" data-dismiss="modal" id="btnUpload">Selesai</button>
+                </div>
+            </form>
+        </div>
+    </div>
 
-  <script>
+<script>
     var marker;
 
     $(document).ready(()=>{
-        
-        setInterval(function(){
-            $("*").each(function() {
-                if ($(this).css("zIndex") == 100) {
-                    $(this).css("zIndex", "-100");
-                }
-            })}
-        , 10);
     
         initMap();
 
@@ -369,16 +250,17 @@ if($this->session->userdata('isLogin') != TRUE ) {
     })
     
     function encodeImageFileAsURL(element) {
+        if (!element.files.length) return;
         var id = element.id;
 
         if(id=='foto1') {
-            outputgambar.src=URL.createObjectURL(event.target.files[0]);  
+            outputgambar.src=URL.createObjectURL(element.files[0]);
         } else if (id=='foto2') {
-            outputgambar2.src=URL.createObjectURL(event.target.files[0]);  
+            outputgambar2.src=URL.createObjectURL(element.files[0]);
         } else if (id=='foto3') {
-            outputgambar3.src=URL.createObjectURL(event.target.files[0]);  
+            outputgambar3.src=URL.createObjectURL(element.files[0]);
         } else if (id=='foto4') {
-            outputgambar4.src=URL.createObjectURL(event.target.files[0]);  
+            outputgambar4.src=URL.createObjectURL(element.files[0]);
         }
              
         

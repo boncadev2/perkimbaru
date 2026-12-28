@@ -1,55 +1,46 @@
-
-
-
 <!-- <?php 
     if($this->session->userdata('isLogin') != TRUE ) {  
     redirect('web');
     }
 ?>  -->
 
+<link rel="stylesheet" href="<?= base_url('assets/css/housing-list.css') ?>">
+<link rel="stylesheet" href="<?= base_url('assets/css/table-pagination.css') ?>">
+<link rel="stylesheet" href="<?= base_url('assets/css/permukiman-ui.css') ?>">
 
-	<div class="main-panel">
-		<div class="content">
-			<div class="container-fluid">
-                    <div class="page-header mb-4">
-                        
-                            <h5 class="page-title mb-0">
-                                <!-- <i class="fa fa-tint text-primary mr-2"></i> -->
-                                Rekap Data Penerima Manfaat Program Air Limbah
-                            </h5>
-                            <p class="text-muted mb-0 small">
-                                Data penerima manfaat program sanitasi dan air limbah.
-                            </p>
-
-                        <div class="table-responsive"> 
-                            <table id="tablepisew" class="table table-bordered  mt-4 dt-responsive" cellspacing="0" width="100%">
-                                <thead>
-                                <tr bgcolor="#4BACC6">
-									<!-- <th>No</th> -->
-                                    <th style="color:white; font-size:10pt;" width="25%">Kecamatan</th>
-                                    <th style="color:white; font-size:10pt;" width="25%">Desa</th>
-                                    <th style="color:white; font-size:10pt;" width="25%">Program </th>
-                                    <th style="color:white; font-size:10pt;" width="25%">Jenis Kegiatan</th>
-									<th style="color:white; font-size:10pt;" width="25%">Kode</th>
-                                    <th style="color:white; font-size:10pt;" width="25%">Nama Pemlilik</th>
-                                    <th style="color:white; font-size:10pt;" width="25%">Nik</th>
-                                    <th style="color:white; font-size:10pt;" width="25%">Alamat</th>
-                                    <th style="color:white; font-size:10pt;" width="25%">Tahun</th>
-                                    <th style="color:white; font-size:10pt;" width="25%">Dana</th>
-                                    <th style="color:white; font-size:10pt;" width="25%">Sumber Dana</th>
-                        
-                                    
-                                </tr>
-
-                            </table>
-                            </div>
-                        </div>
-                        </div>
-
-                        </div>
-
-
-
+<div class="main-panel permukiman-theme">
+    <div class="content housing-list permukiman-ui">
+        <div class="container-fluid">
+            <?php $this->load->view('_partials/permukiman_hero', [
+                'title' => 'Rekap Penerima Manfaat Program Air Limbah',
+                'icon' => 'la-tint',
+                'description' => 'Data penerima manfaat program sanitasi dan air limbah.',
+            ]); ?>
+            <section class="housing-list-panel" aria-labelledby="permukiman-list-title">
+                <header class="housing-list-panel-header">
+                    <h2 id="permukiman-list-title">Daftar Penerima Manfaat</h2>
+                </header>
+                <table id="tablepisew" class="table housing-list-table housing-list-clickable permukiman-wide-table" cellspacing="0" width="100%">
+                    <thead>
+                        <tr>
+                            <!-- <th>No</th> -->
+                            <th>Kecamatan</th>
+                            <th>Desa</th>
+                            <th>Program </th>
+                            <th>Jenis Kegiatan</th>
+                            <th>Kode</th>
+                            <th>Nama Pemlilik</th>
+                            <th>Nik</th>
+                            <th>Alamat</th>
+                            <th>Tahun</th>
+                            <th>Dana</th>
+                            <th>Sumber Dana</th>
+                        </tr>
+                    </thead>
+                </table>
+            </section>
+        </div>
+    </div>
 
 <script>
 
@@ -64,7 +55,7 @@ $(document).ready(()=>{
 	//Datatable user
 
     <?php if (cekAkses(36, 'is_create')) : ?>
-    var domLayout = 'Bfrtip';
+    var domLayout = "<'housing-list-table-toolbar permukiman-toolbar-right'<'housing-list-search'f><'housing-list-actions'B>><'housing-list-table-scroll'rt><'table-pagination table-pagination--rekap permukiman-table-footer'ip>";
     var buttonsConfig = [
         {
              
@@ -96,14 +87,14 @@ $(document).ready(()=>{
              }
     ];
     <?php else: ?>
-    var domLayout = 'frtip';
+    var domLayout = "<'housing-list-table-toolbar permukiman-toolbar-right'<'housing-list-search'f>><'housing-list-table-scroll'rt><'table-pagination table-pagination--rekap permukiman-table-footer'ip>";
     var buttonsConfig = [];
 
     <?php endif; ?>
 
 
     const listData = $('#tablepisew').DataTable({
-        dom: 'Bfrtip',
+        dom: "<'housing-list-table-toolbar permukiman-toolbar-right'<'housing-list-search'f><'housing-list-actions'B>><'housing-list-table-scroll'rt><'table-pagination table-pagination--rekap permukiman-table-footer'ip>",
         buttons: buttonsConfig,
 
         "columnDefs": [
@@ -114,8 +105,12 @@ $(document).ready(()=>{
         "responsive": true,
         "lengthChange": true,
         "oLanguage": {
-                        "sSearch": "Cari "
-                        },
+            "sSearch": "Cari ",
+            "oPaginate": {
+                "sPrevious": "<span aria-hidden='true'>‹</span><span class='sr-only'>Sebelumnya</span>",
+                "sNext": "<span aria-hidden='true'>›</span><span class='sr-only'>Berikutnya</span>"
+            }
+        },
         'processing': true,
         'serverSide': true,
         'serverMethod': 'post',

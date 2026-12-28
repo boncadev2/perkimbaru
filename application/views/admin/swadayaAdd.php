@@ -36,6 +36,7 @@ if($this->session->userdata('isLogin') != TRUE ) {
 							</div>
 						</div>
                         <div class="col-md-12">
+                                <form id="idDataRumah" action="<?= base_url('swadaya/postSwadayaPB') ?>" method="post" enctype="multipart/form-data">
 							<div class="modern-card">
 
     <div class="modern-card-header">
@@ -44,7 +45,6 @@ if($this->session->userdata('isLogin') != TRUE ) {
 
     <div class="modern-card-body">
 								<div class="card-body">
-                                <form id="idDataRumah">
                                 <div class="row register-form">
                                 <div class="col-md-6">
                                   
@@ -79,7 +79,6 @@ if($this->session->userdata('isLogin') != TRUE ) {
                                             <label for="idDesa" class="col-sm-4 col-form-label">Desa</label>
                                             <div class="col-sm-8">
                                             <select data-width="92%" class="akses form-control form-control-sm " id="idDesa" name="idDesa"  >
-                                                <!-- <option value="<?=$rumah[0]->id_desa ?>" selected><?=$rumah[0]->nama_desa ?></option>  -->
                                             </select>
                                         
                                             </div>
@@ -288,8 +287,8 @@ if($this->session->userdata('isLogin') != TRUE ) {
                                         <div class="form-group row">
                                       <label for="idSumberDana" class="col-sm-3 col-form-label">Sumber Dana</label>
                                       <div class="col-sm-9">
-                                      <select data-width="92%" class="akses form-control form-control-sm" id="idSumberDana" name="idSumberDana" >
-                                          <option value=" " disabled selected > -Pilih Sumber Dana</option> 
+                                      <select data-width="92%" class="akses form-control form-control-sm" id="idSumberDana" name="idSumberDana" required>
+                                          <option value="" disabled selected> -Pilih Sumber Dana</option>
                                           <option value="APBD Kab">APBD Kab</option> 
                                           <option value="APBD Prov">APBD Prov</option> 
                                           <option value="APBN">APBN</option> 
@@ -303,8 +302,8 @@ if($this->session->userdata('isLogin') != TRUE ) {
                                   <div class="form-group row">
                                       <label for="idProgram" class="col-sm-3 col-form-label">Program</label>
                                       <div class="col-sm-9">
-                                      <select data-width="92%" class="akses form-control form-control-sm" id="idProgram" name="idProgram"  >
-                                      <option value=" " disabled selected > -Pilih Sumber Program</option> 
+                                      <select data-width="92%" class="akses form-control form-control-sm" id="idProgram" name="idProgram" required>
+                                      <option value="" disabled selected> -Pilih Sumber Program</option>
                                       </select>
                                       </div>
                                   </div>
@@ -331,34 +330,34 @@ if($this->session->userdata('isLogin') != TRUE ) {
                                   </div>
       
                                         <div class="form-group row">
-                                            <label for="lng" class="col-sm-3 col-form-label">Gambar 1</label>
+                                            <label for="foto1" class="col-sm-3 col-form-label">Gambar 1</label>
                                             <div class="col-sm-9">
                                                 <div class="mb-3">
-                                                    <input type="file"  name="foto1" id="foto1" class="form-control "accept="image/*"/>
+                                                    <input type="file" name="foto1" id="foto1" class="form-control" accept=".jpg,.jpeg,.png,.webp" required>
                                                 </div>
                                             </div>
                                         </div>
                                         <div class="form-group row">
-                                            <label for="lng" class="col-sm-3 col-form-label">Gambar 2</label>
+                                            <label for="foto2" class="col-sm-3 col-form-label">Gambar 2</label>
                                             <div class="col-sm-9">
                                                 <div class="mb-3">
-                                                <input type="file"  name="foto2" id="foto2" class="form-control "accept="image/*"/>
+                                                <input type="file" name="foto2" id="foto2" class="form-control" accept=".jpg,.jpeg,.png,.webp" required>
                                                 </div>
                                             </div>
                                         </div>
                                         <div class="form-group row">
-                                            <label for="lng" class="col-sm-3 col-form-label">Gambar 3</label>
+                                            <label for="foto3" class="col-sm-3 col-form-label">Gambar 3</label>
                                             <div class="col-sm-9">
                                                 <div class="mb-3">
-                                                <input type="file"  name="foto3" id="foto3" class="form-control "accept="image/*"/>
+                                                <input type="file" name="foto3" id="foto3" class="form-control" accept=".jpg,.jpeg,.png,.webp" required>
                                                 </div>
                                             </div>
                                         </div>
                                         <div class="form-group row">
-                                            <label for="lng" class="col-sm-3 col-form-label">Gambar 4</label>
+                                            <label for="foto4" class="col-sm-3 col-form-label">Gambar 4</label>
                                             <div class="col-sm-9">
                                                 <div class="mb-3">
-                                                <input type="file"  name="foto4" id="foto4" class="form-control "accept="image/*"/>
+                                                <input type="file" name="foto4" id="foto4" class="form-control" accept=".jpg,.jpeg,.png,.webp" required>
                                                 </div>
                                             </div>
                                         </div>
@@ -384,11 +383,11 @@ if($this->session->userdata('isLogin') != TRUE ) {
                                 <i class="fa fa-save"></i>
                                 Simpan
                             </button> 
-                        </form> 
                          
                         </div>
 
-                    </div> 
+                    </div>
+                    </form>
                     </div>
                 </div> 
             </div>
@@ -485,7 +484,9 @@ if($this->session->userdata('isLogin') != TRUE ) {
     
     });
 
-    $("#idTahun").datepicker({ dateFormat: 'yy' });
+    if ($.fn.datepicker) {
+        $("#idTahun").datepicker({ dateFormat: 'yy' });
+    }
  
     
     tanpa_rupiah.addEventListener('keyup', function(e)
@@ -537,8 +538,52 @@ if($this->session->userdata('isLogin') != TRUE ) {
 });
 
 
- $(document).on("submit","#idDataRumah",function(event){
+async function prepareSwadayaPhoto(file, label) {
+    const maxBytes = 1024 * 1024;
+    if (!file.size || !/\.(jpe?g|png|webp)$/i.test(file.name)) {
+        throw new Error(label + ' harus berupa foto JPG, PNG, atau WebP.');
+    }
+    if (file.size <= maxBytes) {
+        return file;
+    }
+
+    const url = URL.createObjectURL(file);
+    const image = new Image();
+    try {
+        image.src = url;
+        await image.decode();
+        const canvas = document.createElement('canvas');
+        const context = canvas.getContext('2d', { alpha: false });
+        let scale = Math.min(1, 1920 / Math.max(image.naturalWidth, image.naturalHeight));
+
+        for (let attempt = 0; attempt < 4; attempt++) {
+            canvas.width = Math.max(1, Math.round(image.naturalWidth * scale));
+            canvas.height = Math.max(1, Math.round(image.naturalHeight * scale));
+            context.fillStyle = '#fff';
+            context.fillRect(0, 0, canvas.width, canvas.height);
+            context.drawImage(image, 0, 0, canvas.width, canvas.height);
+
+            const photo = await new Promise(resolve => canvas.toBlob(resolve, 'image/jpeg', 0.82));
+            if (photo && photo.type === 'image/jpeg' && photo.size > 0 && photo.size <= maxBytes) {
+                return new File([photo], file.name.replace(/\.[^.]+$/, '.jpg'), { type: photo.type });
+            }
+            scale *= 0.75;
+        }
+    } catch (error) {
+        throw new Error(label + ' tidak bisa dibaca atau dikompres. Pilih foto lain.');
+    } finally {
+        URL.revokeObjectURL(url);
+    }
+    throw new Error(label + ' masih terlalu besar setelah dikompres. Pilih foto lain.');
+}
+
+$(document).on("submit", "#idDataRumah", async function(event) {
     event.preventDefault();
+    const form = this;
+    const button = $('#btnTambah');
+    if (button.prop('disabled')) {
+        return;
+    }
 
     //validasi 
     var idNamaPemilik = $('#idNamaPemilik').val().length;
@@ -564,15 +609,6 @@ if($this->session->userdata('isLogin') != TRUE ) {
     const idAtap = $('#idAtap').val();	
     const idLantai = $('#idLantai').val();
     const idDinding = $('#idDinding').val();
-
-
-    var foto641 = $('#foto1').val().length;
-    var foto642 = $('#foto2').val().length;
-    var foto643 = $('#foto3').val().length;
-    var foto644 = $('#foto4').val().length;
-
-    
-
 
 
     if (idLuas == 0 ) {				
@@ -622,100 +658,52 @@ if($this->session->userdata('isLogin') != TRUE ) {
             return false;
     }
 
-    if (foto641 == 0 ) {				
-            showError("foto 1 masih kosong")
-            return false;
-    }
-    if (foto642 == 0 ) {				
-            showError("foto 2 masih kosong")
-            return false;
-    }
-    if (foto643 == 0 ) {				
-            showError("foto 3 masih kosong")
-            return false;
-    }
-    if (foto644 == 0 ) {				
-            showError("foto 4 masih kosong")
-            return false;
-    }
+    const data = new FormData(form);
+    button.prop('disabled', true).html('<i class="fa fa-spinner fa-spin"></i> Menyiapkan foto...');
+    let saved = false;
+    try {
+        for (let i = 1; i <= 4; i++) {
+            const field = 'foto' + i;
+            const file = data.get(field);
+            if (!file || !file.name) {
+                throw new Error('Gambar ' + i + ' masih kosong.');
+            }
+            data.set(field, await prepareSwadayaPhoto(file, 'Gambar ' + i));
+        }
 
-    // let data = new FormData($('#idDataRumah')[0])
-    // for (let pair of data.entries()) {
-    //     console.log(pair[0] + ':', pair[1]);
-    // }
-    // return
-   
-    $.ajax({
-            url: '<?= base_url('swadaya/postSwadayaPB') ?>',
-            type: 'POST',
-            data: new FormData(this),
+        button.html('<i class="fa fa-spinner fa-spin"></i> Menyimpan...');
+        const response = await $.ajax({
+            url: form.action,
+            type: form.method,
+            data: data,
             processData: false,
             contentType: false,
-            cache: false,
-            dataType: 'json',
-
-            beforeSend: function () {
-
-                $('#btnTambah')
-                    .prop('disabled', true)
-                    .html(`
-                        <i class="fa fa-spinner fa-spin"></i>
-                        Menyimpan...
-                    `);
-
-            }
-
-        })
-        .done(function(resp){
-
-            if(resp.success){
-
-                Swal.fire({
-                    title: 'Berhasil',
-                    text: resp.message,
-                    icon: 'success',
-                    showConfirmButton: false,
-                    timer: 1500
-                });
-
-                setTimeout(function(){
-                   
-                    location.href = '<?=$jenis=='Peningkatan Kualitas'? base_url('swadaya/peningkatanKualitas'): base_url('swadaya/pembangunanBaru')?>';
-                },1500);
-
-            }else{
-
-                Swal.fire({
-                    icon:'warning',
-                    title:'Peringatan',
-                    text:resp.message
-                });
-            }
-
-        })
-        .fail(function(xhr, status, error){
-
-            console.log(xhr.responseText);
-
-            Swal.fire({
-                icon:'error',
-                title:'Terjadi Kesalahan',
-                text:'Gagal menyimpan data. Silakan coba lagi.'
-            });
-
-        })
-        .always(function(){
-
-            $('#btnTambah')
-                .prop('disabled', false)
-                .html(`
-                    <i class="fa fa-save"></i>
-                    Simpan 
-                `);
-
+            dataType: 'json'
         });
+        if (!response.success) {
+            showError(response.message);
+            return;
+        }
 
-
+        saved = true;
+        await Swal.fire({
+            title: 'Berhasil',
+            text: response.message,
+            icon: 'success',
+            showConfirmButton: false,
+            timer: 1500
+        });
+        location.href = '<?=$jenis=='Peningkatan Kualitas'? base_url('swadaya/peningkatanKualitas'): base_url('swadaya/pembangunanBaru')?>';
+    } catch (error) {
+        const message = error.status === 413
+            ? 'Ukuran total foto melebihi batas unggahan server.'
+            : error.responseJSON?.message || error.message || 'Gagal menyimpan data. Silakan coba lagi.';
+        showError(message);
+    } finally {
+        if (!saved) {
+            button.prop('disabled', false).html('<i class="fa fa-save"></i> Simpan');
+        }
+    }
 });
 
 </script>

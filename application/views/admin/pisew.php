@@ -1,41 +1,37 @@
+<link rel="stylesheet" href="<?= base_url('assets/css/housing-list.css') ?>">
+<link rel="stylesheet" href="<?= base_url('assets/css/table-pagination.css') ?>">
+<link rel="stylesheet" href="<?= base_url('assets/css/permukiman-ui.css') ?>">
 
-	<div class="main-panel">
-		<div class="content">
-			<div class="container-fluid">
-				 <div class="page-header mb-4">
-                        
-                            <h5 class="page-title mb-0">
-                                <!-- <i class="fa fa-tint text-primary mr-2"></i> -->
-                               Rekap Pelaksanaan PISEW Kabupaten Kampar
-                            </h5>
-                            <p class="text-muted mb-0 small">
-                                Data rekap peleksanaan
-                            </p>
-
-
-                        <div class="table-responsive"> 
-                            <table id="tablepisew" class="table table-bordered  mt-4 dt-responsive" cellspacing="0" width="100%">
-                                <thead>
-                                <tr bgcolor="#4BACC6">
-									<!-- <th>No</th> -->
-                                    <th th style="color:white; font-size:10pt;">Kecamatan</th>
-                                    <th th style="color:white; font-size:10pt;">Desa</th>
-                                    <th th style="color:white; font-size:10pt;">Jenis Pekerjaan</th>
-                                    <th th style="color:white; font-size:10pt;">Rincian Lokasi / Alamat</th>
-									<th th style="color:white; font-size:10pt;">Biaya Pembangunan</th>
-                                    <th th style="color:white; font-size:10pt;">Serah Terima</th>
-                                    <th th style="color:white; font-size:10pt;">Tahun Pembangunan</th>
-                                    <th th style="color:white; font-size:10pt;">Id</th>
-                                    
-                                </tr>
-
-                            </table>
-                            </div>
-                        </div>
-
-					</div>
-				</div>
-
+<div class="main-panel permukiman-theme">
+    <div class="content housing-list permukiman-ui">
+        <div class="container-fluid">
+            <?php $this->load->view('_partials/permukiman_hero', [
+                'title' => 'Rekap Pelaksanaan PISEW Kabupaten Kampar',
+                'icon' => 'la-road',
+                'description' => 'Data rekap pelaksanaan PISEW.',
+            ]); ?>
+            <section class="housing-list-panel" aria-labelledby="permukiman-list-title">
+                <header class="housing-list-panel-header">
+                    <h2 id="permukiman-list-title">Daftar Kegiatan</h2>
+                </header>
+                <table id="tablepisew" class="table housing-list-table housing-list-clickable permukiman-wide-table" cellspacing="0" width="100%">
+                    <thead>
+                        <tr>
+                            <!-- <th>No</th> -->
+                            <th>Kecamatan</th>
+                            <th>Desa</th>
+                            <th>Jenis Pekerjaan</th>
+                            <th>Rincian Lokasi / Alamat</th>
+                            <th>Biaya Pembangunan</th>
+                            <th>Serah Terima</th>
+                            <th>Tahun Pembangunan</th>
+                            <th>Id</th>
+                        </tr>
+                    </thead>
+                </table>
+            </section>
+        </div>
+    </div>
 
 <script>
 
@@ -49,7 +45,7 @@ $(document).ready(()=>{
 
 	//Datatable user
     <?php if (cekAkses(33, 'is_create')) : ?>
-    var domLayout = 'Bfrtip';
+    var domLayout = "<'housing-list-table-toolbar permukiman-toolbar-right'<'housing-list-search'f><'housing-list-actions'B>><'housing-list-table-scroll'rt><'table-pagination table-pagination--rekap permukiman-table-footer'ip>";
     var buttonsConfig = [
         {
              
@@ -82,7 +78,7 @@ $(document).ready(()=>{
 
     ];
     <?php else: ?>
-    var domLayout = 'frtip';
+    var domLayout = "<'housing-list-table-toolbar permukiman-toolbar-right'<'housing-list-search'f>><'housing-list-table-scroll'rt><'table-pagination table-pagination--rekap permukiman-table-footer'ip>";
     var buttonsConfig = [
                     {
                     text:'<i class="fa fa-print"></i> Cetak',
@@ -103,7 +99,7 @@ $(document).ready(()=>{
     <?php endif; ?>
 
     const listData = $('#tablepisew').DataTable({
-        dom: 'Bfrtip',
+        dom: "<'housing-list-table-toolbar permukiman-toolbar-right'<'housing-list-search'f><'housing-list-actions'B>><'housing-list-table-scroll'rt><'table-pagination table-pagination--rekap permukiman-table-footer'ip>",
         buttons: buttonsConfig,
 
         "columnDefs": [
@@ -114,8 +110,12 @@ $(document).ready(()=>{
         "responsive": true,
         "lengthChange": true,
         "oLanguage": {
-                        "sSearch": "Cari "
-                        },
+            "sSearch": "Cari ",
+            "oPaginate": {
+                "sPrevious": "<span aria-hidden='true'>‹</span><span class='sr-only'>Sebelumnya</span>",
+                "sNext": "<span aria-hidden='true'>›</span><span class='sr-only'>Berikutnya</span>"
+            }
+        },
         'processing': true,
         'serverSide': true,
         'serverMethod': 'post',

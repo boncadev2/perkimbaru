@@ -103,7 +103,7 @@ $pageDescription = $detailWilayah
     .komersil-page #tabelrumahkomersil tbody td:nth-child(38),
     .komersil-page #tabelrumahkomersil tbody td:nth-child(41),
     .komersil-page #tabelrumahkomersil tbody td:nth-child(45) { border-left: 1px solid #f1f5f9; }
-    .komersil-page #tabelrumahkomersil tbody td:first-child { color: #162033; font-weight: 800; background: #fff; border-right: 1px solid #e7edf3; }
+    .komersil-page #tabelrumahkomersil tbody td:first-child { color: #162033; font-weight: 400; background: #fff; border-right: 1px solid #e7edf3; }
     .komersil-page #tabelrumahkomersil tbody tr:nth-child(even) td:first-child { background: #f8fafc; }
     .komersil-page #tabelrumahkomersil tbody tr:hover td:first-child { background: #fff7ed; }
 
@@ -247,6 +247,7 @@ $pageDescription = $detailWilayah
 
 
 $(document).ready(()=>{
+    const angkaLuas = new Intl.NumberFormat('en-US', { useGrouping: false, maximumFractionDigits: 20 });
 
     let map;
     var litlang;
@@ -323,7 +324,13 @@ $(document).ready(()=>{
             { data: 'nama_develover' },
             { data: 'tahun_dibangaun' },
 
-            { data: 'luas_lahan'},
+            {
+                data: 'luas_lahan',
+                render: function (value, type) {
+                    if (type !== 'display') return value;
+                    return value == null || value === '' ? '' : angkaLuas.format(value);
+                }
+            },
             { data: 'jumlah_kavling_keseluruhan' },
             { data: 'jumlah_rumah_keseluruhan' },
             { data: 'type36' },

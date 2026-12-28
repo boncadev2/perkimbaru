@@ -31,7 +31,7 @@ $disabledInfrastruktur = $sedangTambahInfrastruktur ? '' : ' disabled';
               <span><?= html_escape($label) ?></span>
               <input type="number" step="any" class="woy" name="<?= $field ?>" id="<?= $field ?>" placeholder="0"
                      aria-label="Panjang <?= html_escape($label) ?>" value="<?= html_escape($rumahInfrastruktur->$field ?? '') ?>"<?= $disabledInfrastruktur ?>>
-              <input type="number" step="0.01" min="0" class="woy luas-psu" data-picker-area name="<?= $kolomLuas ?>" id="<?= $kolomLuas ?>" placeholder="0"
+              <input type="text" inputmode="decimal" data-komersil-area class="woy luas-psu" data-picker-area name="<?= $kolomLuas ?>" id="<?= $kolomLuas ?>" placeholder="0"
                      aria-label="Luas <?= html_escape($label) ?>" value="<?= html_escape($rumahInfrastruktur->$kolomLuas ?? '') ?>"<?= $disabledInfrastruktur ?>>
               <input type="text" class="woy ff-kondisi" name="<?= $inputKondisi ?>" id="<?= $inputKondisi ?>" placeholder="Kondisi"
                      aria-label="Kondisi <?= html_escape($label) ?>" value="<?= html_escape($rumahInfrastruktur->$kolomKondisi ?? '') ?>"<?= $disabledInfrastruktur ?>>

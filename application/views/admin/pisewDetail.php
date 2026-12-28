@@ -1,29 +1,18 @@
 
-<style>
 
-    #map{
-        width:100%;
-        height:350px;
-        object-fit:cover;
-        border-radius:10px;
-    }
+<link rel="stylesheet" href="<?= base_url('assets/css/housing-list.css') ?>">
+<link rel="stylesheet" href="<?= base_url('assets/css/rumah-umum-form.css') ?>">
+<link rel="stylesheet" href="<?= base_url('assets/css/permukiman-ui.css') ?>">
 
-    @media(max-width:768px){
-        .carousel-inner img,
-        #map{
-            height:20px !important;
-        }
-    }
-
-</style>
-
-
-<div class="main-panel">
+<div class="main-panel permukiman-theme">
      <form id="formpisew" enctype="multipart/form-data">
-		<div class="content">
+		<div class="content rumah-form-page permukiman-ui">
 			<div class="container-fluid">
 				 <div class="page-header mb-4">
-				<h5 class="page-title">Realisasi Pelaksanaan PISEW Kabupaten Kampar </h5>
+				<?php $this->load->view('_partials/permukiman_hero', [
+				    'title' => 'Realisasi Pelaksanaan PISEW Kabupaten Kampar',
+				    'icon' => 'la-road',
+				]); ?>
              
                 
 				<div class="row">
@@ -34,12 +23,12 @@
     <div class="col-md-6">
         <div class="modern-card">
             <div class="modern-card-header">
-                📷 Foto Sebelum
+                <i class="la la-camera" aria-hidden="true"></i><h2>Foto Sebelum</h2>
             </div>
 
             <div class="card-body">
 
-                <div id="carouselExampleControls" class="carousel slide" data-ride="carousel" id="slidegambar">
+                <div id="carouselExampleControls" class="carousel slide permukiman-media" data-ride="carousel" id="slidegambar">
                         <div id="slidenya">
                         <div class="carousel-inner" >
                             <div class="carousel-item active">
@@ -125,12 +114,14 @@
         <div class="modern-card">
 
             <div class="modern-card-header">
-                ✅ Foto Sesudah
+
+                <i class="la la-camera" aria-hidden="true"></i><h2>Foto Sesudah</h2>
+
             </div>
 
             <div class="card-body">
 
-                <div id="sesudah" class="carousel slide" data-ride="carousel" id="slidegambar">
+                <div id="sesudah" class="carousel slide permukiman-media" data-ride="carousel" id="slidegambar">
                     <div id="slidenya">
                         <div class="carousel-inner" >
                             <div class="carousel-item active">
@@ -217,8 +208,10 @@
             </div> <!-- end row -->
                 <div class="modern-card">
 
-            <div class="modern-card-header">      
-                Data PISEW
+            <div class="modern-card-header">
+
+                <i class="la la-clipboard" aria-hidden="true"></i><h2>Data PISEW</h2>
+
             </div>
                 <div class="card-body">
                     
@@ -357,7 +350,7 @@
         </div>
         
         </div>
-                                    <div class="action-area">
+                                    <div class="action-area permukiman-actions">
 
                                 
                                 <button type="button"  class="btn-modern button-cetak btn btn-light btn-sm "  id="btnCetak"  ><i class="fa fa-print   "></i> Cetak</button> 

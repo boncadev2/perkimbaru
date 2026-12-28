@@ -11,12 +11,18 @@ if($this->session->userdata('isLogin') != TRUE ) {
 }
 ?>
 
+<link rel="stylesheet" href="<?= base_url('assets/css/housing-list.css') ?>">
+<link rel="stylesheet" href="<?= base_url('assets/css/rumah-umum-form.css') ?>">
+<link rel="stylesheet" href="<?= base_url('assets/css/permukiman-ui.css') ?>">
 
-<div class="main-panel">
-		<div class="content">
+<div class="main-panel permukiman-theme">
+		<div class="content rumah-form-page permukiman-ui">
 			<div class="container-fluid">
 				 <div class="page-header mb-4">
-				<h5 class="page-title">Tambah Sanitasi  </h5>
+				<?php $this->load->view('_partials/permukiman_hero', [
+				    'title' => 'Tambah Penerima Manfaat Sanitasi',
+				    'icon' => 'la-tint',
+				]); ?>
     
 
                   <div class="row">
@@ -25,8 +31,7 @@ if($this->session->userdata('isLogin') != TRUE ) {
 
                         <div class="modern-card">
                             <div class="modern-card-header">
-                                <i class="fa fa-map-marker-alt"></i>
-                                Lokasi Pemetaan
+                                <i class="la la-map-marker" aria-hidden="true"></i><h2>Lokasi Pemetaan</h2>
                             </div>
 
                             <div class="card-body p-3">
@@ -40,12 +45,11 @@ if($this->session->userdata('isLogin') != TRUE ) {
         <!-- Foto -->
          <div class="modern-card">
             <div class="modern-card-header">
-                <i class="fa fa-map-marker-alt"></i>
-                Foto
+                <i class="la la-camera" aria-hidden="true"></i><h2>Foto</h2>
             </div>
 
             <div class="card-body p-3">
-                <div id="carouselExampleControls" class="carousel slide" data-ride="carousel" id="slidegambar">
+                <div id="carouselExampleControls" class="carousel slide permukiman-media" data-ride="carousel" id="slidegambar">
                                       <div id="slidenya">
                                           <div class="carousel-inner" >
                                               <div class="carousel-item active">
@@ -85,8 +89,7 @@ if($this->session->userdata('isLogin') != TRUE ) {
 
       <div class="modern-card">
             <div class="modern-card-header">
-                <i class="fa fa-file"></i>
-                Data Rumah
+                <i class="la la-clipboard" aria-hidden="true"></i><h2>Data Rumah</h2>
             </div>
 
             <div class="card-body p-3">
@@ -225,9 +228,9 @@ if($this->session->userdata('isLogin') != TRUE ) {
                                         
                     </div>
                 </div>
-                                 <div class="action-area">
+                                 <div class="action-area permukiman-actions">
 
-                                     <button type="submit" class="button-edit btn btn-sm btn-primary  pull-right  mt-2 mb-2 " id="btnTambah"  ><i class="fas fa-save"></i>  Simpan</button>  
+                                     <button type="submit" class="button-edit btn btn-sm btn-primary  pull-right  mt-2 mb-2  permukiman-save" id="btnTambah"  ><i class="fas fa-save"></i>  Simpan</button>
                                  </div>
                 </div>
    
@@ -240,7 +243,7 @@ if($this->session->userdata('isLogin') != TRUE ) {
 
 
  <!-- Modal -->
- <div class="modal fade" id="modalUpdatePhoto"  role="dialog" aria-labelledby="exampleModalScrollableTitle" aria-hidden="true">
+ <div class="modal fade housing-list-modal permukiman-modal" id="modalUpdatePhoto"  role="dialog" aria-labelledby="exampleModalScrollableTitle" aria-hidden="true">
     <div class="modal-dialog modal-lg modal-dialog-scrollable">
         <div class="modal-content">
 				<div class="modal-header bg-secondary" id="layak">

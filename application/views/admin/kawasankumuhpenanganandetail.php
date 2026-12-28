@@ -2,33 +2,40 @@
 <link rel="stylesheet" href="http://code.jquery.com/ui/1.9.1/themes/base/jquery-ui.css" />
 <script src="http://code.jquery.com/ui/1.9.1/jquery-ui.js"></script>
 
+<link rel="stylesheet" href="<?= base_url('assets/css/housing-list.css') ?>">
+<link rel="stylesheet" href="<?= base_url('assets/css/rumah-umum-form.css') ?>">
+<link rel="stylesheet" href="<?= base_url('assets/css/permukiman-ui.css') ?>">
 
-
-
-<div class="main-panel">
+<div class="main-panel permukiman-theme">
      <form id="formpenanganan" enctype="multipart/form-data">
      <form id="formKumuh" enctype="multipart/form-data">
-		<div class="content">
+		<div class="content rumah-form-page permukiman-ui">
 			<div class="container-fluid">
 				 <div class="page-header mb-4">
-                    
-				<h5 class="page-title">Realisasi Penanganan Kawasan Kumuh Kab. Kampar </h5>
+
+				<?php $this->load->view('_partials/permukiman_hero', [
+
+				    'title' => 'Realisasi Penanganan Kawasan Kumuh Kabupaten Kampar',
+
+				    'icon' => 'la-wrench',
+
+				]); ?>
 
 				<div class="row">
                 <div class="col-12 mt-4">
-                    
+
 <div class="row mb-4">
 
     <div class="col-md-6">
 
-         <div class="modern-card">
+<div class="modern-card">
                     <div class="modern-card-header">
-                📷 Foto Sebelum
-            </div>
+                        <i class="la la-camera" aria-hidden="true"></i><h2>Foto Sebelum</h2>
+                    </div>
 
             <div class="card-body p-2">
 
-<div id="carouselExampleControls" class="carousel slide" data-ride="carousel" id="slidegambar">
+<div id="carouselExampleControls" class="carousel slide permukiman-media" data-ride="carousel" id="slidegambar">
                                             <div id="slidenya">
                                             <div class="carousel-inner" >
                                                 <div class="carousel-item active">
@@ -113,14 +120,14 @@
 
     <div class="modern-card">
                     <div class="modern-card-header">
-                ✅ Foto Sesudah
-            </div>
+                        <i class="la la-camera" aria-hidden="true"></i><h2>Foto Sesudah</h2>
+                    </div>
 
             <div class="card-body p-2">
                 
           
 
-<div id="sesudah" class="carousel slide" data-ride="carousel" id="slidegambar">
+<div id="sesudah" class="carousel slide permukiman-media" data-ride="carousel" id="slidegambar">
                                             <div id="slidenya">
                                                 <div class="carousel-inner" >
                                                     <div class="carousel-item active">
@@ -207,7 +214,7 @@
 
    <div class="modern-card">
                     <div class="modern-card-header">
-                        Data Kawasan 
+                        <i class="la la-clipboard" aria-hidden="true"></i><h2>Data Kawasan</h2>
                     </div>
 								<div class="card-body">
 
@@ -363,7 +370,7 @@
 								</div>
                                 
 							</div>
-                                 <div class="action-area"> 
+                                 <div class="action-area permukiman-actions">
                                     <?php if (cekAkses(32, 'is_update')) : ?>
                                         <button type="button" class="btn-modern button-hapus btn btn-danger btn-sm  " id="btnHapus" value="<?=$rumah[0]->id_penanganan?>" ><i class="fa fa-trash"></i> Hapus</button> 
                                         <button type="button" class="btn-modern button-edit btn btn-primary btn-sm  " id="btnEdit" value="0" ><i class="fa fa-edit"></i> Edit</button>  

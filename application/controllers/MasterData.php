@@ -1,6 +1,7 @@
 <?php
 defined('BASEPATH') OR exit('No direct script access allowed');
 require_once 'vendor/autoload.php';
+use PhpOffice\PhpSpreadsheet\Cell\DataType;
 use PhpOffice\PhpSpreadsheet\Spreadsheet;
 use PhpOffice\PhpSpreadsheet\Writer\Xlsx;
 
@@ -28,6 +29,7 @@ class MasterData extends CI_Controller {
 			$this->load->view('web/masterData',$data);
 			$this->load->view('_partials/footer');
 		} else {
+			$data['wilayah'] = $this->rumahUmumModel->getMasterDataRegions();
 			$this->load->view('_partials/header');
 			$this->load->view('_partials/navbar',$data);
 			$this->load->view('_partials/sidebar',$data);
@@ -52,46 +54,53 @@ class MasterData extends CI_Controller {
 
 	public function showRlH()
     {
-		$userId=  $this->session->userdata('userid');
-		$data['user'] = $this->userModel->getDataSession($userId)->result();
-
-		$data['kat']  = $this->uri->segment(3);
-		$data['desa']  = $this->uri->segment(4);
-		$data['kec']  = $this->uri->segment(5);
-
-		$this->load->view('_partials/header');
-		$this->load->view('_partials/navbar',$data);
-		$this->load->view('_partials/sidebar',$data);
-		$this->load->view('admin/masterDataRLHRTLH',$data);
-		$this->load->view('_partials/footer');
+		$kat = $this->uri->segment(3);
+		$this->renderMasterHousingList(4, [
+			'title' => $kat === '1' ? 'Rumah RLH' : 'Rumah RTLH',
+			'endpoint' => 'masterData/getDetailMasterRLHRTLH',
+			'filters' => ['kat' => $kat],
+			'type' => 'rlh',
+		]);
 	}
 
 	public function showRUmahUmum()
     {
+		$this->renderMasterHousingList(3, [
+			'title' => 'Rumah Umum',
+			'endpoint' => 'masterData/getDetailMasterRumahUmum',
+			'type' => 'umum',
+		]);
+	}
+
+	public function showRUmahTradisional()
+    {
+		$kat = strtolower((string) $this->uri->segment(3));
+		$titles = ['lontiok' => 'Rumah Lontiok', 'pabung' => 'Rumah Pabung 5'];
+		$this->renderMasterHousingList(4, [
+			'title' => $titles[$kat] ?? 'Rumah Tradisional',
+			'endpoint' => 'masterData/getDetailMasterRumahTradisional',
+			'filters' => ['kat' => $kat],
+			'type' => 'tradisional',
+			'detail' => $kat === 'lontiok'
+				? 'rumahTradisional/getRumahLontiokId/'
+				: 'rumahTradisional/getRumahPabungId/',
+		]);
+	}
+
+	private function renderMasterHousingList($desaSegment, array $list)
+	{
 		$userId=  $this->session->userdata('userid');
 		$data['user'] = $this->userModel->getDataSession($userId)->result();
-		$data['desa']  = $this->uri->segment(3);
-		$data['kec']  = $this->uri->segment(4);
+		$desa = (int) $this->uri->segment($desaSegment);
+		$kec = (int) $this->uri->segment($desaSegment + 1);
+		$regions = $this->rumahUmumModel->getMasterDataRegions($desa, $kec);
+		$data['masterRegion'] = $regions[0] ?? ['id_desa' => $desa, 'id_kec' => $kec];
+		$data['masterList'] = $list;
 
 		$this->load->view('_partials/header');
 		$this->load->view('_partials/navbar',$data);
 		$this->load->view('_partials/sidebar',$data);
 		$this->load->view('admin/masterDataRumahUmum',$data);
-		$this->load->view('_partials/footer');
-	}
-
-	public function showRUmahTradisional()
-    {
-		$userId=  $this->session->userdata('userid');
-		$data['user'] = $this->userModel->getDataSession($userId)->result();
-		$data['kat']  = $this->uri->segment(3);
-		$data['desa']  = $this->uri->segment(4);
-		$data['kec']  = $this->uri->segment(5);
-
-		$this->load->view('_partials/header');
-		$this->load->view('_partials/navbar',$data);
-		$this->load->view('_partials/sidebar',$data);
-		$this->load->view('admin/masterDataRumahTradisional',$data);
 		$this->load->view('_partials/footer');
 	}
 
@@ -127,6 +136,59 @@ class MasterData extends CI_Controller {
         $response = $this->rumahUmumModel->getDataMasterDetailTradisional($postData,$kat,$desa,$kec);
         echo json_encode($response);	
 
+	}
+
+	public function exportMasterDetailExcel()
+	{
+		$postData = $this->input->post();
+		$type = $postData['type'] ?? '';
+		$kat = $postData['kat'] ?? '';
+		$desa = filter_var($postData['desa'] ?? '', FILTER_VALIDATE_INT, ['options' => ['min_range' => 1]]);
+		$kec = filter_var($postData['kec'] ?? '', FILTER_VALIDATE_INT, ['options' => ['min_range' => 1]]);
+		$titles = [
+			'umum' => ['' => 'Rumah Umum'],
+			'rlh' => ['1' => 'Rumah RLH', '0' => 'Rumah RTLH'],
+			'tradisional' => ['lontiok' => 'Rumah Lontiok', 'pabung' => 'Rumah Pabung 5'],
+		];
+		if (!is_string($type) || !is_string($kat) || !isset($titles[$type][$kat]) || $desa === false || $kec === false) {
+			show_error('Wilayah atau kategori ekspor tidak valid.', 400);
+		}
+
+		$rows = $this->rumahUmumModel->getMasterDetailExport($postData, $type, $desa, $kec, $kat);
+		$title = $titles[$type][$kat];
+		$spreadsheet = new Spreadsheet();
+		$sheet = $spreadsheet->getActiveSheet();
+		$sheet->setTitle($title);
+		$sheet->fromArray(['No', 'Kecamatan', 'Desa', 'ID Rumah', 'Nama Pemilik', 'Alamat', 'RLH/RTLH'], null, 'A1');
+		$sheet->getStyle('A1:G1')->getFont()->setBold(true);
+		$sheet->freezePane('A2');
+
+		$rowNumber = 2;
+		foreach ($rows as $row) {
+			$sheet->setCellValue('A'.$rowNumber, $rowNumber - 1);
+			$cells = [
+				'B' => $row->nama_kecamatan,
+				'C' => $row->nama_desa,
+				'D' => $row->id_rumah,
+				'E' => $row->nama,
+				'F' => $row->alamat,
+				'G' => $row->status == '1' ? 'RLH' : 'RTLH',
+			];
+			foreach ($cells as $column => $value) {
+				$sheet->setCellValueExplicit($column.$rowNumber, (string) $value, DataType::TYPE_STRING);
+			}
+			$rowNumber++;
+		}
+		$sheet->setAutoFilter('A1:G'.($rowNumber - 1));
+		foreach (['A' => 7, 'B' => 24, 'C' => 24, 'D' => 20, 'E' => 32, 'F' => 44, 'G' => 14] as $column => $width) {
+			$sheet->getColumnDimension($column)->setWidth($width);
+		}
+
+		$filename = "{$title} - Desa {$desa} - Kecamatan {$kec}.xlsx";
+		header('Content-Type: application/vnd.openxmlformats-officedocument.spreadsheetml.sheet');
+		header('Content-Disposition: attachment; filename="'.$filename.'"');
+		header('Cache-Control: no-store');
+		(new Xlsx($spreadsheet))->save('php://output');
 	}
 
 	public function exportExcel() 

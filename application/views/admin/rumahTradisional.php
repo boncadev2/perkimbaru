@@ -72,7 +72,7 @@ $traditionalPrintUrl = $traditionalPrintUrl ?? 'rumahTradisional/cetakTradisiona
             <section class="housing-list-panel" aria-labelledby="traditional-list-title">
                 <header class="housing-list-panel-header">
                     <h2 id="traditional-list-title">Daftar <?= html_escape($traditionalTitle) ?></h2>
-                    <p>Pilih ID Rumah untuk membuka detail.<span class="housing-list-scroll-hint"> Geser tabel untuk melihat kolom lainnya.</span></p>
+                    <p>Pilih baris rumah untuk membuka detail.<span class="housing-list-scroll-hint"> Geser tabel untuk melihat kolom lainnya.</span></p>
                 </header>
                 <table id="tabelrumahlontiok" class="table housing-list-table housing-list-clickable traditional-table" aria-labelledby="traditional-list-title">
                     <thead>
@@ -151,6 +151,9 @@ $(function () {
                 next: "<i class='la la-angle-right' aria-hidden='true'></i><span class='sr-only'>Berikutnya</span>"
             }
         },
+        createdRow: function (row, data) {
+            if (data.id) row.tabIndex = 0;
+        },
         initComplete: function () {
             const wrapper = $(this.api().table().container());
             wrapper.find('.housing-list-actions .button-tambah').appendTo(wrapper.find('.housing-list-search'));
@@ -163,15 +166,7 @@ $(function () {
         },
         columns: [
             {data: 'foto1', orderable: false, searchable: false, className: 'photo-column'},
-            {
-                data: 'id_rumah',
-                render: function (data, type, row) {
-                    if (type !== 'display') return data;
-
-                    return '<a class="housing-list-detail-link" href="' + detailUrl
-                        + encodeURIComponent(row.id) + '">' + text.display(data || 'Lihat detail') + '</a>';
-                }
-            },
+            {data: 'id_rumah', render: text, defaultContent: '—'},
             {data: 'nama_kecamatan', render: text},
             {data: 'nama_desa', render: text},
             {data: 'nama', render: text},
@@ -201,6 +196,10 @@ $(function () {
         if (row && row.id) {
             window.location.href = detailUrl + encodeURIComponent(row.id);
         }
+    });
+
+    table.on('keydown', 'tbody tr', function (event) {
+        if (event.target === this && event.key === 'Enter') this.click();
     });
 });
 </script>

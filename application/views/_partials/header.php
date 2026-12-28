@@ -34,6 +34,73 @@
 			font-size:13px;
 			font-weight:600;
 		}
+
+		/* ===== Header / logo — tema oranye tetap, tampilan dirapikan ===== */
+		.wrapper .main-header {
+			box-shadow: 0 2px 14px rgba(124, 45, 18, .28);
+		}
+
+		.logo-header {
+			padding-left: 12px !important;
+		}
+
+		.logo-header .app-brand {
+			gap: 11px;
+			margin-left: 0;
+			padding: 6px 4px 6px 0;
+			border-radius: 10px;
+			transition: background .15s ease;
+		}
+
+		.logo-header .app-brand:hover {
+			background: rgba(255, 255, 255, .10);
+		}
+
+		.logo-header .brand-mark {
+			display: inline-grid;
+			place-items: center;
+			width: 54px;
+			height: 54px;
+			flex: 0 0 54px;
+			overflow: hidden;
+			border: 2px solid rgba(255, 255, 255, .65);
+			border-radius: 50%;
+			background: #ffffff;
+			box-shadow: 0 2px 8px rgba(124, 45, 18, .35);
+		}
+
+		.logo-header .brand-mark img {
+			/* Diperbesar supaya gambar memenuhi bingkai lingkaran,
+			   margin putih bawaan gambar terdorong keluar */
+			width: 132%;
+			height: 132%;
+			max-width: none;
+			object-fit: cover;
+			display: block;
+		}
+
+		.logo-header .brand-copy {
+			display: flex;
+			flex-direction: column;
+			line-height: 1.15;
+		}
+
+		.logo-header .brand-copy strong {
+			color: #ffffff;
+			font-size: 20px;
+			font-weight: 800;
+			letter-spacing: .02em;
+			white-space: nowrap;
+		}
+
+		.logo-header .brand-copy small {
+			color: rgba(255, 237, 213, .92);
+			font-size: 11.5px;
+			font-weight: 700;
+			letter-spacing: .14em;
+			text-transform: uppercase;
+			white-space: nowrap;
+		}
 	</style>
 </head>
 <body>

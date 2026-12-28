@@ -3,7 +3,24 @@ if($this->session->userdata('isLogin') != TRUE ) {
     redirect('web');
 }
 
-$canUseListActions = cekAkses(8, 'is_create');
+$isMasterList = isset($masterRegion);
+$canUseListActions = !$isMasterList && cekAkses(8, 'is_create');
+$title = $masterList['title'] ?? 'Rumah Umum';
+$description = 'Data rumah umum terverifikasi di Kabupaten Kampar.';
+$ajax = ['url' => base_url('rumahUmum/getDataRumahUmum')];
+$detailUrl = base_url($masterList['detail'] ?? 'rumahUmum/getRumahUmumId/');
+if ($isMasterList) {
+    if (isset($masterRegion['nama_desa'], $masterRegion['nama_kecamatan'])) {
+        $description = 'Desa '.$masterRegion['nama_desa'].', Kecamatan '.$masterRegion['nama_kecamatan'];
+    } else {
+        $description = 'Wilayah yang dipilih tidak ditemukan.';
+    }
+    $ajax = [
+        'url' => base_url($masterList['endpoint']),
+        'data' => ['desa' => $masterRegion['id_desa'], 'kec' => $masterRegion['id_kec']]
+            + ($masterList['filters'] ?? []),
+    ];
+}
 ?>
 
 <link rel="stylesheet" href="<?= base_url('assets/css/table-pagination.css') ?>">
@@ -14,18 +31,18 @@ $canUseListActions = cekAkses(8, 'is_create');
 <div class="main-panel">
     <div class="content housing-list">
         <div class="container-fluid">
-            <section class="housing-list-hero" aria-labelledby="rumahumum-title">
+            <section class="housing-list-hero" aria-labelledby="rumahumum-title" aria-describedby="rumahumum-description">
                 <span class="housing-list-title-icon"><i class="la la-home" aria-hidden="true"></i></span>
                 <div>
-                    <h1 id="rumahumum-title">Rumah Umum</h1>
-                    <p>Data rumah umum terverifikasi di Kabupaten Kampar.</p>
+                    <h1 id="rumahumum-title"><?= html_escape($title) ?></h1>
+                    <p id="rumahumum-description"><?= html_escape($description) ?></p>
                 </div>
             </section>
 
             <section class="housing-list-panel" aria-labelledby="rumahumum-list-title">
                 <header class="housing-list-panel-header">
                     <h2 id="rumahumum-list-title">Daftar Rumah</h2>
-                    <p>Pilih ID Rumah untuk membuka detail.</p>
+                    <p>Klik baris rumah untuk membuka detail.</p>
                 </header>
                 <table id="tabelrumahumum" class="table housing-list-table housing-list-clickable" aria-labelledby="rumahumum-list-title">
                     <thead>
@@ -44,6 +61,10 @@ $canUseListActions = cekAkses(8, 'is_create');
             </section>
         </div>
     </div>
+
+<?php if ($isMasterList): ?>
+<form id="master-housing-export" method="post" action="<?= base_url('masterData/exportMasterDetailExcel') ?>" hidden></form>
+<?php endif; ?>
 
 <?php if ($canUseListActions): ?>
 <div class="modal fade housing-list-modal" id="modalExport" tabindex="-1" role="dialog" aria-labelledby="rumahumum-export-title" aria-hidden="true">
@@ -124,13 +145,35 @@ $(function () {
     });
     <?php endif; ?>
 
-    const houseDetailUrl = '<?= base_url('rumahUmum/getRumahUmumId/') ?>';
+    const houseDetailUrl = <?= json_encode($detailUrl, JSON_HEX_TAG) ?>;
+    const ajax = <?= json_encode($ajax, JSON_HEX_TAG) ?>;
     const text = $.fn.dataTable.render.text();
     const table = $('#tabelrumahumum');
     const listData = table.DataTable({
-        dom: "<'housing-list-table-toolbar'<'housing-list-search'f><'housing-list-actions'B>><'housing-list-table-scroll'rt>lp",
+        dom: "<'housing-list-table-toolbar justify-content-end'<'housing-list-search mr-0'f><'housing-list-actions'B>><'housing-list-table-scroll'rt>lp",
         buttons: [
-            <?php if ($canUseListActions): ?>
+            <?php if ($isMasterList): ?>
+            {
+                text: '<i class="la la-file-excel" aria-hidden="true"></i> Export Excel',
+                className: 'button-export btn btn-sm',
+                action: function (event, dt) {
+                    const [column, direction] = dt.order()[0] || [0, 'asc'];
+                    const fields = {
+                        ...ajax.data,
+                        type: <?= json_encode($masterList['type'], JSON_HEX_TAG) ?>,
+                        'search[value]': dt.search(),
+                        'columns[0][data]': dt.column(column).dataSrc(),
+                        'order[0][column]': 0,
+                        'order[0][dir]': direction
+                    };
+                    const form = $('#master-housing-export').empty();
+                    Object.entries(fields).forEach(function ([name, value]) {
+                        $('<input>', {type: 'hidden', name: name, value: value}).appendTo(form);
+                    });
+                    form[0].submit();
+                }
+            }
+            <?php elseif ($canUseListActions): ?>
             {
                 text: '<i class="fa fa-database" aria-hidden="true"></i> Tambah',
                 className: 'button-tambah btn btn-sm',
@@ -154,11 +197,11 @@ $(function () {
         lengthChange: true,
         language: {
             search: 'Cari',
-            searchPlaceholder: 'Nama, ID, atau wilayah',
+            searchPlaceholder: '<?= $isMasterList ? 'Nama pemilik' : 'Nama, ID, atau wilayah' ?>',
             lengthMenu: 'Tampilkan _MENU_ data',
             processing: 'Memuat data...',
             zeroRecords: 'Data rumah tidak ditemukan',
-            emptyTable: 'Belum ada data rumah umum',
+            emptyTable: '<?= $isMasterList ? 'Belum ada data rumah di wilayah ini' : 'Belum ada data rumah umum' ?>',
             paginate: {
                 previous: "<i class='la la-angle-left' aria-hidden='true'></i><span class='sr-only'>Sebelumnya</span>",
                 next: "<i class='la la-angle-right' aria-hidden='true'></i><span class='sr-only'>Berikutnya</span>"
@@ -169,7 +212,7 @@ $(function () {
         pageLength: 10,
         order: [[0, 'asc']],
         serverMethod: 'post',
-        ajax: {url: '<?= base_url('rumahUmum/getDataRumahUmum') ?>'},
+        ajax: ajax,
         initComplete: function () {
             const wrapper = $(this.api().table().container());
             wrapper.find('.dataTables_length, .dataTables_paginate').appendTo('.rumahumum-table-footer');
@@ -182,16 +225,7 @@ $(function () {
         columns: [
             {data: 'nama_kecamatan', className: 'housing-list-nowrap', render: text},
             {data: 'nama_desa', className: 'housing-list-nowrap', render: text},
-            {
-                data: 'id_rumah',
-                className: 'housing-list-nowrap',
-                render: function (data, type, row) {
-                    if (type !== 'display') return data;
-
-                    return '<a class="housing-list-detail-link" target="_blank" rel="noopener" href="'
-                        + houseDetailUrl + encodeURIComponent(row.id) + '">' + text.display(data || 'Lihat detail') + '</a>';
-                }
-            },
+            {data: 'id_rumah', className: 'housing-list-nowrap', render: text},
             {data: 'nama', render: text},
             {data: 'alamat', render: text},
             {
@@ -213,7 +247,12 @@ $(function () {
 
         const row = listData.row(this).data();
         if (row && row.id) {
-            window.open(houseDetailUrl + encodeURIComponent(row.id), '_blank', 'noopener');
+            const url = houseDetailUrl + encodeURIComponent(row.id);
+            <?php if ($isMasterList): ?>
+            window.location.href = url;
+            <?php else: ?>
+            window.open(url, '_blank', 'noopener');
+            <?php endif; ?>
         }
     });
 });

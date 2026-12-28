@@ -367,30 +367,21 @@ class User extends CI_Controller {
 
     }
     
-     public function getProfil(){
-
-        $user = $this->uri->segment(3);
-        $userId=  $this->session->userdata('userid');
-		$data['user'] = $this->userModel->getDataSession($userId)->result();
-        $data['rumah'] = $this->userModel->getUserProfil($userId)->result();
-          $data['menus'] = $this->menuModel->getMenuByUser($userId);
-		
-        if($data['rumah']!=null) {
-            $this->load->view('_partials/header');
-            $this->load->view('_partials/navbar',$data);
-            $this->load->view('_partials/sidebar',$data);
-            $this->load->view('admin/dataUserDetail',$data);
-            $this->load->view('_partials/footer');
-        } else {
-            $this->load->view('_partials/header');
-            $this->load->view('_partials/navbar',$data);
-            $this->load->view('_partials/sidebar',$data);
-            $this->load->view('admin/nodata',$data);
-            $this->load->view('_partials/footer');
+    public function getProfil()
+    {
+        $userId = $this->session->userdata('userid');
+        $data['user'] = $this->userModel->getDataSession($userId)->result();
+        if (!$data['user']) {
+            show_404();
         }
 
-
-
+        $data['rumah'] = $this->userModel->getUserProfil($userId)->result();
+        $data['menus'] = $this->menuModel->getMenuByUser($userId);
+        $this->load->view('_partials/header');
+        $this->load->view('_partials/navbar', $data);
+        $this->load->view('_partials/sidebar', $data);
+        $this->load->view('admin/userProfil', $data);
+        $this->load->view('_partials/footer');
     }
 
     //tambah menu

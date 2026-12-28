@@ -8,14 +8,19 @@
 <link rel="stylesheet" href="https://code.jquery.com/ui/1.9.1/themes/base/jquery-ui.css" />
 <script src="https://code.jquery.com/ui/1.9.1/jquery-ui.js"></script>
 
+<link rel="stylesheet" href="<?= base_url('assets/css/housing-list.css') ?>">
+<link rel="stylesheet" href="<?= base_url('assets/css/rumah-umum-form.css') ?>">
+<link rel="stylesheet" href="<?= base_url('assets/css/permukiman-ui.css') ?>">
 
-
-<div class="main-panel">
+<div class="main-panel permukiman-theme">
      <form id="formKumuh" enctype="multipart/form-data">
-		<div class="content">
+		<div class="content rumah-form-page permukiman-ui">
 			<div class="container-fluid">
 				 <div class="page-header mb-4">
-				<h5 class="page-title">Edit lokasi kumuh <?=$rumah[0]->nama_kawasan?> </h5>
+				<?php $this->load->view('_partials/permukiman_hero', [
+				    'title' => 'Edit Lokasi Kumuh ' . $rumah[0]->nama_kawasan,
+				    'icon' => 'la-map-marker',
+				]); ?>
 
 				<div class="row">
                 <div class="col-12">
@@ -26,7 +31,7 @@
 
        <div class="modern-card">
                     <div class="modern-card-header">
-                        📷 Lokasi Kawasan 
+                        <i class="la la-map-marker" aria-hidden="true"></i><h2>Lokasi Kawasan</h2>
                     </div>
 
             <div class="card-body p-2">
@@ -43,13 +48,13 @@
 
          <div class="modern-card">
                     <div class="modern-card-header">
-                📷 Foto Lokasi
-            </div>
+                        <i class="la la-camera" aria-hidden="true"></i><h2>Foto Lokasi</h2>
+                    </div>
 
             <div class="card-body p-2">
           
                 <!-- carousel sebelum -->
-<div id="carouselExampleControls" class="carousel slide" data-ride="carousel" id="slidegambar">
+<div id="carouselExampleControls" class="carousel slide permukiman-media" data-ride="carousel" id="slidegambar">
                                             <div id="slidenya">
                                             <div class="carousel-inner" >
                                                     <div class="carousel-item active">
@@ -92,7 +97,7 @@
                         
 				<div class="modern-card">
                     <div class="modern-card-header">
-                        Data Kawasan 
+                        <i class="la la-clipboard" aria-hidden="true"></i><h2>Data Kawasan</h2>
                     </div>
 								<div class="card-body">
                                 
@@ -327,7 +332,7 @@
 
                         <?php if (cekAkses(32, 'is_create')): ?><button type="button" class="btn-modern button-penanganan btn btn-danger btn-sm mb-2  mr-4" id="btnPenangan" ><i class="fa fa-check"></i> Penanganan</button><?php endif; ?>
                                     <?php if (cekAkses(31, 'is_update')) : ?>
-                            <div class="action-area">
+                            <div class="action-area permukiman-actions">
 
                                     <button type="button" class="btn-modern button-hapus btn btn-secondary btn-sm  mb-2 ml-4 " id="btnHapus" data-id="<?=$rumah[0]->id?>" ><i class="fa fa-trash"></i> Hapus</button> 
                                     <button type="button" class="btn-modern button-cetak btn btn-light btn-sm mb-2" id="btnCetak" data-id="<?=$rumah[0]->id?>" ><i class="fa fa-print"></i> Cetak</button>  
@@ -347,7 +352,7 @@
         </div>
 
                <!-- Modal -->
-<div class="modal fade" id="modalPenangan"  role="dialog" aria-labelledby="exampleModalScrollableTitle" aria-hidden="true">
+<div class="modal fade housing-list-modal permukiman-modal" id="modalPenangan"  role="dialog" aria-labelledby="exampleModalScrollableTitle" aria-hidden="true">
     <div class="modal-dialog modal-lg modal-dialog-scrollable">
         <div class="modal-content">
 				<div class="modal-header bg-secondary" id="layak">

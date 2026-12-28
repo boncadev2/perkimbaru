@@ -230,7 +230,7 @@ class RumahTerdampakBencana extends CI_Controller {
                 "photo_bencana3" => $namafoto3,
                 "photo_bencana4" => $namafoto4,
                 "photo_selesai1" => $namafotobaru1,
-                "photo_selesai4" => $namafotobaru2,
+                "photo_selesai2" => $namafotobaru2,
                 "photo_selesai3" => $namafotobaru3,
                 "photo_selesai4" => $namafotobaru4,
 

@@ -1,9 +1,10 @@
 <?php $this->load->view('_partials/map_assets'); ?>
+<script src="<?= base_url('assets/js/perkim-commercial-area.js?v=1') ?>" defer></script>
 <script src="<?= base_url('assets/js/perkim-commercial-boundary.js?v=2') ?>"></script>
 <script src="<?= base_url('assets/js/perkim-fasos-picker.js?v=4') ?>" defer></script>
 <link rel="stylesheet" href="https://code.jquery.com/ui/1.9.1/themes/base/jquery-ui.css" />
 <script src="https://code.jquery.com/ui/1.9.1/jquery-ui.js"></script>
-<link rel="stylesheet" href="<?= base_url('assets/css/rumah-komersil-form.css?v=2') ?>">
+<link rel="stylesheet" href="<?= base_url('assets/css/rumah-komersil-form.css?v=3') ?>">
 
 <div class="main-panel">
   <div class="content komersil-detail-page">
@@ -134,7 +135,7 @@
               <div class="kfield">
                 <label for="idLuasLahan">Luas Lahan (M&sup2;)</label>
                 <div class="kfield-row">
-                  <div class="grow"><input type="number" size="10" class="woy" name="idLuasLahan" id="idLuasLahan"></div>
+                  <div class="grow"><input type="text" inputmode="decimal" data-komersil-area size="10" class="woy" name="idLuasLahan" id="idLuasLahan"></div>
                   <span class="ksuffix">m&sup2;</span>
                 </div>
               </div>
@@ -214,19 +215,19 @@
                     <div class="ff-row">
                       <span>Masjid</span>
                       <input type="number" class="woy" name="masjid" id="masjid" size="3">
-                      <input type="number" class="woy luas-fasos" value="" name="luas_masjid" id="luas_masjid" step="0.01" min="0" placeholder="m&sup2;">
+                      <input type="text" inputmode="decimal" data-komersil-area class="woy luas-fasos" value="" name="luas_masjid" id="luas_masjid" placeholder="m&sup2;">
                       <input type="text" class="woy ff-kondisi" name="kondisi_fasos[masjid]" id="kondisi_masjid" maxlength="111" placeholder="Kondisi / Ket" aria-label="Kondisi Masjid">
                     </div>
                     <div class="ff-row">
                       <span>Mushollah</span>
                       <input type="number" class="woy" name="musholla" id="musholla" size="3">
-                      <input type="number" class="woy luas-fasos" value="" name="luas_musholla" id="luas_musholla" step="0.01" min="0" placeholder="m&sup2;">
+                      <input type="text" inputmode="decimal" data-komersil-area class="woy luas-fasos" value="" name="luas_musholla" id="luas_musholla" placeholder="m&sup2;">
                       <input type="text" class="woy ff-kondisi" name="kondisi_fasos[musholla]" id="kondisi_musholla" maxlength="111" placeholder="Kondisi / Ket" aria-label="Kondisi Mushollah">
                     </div>
                     <div class="ff-row">
                       <span>Gereja</span>
                       <input type="number" class="woy" name="gareja" id="gareja" size="3">
-                      <input type="number" class="woy luas-fasos" value="" name="luas_gareja" id="luas_gareja" step="0.01" min="0" placeholder="m&sup2;">
+                      <input type="text" inputmode="decimal" data-komersil-area class="woy luas-fasos" value="" name="luas_gareja" id="luas_gareja" placeholder="m&sup2;">
                       <input type="text" class="woy ff-kondisi" name="kondisi_fasos[gareja]" id="kondisi_gareja" maxlength="111" placeholder="Kondisi / Ket" aria-label="Kondisi Gereja">
                     </div>
                   </div>
@@ -238,49 +239,49 @@
                     <div class="ff-row">
                       <span>Paud</span>
                       <input type="number" class="woy" name="paud" id="paud" size="3">
-                      <input type="number" class="woy luas-fasos" value="" name="luas_paud" id="luas_paud" step="0.01" min="0" placeholder="m&sup2;">
+                      <input type="text" inputmode="decimal" data-komersil-area class="woy luas-fasos" value="" name="luas_paud" id="luas_paud" placeholder="m&sup2;">
                       <input type="text" class="woy ff-kondisi" name="kondisi_fasos[paud]" id="kondisi_paud" maxlength="111" placeholder="Kondisi / Ket" aria-label="Kondisi Paud">
                     </div>
                     <div class="ff-row">
                       <span>TK</span>
                       <input type="number" class="woy" name="tk" id="tk" size="3">
-                      <input type="number" class="woy luas-fasos" value="" name="luas_tk" id="luas_tk" step="0.01" min="0" placeholder="m&sup2;">
+                      <input type="text" inputmode="decimal" data-komersil-area class="woy luas-fasos" value="" name="luas_tk" id="luas_tk" placeholder="m&sup2;">
                       <input type="text" class="woy ff-kondisi" name="kondisi_fasos[tk]" id="kondisi_tk" maxlength="111" placeholder="Kondisi / Ket" aria-label="Kondisi TK">
                     </div>
                     <div class="ff-row">
                       <span>SD</span>
                       <input type="number" class="woy" name="sd" id="sd" size="3">
-                      <input type="number" class="woy luas-fasos" value="" name="luas_sd" id="luas_sd" step="0.01" min="0" placeholder="m&sup2;">
+                      <input type="text" inputmode="decimal" data-komersil-area class="woy luas-fasos" value="" name="luas_sd" id="luas_sd" placeholder="m&sup2;">
                       <input type="text" class="woy ff-kondisi" name="kondisi_fasos[sd]" id="kondisi_sd" maxlength="111" placeholder="Kondisi / Ket" aria-label="Kondisi SD">
                     </div>
                     <div class="ff-row">
                       <span>SMU/K</span>
                       <input type="number" class="woy" name="smu" id="smu" size="3">
-                      <input type="number" class="woy luas-fasos" value="" name="luas_smu" id="luas_smu" step="0.01" min="0" placeholder="m&sup2;">
+                      <input type="text" inputmode="decimal" data-komersil-area class="woy luas-fasos" value="" name="luas_smu" id="luas_smu" placeholder="m&sup2;">
                       <input type="text" class="woy ff-kondisi" name="kondisi_fasos[smu]" id="kondisi_smu" maxlength="111" placeholder="Kondisi / Ket" aria-label="Kondisi SMU/K">
                     </div>
                     <div class="ff-row">
                       <span>TPA</span>
                       <input type="number" class="woy" name="tpa" id="tpa" size="3">
-                      <input type="number" class="woy luas-fasos" value="" name="luas_tpa" id="luas_tpa" step="0.01" min="0" placeholder="m&sup2;">
+                      <input type="text" inputmode="decimal" data-komersil-area class="woy luas-fasos" value="" name="luas_tpa" id="luas_tpa" placeholder="m&sup2;">
                       <input type="text" class="woy ff-kondisi" name="kondisi_fasos[tpa]" id="kondisi_tpa" maxlength="111" placeholder="Kondisi / Ket" aria-label="Kondisi TPA">
                     </div>
                     <div class="ff-row">
                       <span>MDA</span>
                       <input type="number" class="woy" name="mda" id="mda" size="3">
-                      <input type="number" class="woy luas-fasos" value="" name="luas_mda" id="luas_mda" step="0.01" min="0" placeholder="m&sup2;">
+                      <input type="text" inputmode="decimal" data-komersil-area class="woy luas-fasos" value="" name="luas_mda" id="luas_mda" placeholder="m&sup2;">
                       <input type="text" class="woy ff-kondisi" name="kondisi_fasos[mda]" id="kondisi_mda" maxlength="111" placeholder="Kondisi / Ket" aria-label="Kondisi MDA">
                     </div>
                     <div class="ff-row">
                       <span>SMP</span>
                       <input type="number" class="woy" name="smp" id="smp" size="3">
-                      <input type="number" class="woy luas-fasos" value="" name="luas_smp" id="luas_smp" step="0.01" min="0" placeholder="m&sup2;">
+                      <input type="text" inputmode="decimal" data-komersil-area class="woy luas-fasos" value="" name="luas_smp" id="luas_smp" placeholder="m&sup2;">
                       <input type="text" class="woy ff-kondisi" name="kondisi_fasos[smp]" id="kondisi_smp" maxlength="111" placeholder="Kondisi / Ket" aria-label="Kondisi SMP">
                     </div>
                     <div class="ff-row">
                       <span>Lainnya</span>
                       <input type="number" class="woy" name="sekolah_lain" id="sekolah_lain" size="3">
-                      <input type="number" class="woy luas-fasos" value="" name="luas_sekolah_lain" id="luas_sekolah_lain" step="0.01" min="0" placeholder="m&sup2;">
+                      <input type="text" inputmode="decimal" data-komersil-area class="woy luas-fasos" value="" name="luas_sekolah_lain" id="luas_sekolah_lain" placeholder="m&sup2;">
                       <input type="text" class="woy ff-kondisi" name="kondisi_fasos[sekolah_lain]" id="kondisi_sekolah_lain" maxlength="111" placeholder="Kondisi / Ket" aria-label="Kondisi Lainnya">
                     </div>
                   </div>
@@ -292,13 +293,13 @@
                     <div class="ff-row">
                       <span>Posyandu</span>
                       <input type="number" class="woy" name="posyandu" id="posyandu" min="0" aria-label="Jumlah Posyandu">
-                      <input type="number" class="woy luas-fasos" name="luas_posyandu" id="luas_posyandu" step="0.01" min="0" placeholder="m&sup2;" aria-label="Luas Posyandu">
+                      <input type="text" inputmode="decimal" data-komersil-area class="woy luas-fasos" name="luas_posyandu" id="luas_posyandu" placeholder="m&sup2;" aria-label="Luas Posyandu">
                       <input type="text" class="woy ff-kondisi" name="posyanduket" id="posyanduket" maxlength="111" placeholder="Kondisi / Ket" aria-label="Kondisi Posyandu">
                     </div>
                     <div class="ff-row">
                       <span>Klinik</span>
                       <input type="number" class="woy" name="klinik" id="klinik" min="0" aria-label="Jumlah Klinik">
-                      <input type="number" class="woy luas-fasos" name="luas_klinik" id="luas_klinik" step="0.01" min="0" placeholder="m&sup2;" aria-label="Luas Klinik">
+                      <input type="text" inputmode="decimal" data-komersil-area class="woy luas-fasos" name="luas_klinik" id="luas_klinik" placeholder="m&sup2;" aria-label="Luas Klinik">
                       <input type="text" class="woy ff-kondisi" name="kondisi_fasos[klinik]" id="kondisi_klinik" maxlength="111" placeholder="Kondisi / Ket" aria-label="Kondisi Klinik">
                     </div>
                   </div>
@@ -310,31 +311,31 @@
                     <div class="ff-row">
                       <span>Balai/Pertemuan</span>
                       <input type="number" class="woy" name="balai" id="balai" size="3" aria-label="Jumlah Balai/Pertemuan">
-                      <input type="number" class="woy luas-fasos" value="" name="luas_balai" id="luas_balai" aria-label="Luas Balai/Pertemuan" step="0.01" min="0" placeholder="m&sup2;">
+                      <input type="text" inputmode="decimal" data-komersil-area class="woy luas-fasos" value="" name="luas_balai" id="luas_balai" aria-label="Luas Balai/Pertemuan" placeholder="m&sup2;">
                       <input type="text" class="woy ff-kondisi" name="balaiket" id="balaiket" maxlength="111" placeholder="Kondisi / Ket" aria-label="Kondisi Balai/Pertemuan">
                     </div>
                     <div class="ff-row">
                       <span>Pos Kamling</span>
                       <input type="number" class="woy" name="poskamling" id="poskamling" size="3" aria-label="Jumlah Pos Kamling">
-                      <input type="number" class="woy luas-fasos" value="" name="luas_poskamling" id="luas_poskamling" aria-label="Luas Pos Kamling" step="0.01" min="0" placeholder="m&sup2;">
+                      <input type="text" inputmode="decimal" data-komersil-area class="woy luas-fasos" value="" name="luas_poskamling" id="luas_poskamling" aria-label="Luas Pos Kamling" placeholder="m&sup2;">
                       <input type="text" class="woy ff-kondisi" name="poskamlingket" id="poskamlingket" maxlength="111" placeholder="Kondisi / Ket" aria-label="Kondisi Pos Kamling">
                     </div>
                     <div class="ff-row">
                       <span>Sanggar</span>
                       <input type="number" class="woy" name="sanggar" id="sanggar" size="3" aria-label="Jumlah Sanggar">
-                      <input type="number" class="woy luas-fasos" value="" name="luas_sanggar" id="luas_sanggar" aria-label="Luas Sanggar" step="0.01" min="0" placeholder="m&sup2;">
+                      <input type="text" inputmode="decimal" data-komersil-area class="woy luas-fasos" value="" name="luas_sanggar" id="luas_sanggar" aria-label="Luas Sanggar" placeholder="m&sup2;">
                       <input type="text" class="woy ff-kondisi" name="sanggarket" id="sanggarket" maxlength="111" placeholder="Kondisi / Ket" aria-label="Kondisi Sanggar">
                     </div>
                   </div>
                 </div>
-                <div class="ff-total"><span>Total Luas Seluruhnya</span><input type="number" class="woy" id="total_luas_fasos" name="total_luas_fasos" value="0" readonly></div>
+                <div class="ff-total"><span>Total Luas FASOS</span><input type="text" class="woy" id="total_luas_fasos" name="total_luas_fasos" value="0" readonly></div>
               </div>
               <div class="ff-col" hidden>
                 <div class="ff-head3"><span>Fasum</span><span style="white-space: nowrap;">Jumlah (Unit)</span><span>Luas (m&sup2;)</span><span>Keterangan</span></div>
-                <div class="ff-row3"><span>Taman</span><input type="number" class="woy" name="taman" id="taman" size="3"><input type="number" class="woy luas-fasum" value="" name="luas_taman" id="luas_taman" step="0.01" min="0" placeholder="m&sup2;"><input type="text" class="woy" name="tamanket" id="tamanket" size="5" placeholder="Keterangan"></div>
-                <div class="ff-row3"><span>Lapangan Olahraga</span><input type="number" class="woy" name="lapangan" id="lapangan" size="3"><input type="number" class="woy luas-fasum" value="" name="luas_lapangan" id="luas_lapangan" step="0.01" min="0" placeholder="m&sup2;"><input type="text" class="woy" name="lapanganket" id="lapanganket" size="5" placeholder="Keterangan"></div>
-                <div class="ff-row3"><span>Lainnya</span><input type="number" class="woy" name="fasumlain" id="fasumlain" size="3"><input type="number" class="woy luas-fasum" value="" name="luas_fasumlain" id="luas_fasumlain" step="0.01" min="0" placeholder="m&sup2;"><input type="text" class="woy" name="fasumlainket" id="fasumlainket" size="5" placeholder="Keterangan"></div>
-                <div class="ff-total"><span>Total Luas Seluruhnya</span><input type="number" class="woy" id="total_luas_fasum" name="total_luas_fasum" value="0" readonly></div>
+                <div class="ff-row3"><span>Taman</span><input type="number" class="woy" name="taman" id="taman" size="3"><input type="text" inputmode="decimal" data-komersil-area class="woy luas-fasum" value="" name="luas_taman" id="luas_taman" placeholder="m&sup2;"><input type="text" class="woy" name="tamanket" id="tamanket" size="5" placeholder="Keterangan"></div>
+                <div class="ff-row3"><span>Lapangan Olahraga</span><input type="number" class="woy" name="lapangan" id="lapangan" size="3"><input type="text" inputmode="decimal" data-komersil-area class="woy luas-fasum" value="" name="luas_lapangan" id="luas_lapangan" placeholder="m&sup2;"><input type="text" class="woy" name="lapanganket" id="lapanganket" size="5" placeholder="Keterangan"></div>
+                <div class="ff-row3"><span>Lainnya</span><input type="number" class="woy" name="fasumlain" id="fasumlain" size="3"><input type="text" inputmode="decimal" data-komersil-area class="woy luas-fasum" value="" name="luas_fasumlain" id="luas_fasumlain" placeholder="m&sup2;"><input type="text" class="woy" name="fasumlainket" id="fasumlainket" size="5" placeholder="Keterangan"></div>
+                <div class="ff-total"><span>Total Luas Seluruhnya</span><input type="text" class="woy" id="total_luas_fasum" name="total_luas_fasum" value="0" readonly></div>
               </div>
             </div>
           </div>
@@ -354,7 +355,7 @@
             <?php $this->load->view('_partials/komersil_air_sampah', ['rumahPrasarana' => null]); ?>
             <?php $this->load->view('_partials/komersil_utilitas', ['utilitasRumah' => null]); ?>
 
-            <div class="ff-total" style="margin-top: 10px;"><span>Total Luas Infrastruktur Keseluruhan (m²)</span><input type="number" class="woy" id="total_luas_psu" name="total_luas_psu" value="0" readonly></div>
+            <div class="ff-total" style="margin-top: 10px;"><span>Total Luas Fasum/Prasarana Sarana Utilitas</span><input type="text" class="woy" id="total_luas_psu" name="total_luas_psu" value="0" readonly></div>
           </div>
         </section>
 
@@ -631,6 +632,8 @@
             return false;
         }
 
+        if (!PerkimCommercialArea.prepare(document.getElementById('idDataRumah'))) return false;
+
         let formData = new FormData($("#idDataRumah")[0]);
 
         $.ajax({
@@ -682,27 +685,6 @@
     });
 </script>
 <script>
-function hitungTotalLuas() {
-    function sumOf(cls) {
-        var total = 0;
-        document.querySelectorAll('.' + cls).forEach(function(el) {
-            var v = parseFloat(el.value);
-            if (!isNaN(v)) total += v;
-        });
-        return Math.round(total * 100) / 100;
-    }
-    var tFasos = document.getElementById('total_luas_fasos');
-    var tFasum = document.getElementById('total_luas_fasum');
-    var tPsu = document.getElementById('total_luas_psu');
-    if (tFasos) tFasos.value = sumOf('luas-fasos');
-    if (tFasum) tFasum.value = sumOf('luas-fasum');
-    if (tPsu) tPsu.value = sumOf('luas-psu');
-}
-document.addEventListener('DOMContentLoaded', hitungTotalLuas);
-document.getElementById('idDataRumah').addEventListener('input', function(e) {
-    if (e.target.matches('.luas-fasos, .luas-fasum, .luas-psu')) hitungTotalLuas();
-});
-
 var unitRumahIds = ['type36', 'type45', 'type54', 'type48', 'type38', 'typelain', 'toko', 'ruko'];
 
 function hitungTotalRumah() {

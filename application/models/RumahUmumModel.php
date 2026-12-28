@@ -1169,21 +1169,19 @@ class rumahUmumModel extends CI_Model {
     ";
     }
 
-    private function masterDataSearchWhere($searchValue, $useSourceAlias = true)
+    public function getMasterDataRegions($desa = null, $kec = null)
     {
-        if ($searchValue === '') {
-            return '';
+        $this->db->select('k.id_kec, k.nama_kecamatan, d.id_desa, d.nama_desa')
+            ->from('desa d')
+            ->join('kecamatan k', 'k.id_kec = d.id_kec');
+        if ($desa !== null && $kec !== null) {
+            $this->db->where('d.id_desa', $desa)->where('k.id_kec', $kec);
         }
 
-        $searchValue = $this->db->escape_like_str($searchValue);
-        $kecamatanColumn = $useSourceAlias ? 'k.nama_kecamatan' : 'nama_kecamatan';
-        $desaColumn = $useSourceAlias ? 'd.nama_desa' : 'nama_desa';
-
-        return "
-            WHERE
-            {$kecamatanColumn} LIKE '%{$searchValue}%' ESCAPE '!'
-            OR {$desaColumn} LIKE '%{$searchValue}%' ESCAPE '!'
-        ";
+        return $this->db->order_by('k.nama_kecamatan')
+            ->order_by('d.nama_desa')
+            ->get()
+            ->result_array();
     }
 
     function getMasterDataSummary()
@@ -1222,7 +1220,8 @@ class rumahUmumModel extends CI_Model {
         $rowperpage = $rowperpage > 0 ? min($rowperpage, 100) : 20;
         $columnIndex = isset($postData['order'][0]['column']) ? (int) $postData['order'][0]['column'] : 0;
         $columnSortOrder = isset($postData['order'][0]['dir']) && strtolower($postData['order'][0]['dir']) === 'desc' ? 'desc' : 'asc';
-        $searchValue = isset($postData['search']['value']) ? trim($postData['search']['value']) : '';
+        $searchValue = $postData['search']['value'] ?? '';
+        $searchValue = is_string($searchValue) ? trim($searchValue) : '';
 
         $orderColumns = array(
             'nama_kecamatan' => 'nama_kecamatan',
@@ -1246,22 +1245,32 @@ class rumahUmumModel extends CI_Model {
         $requestedColumn = isset($postData['columns'][$columnIndex]['data']) ? $postData['columns'][$columnIndex]['data'] : 'nama_kecamatan';
         $columnName = isset($orderColumns[$requestedColumn]) ? $orderColumns[$requestedColumn] : 'nama_kecamatan';
         $baseQuery = $this->masterDataBaseQuery();
-        $sourceWhere = $this->masterDataSearchWhere($searchValue, true);
-        $resultWhere = $this->masterDataSearchWhere($searchValue, false);
+
+        $conditions = [];
+        foreach (['filter_kec' => 'k.id_kec', 'filter_desa' => 'd.id_desa'] as $parameter => $column) {
+            $value = filter_var($postData[$parameter] ?? '', FILTER_VALIDATE_INT);
+            if ($value !== false) {
+                $conditions[] = "{$column} = {$value}";
+            }
+        }
+        if ($searchValue !== '') {
+            $term = $this->db->escape_like_str($searchValue);
+            $conditions[] = "(k.nama_kecamatan LIKE '%{$term}%' ESCAPE '!' OR d.nama_desa LIKE '%{$term}%' ESCAPE '!')";
+        }
+        $where = $conditions ? 'WHERE '.implode(' AND ', $conditions) : '';
 
         $totalRecords = (int) $this->db
             ->query("SELECT COUNT(*) total FROM desa d JOIN kecamatan k ON k.id_kec = d.id_kec")
             ->row()->total;
 
-        $totalRecordwithFilter = (int) $this->db
-            ->query("SELECT COUNT(*) total FROM desa d JOIN kecamatan k ON k.id_kec = d.id_kec {$sourceWhere}")
+        $totalRecordwithFilter = $where === '' ? $totalRecords : (int) $this->db
+            ->query("SELECT COUNT(*) total FROM desa d JOIN kecamatan k ON k.id_kec = d.id_kec {$where}")
             ->row()->total;
 
         $records = $this->db->query("
             SELECT *
-            FROM ({$baseQuery}) master_data
-            {$resultWhere}
-            ORDER BY {$columnName} {$columnSortOrder}
+            FROM ({$baseQuery} {$where}) master_data
+            ORDER BY {$columnName} {$columnSortOrder}, id_kec ASC, id_desa ASC
             LIMIT {$start}, {$rowperpage}
         ")->result();
 
@@ -1301,258 +1310,108 @@ class rumahUmumModel extends CI_Model {
         ];
     }
 
-    function getDataMasterDetailRLHRLTH($postData,$kat,$desa,$kec)
+    function getDataMasterDetailRLHRLTH($postData, $kat, $desa, $kec)
     {
-        $response = array();
+        return $this->getMasterDetail($postData, 'rlh', $desa, $kec, $kat);
+    }
 
-        ## Read value
-        $draw = (int)($postData['draw'] ?? 0);
-        $start = max(0, (int)($postData['start'] ?? 0));
-        $rowperpage = max(1, min(500, (int)($postData['length'] ?? 25)));
+    function getDataMasterDetailRumahUmum($postData, $desa, $kec)
+    {
+        return $this->getMasterDetail($postData, 'umum', $desa, $kec);
+    }
+
+    function getDataMasterDetailTradisional($postData, $kat, $desa, $kec)
+    {
+        return $this->getMasterDetail($postData, 'tradisional', $desa, $kec, $kat);
+    }
+
+    public function getMasterDetailExport($postData, $type, $desa, $kec, $kat)
+    {
+        return $this->getMasterDetail($postData, $type, $desa, $kec, $kat, false);
+    }
+
+    private function getMasterDetail($postData, $type, $desa, $kec, $kat = null, $paginate = true)
+    {
+        $table = $type === 'tradisional' ? 'tradisional' : 'rumah';
         $columnIndex = (int)($postData['order'][0]['column'] ?? 0);
-        $sortable = ['nama_kecamatan' => 'nama_kecamatan', 'nama_desa' => 'nama_desa', 'id_rumah' => 'id_rumah', 'nama' => 'nama', 'alamat' => 'alamat'];
+        $sortable = [
+            'nama_kecamatan' => 'kecamatan.nama_kecamatan',
+            'nama_desa' => 'desa.nama_desa',
+            'id_rumah' => $table.'.id_rumah',
+            'nama' => $table.'.nama',
+            'alamat' => $table.'.alamat',
+        ];
         $requested = $postData['columns'][$columnIndex]['data'] ?? '';
-        $columnName = is_string($requested) ? ($sortable[$requested] ?? 'nama_kecamatan') : 'nama_kecamatan';
+        $columnName = is_string($requested) ? ($sortable[$requested] ?? $sortable['nama_kecamatan']) : $sortable['nama_kecamatan'];
         $columnSortOrder = ($postData['order'][0]['dir'] ?? '') === 'desc' ? 'DESC' : 'ASC';
         $searchValue = $postData['search']['value'] ?? '';
         $searchValue = is_string($searchValue) ? trim($searchValue) : '';
 
-        ## Search 
-
-
-
-        ## Total number of records without filtering
-        $this->db->select('count(*) as allcount');
-        $records = $this->db->get('rumah')->result();
-        $totalRecords = $records[0]->allcount;
-
-        ## Total number of record with filtering
-        $this->db->select('count(*) as allcount');
-        if ($searchValue !== '') {
-            $this->db->like('nama', $searchValue);
-        }
-        $records = $this->db->get('rumah')->result();
-        $totalRecordwithFilter = $records[0]->allcount;
-
-        
-        ## Fetch records
-        $this->db->select('*');
-        if ($searchValue !== '') {
-            $this->db->like('nama', $searchValue);
-        }
-        $this->db->order_by($columnName, $columnSortOrder);
-        $this->db->limit($rowperpage, $start);
-        $this->db->where('status', $kat);
-        $this->db->where('rumah.id_desa', $desa);
-        $this->db->where('rumah.id_kec', $kec);
-        $records = $this->db->get("rumah JOIN kecamatan ON(rumah.id_kec=kecamatan.id_kec) JOIN desa ON (rumah.id_desa=desa.id_desa) AND verif=1")->result();
-
-        $data = array();
-        $statusnya;
-        foreach($records as $record ){
-
-            if($record->status=='1') {
-                $statusnya='RLH';
-            } else {
-                $statusnya='RTLH';
+        $applyScope = function ($search = '') use ($table, $type, $desa, $kec, $kat) {
+            $this->db->from($table);
+            $this->db->join('kecamatan', $table.'.id_kec = kecamatan.id_kec', 'inner');
+            $this->db->join('desa', $table.'.id_desa = desa.id_desa', 'inner');
+            $this->db->where($table.'.id_desa', $desa);
+            $this->db->where($table.'.id_kec', $kec);
+            $this->db->where($table.'.verif', 1);
+            if ($type === 'rlh') {
+                $this->db->where('rumah.status', $kat);
+            } elseif ($type === 'tradisional') {
+                $this->db->like('tradisional.jenis', $kat);
             }
+            if ($search !== '') {
+                $this->db->like($table.'.nama', $search);
+            }
+        };
 
-
-            $data[] = array( 
-                
-                "nama_kecamatan"=>$record->nama_kecamatan,
-                "nama_desa"=>$record->nama_desa,
-                "id_rumah"=>$record->id_rumah,
-                "nama"=>$record->nama,
-                "alamat"=>$record->alamat,
-                "status"=>$statusnya,
-                "aksi" =>'<a class="btn btn-outline-secondary btn-xs viewRumah" title="Detail" id="'.$record->id.'">
-                            <i class="la la-eye"></i>
-                            </a>'
-
-
-            ); 
+        if ($paginate) {
+            $applyScope();
+            $totalRecords = $this->db->count_all_results();
+            $totalRecordwithFilter = $totalRecords;
+            if ($searchValue !== '') {
+                $applyScope($searchValue);
+                $totalRecordwithFilter = $this->db->count_all_results();
+            }
+            $start = max(0, (int)($postData['start'] ?? 0));
+            $rowperpage = max(1, min(500, (int)($postData['length'] ?? 25)));
+            $this->db->limit($rowperpage, $start);
         }
 
-        ## Response
-        $response = array(
-            "draw" => intval($draw),
-            "iTotalRecords" => $totalRecords,
-            "iTotalDisplayRecords" => $totalRecordwithFilter,
-            "aaData" => $data
+        $this->db->select(
+            "$table.id, $table.id_rumah, $table.nama, $table.alamat, $table.status, kecamatan.nama_kecamatan, desa.nama_desa"
         );
+        $applyScope($searchValue);
+        $this->db->order_by($columnName, $columnSortOrder);
+        $this->db->order_by($table.'.id', 'ASC');
+        $records = $this->db->get()->result();
+        if (!$paginate) {
+            return $records;
+        }
 
-        return $response; 
+        $data = [];
+        foreach ($records as $record) {
+            $data[] = [
+                'nama_kecamatan' => $record->nama_kecamatan,
+                'nama_desa' => $record->nama_desa,
+                'id_rumah' => $record->id_rumah,
+                'nama' => $record->nama,
+                'alamat' => $record->alamat,
+                'status' => $record->status == '1' ? 'RLH' : 'RTLH',
+                'id' => $record->id,
+                'aksi' => '<a class="btn btn-outline-secondary btn-xs viewRumah" title="Detail" id="'.$record->id.'">
+                            <i class="la la-eye"></i>
+                            </a>',
+            ];
+        }
+
+        return [
+            'draw' => (int)($postData['draw'] ?? 0),
+            'iTotalRecords' => $totalRecords,
+            'iTotalDisplayRecords' => $totalRecordwithFilter,
+            'aaData' => $data,
+        ];
     }
 
-    function getDataMasterDetailRumahUmum($postData,$desa,$kec)
-    {
-        $response = array();
-
-        ## Read value
-        $draw = (int)($postData['draw'] ?? 0);
-        $start = max(0, (int)($postData['start'] ?? 0));
-        $rowperpage = max(1, min(500, (int)($postData['length'] ?? 25)));
-        $columnIndex = (int)($postData['order'][0]['column'] ?? 0);
-        $sortable = ['nama_kecamatan' => 'nama_kecamatan', 'nama_desa' => 'nama_desa', 'id_rumah' => 'id_rumah', 'nama' => 'nama', 'alamat' => 'alamat'];
-        $requested = $postData['columns'][$columnIndex]['data'] ?? '';
-        $columnName = is_string($requested) ? ($sortable[$requested] ?? 'nama_kecamatan') : 'nama_kecamatan';
-        $columnSortOrder = ($postData['order'][0]['dir'] ?? '') === 'desc' ? 'DESC' : 'ASC';
-        $searchValue = $postData['search']['value'] ?? '';
-        $searchValue = is_string($searchValue) ? trim($searchValue) : '';
-
-        ## Search 
-
-
-
-        ## Total number of records without filtering
-        $this->db->select('count(*) as allcount');
-        $records = $this->db->get('rumah')->result();
-        $totalRecords = $records[0]->allcount;
-
-        ## Total number of record with filtering
-        $this->db->select('count(*) as allcount');
-        if ($searchValue !== '') {
-            $this->db->like('nama', $searchValue);
-        }
-        $records = $this->db->get('rumah')->result();
-        $totalRecordwithFilter = $records[0]->allcount;
-
-        
-        ## Fetch records
-        $this->db->select('*');
-        if ($searchValue !== '') {
-            $this->db->like('nama', $searchValue);
-        }
-        $this->db->order_by($columnName, $columnSortOrder);
-        $this->db->limit($rowperpage, $start);
-        $this->db->where('rumah.id_desa', $desa);
-        $this->db->where('rumah.id_kec', $kec);
-        $records = $this->db->get("rumah JOIN kecamatan ON(rumah.id_kec=kecamatan.id_kec) JOIN desa ON (rumah.id_desa=desa.id_desa) AND verif=1")->result();
-
-        $data = array();
-        $statusnya;
-        foreach($records as $record ){
-
-            if($record->status=='1') {
-                $statusnya='RLH';
-            } else {
-                $statusnya='RTLH';
-            }
-
-
-            $data[] = array( 
-                
-                "nama_kecamatan"=>$record->nama_kecamatan,
-                "nama_desa"=>$record->nama_desa,
-                "id_rumah"=>$record->id_rumah,
-                "nama"=>$record->nama,
-                "alamat"=>$record->alamat,
-                "status"=>$statusnya,
-                "aksi" =>'<a class="btn btn-outline-secondary btn-xs viewRumah" title="Detail" id="'.$record->id.'">
-                            <i class="la la-eye"></i>
-                            </a>'
-
-
-            ); 
-        }
-
-        ## Response
-        $response = array(
-            "draw" => intval($draw),
-            "iTotalRecords" => $totalRecords,
-            "iTotalDisplayRecords" => $totalRecordwithFilter,
-            "aaData" => $data
-        );
-
-        return $response; 
-    }
-
-    function getDataMasterDetailTradisional($postData,$kat,$desa,$kec)
-    {
-        $response = array();
-
-        ## Read value
-        $draw = (int)($postData['draw'] ?? 0);
-        $start = max(0, (int)($postData['start'] ?? 0));
-        $rowperpage = max(1, min(500, (int)($postData['length'] ?? 25)));
-        $columnIndex = (int)($postData['order'][0]['column'] ?? 0);
-        $sortable = ['nama_kecamatan' => 'nama_kecamatan', 'nama_desa' => 'nama_desa', 'id_rumah' => 'id_rumah', 'nama' => 'nama', 'alamat' => 'alamat'];
-        $requested = $postData['columns'][$columnIndex]['data'] ?? '';
-        $columnName = is_string($requested) ? ($sortable[$requested] ?? 'nama_kecamatan') : 'nama_kecamatan';
-        $columnSortOrder = ($postData['order'][0]['dir'] ?? '') === 'desc' ? 'DESC' : 'ASC';
-        $searchValue = $postData['search']['value'] ?? '';
-        $searchValue = is_string($searchValue) ? trim($searchValue) : '';
-
-        ## Search 
-
-
-
-        ## Total number of records without filtering
-        $this->db->select('count(*) as allcount');
-        $records = $this->db->get('rumah')->result();
-        $totalRecords = $records[0]->allcount;
-
-        ## Total number of record with filtering
-        $this->db->select('count(*) as allcount');
-        if ($searchValue !== '') {
-            $this->db->like('nama', $searchValue);
-        }
-        $records = $this->db->get('rumah')->result();
-        $totalRecordwithFilter = $records[0]->allcount;
-
-        
-        ## Fetch records
-        $this->db->select('*');
-        if ($searchValue !== '') {
-            $this->db->like('nama', $searchValue);
-        }
-        $this->db->order_by($columnName, $columnSortOrder);
-        $this->db->limit($rowperpage, $start);
-        $this->db->where('tradisional.id_desa', $desa);
-        $this->db->where('tradisional.id_kec', $kec);
-        $this->db->like('tradisional.jenis', $kat);
-        $records = $this->db->get('tradisional JOIN kecamatan ON(tradisional.id_kec=kecamatan.id_kec) JOIN desa ON (tradisional.id_desa=desa.id_desa) AND verif=1')->result();
-
-        $data = array();
-        $statusnya;
-        foreach($records as $record ){
-
-            if($record->status=='1') {
-                $statusnya='RLH';
-            } else {
-                $statusnya='RTLH';
-            }
-
-
-            $data[] = array( 
-                
-                "nama_kecamatan"=>$record->nama_kecamatan,
-                "nama_desa"=>$record->nama_desa,
-                "id_rumah"=>$record->id_rumah,
-                "nama"=>$record->nama,
-                "alamat"=>$record->alamat,
-                "status"=>$statusnya,
-                "aksi" =>'<a class="btn btn-outline-secondary btn-xs viewRumah" title="Detail" id="'.$record->id.'">
-                            <i class="la la-eye"></i>
-                            </a>'
-
-
-            ); 
-        }
-
-        ## Response
-        $response = array(
-            "draw" => intval($draw),
-            "iTotalRecords" => $totalRecords,
-            "iTotalDisplayRecords" => $totalRecordwithFilter,
-            "aaData" => $data
-        );
-
-        return $response; 
-    }
-    
-    
     function getMasterData()
     {
         $baseQuery = $this->masterDataBaseQuery();

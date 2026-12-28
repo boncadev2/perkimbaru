@@ -4,16 +4,27 @@
 <style>
     .housing-list .swadaya-table { --housing-table-min-width: 760px; table-layout: fixed; }
     .housing-list .swadaya-funding-table { --housing-table-min-width: 900px; }
+    .housing-list .swadaya-rtlh-table { --housing-table-min-width: 840px; }
     .housing-list .swadaya-table th, .housing-list .swadaya-table td { box-sizing: border-box; }
+    .swadaya-list .housing-list-table-toolbar { justify-content: flex-end; }
+    .swadaya-list .housing-list-search { margin-right: 0; }
 
     .swadaya-table .swadaya-location { width: 98px; }
-    .swadaya-table .swadaya-code { width: 118px; }
     .swadaya-table .swadaya-owner { width: 126px; }
     .swadaya-table .swadaya-nik { width: 146px; }
     .swadaya-table .swadaya-year { width: 64px; }
     .swadaya-table .swadaya-amount { width: 99px; }
     .swadaya-table .swadaya-source { width: 94px; }
     .swadaya-table .swadaya-status { width: 76px; }
+
+    .swadaya-rtlh-table .swadaya-location { width: 14%; }
+    .swadaya-rtlh-table .swadaya-code, .swadaya-rtlh-table .swadaya-address { width: 16%; }
+    .swadaya-rtlh-table .swadaya-owner { width: 21%; }
+    .swadaya-rtlh-table .swadaya-nik { width: 19%; }
+    .housing-list .swadaya-rtlh-table th { vertical-align: middle; }
+    .housing-list .swadaya-rtlh-table tbody td + td { border-left: 1px solid #eef2f7; }
+    .housing-list .swadaya-rtlh-table td.swadaya-address { white-space: normal; }
+    .swadaya-rtlh-table .swadaya-identifier { font-variant-numeric: tabular-nums; }
 
     .housing-list .swadaya-table .swadaya-year,
     .housing-list .swadaya-table .swadaya-status { text-align: center; }
@@ -24,7 +35,7 @@
 </style>
 
 <div class="main-panel">
-    <div class="content housing-list">
+    <div class="content housing-list swadaya-list">
         <div class="container-fluid">
             <section class="housing-list-hero" aria-labelledby="swadaya-title">
                 <span class="housing-list-title-icon"><i class="la la-home" aria-hidden="true"></i></span>
@@ -38,12 +49,12 @@
                 <header class="housing-list-panel-header">
                     <h2 id="swadaya-list-title">Daftar Rumah</h2>
                     <p>
-                        <?= $showsFunding ? 'Klik baris untuk membuka detail.' : 'Pilih ID Rumah untuk membuka detail.' ?>
+                        Klik baris untuk membuka detail.
                         <span class="housing-list-scroll-hint">Geser tabel untuk melihat kolom lainnya.</span>
                     </p>
                 </header>
 
-                <table id="tabelrtlh" class="table housing-list-table housing-list-clickable swadaya-table<?= $showsFunding ? ' swadaya-funding-table' : '' ?>" aria-labelledby="swadaya-list-title">
+                <table id="tabelrtlh" class="table housing-list-table housing-list-clickable swadaya-table <?= $showsFunding ? 'swadaya-funding-table' : 'swadaya-rtlh-table' ?>" aria-labelledby="swadaya-list-title">
                     <thead>
                         <tr>
                             <th scope="col" class="swadaya-location">Kecamatan</th>
@@ -53,7 +64,7 @@
                             <?php endif; ?>
                             <th scope="col" class="swadaya-owner">Nama Pemilik</th>
                             <th scope="col" class="swadaya-nik">NIK</th>
-                            <th scope="col">Alamat</th>
+                            <th scope="col" class="swadaya-address">Alamat</th>
                             <?php if ($showsFunding): ?>
                                 <th scope="col" class="swadaya-year">Tahun</th>
                                 <th scope="col" class="swadaya-amount">Dana (Rp)</th>
@@ -74,13 +85,6 @@ $(function () {
     const table = $('#tabelrtlh');
     const text = $.fn.dataTable.render.text();
     const detailUrl = <?= json_encode(base_url($detailUrl), JSON_HEX_TAG) ?>;
-
-    function detailLink(data, type, row) {
-        if (type !== 'display') return data;
-
-        return '<a class="housing-list-detail-link" href="' + detailUrl + encodeURIComponent(row.id) + '">'
-            + text.display(data || 'Lihat detail') + '</a>';
-    }
 
     const listData = table.DataTable({
         dom: "<'housing-list-table-toolbar'<'housing-list-search'f><'housing-list-actions'B>><'housing-list-table-scroll'rt>lp",
@@ -127,11 +131,11 @@ $(function () {
             {data: 'nama_kecamatan', render: text, defaultContent: '—'},
             {data: 'nama_desa', render: text, defaultContent: '—'},
             <?php if (!$showsFunding): ?>
-            {data: 'id_rumah', render: detailLink, defaultContent: '—'},
+            {data: 'id_rumah', render: text, defaultContent: '—', className: 'swadaya-identifier'},
             <?php endif; ?>
             {data: 'nama', render: text, defaultContent: '—'},
             {data: 'nik', render: text, defaultContent: '—', className: 'housing-list-nowrap'},
-            {data: 'alamat', render: text, defaultContent: '—'},
+            {data: 'alamat', render: text, defaultContent: '—', className: 'swadaya-address'},
             <?php if ($showsFunding): ?>
             {data: 'tahun', render: text, defaultContent: '—', className: 'swadaya-year'},
             {data: 'jumlah_dana', render: text, defaultContent: '—', className: 'swadaya-amount housing-list-nowrap', orderable: false, searchable: false},
@@ -152,9 +156,9 @@ $(function () {
             <?php endif; ?>
             {data: 'id', visible: false, searchable: false}
         ],
-        <?php if ($showsFunding): ?>
-        createdRow: function (row) { row.tabIndex = 0; },
-        <?php endif; ?>
+        createdRow: function (row, data) {
+            if (data.id) row.tabIndex = 0;
+        },
         initComplete: function () {
             const wrapper = $(this.api().table().container());
             wrapper.find('.dataTables_length, .dataTables_paginate').appendTo('.swadaya-table-footer');
@@ -175,10 +179,8 @@ $(function () {
         }
     });
 
-    <?php if ($showsFunding): ?>
     table.on('keydown', 'tbody tr', function (event) {
         if (event.target === this && event.key === 'Enter') this.click();
     });
-    <?php endif; ?>
 });
 </script>

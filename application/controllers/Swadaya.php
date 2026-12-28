@@ -89,6 +89,9 @@ class Swadaya extends CI_Controller {
 		$data['user'] = $this->userModel->getDataSession($userId)->result();
         $data['menus'] = $this->menuModel->getMenuByUser($userId);
         $data['rumah'] = $this->rumahUmumModel->getrtlhid($id)->result();
+        if (!$data['rumah']) {
+            show_404();
+        }
 
 		$this->load->view('_partials/header');
 		$this->load->view('_partials/navbar',$data);
@@ -129,6 +132,12 @@ class Swadaya extends CI_Controller {
     }
     
 	public function postSwadayaPB() {
+
+        $this->output->set_content_type('application/json');
+        if (empty($_POST) && empty($_FILES) && (int) ($_SERVER['CONTENT_LENGTH'] ?? 0) > 0) {
+            echo json_encode(['success' => false, 'message' => 'Kiriman foto tidak dapat diterima. Coba pilih foto yang lebih kecil.']);
+            return;
+        }
 
         $lat = $this->input->post('lat');
         $longi = $this->input->post('lng');
@@ -223,10 +232,7 @@ class Swadaya extends CI_Controller {
                 'status_swadaya' => 1,
             ];
             for ($i = 1; $i <= 4; $i++) {
-                $photo = $this->uploadSwadayaPhoto('foto' . $i, $newFiles);
-                if ($photo !== '') {
-                    $detail['fotobaru' . $i] = $photo;
-                }
+                $detail['fotobaru' . $i] = $this->uploadSwadayaPhoto('foto' . $i, $newFiles, 'Gambar ' . $i);
             }
             if (!$this->rumahUmumModel->insertSwadaya($detail)) {
                 throw new RuntimeException('Gagal menyimpan detail Swadaya.');
@@ -236,21 +242,30 @@ class Swadaya extends CI_Controller {
         echo json_encode($response);
     }
 
-    private function uploadSwadayaPhoto($field, array &$newFiles)
+    private function uploadSwadayaPhoto($field, array &$newFiles, $requiredLabel = null)
     {
-        if (empty($_FILES[$field]['name'])) {
+        $error = $_FILES[$field]['error'] ?? UPLOAD_ERR_NO_FILE;
+        if ($error === UPLOAD_ERR_NO_FILE) {
+            if ($requiredLabel !== null) {
+                throw new DomainException($requiredLabel . ' belum diunggah.');
+            }
             return '';
+        }
+        if ($requiredLabel !== null && in_array($error, [UPLOAD_ERR_INI_SIZE, UPLOAD_ERR_FORM_SIZE], true)) {
+            throw new DomainException($requiredLabel . ' melebihi batas ukuran unggahan server.');
         }
         $config = [
             'upload_path' => FCPATH . 'apigis/images/',
             'allowed_types' => 'jpg|jpeg|png|webp',
             'encrypt_name' => true,
+            'file_ext_tolower' => true,
             'max_size' => 5120,
         ];
         $this->load->library('upload');
         $this->upload->initialize($config);
         if (!$this->upload->do_upload($field)) {
-            throw new DomainException($this->upload->display_errors('', ''));
+            $message = $this->upload->display_errors('', '');
+            throw new DomainException($requiredLabel === null ? $message : $requiredLabel . ' gagal diunggah. ' . $message);
         }
         $photo = $this->upload->data();
         $newFiles[] = $photo['full_path'];
